@@ -1,0 +1,1529 @@
+openapi: 3.0.3
+info:
+  title: 智游东盟 API
+  version: 1.0.0
+  description: |
+    《智游东盟》H5 后端接口契约，与 `设计文档_智游东盟_H5_v1.0.md` 第 7 节一一对应。
+    以本文件为准生成前端客户端与 mock。
+
+    约定：
+    - 前缀 `/api/v1`，UTF-8，时间为 ISO 8601 带时区。
+    - 除 `/auth/*`、`/health`、`/share/{token}` 外均需 `Authorization: Bearer <access_token>`。
+    - `SOLVER_INFEASIBLE`、`FACT_EXPIRED` 属正常业务结果，走 HTTP 200 + `warnings`。
+servers:
+  - url: http://127.0.0.1:8000/api/v1
+    description: 本机演示
+  - url: https://【待填：域名】/api/v1
+    description: 云服务器
+tags:
+  - name: auth
+  - name: users
+  - name: conversations
+  - name: itineraries
+  - name: catalog
+  - name: admin
+  - name: system
+security:
+  - bearerAuth: []
+paths:
+  /auth/register:
+    post:
+      tags: [auth]
+      summary: 注册
+      security: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [email, password]
+              properties:
+                email: { type: string, format: email }
+                password: { type: string, minLength: 6 }
+                display_name: { type: string }
+                locale: { $ref: '#/components/schemas/Locale' }
+      responses:
+        '201':
+          description: 注册成功
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/User' }
+        '409':
+          $ref: '#/components/responses/Error'
+        '422':
+          $ref: '#/components/responses/Error'
+  /auth/login:
+    post:
+      tags: [auth]
+      summary: 登录
+      security: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [email, password]
+              properties:
+                email: { type: string, format: email }
+                password: { type: string }
+            example:
+              email: user@example.com
+              password: '123456'
+      responses:
+        '200':
+          description: 登录成功
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/TokenPair' }
+        '401':
+          $ref: '#/components/responses/Error'
+  /auth/refresh:
+    post:
+      tags: [auth]
+      summary: 刷新 access token
+      security: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [refresh_token]
+              properties:
+                refresh_token: { type: string }
+      responses:
+        '200':
+          description: 成功
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/TokenPair' }
+        '401':
+          $ref: '#/components/responses/Error'
+  /auth/logout:
+    post:
+      tags: [auth]
+      summary: 吊销 refresh token
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [refresh_token]
+              properties:
+                refresh_token: { type: string }
+      responses:
+        '204': { description: 已吊销 }
+  /guest/session:
+    post:
+      tags: [auth]
+      summary: 领取游客令牌（不建正式账号）
+      description: |
+        未登录用户生成"两天一晚"行程前先领取游客令牌。
+        `device_id` 由客户端生成（UUID，存 localStorage），服务端签发 `guest_token`
+        （`sub=guest:<device_id>`，24h 过期），不落账号表。
+      security: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [device_id]
+              properties:
+                device_id: { type: string, minLength: 8, maxLength: 64 }
+      responses:
+        '200':
+          description: 成功
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/GuestSession' }
+        '429':
+          $ref: '#/components/responses/Error'
+  /auth/me:
+    get:
+      tags: [auth]
+      summary: 当前用户
+      responses:
+        '200':
+          description: 成功
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/User' }
+        '401':
+          $ref: '#/components/responses/Error'
+  /users/me:
+    patch:
+      tags: [users]
+      summary: 修改语言、显示名、记忆开关
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                display_name: { type: string }
+                locale: { $ref: '#/components/schemas/Locale' }
+                memory_enabled: { type: boolean }
+      responses:
+        '200':
+          description: 成功
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/User' }
+  /conversations:
+    get:
+      tags: [conversations]
+      summary: 会话列表（游标分页）
+      parameters:
+        - $ref: '#/components/parameters/Cursor'
+        - $ref: '#/components/parameters/Limit'
+      responses:
+        '200':
+          description: 成功
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  items:
+                    type: array
+                    items: { $ref: '#/components/schemas/Conversation' }
+                  next_cursor: { type: string, nullable: true }
+    post:
+      tags: [conversations]
+      summary: 新建会话（"开启新对话"）
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                title: { type: string, maxLength: 60 }
+      responses:
+        '201':
+          description: 成功
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/Conversation' }
+  /conversations/{id}:
+    parameters:
+      - $ref: '#/components/parameters/ConversationId'
+    get:
+      tags: [conversations]
+      summary: 会话详情
+      responses:
+        '200':
+          description: 成功
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  conversation: { $ref: '#/components/schemas/Conversation' }
+                  messages:
+                    type: array
+                    items: { $ref: '#/components/schemas/Message' }
+        '404':
+          $ref: '#/components/responses/Error'
+    patch:
+      tags: [conversations]
+      summary: 改标题或归档
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                title: { type: string, maxLength: 60 }
+                status:
+                  type: string
+                  enum: [active, archived]
+      responses:
+        '200':
+          description: 成功
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/Conversation' }
+  /conversations/{id}/messages:
+    parameters:
+      - $ref: '#/components/parameters/ConversationId'
+    get:
+      tags: [conversations]
+      summary: 历史消息（游标分页，倒序）
+      parameters:
+        - $ref: '#/components/parameters/Cursor'
+        - $ref: '#/components/parameters/Limit'
+      responses:
+        '200':
+          description: 成功
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  items:
+                    type: array
+                    items: { $ref: '#/components/schemas/Message' }
+                  next_cursor: { type: string, nullable: true }
+    post:
+      tags: [conversations]
+      summary: 发送消息（SSE 流式）
+      description: |
+        返回 `text/event-stream`。事件类型：`state` `slots` `ask` `locale` `tool` `plan` `conflict`
+        `explain_delta` `warning` `done` `error`，语义见设计文档 7.4。
+        `ask` 与 `conflict` 之后必须紧跟 `done{awaiting_user:true}` 并立即关闭流；用户作答走新请求。
+        断流重连时携带 `Last-Event-ID`，服务端补发未完成事件（最多 30 秒）。
+      parameters:
+        - name: Last-Event-ID
+          in: header
+          schema: { type: string }
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [content]
+              properties:
+                content: { type: string, maxLength: 2000 }
+                input_type:
+                  type: string
+                  enum: [text, voice]
+                  default: text
+                locale: { $ref: '#/components/schemas/Locale' }
+            example:
+              content: Tôi đi 2 ngày 1 đêm, có người già, không ăn cay, 300 tệ
+              input_type: text
+              locale: vi-VN
+      responses:
+        '200':
+          description: SSE 流
+          content:
+            text/event-stream:
+              schema:
+                type: string
+              examples:
+                flow:
+                  summary: 典型事件序列
+                  value: |
+                    event: state
+                    data: {"state":"EXTRACT"}
+
+                    event: slots
+                    data: {"slots":{"days":2,"party":{"elders":1}},"missing":["origin"]}
+
+                    event: ask
+                    data: {"slot":"origin","question_key":"ask.origin","options":[]}
+
+                    event: locale
+                    data: {"detected":"en","declared":"vi-VN","action":"retry_once"}
+
+                    event: state
+                    data: {"state":"SOLVE"}
+
+                    event: plan
+                    data: {"itinerary_id":123,"plan":{"days":[]}}
+
+                    event: explain_delta
+                    data: {"text":"Ngày 1: ..."}
+
+                    event: done
+                    data: {"message_id":987,"latency_ms":5230,"awaiting_user":false}
+        '429':
+          $ref: '#/components/responses/Error'
+  /conversations/{id}/segments:
+    get:
+      tags: [conversations]
+      summary: 对话分段列表
+      parameters:
+        - $ref: '#/components/parameters/ConversationId'
+      responses:
+        '200':
+          description: 成功
+          content:
+            application/json:
+              schema:
+                type: array
+                items: { $ref: '#/components/schemas/Segment' }
+  /segments/{id}:
+    parameters:
+      - name: id
+        in: path
+        required: true
+        schema: { type: integer, format: int64 }
+    patch:
+      tags: [conversations]
+      summary: 改分段标记或折叠
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                marker: { type: string, maxLength: 40 }
+                collapsed: { type: boolean }
+      responses:
+        '200':
+          description: 成功
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/Segment' }
+  /conversations/{id}/timeline:
+    get:
+      tags: [conversations]
+      summary: 时间轴节点（与对话双向锚定）
+      parameters:
+        - $ref: '#/components/parameters/ConversationId'
+      responses:
+        '200':
+          description: 成功
+          content:
+            application/json:
+              schema:
+                type: array
+                items: { $ref: '#/components/schemas/TimelineNode' }
+  /itineraries:
+    post:
+      tags: [itineraries]
+      summary: 由确认后的槽位生成行程
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/ItineraryCreate' }
+      responses:
+        '200':
+          description: 生成完成（无解也返回 200，看 feasible）
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/ItineraryDetail' }
+        '422':
+          $ref: '#/components/responses/Error'
+        '503':
+          $ref: '#/components/responses/Error'
+  /itineraries/anonymous:
+    post:
+      tags: [itineraries]
+      summary: 免登录生成"两天一晚"行程
+      description: |
+        未登录用户用游客令牌生成固定 `days=2` 的行程；`days` 由服务端强制为 2，忽略请求里的其他天数。
+        限制：每设备 2 次/日、每 IP 5 次/日；全局匿名模型预算 200 次 DeepSeek 调用/日。
+        匿名行程 `user_id` 为空、`guest_id` 有值；登录后可调用 `/itineraries/{id}/claim` 认领。
+      security:
+        - guestAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/ItineraryCreate' }
+      responses:
+        '200':
+          description: 生成完成（无解也返回 200，看 feasible）
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/ItineraryDetail' }
+        '401':
+          $ref: '#/components/responses/Error'
+        '429':
+          $ref: '#/components/responses/Error'
+        '503':
+          $ref: '#/components/responses/Error'
+  /itineraries/{id}:
+    parameters:
+      - $ref: '#/components/parameters/ItineraryId'
+    get:
+      tags: [itineraries]
+      summary: 行程详情
+      responses:
+        '200':
+          description: 成功
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/ItineraryDetail' }
+        '404':
+          $ref: '#/components/responses/Error'
+  /itineraries/{id}/claim:
+    parameters:
+      - $ref: '#/components/parameters/ItineraryId'
+    post:
+      tags: [itineraries]
+      summary: 认领匿名行程
+      description: 登录后用游客令牌证明归属，把 `user_id` 绑到当前账号、清空 `guest_id`；`plan_json` 与 `version` 不变。
+      security:
+        - bearerAuth: []
+          guestAuth: []
+      responses:
+        '200':
+          description: 成功
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/ItineraryDetail' }
+        '401':
+          $ref: '#/components/responses/Error'
+        '403':
+          $ref: '#/components/responses/Error'
+        '404':
+          $ref: '#/components/responses/Error'
+  /itineraries/{id}/replan:
+    parameters:
+      - $ref: '#/components/parameters/ItineraryId'
+      - name: Idempotency-Key
+        in: header
+        required: true
+        schema: { type: string }
+    post:
+      tags: [itineraries]
+      summary: 改一个点后局部重排
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/ReplanRequest' }
+      responses:
+        '200':
+          description: 成功
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/ReplanResult' }
+        '409':
+          $ref: '#/components/responses/Error'
+  /itineraries/{id}/locks:
+    parameters:
+      - $ref: '#/components/parameters/ItineraryId'
+    post:
+      tags: [itineraries]
+      summary: 锁定 POI（"这家店必须去"）
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [poi_id]
+              properties:
+                poi_id: { type: integer, format: int64 }
+                day_index: { type: integer, minimum: 1 }
+      responses:
+        '200':
+          description: 成功，返回重排后的行程
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/ReplanResult' }
+  /itineraries/{id}/locks/{poi_id}:
+    parameters:
+      - $ref: '#/components/parameters/ItineraryId'
+      - name: poi_id
+        in: path
+        required: true
+        schema: { type: integer, format: int64 }
+    delete:
+      tags: [itineraries]
+      summary: 解锁
+      responses:
+        '200':
+          description: 成功
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/ReplanResult' }
+  /itineraries/{id}/offline-snapshot:
+    parameters:
+      - $ref: '#/components/parameters/ItineraryId'
+    post:
+      tags: [itineraries]
+      summary: 生成离线只读快照
+      responses:
+        '200':
+          description: 自包含快照（前端写 IndexedDB）
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  itinerary_id: { type: integer, format: int64 }
+                  version: { type: integer }
+                  locale: { $ref: '#/components/schemas/Locale' }
+                  generated_at: { type: string, format: date-time }
+                  plan: { $ref: '#/components/schemas/Plan' }
+                  messages_i18n:
+                    type: object
+                    additionalProperties: { type: string }
+  /itineraries/{id}/export:
+    parameters:
+      - $ref: '#/components/parameters/ItineraryId'
+    get:
+      tags: [itineraries]
+      summary: 导出行程
+      parameters:
+        - name: format
+          in: query
+          schema: { type: string, enum: [text, json, local_card], default: text }
+      responses:
+        '200':
+          description: 成功
+          content:
+            text/plain:
+              schema: { type: string }
+  /itineraries/{id}/local-card:
+    parameters:
+      - $ref: '#/components/parameters/ItineraryId'
+    get:
+      tags: [itineraries]
+      summary: 中文对照卡（给司机/前台/警察看的纯中文视图）
+      description: 交付物语言为中文，不受"中文不作界面语言"约束；不含解释、出处、译文与预算。
+      responses:
+        '200':
+          description: 成功
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  itinerary_id: { type: integer, format: int64 }
+                  cards:
+                    type: array
+                    items:
+                      type: object
+                      properties:
+                        seq: { type: integer }
+                        name_zh: { type: string }
+                        address_zh: { type: string, nullable: true }
+                        arrive: { type: string }
+                        ticket_cny: { type: number }
+                        from_zh: { type: string, nullable: true }
+                        to_zh: { type: string, nullable: true }
+                        travel_mode: { type: string, enum: [walking, transit, driving] }
+                        travel_minutes: { type: integer }
+  /facts/{id}/feedback:
+    parameters:
+      - name: id
+        in: path
+        required: true
+        schema: { type: integer, format: int64 }
+    post:
+      tags: [catalog]
+      summary: 用户纠错 / 现场求证回填
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [kind]
+              properties:
+                kind: { type: string, enum: [wrong, expired, missing, onsite_answer] }
+                itinerary_id: { type: integer, format: int64 }
+                user_value: { type: object, additionalProperties: true }
+                note: { type: string, maxLength: 500 }
+      responses:
+        '201':
+          description: 已记录，待后台复核
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/FactFeedback' }
+  /admin/feedback:
+    get:
+      tags: [admin]
+      summary: 纠错/求证复核队列
+      parameters:
+        - name: status
+          in: query
+          schema: { type: string, enum: [pending, accepted, rejected, duplicate] }
+        - $ref: '#/components/parameters/Cursor'
+        - $ref: '#/components/parameters/Limit'
+      responses:
+        '200':
+          description: 成功
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  items:
+                    type: array
+                    items: { $ref: '#/components/schemas/FactFeedback' }
+                  next_cursor: { type: string, nullable: true }
+  /admin/feedback/{id}:
+    parameters:
+      - name: id
+        in: path
+        required: true
+        schema: { type: integer, format: int64 }
+    patch:
+      tags: [admin]
+      summary: 采纳或驳回；采纳时回写 fact_records
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [action]
+              properties:
+                action: { type: string, enum: [accept, reject] }
+                reason: { type: string }
+      responses:
+        '200':
+          description: 成功
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/FactFeedback' }
+  /share/{token}:
+    parameters:
+      - name: token
+        in: path
+        required: true
+        schema: { type: string }
+    get:
+      tags: [itineraries]
+      summary: 免登录查看分享行程
+      security: []
+      responses:
+        '200':
+          description: 成功
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/ItineraryDetail' }
+        '404':
+          $ref: '#/components/responses/Error'
+  /pois:
+    get:
+      tags: [catalog]
+      summary: POI 检索
+      parameters:
+        - name: category
+          in: query
+          schema:
+            type: string
+            enum: [scenic, food, market, transport, hotel]
+        - name: q
+          in: query
+          schema: { type: string }
+        - name: bbox
+          in: query
+          description: minLng,minLat,maxLng,maxLat
+          schema: { type: string }
+        - $ref: '#/components/parameters/Limit'
+      responses:
+        '200':
+          description: 成功
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  items:
+                    type: array
+                    items: { $ref: '#/components/schemas/Poi' }
+  /facts:
+    get:
+      tags: [catalog]
+      summary: 事实查询
+      parameters:
+        - name: fact_key
+          in: query
+          schema: { type: string }
+        - name: category
+          in: query
+          schema:
+            type: string
+            enum: [ticket, hours, taboo, transfer, market]
+        - name: target_locale
+          in: query
+          description: 返回该语种译文；不传则只返回中文原文。th-TH 回退 en
+          schema: { $ref: '#/components/schemas/Locale' }
+      responses:
+        '200':
+          description: 成功
+          content:
+            application/json:
+              schema:
+                type: array
+                items: { $ref: '#/components/schemas/Fact' }
+  /meta/config:
+    get:
+      tags: [system]
+      summary: 语言列表、节奏参数、配额状态
+      security: []
+      responses:
+        '200':
+          description: 成功
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/Config' }
+  /admin/imports:
+    get:
+      tags: [admin]
+      summary: 导入批次列表
+      responses:
+        '200':
+          description: 成功
+          content:
+            application/json:
+              schema:
+                type: array
+                items: { $ref: '#/components/schemas/ImportBatch' }
+        '403':
+          $ref: '#/components/responses/Error'
+    post:
+      tags: [admin]
+      summary: 导入 CSV / Markdown
+      requestBody:
+        required: true
+        content:
+          multipart/form-data:
+            schema:
+              type: object
+              required: [file, kind]
+              properties:
+                file: { type: string, format: binary }
+                kind: { type: string, enum: [csv, md] }
+      responses:
+        '200':
+          description: 导入结果（含逐行错误）
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/ImportBatch' }
+        '422':
+          description: 全部失败或表头不符
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/Error' }
+  /admin/facts:
+    get:
+      tags: [admin]
+      summary: 台账列表
+      parameters:
+        - name: q
+          in: query
+          schema: { type: string }
+        - name: status
+          in: query
+          schema:
+            type: string
+            enum: [active, review, expired, conflict, offline]
+        - name: review_due_before
+          in: query
+          schema: { type: string, format: date }
+        - $ref: '#/components/parameters/Cursor'
+        - $ref: '#/components/parameters/Limit'
+      responses:
+        '200':
+          description: 成功
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  items:
+                    type: array
+                    items: { $ref: '#/components/schemas/Fact' }
+                  next_cursor: { type: string, nullable: true }
+  /admin/facts/{id}:
+    parameters:
+      - name: id
+        in: path
+        required: true
+        schema: { type: integer, format: int64 }
+    patch:
+      tags: [admin]
+      summary: 编辑条目
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                answer_value: { type: object }
+                answer_text: { type: string }
+                source_quote: { type: string, minLength: 15 }
+                valid_until: { type: string, format: date }
+                review_due_at: { type: string, format: date }
+      responses:
+        '200':
+          description: 成功
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/Fact' }
+  /admin/facts/{id}/review:
+    parameters:
+      - name: id
+        in: path
+        required: true
+        schema: { type: integer, format: int64 }
+    post:
+      tags: [admin]
+      summary: 标记已复审
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                review_due_at: { type: string, format: date }
+                refetched: { type: boolean, default: false }
+      responses:
+        '200':
+          description: 成功
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/Fact' }
+  /admin/facts/{id}/offline:
+    parameters:
+      - name: id
+        in: path
+        required: true
+        schema: { type: integer, format: int64 }
+    post:
+      tags: [admin]
+      summary: 失效下线
+      responses:
+        '200':
+          description: 成功
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/Fact' }
+  /admin/pois:
+    get:
+      tags: [admin]
+      summary: POI 维护列表
+      parameters:
+        - name: q
+          in: query
+          schema: { type: string }
+        - $ref: '#/components/parameters/Limit'
+      responses:
+        '200':
+          description: 成功
+          content:
+            application/json:
+              schema:
+                type: array
+                items: { $ref: '#/components/schemas/Poi' }
+  /admin/pois/{id}:
+    parameters:
+      - name: id
+        in: path
+        required: true
+        schema: { type: integer, format: int64 }
+    patch:
+      tags: [admin]
+      summary: 修改 POI
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                name_vi: { type: string }
+                stay_minutes: { type: integer }
+                walk_intensity: { type: integer, minimum: 1, maximum: 3 }
+                lang_service: { type: boolean }
+                status:
+                  type: string
+                  enum: [active, review, offline]
+      responses:
+        '200':
+          description: 成功
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/Poi' }
+  /admin/eval/runs:
+    post:
+      tags: [admin]
+      summary: 启动一档跑批
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [tier, dataset_version]
+              properties:
+                tier:
+                  type: string
+                  enum: [bare, rag, validated]
+                dataset_version: { type: string, default: v1 }
+                sample_size: { type: integer, minimum: 10 }
+      responses:
+        '202':
+          description: 已受理
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/EvalRun' }
+  /admin/eval/runs/{id}:
+    parameters:
+      - name: id
+        in: path
+        required: true
+        schema: { type: integer, format: int64 }
+    get:
+      tags: [admin]
+      summary: 跑批进度与指标
+      responses:
+        '200':
+          description: 成功
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/EvalRun' }
+  /health:
+    get:
+      tags: [system]
+      summary: 存活与依赖状态
+      security: []
+      responses:
+        '200':
+          description: 成功
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/Health' }
+        '503':
+          description: 依赖不可用
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/Health' }
+components:
+  securitySchemes:
+    bearerAuth:
+      type: http
+      scheme: bearer
+      bearerFormat: JWT
+    guestAuth:
+      type: http
+      scheme: bearer
+      bearerFormat: JWT
+      description: 游客令牌（`sub=guest:<device_id>`，24h），不建正式账号；仅用于匿名生成与认领
+  parameters:
+    ConversationId:
+      name: id
+      in: path
+      required: true
+      schema: { type: integer, format: int64 }
+    ItineraryId:
+      name: id
+      in: path
+      required: true
+      schema: { type: integer, format: int64 }
+    Cursor:
+      name: cursor
+      in: query
+      schema: { type: string }
+    Limit:
+      name: limit
+      in: query
+      schema: { type: integer, minimum: 1, maximum: 100, default: 20 }
+  responses:
+    Error:
+      description: 统一错误体
+      content:
+        application/json:
+          schema: { $ref: '#/components/schemas/Error' }
+  schemas:
+    Locale:
+      type: string
+      description: |
+        语言策略（设计文档 10.1）：
+        - 界面语言四种均可选：`zh-CN` / `en` / `vi-VN` / `th-TH`（zh-CN 完整可用）
+        - `vi-VN` 内容 P0，界面 + 内容全量承诺
+        - `en` 内容 P0，东盟内部通用语兜底（非欧美客群）
+        - `th-TH` P1，仅界面与提示语；内容层回退 `en` 并标注
+        - 出处原文恒为中文，与界面语言选择无关
+      enum: [zh-CN, vi-VN, en, th-TH]
+    Error:
+      type: object
+      required: [error]
+      properties:
+        error:
+          type: object
+          required: [code, message]
+          properties:
+            code:
+              type: string
+              enum:
+                - AUTH_INVALID
+                - AUTH_FORBIDDEN
+                - VALIDATION_ERROR
+                - RATE_LIMITED
+                - LLM_TIMEOUT
+                - LLM_UNAVAILABLE
+                - MAP_QUOTA_EXCEEDED
+                - SOLVER_INFEASIBLE
+                - SOLVER_TIMEOUT
+                - FACT_EXPIRED
+                - IMPORT_SCHEMA_ERROR
+                - TRANSLATION_UNAVAILABLE
+                - GUEST_INVALID
+                - ANON_QUOTA_EXCEEDED
+                - ANON_BUDGET_EXHAUSTED
+                - INTERNAL
+            message: { type: string }
+            request_id: { type: string }
+            details: { type: object, additionalProperties: true }
+          example:
+            code: FACT_EXPIRED
+            message: 该票价信息已过期，请现场确认
+            request_id: req_7f3a91
+            details: { fact_id: 10231, valid_until: '2026-03-01' }
+    User:
+      type: object
+      properties:
+        id: { type: integer, format: int64 }
+        email: { type: string, format: email }
+        role: { type: string, enum: [admin, user] }
+        display_name: { type: string, nullable: true }
+        locale: { $ref: '#/components/schemas/Locale' }
+        memory_enabled: { type: boolean }
+        last_login_at: { type: string, format: date-time, nullable: true }
+    TokenPair:
+      type: object
+      properties:
+        access_token: { type: string }
+        refresh_token: { type: string }
+        expires_in: { type: integer, example: 7200 }
+        user: { $ref: '#/components/schemas/User' }
+    GuestSession:
+      type: object
+      required: [guest_token, expires_at]
+      properties:
+        guest_token: { type: string, description: 游客 JWT，`sub=guest:<device_id>`，24h 过期 }
+        expires_at: { type: string, format: date-time }
+    Conversation:
+      type: object
+      properties:
+        id: { type: integer, format: int64 }
+        title: { type: string }
+        status: { type: string, enum: [active, archived] }
+        last_active_at: { type: string, format: date-time }
+        created_at: { type: string, format: date-time }
+    Message:
+      type: object
+      properties:
+        id: { type: integer, format: int64 }
+        conversation_id: { type: integer, format: int64 }
+        role: { type: string, enum: [user, assistant, system] }
+        content_json:
+          type: object
+          description: 合并后的 SSE 结果（slots/plan/conflict/explain）
+        locale: { $ref: '#/components/schemas/Locale' }
+        detected_locale:
+          allOf:
+            - $ref: '#/components/schemas/Locale'
+          description: 模型自报语种，仅用于分析与 LOCALE_MISMATCH 提示（设计文档 10.3）
+        segment_id: { type: integer, format: int64, nullable: true }
+        created_at: { type: string, format: date-time }
+    Segment:
+      type: object
+      properties:
+        id: { type: integer, format: int64 }
+        conversation_id: { type: integer, format: int64 }
+        marker: { type: string }
+        start_message_id: { type: integer, format: int64 }
+        end_message_id: { type: integer, format: int64 }
+        collapsed: { type: boolean }
+    TimelineNode:
+      type: object
+      properties:
+        id: { type: string }
+        type: { type: string, enum: [plan_created, replan, lock, segment_marker] }
+        message_id: { type: integer, format: int64, nullable: true }
+        itinerary_id: { type: integer, format: int64, nullable: true }
+        label: { type: string }
+        at: { type: string, format: date-time }
+    Slots:
+      type: object
+      properties:
+        days: { type: integer, minimum: 1, maximum: 5 }
+        origin:
+          type: object
+          properties:
+            name: { type: string }
+            lat: { type: number }
+            lng: { type: number }
+        party:
+          type: object
+          properties:
+            adults: { type: integer }
+            elders: { type: integer }
+            children: { type: integer }
+        budget_cny: { type: number }
+        diet:
+          type: array
+          items: { type: string }
+        interests:
+          type: array
+          items: { type: string }
+        rhythm: { type: string, enum: [relaxed, intensive] }
+        must_visit:
+          type: array
+          items: { type: integer, format: int64 }
+        locale: { $ref: '#/components/schemas/Locale' }
+        start_date: { type: string, format: date }
+        start_time: { type: string, example: '09:00' }
+    Citation:
+      type: object
+      description: 出处始终保留中文原文；非中文界面显示译文 + 可折叠原文（设计文档 10.4）
+      properties:
+        fact_id: { type: integer, format: int64 }
+        original_text:
+          type: string
+          description: 中文原文片段，不随语种变化，是唯一事实来源
+        original_lang:
+          type: string
+          enum: [zh-CN]
+        translated_text:
+          type: string
+          nullable: true
+          description: 当前语种译文；th-TH 回退 en 译文
+        translation_status:
+          type: string
+          enum: [machine, reviewed, missing]
+          description: machine=未校对，reviewed=已校对，missing=无译文只能看原文
+        show_original_default:
+          type: boolean
+          description: 是否默认展开中文原文；非中文语种通常为 false
+        fetched_at: { type: string, format: date }
+        url: { type: string }
+        stale: { type: boolean }
+    Stop:
+      type: object
+      properties:
+        seq: { type: integer }
+        poi_id: { type: integer, format: int64 }
+        name_vi: { type: string, nullable: true }
+        name_en: { type: string, nullable: true }
+        name_zh: { type: string }
+        address_zh: { type: string, nullable: true, description: 中文地址，供中文对照卡与本地人阅读，缺失时显示【待补中文地址】 }
+        arrive: { type: string, example: '09:30' }
+        leave: { type: string, example: '11:10' }
+        travel:
+          type: object
+          properties:
+            mode: { type: string, enum: [walking, transit, driving] }
+            minutes: { type: integer }
+            from: { type: string }
+            from_zh: { type: string, nullable: true, description: 中文起点名，供对照卡 }
+            to_zh: { type: string, nullable: true, description: 中文终点名，供对照卡 }
+            estimated: { type: boolean, description: true 表示直线估算；此时整份行程不得 passed }
+        ticket_cny: { type: number }
+        citations:
+          type: array
+          items: { $ref: '#/components/schemas/Citation' }
+    Day:
+      type: object
+      properties:
+        day_index: { type: integer }
+        date: { type: string, format: date }
+        walk_minutes: { type: integer }
+        cost_cny: { type: number }
+        stops:
+          type: array
+          items: { $ref: '#/components/schemas/Stop' }
+    Plan:
+      type: object
+      properties:
+        days:
+          type: array
+          items: { $ref: '#/components/schemas/Day' }
+    SolverStats:
+      type: object
+      properties:
+        feasible: { type: boolean }
+        optimal: { type: boolean }
+        solve_ms: { type: integer }
+        dropped:
+          type: array
+          items: { type: integer, format: int64 }
+        relaxations:
+          type: array
+          items: { type: string, enum: [hard, stamina, budget, interest] }
+    ValidatorReport:
+      type: object
+      description: |
+        passed = errors 为空且 unverified_segments 为空。
+        引用过期事实只进 warnings（FACT_EXPIRED），不阻断；餐窗未覆盖进 warnings（MEAL_UNCOVERED）。
+        任一腿为估算时 passed=false、行程 status=unverified，但仍可展示。
+      properties:
+        passed: { type: boolean }
+        verified: { type: boolean, description: 与 passed 同义，保留供前端区分"未验证"与"失败" }
+        errors:
+          type: array
+          items:
+            type: object
+            properties:
+              code: { type: string }
+              ref: { type: string }
+        warnings:
+          type: array
+          items:
+            type: object
+            properties:
+              code:
+                type: string
+                enum: [FACT_EXPIRED, MEAL_UNCOVERED, LOCALE_MISMATCH, TRANSLATION_UNAVAILABLE]
+              message: { type: string }
+              refs:
+                type: array
+                items: { type: string }
+        unverified_segments:
+          type: array
+          description: 使用估算（直线距离）的路段
+          items:
+            type: object
+            properties:
+              from: { type: string }
+              to: { type: string }
+              reason: { type: string, enum: [estimate] }
+    ConflictOption:
+      type: object
+      properties:
+        key: { type: string, enum: [fewer_stops, more_cost] }
+        relax: { type: string, enum: [hard, stamina, budget, interest] }
+        summary_zh: { type: string }
+        summary_vi: { type: string }
+        plan: { $ref: '#/components/schemas/Plan' }
+        stats: { $ref: '#/components/schemas/SolverStats' }
+    ItineraryCreate:
+      type: object
+      required: [request, locale]
+      properties:
+        conversation_id: { type: integer, format: int64 }
+        request: { $ref: '#/components/schemas/Slots' }
+        locale: { $ref: '#/components/schemas/Locale' }
+    ItineraryDetail:
+      type: object
+      properties:
+        itinerary_id: { type: integer, format: int64 }
+        version: { type: integer }
+        status: { type: string, enum: [draft, validated, unverified, failed, offline_saved] }
+        locale: { $ref: '#/components/schemas/Locale' }
+        solver_stats: { $ref: '#/components/schemas/SolverStats' }
+        validator_report: { $ref: '#/components/schemas/ValidatorReport' }
+        plan: { $ref: '#/components/schemas/Plan' }
+        conflict_options:
+          type: array
+          items: { $ref: '#/components/schemas/ConflictOption' }
+        warnings:
+          type: array
+          items:
+            type: object
+            properties:
+              code: { type: string }
+              message: { type: string }
+    ReplanRequest:
+      type: object
+      required: [change]
+      properties:
+        change:
+          type: object
+          required: [type]
+          properties:
+            type: { type: string, enum: [add_poi, remove_poi, replace_poi] }
+            poi_id: { type: integer, format: int64 }
+            replace_with: { type: integer, format: int64 }
+            day_index: { type: integer }
+        frozen:
+          type: object
+          properties:
+            days:
+              type: array
+              items: { type: integer }
+      example:
+        change: { type: add_poi, poi_id: 2048, day_index: 1 }
+        frozen: { days: [2] }
+    ReplanResult:
+      type: object
+      properties:
+        itinerary_id: { type: integer, format: int64 }
+        version: { type: integer }
+        diff:
+          type: object
+          properties:
+            changed_stops: { type: integer, description: 到达/离开时刻、所在日、顺序、引用事实任一变化的 stop 数 }
+            unchanged_stops: { type: integer }
+            total_stops: { type: integer, description: 重排前总 stop 数（changed_ratio 的分母） }
+            changed_ratio: { type: number, example: 0.29 }
+            unaffected_field_stability:
+              type: number
+              example: 0.96
+              description: 未受影响 stop 的关键字段不变率；≤4 站短行程以此替代 changed_ratio 的 30% 口径，验收线 0.95
+            note:
+              type: object
+              description: 按 locale 渲染，不再硬编码 note_zh/note_vi
+              additionalProperties: { type: string }
+              example:
+                zh-CN: 加了夜市，明早那个景点要挪到十点以后。
+                vi-VN: '…'
+                en: '…'
+        plan: { $ref: '#/components/schemas/Plan' }
+        solver_stats: { $ref: '#/components/schemas/SolverStats' }
+        validator_report: { $ref: '#/components/schemas/ValidatorReport' }
+    Poi:
+      type: object
+      properties:
+        id: { type: integer, format: int64 }
+        amap_id: { type: string, nullable: true }
+        name_zh: { type: string }
+        name_vi: { type: string, nullable: true }
+        category:
+          type: string
+          enum: [scenic, food, market, transport, hotel]
+        lat: { type: number }
+        lng: { type: number }
+        address_zh: { type: string, nullable: true }
+        open_windows: { type: array, items: { type: object, additionalProperties: true } }
+        ticket: { type: object, additionalProperties: true }
+        stay_minutes: { type: integer }
+        walk_intensity: { type: integer, minimum: 1, maximum: 3 }
+        lang_service: { type: boolean }
+        status: { type: string, enum: [active, review, offline] }
+        review_due_at: { type: string, format: date, nullable: true }
+    Fact:
+      type: object
+      properties:
+        id: { type: integer, format: int64 }
+        fact_key: { type: string }
+        category:
+          type: string
+          enum: [ticket, hours, taboo, transfer, market]
+        poi_id: { type: integer, format: int64, nullable: true }
+        question: { type: string }
+        answer_value: { type: object, additionalProperties: true }
+        answer_text: { type: string }
+        source_quote:
+          type: string
+          description: 中文原文片段（必填，唯一事实来源）
+        translations:
+          type: object
+          description: 按语种缓存的译文，key 为 locale
+          additionalProperties:
+            type: object
+            properties:
+              quote: { type: string }
+              answer: { type: string }
+              status: { type: string, enum: [machine, reviewed, missing] }
+              reviewed_by: { type: string, nullable: true }
+        source:
+          type: object
+          properties:
+            title: { type: string }
+            publisher: { type: string, nullable: true }
+            url: { type: string }
+            source_type: { type: string, enum: [official, standard, media, user] }
+        locator: { type: string, nullable: true }
+        fetched_at: { type: string, format: date }
+        valid_until: { type: string, format: date, nullable: true }
+        review_due_at: { type: string, format: date, nullable: true }
+        status: { type: string, enum: [active, review, expired, conflict, offline] }
+        constraint_grade:
+          type: string
+          enum: [hard, reference, blocked]
+          description: 与 verified_level 正交；blocked 不参与排程（见设计文档 6.4）
+        conflict_group: { type: string, nullable: true }
+        verified_level:
+          type: string
+          enum: [A, B, C]
+          description: 证据分级；只有 A 可入库，见设计文档 6.4
+    Config:
+      type: object
+      properties:
+        locales:
+          type: array
+          description: 可选界面语言（四种）
+          items: { $ref: '#/components/schemas/Locale' }
+          example: [zh-CN, vi-VN, en, th-TH]
+        content_locales:
+          type: array
+          description: 承诺内容质量的语种（P0）
+          items: { $ref: '#/components/schemas/Locale' }
+          example: [vi-VN, en]
+        ui_only_locales:
+          type: array
+          description: 仅承诺界面与提示语的语种（P1），内容层回退 en
+          items: { $ref: '#/components/schemas/Locale' }
+          example: [th-TH]
+        rhythm_params:
+          type: object
+          properties:
+            relaxed:
+              type: object
+              properties:
+                max_pois_per_day: { type: integer, example: 5 }
+                max_walk_minutes: { type: integer, example: 120 }
+            intensive:
+              type: object
+              properties:
+                max_pois_per_day: { type: integer, example: 8 }
+                max_walk_minutes: { type: integer, example: 240 }
+        quotas:
+          type: object
+          properties:
+            amap_used: { type: integer }
+            amap_budget: { type: integer }
+    ImportBatch:
+      type: object
+      properties:
+        id: { type: integer, format: int64 }
+        filename: { type: string }
+        kind: { type: string, enum: [csv, md] }
+        row_count: { type: integer }
+        ok_count: { type: integer }
+        error_count: { type: integer }
+        errors:
+          type: array
+          items:
+            type: object
+            properties:
+              row: { type: integer }
+              field: { type: string }
+              message: { type: string }
+        created_at: { type: string, format: date-time }
+    FactFeedback:
+      type: object
+      properties:
+        id: { type: integer, format: int64 }
+        fact_id: { type: integer, format: int64, nullable: true }
+        itinerary_id: { type: integer, format: int64, nullable: true }
+        user_id: { type: integer, format: int64 }
+        kind: { type: string, enum: [wrong, expired, missing, onsite_answer] }
+        user_value: { type: object, additionalProperties: true }
+        note: { type: string, nullable: true }
+        status: { type: string, enum: [pending, accepted, rejected, duplicate] }
+        reviewed_by: { type: integer, format: int64, nullable: true }
+        reviewed_at: { type: string, format: date-time, nullable: true }
+        created_at: { type: string, format: date-time }
+    EvalRun:
+      type: object
+      properties:
+        id: { type: integer, format: int64 }
+        tier: { type: string, enum: [bare, rag, validated] }
+        dataset_version: { type: string }
+        status: { type: string, enum: [queued, running, finished, failed] }
+        started_at: { type: string, format: date-time, nullable: true }
+        finished_at: { type: string, format: date-time, nullable: true }
+        metrics:
+          type: object
+          properties:
+            fabrication_rate: { type: number }
+            citation_hit_rate: { type: number }
+            hard_constraint_violation_rate: { type: number }
+            p95_latency_ms: { type: integer }
+            sample_size: { type: integer }
+    Health:
+      type: object
+      properties:
+        status: { type: string, enum: [ok, degraded, down] }
+        checks:
+          type: object
+          properties:
+            db: { type: string }
+            redis: { type: string }
+            llm: { type: string }
+            amap: { type: string }
+        version: { type: string }
