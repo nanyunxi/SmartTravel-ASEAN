@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <rect width="64" height="64" rx="14" fill="#0a2e2a"/>
+  <path d="M6 46 V34 Q12 20 18 33 Q22 26 27 34 V46 Z" fill="#2a8a70" opacity="0.85"/>
+  <path d="M26 46 V32 Q33 16 40 31 Q44 24 49 33 V46 Z" fill="#4fa98c"/>
+  <path d="M46 46 V36 Q52 24 58 35 V46 Z" fill="#176353"/>
+  <rect x="6" y="46" width="52" height="8" rx="2" fill="#14524a"/>
+  <rect x="40" y="8" width="16" height="16" rx="4" fill="#c8371f" transform="rotate(-4 48 16)"/>
+  <text x="48" y="21" font-family="serif" font-size="11" font-weight="900" fill="#fdf3ec" text-anchor="middle" transform="rotate(-4 48 16)">游</text>
+</svg>
