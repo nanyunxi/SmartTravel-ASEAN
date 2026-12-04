@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="1024" height="1024" role="img" aria-labelledby="title desc" shape-rendering="geometricPrecision">
+  <title id="title">钦州 · Qinzhou · Khâm Châu · ชิ้นโจว</title>
+  <desc id="desc">钦州：三娘湾跃起白海豚、坭兴陶罐与渔港桅杆 | Qinzhou: leaping white dolphin in Sanniang Bay, Nixing clay pottery and fishing harbour masts | Khâm Châu: cá heo trắng nhảy ở vịnh Tam Nương, đồ gốm Nê Hưng và cột buồm cảng cá | ชิ้นโจว: โลมิงขาวที่อ่าวซานเนียง หม้อดินเผินเสิง และเสาค่ายเรือตกปลา</desc>
+  
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#D7F8FB"/>
+      <stop offset="0.58" stop-color="#EEF2F1"/>
+      <stop offset="1" stop-color="#F8FAF9"/>
+    </linearGradient>
+    <linearGradient id="bottomFade" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#F8FAF9" stop-opacity="0"/>
+      <stop offset="1" stop-color="#F8FAF9"/>
+    </linearGradient>
+    <pattern id="grain" width="18" height="18" patternUnits="userSpaceOnUse">
+      <circle cx="3" cy="4" r="0.85" fill="#10313B" opacity="0.07"/>
+      <circle cx="12" cy="10" r="0.7" fill="#FFFFFF" opacity="0.55"/>
+      <circle cx="7" cy="15" r="0.55" fill="#10313B" opacity="0.04"/>
+    </pattern>
+  </defs>
+  <rect width="1024" height="1024" fill="url(#sky)"/>
+  
+      <path d="M0 612C196 584 352 620 520 634C714 650 866 620 1024 600V824H0Z" fill="#D7F8FB"/>
+      <path d="M0 696C182 654 338 700 512 714C704 730 862 688 1024 678V752C862 756 704 792 512 774C338 758 182 716 0 758Z" fill="#B5F4FA"/>
+      <g fill="#164451">
+        <path d="M104 676V476h10v200zM170 684V438h10v246zM240 690V506h9v184zM310 686V468h10v218z"/>
+        <path d="M100 508h124l-62-54Z" fill="#EEF2F1"/>
+        <path d="M166 474h142l-71-62Z" fill="#FFFFFF"/>
+        <path d="M236 540h102l-51-45Z" fill="#EEF2F1"/>
+      </g>
+      <path d="M608 526C650 474 716 464 772 498C810 522 834 558 854 594C820 578 792 560 766 552C738 544 716 552 690 570C662 590 636 604 608 600C628 574 632 548 608 526Z" fill="#FFFFFF"/>
+      <path d="M690 502L716 462L734 510Z" fill="#EEF2F1"/>
+      <path d="M850 592L896 562L882 614Z" fill="#FFFFFF"/>
+      <path d="M776 498L826 518L798 534Z" fill="#FFFFFF"/>
+      <path d="M628 582C664 558 702 552 738 562C770 572 800 592 828 606C794 596 766 586 738 584C700 582 666 594 628 610Z" fill="#B5F4FA" opacity="0.8"/>
+      <path d="M212 770C226 704 274 664 330 664C386 664 420 714 426 770Z" fill="#B9684F"/>
+      <path d="M246 700C224 686 204 704 210 730C216 754 232 768 250 766L254 748C238 748 228 738 226 724C224 710 234 704 246 708ZM394 700C416 686 436 704 430 730C424 754 408 768 390 766L386 748C402 748 412 738 414 724C416 710 406 704 394 708Z" fill="#B9684F"/>
+      <ellipse cx="319" cy="666" rx="55" ry="17" fill="#10313B"/>
+      <ellipse cx="319" cy="670" rx="38" ry="9" fill="#164451"/>
+      <path d="M272 718Q320 704 368 718L364 728Q320 716 276 730Z" fill="#EEF2F1" opacity="0.55"/>
+      <path d="M0 824C190 782 340 828 514 812C704 794 858 828 1024 794V874H0Z" fill="#EEF2F1"/>
+  <rect width="1024" height="1024" fill="url(#grain)" opacity="0.42"/>
+  <rect y="838" width="1024" height="186" fill="url(#bottomFade)"/>
+</svg>

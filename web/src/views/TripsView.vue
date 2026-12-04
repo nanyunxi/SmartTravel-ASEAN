@@ -3,17 +3,27 @@ import { ref, onMounted } from 'vue'
 import { useRouter } from 'vue-router'
 import { api } from '@/api/client'
 import type { Itinerary } from '@/api/types'
-import { listSnapshots, type Snapshot } from '@/offline/snapshot'
+import { listSnapshots, type Snapshot } from '@/sw/snapshot'
 import TrustBadge from '@/components/TrustBadge.vue'
 import Icon from '@/components/Icon.vue'
 
 const router = useRouter()
 const trips = ref<Itinerary[]>([])
 const snaps = ref<Snapshot[]>([])
+const loading = ref(true)
+const error = ref(false)
 
 onMounted(async () => {
-  trips.value = api.listMyItineraries()
-  snaps.value = await listSnapshots()
+  loading.value = true
+  error.value = false
+  try {
+    trips.value = api.listMyItineraries()
+    snaps.value = await listSnapshots()
+  } catch {
+    error.value = true
+  } finally {
+    loading.value = false
+  }
 })
 </script>
 
@@ -21,12 +31,22 @@ onMounted(async () => {
   <div class="trips">
     <header class="topbar">
       <div class="topbar__title">{{ $t('nav.plan') }}</div>
-      <button class="btn btn--primary btn--sm" @click="router.push('/')"><Icon name="plus" :size="14" /> {{ $t('home.startCta') }}</button>
+      <button class="btn btn--primary btn--sm trips__start" @click="router.push('/')"><Icon name="plus" :size="14" /> {{ $t('home.startCta') }}</button>
     </header>
     <div class="trips__body">
+      <div v-if="loading" class="trips__empty">
+        <div class="skeleton" style="width: 200px; height: 20px" />
+        <div class="skeleton" style="width: 260px; height: 64px; margin-top: 10px" />
+      </div>
+      <div v-else-if="error" class="trips__empty">
+        <Icon name="warn" :size="28" />
+        <p>{{ $t('errors.generic') }}</p>
+      </div>
+      <template v-else>
       <div class="section-head"><span class="section-head__zh">{{ $t('home.recent') }}</span></div>
-      <div v-if="trips.length" class="trips__list anim-stagger">
-        <button v-for="it in trips" :key="it.id" class="trips__item card card--hover" @click="router.push(it.share_token === 'demo-sample' ? '/share/demo-sample' : `/itinerary/${it.id}`)">
+      <div v-if="trips.length" class="trips__list" :class="{ 'anim-stagger': trips.length <= 50 }">
+        <!-- 示例行程也进可编辑的行程页，才能看到出发地与卡片「⋯」；分享链接 /share/:token 仍是只读快照 -->
+        <button v-for="it in trips" :key="it.id" class="trips__item card card--hover" @click="router.push(`/itinerary/${it.id}`)">
           <div class="trips__main">
             <b>{{ it.title }}</b>
             <span class="num">{{ it.created_at.slice(0, 10) }} · v{{ it.version }} · {{ it.plan_json.days.length }} {{ $t('common.day') }}</span>
@@ -39,10 +59,10 @@ onMounted(async () => {
       </div>
       <div v-else class="trips__empty">
         <p>{{ $t('home.noRecent') }}</p>
-        <button class="btn btn--primary" @click="router.push('/')">{{ $t('home.tryAnon') }}</button>
+        <button class="btn btn--primary trips__anon" @click="router.push('/')">{{ $t('home.tryAnon') }}</button>
       </div>
 
-      <div class="section-head"><span class="section-head__zh">{{ $t('offline.title') }}</span><span class="section-head__sub">INDEXEDDB</span></div>
+      <div class="section-head"><span class="section-head__zh">{{ $t('offline.title') }}</span></div>
       <div v-if="snaps.length" class="trips__snaps">
         <button v-for="s in snaps" :key="s.id" class="trips__snap" @click="router.push(`/offline/${s.id}`)">
           <Icon name="offline" :size="16" />
@@ -53,22 +73,30 @@ onMounted(async () => {
         </button>
       </div>
       <p v-else class="trips__nosnap">{{ $t('offline.none') }}</p>
+      </template>
     </div>
   </div>
 </template>
 
 <style scoped>
-.trips__body { max-width: var(--app-max); margin: 0 auto; padding: 4px 14px 90px; }
-.trips__list { display: flex; flex-direction: column; gap: 9px; }
-.trips__item { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 12px 14px; cursor: pointer; width: 100%; text-align: left; }
+/* 顶部「开始规划」与首页主按钮一致：蓝底白字 */
+.trips__start { background: var(--mini-primary); color: #ffffff; box-shadow: none; }
+/* 空状态「免登录试生成」同款蓝底白字 */
+.trips__anon { background: var(--mini-primary); color: #ffffff; box-shadow: none; }
+@media (hover: hover) and (pointer: fine) {
+  .trips__start:hover { background: var(--mini-primary-deep); }
+}
+.trips__body { max-width: var(--app-max); margin: 0 auto; padding: 4px 14px calc(var(--tabbar-h) + 6px); }
+.trips__list { display: flex; flex-direction: column; gap: 11px; }
+.trips__item { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 14px; cursor: pointer; width: 100%; text-align: left; }
 .trips__main { display: flex; flex-direction: column; min-width: 0; }
-.trips__main b { font-size: 14px; color: var(--ink-900); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.trips__main span { font-size: 11px; color: var(--text-3); margin-top: 2px; }
+.trips__main b { font-size: 14.5px; color: var(--ink-900); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.trips__main span { font-size: 12px; color: var(--text-3); margin-top: 3px; }
 .trips__side { display: flex; align-items: center; gap: 8px; color: var(--text-3); flex: none; }
 .trips__empty { display: flex; flex-direction: column; align-items: center; gap: 12px; padding: 30px; color: var(--text-3); font-size: 13px; }
 .trips__snaps { display: flex; flex-direction: column; gap: 8px; }
-.trips__snap { display: flex; align-items: center; gap: 11px; border: 1px dashed var(--jade-300); background: var(--jade-050); border-radius: 12px; padding: 10px 13px; cursor: pointer; text-align: left; color: var(--jade-700); }
-.trips__snap b { font-size: 13px; color: var(--ink-900); display: block; }
-.trips__snap span { font-size: 10.5px; color: var(--text-3); }
+.trips__snap { display: flex; align-items: center; gap: 11px; min-height: 56px; border: 1px solid var(--jade-200); background: var(--jade-050); border-radius: 12px; padding: 10px 13px; cursor: pointer; text-align: left; color: var(--jade-700); }
+.trips__snap b { font-size: 13.5px; color: var(--ink-900); display: block; }
+.trips__snap span { font-size: 12px; color: var(--text-3); }
 .trips__nosnap { font-size: 12.5px; color: var(--text-3); }
 </style>

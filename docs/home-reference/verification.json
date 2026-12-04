@@ -1,0 +1,797 @@
+{
+  "layouts": {
+    "zh-CN-375": {
+      "viewport": 375,
+      "scrollWidth": 375,
+      "horizontalOverflow": false,
+      "hero": {
+        "x": 0,
+        "y": 0,
+        "width": 375,
+        "height": 210,
+        "bottom": 210
+      },
+      "search": {
+        "x": 16,
+        "y": 190,
+        "width": 343,
+        "height": 48,
+        "bottom": 238
+      },
+      "searchOverlap": 20,
+      "heroObjectFit": "fill",
+      "entryIcon": {
+        "x": 20.6875,
+        "y": 257.59375,
+        "width": 56,
+        "height": 56,
+        "bottom": 313.59375
+      },
+      "entryCount": 5,
+      "banner": {
+        "x": 16,
+        "y": 362,
+        "width": 343,
+        "height": 160,
+        "bottom": 522
+      },
+      "destinationCount": 3,
+      "destinationRatio": 0.7500268788302333,
+      "serviceCount": 4,
+      "tabCount": 5,
+      "tabbar": {
+        "x": 0,
+        "y": 844,
+        "width": 375,
+        "height": 56,
+        "bottom": 900
+      },
+      "assistant": {
+        "x": 151.5,
+        "y": 789,
+        "width": 72,
+        "height": 72,
+        "bottom": 861
+      },
+      "logo": {
+        "x": 159.5,
+        "y": 797,
+        "width": 56,
+        "height": 56,
+        "bottom": 853
+      },
+      "assistantCenterOffset": -19,
+      "overflowText": [],
+      "smallTargets": []
+    },
+    "zh-CN-390": {
+      "viewport": 390,
+      "scrollWidth": 390,
+      "horizontalOverflow": false,
+      "hero": {
+        "x": 0,
+        "y": 0,
+        "width": 390,
+        "height": 218.390625,
+        "bottom": 218.390625
+      },
+      "search": {
+        "x": 16,
+        "y": 198.390625,
+        "width": 358,
+        "height": 48,
+        "bottom": 246.390625
+      },
+      "searchOverlap": 20,
+      "heroObjectFit": "fill",
+      "entryIcon": {
+        "x": 22.1875,
+        "y": 265.984375,
+        "width": 56,
+        "height": 56,
+        "bottom": 321.984375
+      },
+      "entryCount": 5,
+      "banner": {
+        "x": 16,
+        "y": 370.390625,
+        "width": 358,
+        "height": 160,
+        "bottom": 530.390625
+      },
+      "destinationCount": 3,
+      "destinationRatio": 0.75,
+      "serviceCount": 4,
+      "tabCount": 5,
+      "tabbar": {
+        "x": 0,
+        "y": 844,
+        "width": 390,
+        "height": 56,
+        "bottom": 900
+      },
+      "assistant": {
+        "x": 159,
+        "y": 789,
+        "width": 72,
+        "height": 72,
+        "bottom": 861
+      },
+      "logo": {
+        "x": 167,
+        "y": 797,
+        "width": 56,
+        "height": 56,
+        "bottom": 853
+      },
+      "assistantCenterOffset": -19,
+      "overflowText": [],
+      "smallTargets": []
+    },
+    "zh-CN-414": {
+      "viewport": 414,
+      "scrollWidth": 414,
+      "horizontalOverflow": false,
+      "hero": {
+        "x": 0,
+        "y": 0,
+        "width": 414,
+        "height": 220,
+        "bottom": 220
+      },
+      "search": {
+        "x": 16,
+        "y": 200,
+        "width": 382,
+        "height": 48,
+        "bottom": 248
+      },
+      "searchOverlap": 20,
+      "heroObjectFit": "fill",
+      "entryIcon": {
+        "x": 24.59375,
+        "y": 267.59375,
+        "width": 56,
+        "height": 56,
+        "bottom": 323.59375
+      },
+      "entryCount": 5,
+      "banner": {
+        "x": 16,
+        "y": 372,
+        "width": 382,
+        "height": 160,
+        "bottom": 532
+      },
+      "destinationCount": 3,
+      "destinationRatio": 0.7500480307396734,
+      "serviceCount": 4,
+      "tabCount": 5,
+      "tabbar": {
+        "x": 0,
+        "y": 844,
+        "width": 414,
+        "height": 56,
+        "bottom": 900
+      },
+      "assistant": {
+        "x": 171,
+        "y": 789,
+        "width": 72,
+        "height": 72,
+        "bottom": 861
+      },
+      "logo": {
+        "x": 179,
+        "y": 797,
+        "width": 56,
+        "height": 56,
+        "bottom": 853
+      },
+      "assistantCenterOffset": -19,
+      "overflowText": [],
+      "smallTargets": []
+    },
+    "zh-CN-520": {
+      "viewport": 520,
+      "scrollWidth": 520,
+      "horizontalOverflow": false,
+      "hero": {
+        "x": 0,
+        "y": 0,
+        "width": 520,
+        "height": 220,
+        "bottom": 220
+      },
+      "search": {
+        "x": 16,
+        "y": 200,
+        "width": 488,
+        "height": 48,
+        "bottom": 248
+      },
+      "searchOverlap": 20,
+      "heroObjectFit": "fill",
+      "entryIcon": {
+        "x": 35.1875,
+        "y": 267.59375,
+        "width": 56,
+        "height": 56,
+        "bottom": 323.59375
+      },
+      "entryCount": 5,
+      "banner": {
+        "x": 16,
+        "y": 372,
+        "width": 488,
+        "height": 160,
+        "bottom": 532
+      },
+      "destinationCount": 3,
+      "destinationRatio": 0.7500186219739292,
+      "serviceCount": 4,
+      "tabCount": 5,
+      "tabbar": {
+        "x": 0,
+        "y": 844,
+        "width": 520,
+        "height": 56,
+        "bottom": 900
+      },
+      "assistant": {
+        "x": 224,
+        "y": 789,
+        "width": 72,
+        "height": 72,
+        "bottom": 861
+      },
+      "logo": {
+        "x": 232,
+        "y": 797,
+        "width": 56,
+        "height": 56,
+        "bottom": 853
+      },
+      "assistantCenterOffset": -19,
+      "overflowText": [],
+      "smallTargets": []
+    },
+    "vi-VN-375": {
+      "viewport": 375,
+      "scrollWidth": 375,
+      "horizontalOverflow": false,
+      "hero": {
+        "x": 0,
+        "y": 0,
+        "width": 375,
+        "height": 210,
+        "bottom": 210
+      },
+      "search": {
+        "x": 16,
+        "y": 190,
+        "width": 343,
+        "height": 48,
+        "bottom": 238
+      },
+      "searchOverlap": 20,
+      "heroObjectFit": "fill",
+      "entryIcon": {
+        "x": 20.6875,
+        "y": 257.59375,
+        "width": 56,
+        "height": 56,
+        "bottom": 313.59375
+      },
+      "entryCount": 5,
+      "banner": {
+        "x": 16,
+        "y": 362,
+        "width": 343,
+        "height": 160,
+        "bottom": 522
+      },
+      "destinationCount": 3,
+      "destinationRatio": 0.7500268788302333,
+      "serviceCount": 4,
+      "tabCount": 5,
+      "tabbar": {
+        "x": 0,
+        "y": 844,
+        "width": 375,
+        "height": 56,
+        "bottom": 900
+      },
+      "assistant": {
+        "x": 151.5,
+        "y": 789,
+        "width": 72,
+        "height": 72,
+        "bottom": 861
+      },
+      "logo": {
+        "x": 159.5,
+        "y": 797,
+        "width": 56,
+        "height": 56,
+        "bottom": 853
+      },
+      "assistantCenterOffset": -19,
+      "overflowText": [],
+      "smallTargets": []
+    },
+    "vi-VN-390": {
+      "viewport": 390,
+      "scrollWidth": 390,
+      "horizontalOverflow": false,
+      "hero": {
+        "x": 0,
+        "y": 0,
+        "width": 390,
+        "height": 218.390625,
+        "bottom": 218.390625
+      },
+      "search": {
+        "x": 16,
+        "y": 198.390625,
+        "width": 358,
+        "height": 48,
+        "bottom": 246.390625
+      },
+      "searchOverlap": 20,
+      "heroObjectFit": "fill",
+      "entryIcon": {
+        "x": 22.1875,
+        "y": 265.984375,
+        "width": 56,
+        "height": 56,
+        "bottom": 321.984375
+      },
+      "entryCount": 5,
+      "banner": {
+        "x": 16,
+        "y": 370.390625,
+        "width": 358,
+        "height": 160,
+        "bottom": 530.390625
+      },
+      "destinationCount": 3,
+      "destinationRatio": 0.75,
+      "serviceCount": 4,
+      "tabCount": 5,
+      "tabbar": {
+        "x": 0,
+        "y": 844,
+        "width": 390,
+        "height": 56,
+        "bottom": 900
+      },
+      "assistant": {
+        "x": 159,
+        "y": 789,
+        "width": 72,
+        "height": 72,
+        "bottom": 861
+      },
+      "logo": {
+        "x": 167,
+        "y": 797,
+        "width": 56,
+        "height": 56,
+        "bottom": 853
+      },
+      "assistantCenterOffset": -19,
+      "overflowText": [],
+      "smallTargets": []
+    },
+    "vi-VN-414": {
+      "viewport": 414,
+      "scrollWidth": 414,
+      "horizontalOverflow": false,
+      "hero": {
+        "x": 0,
+        "y": 0,
+        "width": 414,
+        "height": 220,
+        "bottom": 220
+      },
+      "search": {
+        "x": 16,
+        "y": 200,
+        "width": 382,
+        "height": 48,
+        "bottom": 248
+      },
+      "searchOverlap": 20,
+      "heroObjectFit": "fill",
+      "entryIcon": {
+        "x": 24.59375,
+        "y": 267.59375,
+        "width": 56,
+        "height": 56,
+        "bottom": 323.59375
+      },
+      "entryCount": 5,
+      "banner": {
+        "x": 16,
+        "y": 372,
+        "width": 382,
+        "height": 160,
+        "bottom": 532
+      },
+      "destinationCount": 3,
+      "destinationRatio": 0.7500480307396734,
+      "serviceCount": 4,
+      "tabCount": 5,
+      "tabbar": {
+        "x": 0,
+        "y": 844,
+        "width": 414,
+        "height": 56,
+        "bottom": 900
+      },
+      "assistant": {
+        "x": 171,
+        "y": 789,
+        "width": 72,
+        "height": 72,
+        "bottom": 861
+      },
+      "logo": {
+        "x": 179,
+        "y": 797,
+        "width": 56,
+        "height": 56,
+        "bottom": 853
+      },
+      "assistantCenterOffset": -19,
+      "overflowText": [],
+      "smallTargets": []
+    },
+    "vi-VN-520": {
+      "viewport": 520,
+      "scrollWidth": 520,
+      "horizontalOverflow": false,
+      "hero": {
+        "x": 0,
+        "y": 0,
+        "width": 520,
+        "height": 220,
+        "bottom": 220
+      },
+      "search": {
+        "x": 16,
+        "y": 200,
+        "width": 488,
+        "height": 48,
+        "bottom": 248
+      },
+      "searchOverlap": 20,
+      "heroObjectFit": "fill",
+      "entryIcon": {
+        "x": 35.1875,
+        "y": 267.59375,
+        "width": 56,
+        "height": 56,
+        "bottom": 323.59375
+      },
+      "entryCount": 5,
+      "banner": {
+        "x": 16,
+        "y": 372,
+        "width": 488,
+        "height": 160,
+        "bottom": 532
+      },
+      "destinationCount": 3,
+      "destinationRatio": 0.7500186219739292,
+      "serviceCount": 4,
+      "tabCount": 5,
+      "tabbar": {
+        "x": 0,
+        "y": 844,
+        "width": 520,
+        "height": 56,
+        "bottom": 900
+      },
+      "assistant": {
+        "x": 224,
+        "y": 789,
+        "width": 72,
+        "height": 72,
+        "bottom": 861
+      },
+      "logo": {
+        "x": 232,
+        "y": 797,
+        "width": 56,
+        "height": 56,
+        "bottom": 853
+      },
+      "assistantCenterOffset": -19,
+      "overflowText": [],
+      "smallTargets": []
+    },
+    "th-TH-375": {
+      "viewport": 375,
+      "scrollWidth": 375,
+      "horizontalOverflow": false,
+      "hero": {
+        "x": 0,
+        "y": 32.1875,
+        "width": 375,
+        "height": 210,
+        "bottom": 242.1875
+      },
+      "search": {
+        "x": 16,
+        "y": 222.1875,
+        "width": 343,
+        "height": 48,
+        "bottom": 270.1875
+      },
+      "searchOverlap": 20,
+      "heroObjectFit": "fill",
+      "entryIcon": {
+        "x": 20.6875,
+        "y": 289.78125,
+        "width": 56,
+        "height": 56,
+        "bottom": 345.78125
+      },
+      "entryCount": 5,
+      "banner": {
+        "x": 16,
+        "y": 394.1875,
+        "width": 343,
+        "height": 160,
+        "bottom": 554.1875
+      },
+      "destinationCount": 3,
+      "destinationRatio": 0.7500268788302333,
+      "serviceCount": 4,
+      "tabCount": 5,
+      "tabbar": {
+        "x": 0,
+        "y": 844,
+        "width": 375,
+        "height": 56,
+        "bottom": 900
+      },
+      "assistant": {
+        "x": 151.5,
+        "y": 789,
+        "width": 72,
+        "height": 72,
+        "bottom": 861
+      },
+      "logo": {
+        "x": 159.5,
+        "y": 797,
+        "width": 56,
+        "height": 56,
+        "bottom": 853
+      },
+      "assistantCenterOffset": -19,
+      "overflowText": [],
+      "smallTargets": []
+    },
+    "th-TH-390": {
+      "viewport": 390,
+      "scrollWidth": 390,
+      "horizontalOverflow": false,
+      "hero": {
+        "x": 0,
+        "y": 32.1875,
+        "width": 390,
+        "height": 218.390625,
+        "bottom": 250.578125
+      },
+      "search": {
+        "x": 16,
+        "y": 230.578125,
+        "width": 358,
+        "height": 48,
+        "bottom": 278.578125
+      },
+      "searchOverlap": 20,
+      "heroObjectFit": "fill",
+      "entryIcon": {
+        "x": 22.1875,
+        "y": 298.171875,
+        "width": 56,
+        "height": 56,
+        "bottom": 354.171875
+      },
+      "entryCount": 5,
+      "banner": {
+        "x": 16,
+        "y": 402.578125,
+        "width": 358,
+        "height": 160,
+        "bottom": 562.578125
+      },
+      "destinationCount": 3,
+      "destinationRatio": 0.75,
+      "serviceCount": 4,
+      "tabCount": 5,
+      "tabbar": {
+        "x": 0,
+        "y": 844,
+        "width": 390,
+        "height": 56,
+        "bottom": 900
+      },
+      "assistant": {
+        "x": 159,
+        "y": 789,
+        "width": 72,
+        "height": 72,
+        "bottom": 861
+      },
+      "logo": {
+        "x": 167,
+        "y": 797,
+        "width": 56,
+        "height": 56,
+        "bottom": 853
+      },
+      "assistantCenterOffset": -19,
+      "overflowText": [],
+      "smallTargets": []
+    },
+    "th-TH-414": {
+      "viewport": 414,
+      "scrollWidth": 414,
+      "horizontalOverflow": false,
+      "hero": {
+        "x": 0,
+        "y": 32.1875,
+        "width": 414,
+        "height": 220,
+        "bottom": 252.1875
+      },
+      "search": {
+        "x": 16,
+        "y": 232.1875,
+        "width": 382,
+        "height": 48,
+        "bottom": 280.1875
+      },
+      "searchOverlap": 20,
+      "heroObjectFit": "fill",
+      "entryIcon": {
+        "x": 24.59375,
+        "y": 299.78125,
+        "width": 56,
+        "height": 56,
+        "bottom": 355.78125
+      },
+      "entryCount": 5,
+      "banner": {
+        "x": 16,
+        "y": 404.1875,
+        "width": 382,
+        "height": 160,
+        "bottom": 564.1875
+      },
+      "destinationCount": 3,
+      "destinationRatio": 0.7500480307396734,
+      "serviceCount": 4,
+      "tabCount": 5,
+      "tabbar": {
+        "x": 0,
+        "y": 844,
+        "width": 414,
+        "height": 56,
+        "bottom": 900
+      },
+      "assistant": {
+        "x": 171,
+        "y": 789,
+        "width": 72,
+        "height": 72,
+        "bottom": 861
+      },
+      "logo": {
+        "x": 179,
+        "y": 797,
+        "width": 56,
+        "height": 56,
+        "bottom": 853
+      },
+      "assistantCenterOffset": -19,
+      "overflowText": [],
+      "smallTargets": []
+    },
+    "th-TH-520": {
+      "viewport": 520,
+      "scrollWidth": 520,
+      "horizontalOverflow": false,
+      "hero": {
+        "x": 0,
+        "y": 32.1875,
+        "width": 520,
+        "height": 220,
+        "bottom": 252.1875
+      },
+      "search": {
+        "x": 16,
+        "y": 232.1875,
+        "width": 488,
+        "height": 48,
+        "bottom": 280.1875
+      },
+      "searchOverlap": 20,
+      "heroObjectFit": "fill",
+      "entryIcon": {
+        "x": 35.1875,
+        "y": 299.78125,
+        "width": 56,
+        "height": 56,
+        "bottom": 355.78125
+      },
+      "entryCount": 5,
+      "banner": {
+        "x": 16,
+        "y": 404.1875,
+        "width": 488,
+        "height": 160,
+        "bottom": 564.1875
+      },
+      "destinationCount": 3,
+      "destinationRatio": 0.7500186219739292,
+      "serviceCount": 4,
+      "tabCount": 5,
+      "tabbar": {
+        "x": 0,
+        "y": 844,
+        "width": 520,
+        "height": 56,
+        "bottom": 900
+      },
+      "assistant": {
+        "x": 224,
+        "y": 789,
+        "width": 72,
+        "height": 72,
+        "bottom": 861
+      },
+      "logo": {
+        "x": 232,
+        "y": 797,
+        "width": 56,
+        "height": 56,
+        "bottom": 853
+      },
+      "assistantCenterOffset": -19,
+      "overflowText": [],
+      "smallTargets": []
+    }
+  },
+  "textOverflow": [],
+  "smallTargets": [],
+  "contrastFailures": [],
+  "errors": [],
+  "interactions": {
+    "search": {
+      "path": "/chat/51",
+      "pending": {
+        "text": "桂林两天一晚",
+        "rhythm": "relaxed"
+      }
+    },
+    "assistant": "http://127.0.0.1:5173/chat/new",
+    "news": "http://127.0.0.1:5173/news"
+  },
+  "summary": {
+    "layouts": 12,
+    "horizontalOverflow": 0,
+    "textOverflow": 0,
+    "smallTargets": 0,
+    "contrastFailures": 0,
+    "consoleErrors": 0,
+    "destinationTextContrast": 15.89,
+    "inactiveTabContrast": 4.79
+  }
+}

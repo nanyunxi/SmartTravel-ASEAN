@@ -1,0 +1,1509 @@
+{
+  "expected": {
+    "total": 688,
+    "nature": 276,
+    "nature4A": 137,
+    "levels": {
+      "5A": 10,
+      "4A": 307,
+      "3A": 365,
+      "2A": 6,
+      "未评级": 0,
+      "未知": 0
+    }
+  },
+  "widths": {
+    "375": {
+      "viewport": 375,
+      "scrollWidth": 375,
+      "cityOrder": [
+        "guilin",
+        "nanning",
+        "liuzhou",
+        "wuzhou",
+        "beihai",
+        "fangchenggang",
+        "qinzhou",
+        "guigang",
+        "yulin",
+        "baise",
+        "hezhou",
+        "hechi",
+        "laibin",
+        "chongzuo"
+      ],
+      "cityCount": 14,
+      "logos": [
+        {
+          "width": 64,
+          "height": 64,
+          "loaded": true,
+          "src": "http://127.0.0.1:5173/src/assets/images/cities/city-guilin-128.png",
+          "objectFit": "contain",
+          "loading": "eager"
+        },
+        {
+          "width": 64,
+          "height": 64,
+          "loaded": true,
+          "src": "http://127.0.0.1:5173/src/assets/images/cities/city-nanning-128.png",
+          "objectFit": "contain",
+          "loading": "lazy"
+        },
+        {
+          "width": 64,
+          "height": 64,
+          "loaded": true,
+          "src": "http://127.0.0.1:5173/src/assets/images/cities/city-liuzhou-128.png",
+          "objectFit": "contain",
+          "loading": "lazy"
+        },
+        {
+          "width": 64,
+          "height": 64,
+          "loaded": true,
+          "src": "http://127.0.0.1:5173/src/assets/images/cities/city-wuzhou-128.png",
+          "objectFit": "contain",
+          "loading": "lazy"
+        },
+        {
+          "width": 64,
+          "height": 64,
+          "loaded": true,
+          "src": "http://127.0.0.1:5173/src/assets/images/cities/city-beihai-128.png",
+          "objectFit": "contain",
+          "loading": "lazy"
+        },
+        {
+          "width": 64,
+          "height": 64,
+          "loaded": true,
+          "src": "http://127.0.0.1:5173/src/assets/images/cities/city-fangchenggang-128.png",
+          "objectFit": "contain",
+          "loading": "lazy"
+        },
+        {
+          "width": 64,
+          "height": 64,
+          "loaded": true,
+          "src": "http://127.0.0.1:5173/src/assets/images/cities/city-qinzhou-128.png",
+          "objectFit": "contain",
+          "loading": "lazy"
+        },
+        {
+          "width": 64,
+          "height": 64,
+          "loaded": true,
+          "src": "http://127.0.0.1:5173/src/assets/images/cities/city-guigang-128.png",
+          "objectFit": "contain",
+          "loading": "lazy"
+        },
+        {
+          "width": 64,
+          "height": 64,
+          "loaded": true,
+          "src": "http://127.0.0.1:5173/src/assets/images/cities/city-yulin-128.png",
+          "objectFit": "contain",
+          "loading": "lazy"
+        },
+        {
+          "width": 64,
+          "height": 64,
+          "loaded": true,
+          "src": "http://127.0.0.1:5173/src/assets/images/cities/city-baise-128.png",
+          "objectFit": "contain",
+          "loading": "lazy"
+        },
+        {
+          "width": 64,
+          "height": 64,
+          "loaded": true,
+          "src": "http://127.0.0.1:5173/src/assets/images/cities/city-hezhou-128.png",
+          "objectFit": "contain",
+          "loading": "lazy"
+        },
+        {
+          "width": 64,
+          "height": 64,
+          "loaded": true,
+          "src": "http://127.0.0.1:5173/src/assets/images/cities/city-hechi-128.png",
+          "objectFit": "contain",
+          "loading": "lazy"
+        },
+        {
+          "width": 64,
+          "height": 64,
+          "loaded": true,
+          "src": "http://127.0.0.1:5173/src/assets/images/cities/city-laibin-128.png",
+          "objectFit": "contain",
+          "loading": "lazy"
+        },
+        {
+          "width": 64,
+          "height": 64,
+          "loaded": true,
+          "src": "http://127.0.0.1:5173/src/assets/images/cities/city-chongzuo-128.png",
+          "objectFit": "contain",
+          "loading": "lazy"
+        }
+      ],
+      "sticky": {
+        "position": "sticky",
+        "top": "0px"
+      },
+      "chips": [
+        {
+          "text": "全部",
+          "clipped": false,
+          "ellipsis": false,
+          "hit": {
+            "width": 59,
+            "height": 56
+          }
+        },
+        {
+          "text": ".scenic-cat-icon[data-state=\"selected\"]{stroke-width:2}.scenic-cat-icon[data-state=\"unknown\"]{stroke-width:1.5;stroke-dasharray:2.2 2.2;opacity:.6}.scenic-cat-icon[data-state=\"selected\"] .scenic-cat__selected-bg{opacity:.08}\n自然山水276",
+          "clipped": false,
+          "ellipsis": false,
+          "hit": {
+            "width": 106,
+            "height": 56
+          }
+        },
+        {
+          "text": ".scenic-cat-icon[data-state=\"selected\"]{stroke-width:2}.scenic-cat-icon[data-state=\"unknown\"]{stroke-width:1.5;stroke-dasharray:2.2 2.2;opacity:.6}.scenic-cat-icon[data-state=\"selected\"] .scenic-cat__selected-bg{opacity:.08}\n历史人文126",
+          "clipped": false,
+          "ellipsis": false,
+          "hit": {
+            "width": 106,
+            "height": 56
+          }
+        },
+        {
+          "text": ".scenic-cat-icon[data-state=\"selected\"]{stroke-width:2}.scenic-cat-icon[data-state=\"unknown\"]{stroke-width:1.5;stroke-dasharray:2.2 2.2;opacity:.6}.scenic-cat-icon[data-state=\"selected\"] .scenic-cat__selected-bg{opacity:.08}\n主题乐园27",
+          "clipped": false,
+          "ellipsis": false,
+          "hit": {
+            "width": 106,
+            "height": 56
+          }
+        },
+        {
+          "text": ".scenic-cat-icon[data-state=\"selected\"]{stroke-width:2}.scenic-cat-icon[data-state=\"unknown\"]{stroke-width:1.5;stroke-dasharray:2.2 2.2;opacity:.6}.scenic-cat-icon[data-state=\"selected\"] .scenic-cat__selected-bg{opacity:.08}\n红色旅游30",
+          "clipped": false,
+          "ellipsis": false,
+          "hit": {
+            "width": 106,
+            "height": 56
+          }
+        },
+        {
+          "text": ".scenic-cat-icon[data-state=\"selected\"]{stroke-width:2}.scenic-cat-icon[data-state=\"unknown\"]{stroke-width:1.5;stroke-dasharray:2.2 2.2;opacity:.6}.scenic-cat-icon[data-state=\"selected\"] .scenic-cat__selected-bg{opacity:.08}\n工业旅游24",
+          "clipped": false,
+          "ellipsis": false,
+          "hit": {
+            "width": 106,
+            "height": 56
+          }
+        },
+        {
+          "text": ".scenic-cat-icon[data-state=\"selected\"]{stroke-width:2}.scenic-cat-icon[data-state=\"unknown\"]{stroke-width:1.5;stroke-dasharray:2.2 2.2;opacity:.6}.scenic-cat-icon[data-state=\"selected\"] .scenic-cat__selected-bg{opacity:.08}\n乡村旅游35",
+          "clipped": false,
+          "ellipsis": false,
+          "hit": {
+            "width": 106,
+            "height": 56
+          }
+        },
+        {
+          "text": ".scenic-cat-icon[data-state=\"selected\"]{stroke-width:2}.scenic-cat-icon[data-state=\"unknown\"]{stroke-width:1.5;stroke-dasharray:2.2 2.2;opacity:.6}.scenic-cat-icon[data-state=\"selected\"] .scenic-cat__selected-bg{opacity:.08}\n其他综合170",
+          "clipped": false,
+          "ellipsis": false,
+          "hit": {
+            "width": 106,
+            "height": 56
+          }
+        }
+      ],
+      "smallTargets": [],
+      "contrasts": {
+        ".destinations-page__subtitle": 5.09,
+        ".destinations-city__copy strong": 16.27,
+        ".destinations-city__copy > span": 5.46,
+        ".destination-filters__summary p": 5.09,
+        ".destination-filters__chip:not(.destination-filters__chip--on)": 5.09,
+        ".destination-filters__chip--on": 7.14,
+        ".destination-filters__level": 5.46
+      }
+    },
+    "390": {
+      "viewport": 390,
+      "scrollWidth": 390,
+      "cityOrder": [
+        "guilin",
+        "nanning",
+        "liuzhou",
+        "wuzhou",
+        "beihai",
+        "fangchenggang",
+        "qinzhou",
+        "guigang",
+        "yulin",
+        "baise",
+        "hezhou",
+        "hechi",
+        "laibin",
+        "chongzuo"
+      ],
+      "cityCount": 14,
+      "logos": [
+        {
+          "width": 64,
+          "height": 64,
+          "loaded": true,
+          "src": "http://127.0.0.1:5173/src/assets/images/cities/city-guilin-128.png",
+          "objectFit": "contain",
+          "loading": "eager"
+        },
+        {
+          "width": 64,
+          "height": 64,
+          "loaded": true,
+          "src": "http://127.0.0.1:5173/src/assets/images/cities/city-nanning-128.png",
+          "objectFit": "contain",
+          "loading": "lazy"
+        },
+        {
+          "width": 64,
+          "height": 64,
+          "loaded": true,
+          "src": "http://127.0.0.1:5173/src/assets/images/cities/city-liuzhou-128.png",
+          "objectFit": "contain",
+          "loading": "lazy"
+        },
+        {
+          "width": 64,
+          "height": 64,
+          "loaded": true,
+          "src": "http://127.0.0.1:5173/src/assets/images/cities/city-wuzhou-128.png",
+          "objectFit": "contain",
+          "loading": "lazy"
+        },
+        {
+          "width": 64,
+          "height": 64,
+          "loaded": true,
+          "src": "http://127.0.0.1:5173/src/assets/images/cities/city-beihai-128.png",
+          "objectFit": "contain",
+          "loading": "lazy"
+        },
+        {
+          "width": 64,
+          "height": 64,
+          "loaded": true,
+          "src": "http://127.0.0.1:5173/src/assets/images/cities/city-fangchenggang-128.png",
+          "objectFit": "contain",
+          "loading": "lazy"
+        },
+        {
+          "width": 64,
+          "height": 64,
+          "loaded": true,
+          "src": "http://127.0.0.1:5173/src/assets/images/cities/city-qinzhou-128.png",
+          "objectFit": "contain",
+          "loading": "lazy"
+        },
+        {
+          "width": 64,
+          "height": 64,
+          "loaded": true,
+          "src": "http://127.0.0.1:5173/src/assets/images/cities/city-guigang-128.png",
+          "objectFit": "contain",
+          "loading": "lazy"
+        },
+        {
+          "width": 64,
+          "height": 64,
+          "loaded": true,
+          "src": "http://127.0.0.1:5173/src/assets/images/cities/city-yulin-128.png",
+          "objectFit": "contain",
+          "loading": "lazy"
+        },
+        {
+          "width": 64,
+          "height": 64,
+          "loaded": true,
+          "src": "http://127.0.0.1:5173/src/assets/images/cities/city-baise-128.png",
+          "objectFit": "contain",
+          "loading": "lazy"
+        },
+        {
+          "width": 64,
+          "height": 64,
+          "loaded": true,
+          "src": "http://127.0.0.1:5173/src/assets/images/cities/city-hezhou-128.png",
+          "objectFit": "contain",
+          "loading": "lazy"
+        },
+        {
+          "width": 64,
+          "height": 64,
+          "loaded": true,
+          "src": "http://127.0.0.1:5173/src/assets/images/cities/city-hechi-128.png",
+          "objectFit": "contain",
+          "loading": "lazy"
+        },
+        {
+          "width": 64,
+          "height": 64,
+          "loaded": true,
+          "src": "http://127.0.0.1:5173/src/assets/images/cities/city-laibin-128.png",
+          "objectFit": "contain",
+          "loading": "lazy"
+        },
+        {
+          "width": 64,
+          "height": 64,
+          "loaded": true,
+          "src": "http://127.0.0.1:5173/src/assets/images/cities/city-chongzuo-128.png",
+          "objectFit": "contain",
+          "loading": "lazy"
+        }
+      ],
+      "sticky": {
+        "position": "sticky",
+        "top": "0px"
+      },
+      "chips": [
+        {
+          "text": "全部",
+          "clipped": false,
+          "ellipsis": false,
+          "hit": {
+            "width": 59,
+            "height": 56
+          }
+        },
+        {
+          "text": ".scenic-cat-icon[data-state=\"selected\"]{stroke-width:2}.scenic-cat-icon[data-state=\"unknown\"]{stroke-width:1.5;stroke-dasharray:2.2 2.2;opacity:.6}.scenic-cat-icon[data-state=\"selected\"] .scenic-cat__selected-bg{opacity:.08}\n自然山水276",
+          "clipped": false,
+          "ellipsis": false,
+          "hit": {
+            "width": 106,
+            "height": 56
+          }
+        },
+        {
+          "text": ".scenic-cat-icon[data-state=\"selected\"]{stroke-width:2}.scenic-cat-icon[data-state=\"unknown\"]{stroke-width:1.5;stroke-dasharray:2.2 2.2;opacity:.6}.scenic-cat-icon[data-state=\"selected\"] .scenic-cat__selected-bg{opacity:.08}\n历史人文126",
+          "clipped": false,
+          "ellipsis": false,
+          "hit": {
+            "width": 106,
+            "height": 56
+          }
+        },
+        {
+          "text": ".scenic-cat-icon[data-state=\"selected\"]{stroke-width:2}.scenic-cat-icon[data-state=\"unknown\"]{stroke-width:1.5;stroke-dasharray:2.2 2.2;opacity:.6}.scenic-cat-icon[data-state=\"selected\"] .scenic-cat__selected-bg{opacity:.08}\n主题乐园27",
+          "clipped": false,
+          "ellipsis": false,
+          "hit": {
+            "width": 106,
+            "height": 56
+          }
+        },
+        {
+          "text": ".scenic-cat-icon[data-state=\"selected\"]{stroke-width:2}.scenic-cat-icon[data-state=\"unknown\"]{stroke-width:1.5;stroke-dasharray:2.2 2.2;opacity:.6}.scenic-cat-icon[data-state=\"selected\"] .scenic-cat__selected-bg{opacity:.08}\n红色旅游30",
+          "clipped": false,
+          "ellipsis": false,
+          "hit": {
+            "width": 106,
+            "height": 56
+          }
+        },
+        {
+          "text": ".scenic-cat-icon[data-state=\"selected\"]{stroke-width:2}.scenic-cat-icon[data-state=\"unknown\"]{stroke-width:1.5;stroke-dasharray:2.2 2.2;opacity:.6}.scenic-cat-icon[data-state=\"selected\"] .scenic-cat__selected-bg{opacity:.08}\n工业旅游24",
+          "clipped": false,
+          "ellipsis": false,
+          "hit": {
+            "width": 106,
+            "height": 56
+          }
+        },
+        {
+          "text": ".scenic-cat-icon[data-state=\"selected\"]{stroke-width:2}.scenic-cat-icon[data-state=\"unknown\"]{stroke-width:1.5;stroke-dasharray:2.2 2.2;opacity:.6}.scenic-cat-icon[data-state=\"selected\"] .scenic-cat__selected-bg{opacity:.08}\n乡村旅游35",
+          "clipped": false,
+          "ellipsis": false,
+          "hit": {
+            "width": 106,
+            "height": 56
+          }
+        },
+        {
+          "text": ".scenic-cat-icon[data-state=\"selected\"]{stroke-width:2}.scenic-cat-icon[data-state=\"unknown\"]{stroke-width:1.5;stroke-dasharray:2.2 2.2;opacity:.6}.scenic-cat-icon[data-state=\"selected\"] .scenic-cat__selected-bg{opacity:.08}\n其他综合170",
+          "clipped": false,
+          "ellipsis": false,
+          "hit": {
+            "width": 106,
+            "height": 56
+          }
+        }
+      ],
+      "smallTargets": [],
+      "contrasts": {
+        ".destinations-page__subtitle": 5.09,
+        ".destinations-city__copy strong": 16.27,
+        ".destinations-city__copy > span": 5.46,
+        ".destination-filters__summary p": 5.09,
+        ".destination-filters__chip:not(.destination-filters__chip--on)": 5.09,
+        ".destination-filters__chip--on": 7.14,
+        ".destination-filters__level": 5.46
+      }
+    },
+    "414": {
+      "viewport": 414,
+      "scrollWidth": 414,
+      "cityOrder": [
+        "guilin",
+        "nanning",
+        "liuzhou",
+        "wuzhou",
+        "beihai",
+        "fangchenggang",
+        "qinzhou",
+        "guigang",
+        "yulin",
+        "baise",
+        "hezhou",
+        "hechi",
+        "laibin",
+        "chongzuo"
+      ],
+      "cityCount": 14,
+      "logos": [
+        {
+          "width": 64,
+          "height": 64,
+          "loaded": true,
+          "src": "http://127.0.0.1:5173/src/assets/images/cities/city-guilin-128.png",
+          "objectFit": "contain",
+          "loading": "eager"
+        },
+        {
+          "width": 64,
+          "height": 64,
+          "loaded": true,
+          "src": "http://127.0.0.1:5173/src/assets/images/cities/city-nanning-128.png",
+          "objectFit": "contain",
+          "loading": "lazy"
+        },
+        {
+          "width": 64,
+          "height": 64,
+          "loaded": true,
+          "src": "http://127.0.0.1:5173/src/assets/images/cities/city-liuzhou-128.png",
+          "objectFit": "contain",
+          "loading": "lazy"
+        },
+        {
+          "width": 64,
+          "height": 64,
+          "loaded": true,
+          "src": "http://127.0.0.1:5173/src/assets/images/cities/city-wuzhou-128.png",
+          "objectFit": "contain",
+          "loading": "lazy"
+        },
+        {
+          "width": 64,
+          "height": 64,
+          "loaded": true,
+          "src": "http://127.0.0.1:5173/src/assets/images/cities/city-beihai-128.png",
+          "objectFit": "contain",
+          "loading": "lazy"
+        },
+        {
+          "width": 64,
+          "height": 64,
+          "loaded": true,
+          "src": "http://127.0.0.1:5173/src/assets/images/cities/city-fangchenggang-128.png",
+          "objectFit": "contain",
+          "loading": "lazy"
+        },
+        {
+          "width": 64,
+          "height": 64,
+          "loaded": true,
+          "src": "http://127.0.0.1:5173/src/assets/images/cities/city-qinzhou-128.png",
+          "objectFit": "contain",
+          "loading": "lazy"
+        },
+        {
+          "width": 64,
+          "height": 64,
+          "loaded": true,
+          "src": "http://127.0.0.1:5173/src/assets/images/cities/city-guigang-128.png",
+          "objectFit": "contain",
+          "loading": "lazy"
+        },
+        {
+          "width": 64,
+          "height": 64,
+          "loaded": true,
+          "src": "http://127.0.0.1:5173/src/assets/images/cities/city-yulin-128.png",
+          "objectFit": "contain",
+          "loading": "lazy"
+        },
+        {
+          "width": 64,
+          "height": 64,
+          "loaded": true,
+          "src": "http://127.0.0.1:5173/src/assets/images/cities/city-baise-128.png",
+          "objectFit": "contain",
+          "loading": "lazy"
+        },
+        {
+          "width": 64,
+          "height": 64,
+          "loaded": true,
+          "src": "http://127.0.0.1:5173/src/assets/images/cities/city-hezhou-128.png",
+          "objectFit": "contain",
+          "loading": "lazy"
+        },
+        {
+          "width": 64,
+          "height": 64,
+          "loaded": true,
+          "src": "http://127.0.0.1:5173/src/assets/images/cities/city-hechi-128.png",
+          "objectFit": "contain",
+          "loading": "lazy"
+        },
+        {
+          "width": 64,
+          "height": 64,
+          "loaded": true,
+          "src": "http://127.0.0.1:5173/src/assets/images/cities/city-laibin-128.png",
+          "objectFit": "contain",
+          "loading": "lazy"
+        },
+        {
+          "width": 64,
+          "height": 64,
+          "loaded": true,
+          "src": "http://127.0.0.1:5173/src/assets/images/cities/city-chongzuo-128.png",
+          "objectFit": "contain",
+          "loading": "lazy"
+        }
+      ],
+      "sticky": {
+        "position": "sticky",
+        "top": "0px"
+      },
+      "chips": [
+        {
+          "text": "全部",
+          "clipped": false,
+          "ellipsis": false,
+          "hit": {
+            "width": 59,
+            "height": 56
+          }
+        },
+        {
+          "text": ".scenic-cat-icon[data-state=\"selected\"]{stroke-width:2}.scenic-cat-icon[data-state=\"unknown\"]{stroke-width:1.5;stroke-dasharray:2.2 2.2;opacity:.6}.scenic-cat-icon[data-state=\"selected\"] .scenic-cat__selected-bg{opacity:.08}\n自然山水276",
+          "clipped": false,
+          "ellipsis": false,
+          "hit": {
+            "width": 106,
+            "height": 56
+          }
+        },
+        {
+          "text": ".scenic-cat-icon[data-state=\"selected\"]{stroke-width:2}.scenic-cat-icon[data-state=\"unknown\"]{stroke-width:1.5;stroke-dasharray:2.2 2.2;opacity:.6}.scenic-cat-icon[data-state=\"selected\"] .scenic-cat__selected-bg{opacity:.08}\n历史人文126",
+          "clipped": false,
+          "ellipsis": false,
+          "hit": {
+            "width": 106,
+            "height": 56
+          }
+        },
+        {
+          "text": ".scenic-cat-icon[data-state=\"selected\"]{stroke-width:2}.scenic-cat-icon[data-state=\"unknown\"]{stroke-width:1.5;stroke-dasharray:2.2 2.2;opacity:.6}.scenic-cat-icon[data-state=\"selected\"] .scenic-cat__selected-bg{opacity:.08}\n主题乐园27",
+          "clipped": false,
+          "ellipsis": false,
+          "hit": {
+            "width": 106,
+            "height": 56
+          }
+        },
+        {
+          "text": ".scenic-cat-icon[data-state=\"selected\"]{stroke-width:2}.scenic-cat-icon[data-state=\"unknown\"]{stroke-width:1.5;stroke-dasharray:2.2 2.2;opacity:.6}.scenic-cat-icon[data-state=\"selected\"] .scenic-cat__selected-bg{opacity:.08}\n红色旅游30",
+          "clipped": false,
+          "ellipsis": false,
+          "hit": {
+            "width": 106,
+            "height": 56
+          }
+        },
+        {
+          "text": ".scenic-cat-icon[data-state=\"selected\"]{stroke-width:2}.scenic-cat-icon[data-state=\"unknown\"]{stroke-width:1.5;stroke-dasharray:2.2 2.2;opacity:.6}.scenic-cat-icon[data-state=\"selected\"] .scenic-cat__selected-bg{opacity:.08}\n工业旅游24",
+          "clipped": false,
+          "ellipsis": false,
+          "hit": {
+            "width": 106,
+            "height": 56
+          }
+        },
+        {
+          "text": ".scenic-cat-icon[data-state=\"selected\"]{stroke-width:2}.scenic-cat-icon[data-state=\"unknown\"]{stroke-width:1.5;stroke-dasharray:2.2 2.2;opacity:.6}.scenic-cat-icon[data-state=\"selected\"] .scenic-cat__selected-bg{opacity:.08}\n乡村旅游35",
+          "clipped": false,
+          "ellipsis": false,
+          "hit": {
+            "width": 106,
+            "height": 56
+          }
+        },
+        {
+          "text": ".scenic-cat-icon[data-state=\"selected\"]{stroke-width:2}.scenic-cat-icon[data-state=\"unknown\"]{stroke-width:1.5;stroke-dasharray:2.2 2.2;opacity:.6}.scenic-cat-icon[data-state=\"selected\"] .scenic-cat__selected-bg{opacity:.08}\n其他综合170",
+          "clipped": false,
+          "ellipsis": false,
+          "hit": {
+            "width": 106,
+            "height": 56
+          }
+        }
+      ],
+      "smallTargets": [],
+      "contrasts": {
+        ".destinations-page__subtitle": 5.09,
+        ".destinations-city__copy strong": 16.27,
+        ".destinations-city__copy > span": 5.46,
+        ".destination-filters__summary p": 5.09,
+        ".destination-filters__chip:not(.destination-filters__chip--on)": 5.09,
+        ".destination-filters__chip--on": 7.14,
+        ".destination-filters__level": 5.46
+      }
+    },
+    "520": {
+      "viewport": 520,
+      "scrollWidth": 520,
+      "cityOrder": [
+        "guilin",
+        "nanning",
+        "liuzhou",
+        "wuzhou",
+        "beihai",
+        "fangchenggang",
+        "qinzhou",
+        "guigang",
+        "yulin",
+        "baise",
+        "hezhou",
+        "hechi",
+        "laibin",
+        "chongzuo"
+      ],
+      "cityCount": 14,
+      "logos": [
+        {
+          "width": 64,
+          "height": 64,
+          "loaded": true,
+          "src": "http://127.0.0.1:5173/src/assets/images/cities/city-guilin-128.png",
+          "objectFit": "contain",
+          "loading": "eager"
+        },
+        {
+          "width": 64,
+          "height": 64,
+          "loaded": true,
+          "src": "http://127.0.0.1:5173/src/assets/images/cities/city-nanning-128.png",
+          "objectFit": "contain",
+          "loading": "lazy"
+        },
+        {
+          "width": 64,
+          "height": 64,
+          "loaded": true,
+          "src": "http://127.0.0.1:5173/src/assets/images/cities/city-liuzhou-128.png",
+          "objectFit": "contain",
+          "loading": "lazy"
+        },
+        {
+          "width": 64,
+          "height": 64,
+          "loaded": true,
+          "src": "http://127.0.0.1:5173/src/assets/images/cities/city-wuzhou-128.png",
+          "objectFit": "contain",
+          "loading": "lazy"
+        },
+        {
+          "width": 64,
+          "height": 64,
+          "loaded": true,
+          "src": "http://127.0.0.1:5173/src/assets/images/cities/city-beihai-128.png",
+          "objectFit": "contain",
+          "loading": "lazy"
+        },
+        {
+          "width": 64,
+          "height": 64,
+          "loaded": true,
+          "src": "http://127.0.0.1:5173/src/assets/images/cities/city-fangchenggang-128.png",
+          "objectFit": "contain",
+          "loading": "lazy"
+        },
+        {
+          "width": 64,
+          "height": 64,
+          "loaded": true,
+          "src": "http://127.0.0.1:5173/src/assets/images/cities/city-qinzhou-128.png",
+          "objectFit": "contain",
+          "loading": "lazy"
+        },
+        {
+          "width": 64,
+          "height": 64,
+          "loaded": true,
+          "src": "http://127.0.0.1:5173/src/assets/images/cities/city-guigang-128.png",
+          "objectFit": "contain",
+          "loading": "lazy"
+        },
+        {
+          "width": 64,
+          "height": 64,
+          "loaded": true,
+          "src": "http://127.0.0.1:5173/src/assets/images/cities/city-yulin-128.png",
+          "objectFit": "contain",
+          "loading": "lazy"
+        },
+        {
+          "width": 64,
+          "height": 64,
+          "loaded": true,
+          "src": "http://127.0.0.1:5173/src/assets/images/cities/city-baise-128.png",
+          "objectFit": "contain",
+          "loading": "lazy"
+        },
+        {
+          "width": 64,
+          "height": 64,
+          "loaded": true,
+          "src": "http://127.0.0.1:5173/src/assets/images/cities/city-hezhou-128.png",
+          "objectFit": "contain",
+          "loading": "lazy"
+        },
+        {
+          "width": 64,
+          "height": 64,
+          "loaded": true,
+          "src": "http://127.0.0.1:5173/src/assets/images/cities/city-hechi-128.png",
+          "objectFit": "contain",
+          "loading": "lazy"
+        },
+        {
+          "width": 64,
+          "height": 64,
+          "loaded": true,
+          "src": "http://127.0.0.1:5173/src/assets/images/cities/city-laibin-128.png",
+          "objectFit": "contain",
+          "loading": "lazy"
+        },
+        {
+          "width": 64,
+          "height": 64,
+          "loaded": true,
+          "src": "http://127.0.0.1:5173/src/assets/images/cities/city-chongzuo-128.png",
+          "objectFit": "contain",
+          "loading": "lazy"
+        }
+      ],
+      "sticky": {
+        "position": "sticky",
+        "top": "0px"
+      },
+      "chips": [
+        {
+          "text": "全部",
+          "clipped": false,
+          "ellipsis": false,
+          "hit": {
+            "width": 59,
+            "height": 56
+          }
+        },
+        {
+          "text": ".scenic-cat-icon[data-state=\"selected\"]{stroke-width:2}.scenic-cat-icon[data-state=\"unknown\"]{stroke-width:1.5;stroke-dasharray:2.2 2.2;opacity:.6}.scenic-cat-icon[data-state=\"selected\"] .scenic-cat__selected-bg{opacity:.08}\n自然山水276",
+          "clipped": false,
+          "ellipsis": false,
+          "hit": {
+            "width": 106,
+            "height": 56
+          }
+        },
+        {
+          "text": ".scenic-cat-icon[data-state=\"selected\"]{stroke-width:2}.scenic-cat-icon[data-state=\"unknown\"]{stroke-width:1.5;stroke-dasharray:2.2 2.2;opacity:.6}.scenic-cat-icon[data-state=\"selected\"] .scenic-cat__selected-bg{opacity:.08}\n历史人文126",
+          "clipped": false,
+          "ellipsis": false,
+          "hit": {
+            "width": 106,
+            "height": 56
+          }
+        },
+        {
+          "text": ".scenic-cat-icon[data-state=\"selected\"]{stroke-width:2}.scenic-cat-icon[data-state=\"unknown\"]{stroke-width:1.5;stroke-dasharray:2.2 2.2;opacity:.6}.scenic-cat-icon[data-state=\"selected\"] .scenic-cat__selected-bg{opacity:.08}\n主题乐园27",
+          "clipped": false,
+          "ellipsis": false,
+          "hit": {
+            "width": 106,
+            "height": 56
+          }
+        },
+        {
+          "text": ".scenic-cat-icon[data-state=\"selected\"]{stroke-width:2}.scenic-cat-icon[data-state=\"unknown\"]{stroke-width:1.5;stroke-dasharray:2.2 2.2;opacity:.6}.scenic-cat-icon[data-state=\"selected\"] .scenic-cat__selected-bg{opacity:.08}\n红色旅游30",
+          "clipped": false,
+          "ellipsis": false,
+          "hit": {
+            "width": 106,
+            "height": 56
+          }
+        },
+        {
+          "text": ".scenic-cat-icon[data-state=\"selected\"]{stroke-width:2}.scenic-cat-icon[data-state=\"unknown\"]{stroke-width:1.5;stroke-dasharray:2.2 2.2;opacity:.6}.scenic-cat-icon[data-state=\"selected\"] .scenic-cat__selected-bg{opacity:.08}\n工业旅游24",
+          "clipped": false,
+          "ellipsis": false,
+          "hit": {
+            "width": 106,
+            "height": 56
+          }
+        },
+        {
+          "text": ".scenic-cat-icon[data-state=\"selected\"]{stroke-width:2}.scenic-cat-icon[data-state=\"unknown\"]{stroke-width:1.5;stroke-dasharray:2.2 2.2;opacity:.6}.scenic-cat-icon[data-state=\"selected\"] .scenic-cat__selected-bg{opacity:.08}\n乡村旅游35",
+          "clipped": false,
+          "ellipsis": false,
+          "hit": {
+            "width": 106,
+            "height": 56
+          }
+        },
+        {
+          "text": ".scenic-cat-icon[data-state=\"selected\"]{stroke-width:2}.scenic-cat-icon[data-state=\"unknown\"]{stroke-width:1.5;stroke-dasharray:2.2 2.2;opacity:.6}.scenic-cat-icon[data-state=\"selected\"] .scenic-cat__selected-bg{opacity:.08}\n其他综合170",
+          "clipped": false,
+          "ellipsis": false,
+          "hit": {
+            "width": 106,
+            "height": 56
+          }
+        }
+      ],
+      "smallTargets": [],
+      "contrasts": {
+        ".destinations-page__subtitle": 5.09,
+        ".destinations-city__copy strong": 16.27,
+        ".destinations-city__copy > span": 5.46,
+        ".destination-filters__summary p": 5.09,
+        ".destination-filters__chip:not(.destination-filters__chip--on)": 5.09,
+        ".destination-filters__chip--on": 7.14,
+        ".destination-filters__level": 5.46
+      }
+    }
+  },
+  "locales": {
+    "vi-VN": {
+      "viewport": 375,
+      "scrollWidth": 375,
+      "cityOrder": [
+        "guilin",
+        "nanning",
+        "liuzhou",
+        "wuzhou",
+        "beihai",
+        "fangchenggang",
+        "qinzhou",
+        "guigang",
+        "yulin",
+        "baise",
+        "hezhou",
+        "hechi",
+        "laibin",
+        "chongzuo"
+      ],
+      "cityCount": 14,
+      "logos": [
+        {
+          "width": 64,
+          "height": 64,
+          "loaded": true,
+          "src": "http://127.0.0.1:5173/src/assets/images/cities/city-guilin-128.png",
+          "objectFit": "contain",
+          "loading": "eager"
+        },
+        {
+          "width": 64,
+          "height": 64,
+          "loaded": true,
+          "src": "http://127.0.0.1:5173/src/assets/images/cities/city-nanning-128.png",
+          "objectFit": "contain",
+          "loading": "lazy"
+        },
+        {
+          "width": 64,
+          "height": 64,
+          "loaded": true,
+          "src": "http://127.0.0.1:5173/src/assets/images/cities/city-liuzhou-128.png",
+          "objectFit": "contain",
+          "loading": "lazy"
+        },
+        {
+          "width": 64,
+          "height": 64,
+          "loaded": true,
+          "src": "http://127.0.0.1:5173/src/assets/images/cities/city-wuzhou-128.png",
+          "objectFit": "contain",
+          "loading": "lazy"
+        },
+        {
+          "width": 64,
+          "height": 64,
+          "loaded": true,
+          "src": "http://127.0.0.1:5173/src/assets/images/cities/city-beihai-128.png",
+          "objectFit": "contain",
+          "loading": "lazy"
+        },
+        {
+          "width": 64,
+          "height": 64,
+          "loaded": true,
+          "src": "http://127.0.0.1:5173/src/assets/images/cities/city-fangchenggang-128.png",
+          "objectFit": "contain",
+          "loading": "lazy"
+        },
+        {
+          "width": 64,
+          "height": 64,
+          "loaded": true,
+          "src": "http://127.0.0.1:5173/src/assets/images/cities/city-qinzhou-128.png",
+          "objectFit": "contain",
+          "loading": "lazy"
+        },
+        {
+          "width": 64,
+          "height": 64,
+          "loaded": true,
+          "src": "http://127.0.0.1:5173/src/assets/images/cities/city-guigang-128.png",
+          "objectFit": "contain",
+          "loading": "lazy"
+        },
+        {
+          "width": 64,
+          "height": 64,
+          "loaded": true,
+          "src": "http://127.0.0.1:5173/src/assets/images/cities/city-yulin-128.png",
+          "objectFit": "contain",
+          "loading": "lazy"
+        },
+        {
+          "width": 64,
+          "height": 64,
+          "loaded": true,
+          "src": "http://127.0.0.1:5173/src/assets/images/cities/city-baise-128.png",
+          "objectFit": "contain",
+          "loading": "lazy"
+        },
+        {
+          "width": 64,
+          "height": 64,
+          "loaded": true,
+          "src": "http://127.0.0.1:5173/src/assets/images/cities/city-hezhou-128.png",
+          "objectFit": "contain",
+          "loading": "lazy"
+        },
+        {
+          "width": 64,
+          "height": 64,
+          "loaded": true,
+          "src": "http://127.0.0.1:5173/src/assets/images/cities/city-hechi-128.png",
+          "objectFit": "contain",
+          "loading": "lazy"
+        },
+        {
+          "width": 64,
+          "height": 64,
+          "loaded": true,
+          "src": "http://127.0.0.1:5173/src/assets/images/cities/city-laibin-128.png",
+          "objectFit": "contain",
+          "loading": "lazy"
+        },
+        {
+          "width": 64,
+          "height": 64,
+          "loaded": true,
+          "src": "http://127.0.0.1:5173/src/assets/images/cities/city-chongzuo-128.png",
+          "objectFit": "contain",
+          "loading": "lazy"
+        }
+      ],
+      "sticky": {
+        "position": "sticky",
+        "top": "0px"
+      },
+      "chips": [
+        {
+          "text": "Tất cả307",
+          "clipped": false,
+          "ellipsis": false,
+          "hit": {
+            "width": 67.78125,
+            "height": 56
+          }
+        },
+        {
+          "text": ".scenic-cat-icon[data-state=\"selected\"]{stroke-width:2}.scenic-cat-icon[data-state=\"unknown\"]{stroke-width:1.5;stroke-dasharray:2.2 2.2;opacity:.6}.scenic-cat-icon[data-state=\"selected\"] .scenic-cat__selected-bg{opacity:.08}\nThiên nhiên",
+          "clipped": false,
+          "ellipsis": false,
+          "hit": {
+            "width": 122.578125,
+            "height": 56
+          }
+        },
+        {
+          "text": ".scenic-cat-icon[data-state=\"selected\"]{stroke-width:2}.scenic-cat-icon[data-state=\"unknown\"]{stroke-width:1.5;stroke-dasharray:2.2 2.2;opacity:.6}.scenic-cat-icon[data-state=\"selected\"] .scenic-cat__selected-bg{opacity:.08}\nDi sản48",
+          "clipped": false,
+          "ellipsis": false,
+          "hit": {
+            "width": 90.890625,
+            "height": 56
+          }
+        },
+        {
+          "text": ".scenic-cat-icon[data-state=\"selected\"]{stroke-width:2}.scenic-cat-icon[data-state=\"unknown\"]{stroke-width:1.5;stroke-dasharray:2.2 2.2;opacity:.6}.scenic-cat-icon[data-state=\"selected\"] .scenic-cat__selected-bg{opacity:.08}\nCông viên chủ đề17",
+          "clipped": false,
+          "ellipsis": false,
+          "hit": {
+            "width": 152,
+            "height": 56
+          }
+        },
+        {
+          "text": ".scenic-cat-icon[data-state=\"selected\"]{stroke-width:2}.scenic-cat-icon[data-state=\"unknown\"]{stroke-width:1.5;stroke-dasharray:2.2 2.2;opacity:.6}.scenic-cat-icon[data-state=\"selected\"] .scenic-cat__selected-bg{opacity:.08}\nDi sản đỏ8",
+          "clipped": false,
+          "ellipsis": false,
+          "hit": {
+            "width": 109.390625,
+            "height": 56
+          }
+        },
+        {
+          "text": ".scenic-cat-icon[data-state=\"selected\"]{stroke-width:2}.scenic-cat-icon[data-state=\"unknown\"]{stroke-width:1.5;stroke-dasharray:2.2 2.2;opacity:.6}.scenic-cat-icon[data-state=\"selected\"] .scenic-cat__selected-bg{opacity:.08}\nCông nghiệp9",
+          "clipped": false,
+          "ellipsis": false,
+          "hit": {
+            "width": 129.03125,
+            "height": 56
+          }
+        },
+        {
+          "text": ".scenic-cat-icon[data-state=\"selected\"]{stroke-width:2}.scenic-cat-icon[data-state=\"unknown\"]{stroke-width:1.5;stroke-dasharray:2.2 2.2;opacity:.6}.scenic-cat-icon[data-state=\"selected\"] .scenic-cat__selected-bg{opacity:.08}\nMiền quê14",
+          "clipped": false,
+          "ellipsis": false,
+          "hit": {
+            "width": 109.65625,
+            "height": 56
+          }
+        },
+        {
+          "text": ".scenic-cat-icon[data-state=\"selected\"]{stroke-width:2}.scenic-cat-icon[data-state=\"unknown\"]{stroke-width:1.5;stroke-dasharray:2.2 2.2;opacity:.6}.scenic-cat-icon[data-state=\"selected\"] .scenic-cat__selected-bg{opacity:.08}\nKhác74",
+          "clipped": false,
+          "ellipsis": false,
+          "hit": {
+            "width": 83.328125,
+            "height": 56
+          }
+        }
+      ],
+      "smallTargets": [],
+      "contrasts": {
+        ".destinations-page__subtitle": 5.09,
+        ".destinations-city__copy strong": 16.27,
+        ".destinations-city__copy > span": 5.46,
+        ".destination-filters__summary p": 5.09,
+        ".destination-filters__chip:not(.destination-filters__chip--on)": 5.09,
+        ".destination-filters__chip--on": 7.14,
+        ".destination-filters__level": 8.12
+      }
+    },
+    "th-TH": {
+      "viewport": 375,
+      "scrollWidth": 375,
+      "cityOrder": [
+        "guilin",
+        "nanning",
+        "liuzhou",
+        "wuzhou",
+        "beihai",
+        "fangchenggang",
+        "qinzhou",
+        "guigang",
+        "yulin",
+        "baise",
+        "hezhou",
+        "hechi",
+        "laibin",
+        "chongzuo"
+      ],
+      "cityCount": 14,
+      "logos": [
+        {
+          "width": 64,
+          "height": 64,
+          "loaded": true,
+          "src": "http://127.0.0.1:5173/src/assets/images/cities/city-guilin-128.png",
+          "objectFit": "contain",
+          "loading": "eager"
+        },
+        {
+          "width": 64,
+          "height": 64,
+          "loaded": true,
+          "src": "http://127.0.0.1:5173/src/assets/images/cities/city-nanning-128.png",
+          "objectFit": "contain",
+          "loading": "lazy"
+        },
+        {
+          "width": 64,
+          "height": 64,
+          "loaded": true,
+          "src": "http://127.0.0.1:5173/src/assets/images/cities/city-liuzhou-128.png",
+          "objectFit": "contain",
+          "loading": "lazy"
+        },
+        {
+          "width": 64,
+          "height": 64,
+          "loaded": true,
+          "src": "http://127.0.0.1:5173/src/assets/images/cities/city-wuzhou-128.png",
+          "objectFit": "contain",
+          "loading": "lazy"
+        },
+        {
+          "width": 64,
+          "height": 64,
+          "loaded": true,
+          "src": "http://127.0.0.1:5173/src/assets/images/cities/city-beihai-128.png",
+          "objectFit": "contain",
+          "loading": "lazy"
+        },
+        {
+          "width": 64,
+          "height": 64,
+          "loaded": true,
+          "src": "http://127.0.0.1:5173/src/assets/images/cities/city-fangchenggang-128.png",
+          "objectFit": "contain",
+          "loading": "lazy"
+        },
+        {
+          "width": 64,
+          "height": 64,
+          "loaded": true,
+          "src": "http://127.0.0.1:5173/src/assets/images/cities/city-qinzhou-128.png",
+          "objectFit": "contain",
+          "loading": "lazy"
+        },
+        {
+          "width": 64,
+          "height": 64,
+          "loaded": true,
+          "src": "http://127.0.0.1:5173/src/assets/images/cities/city-guigang-128.png",
+          "objectFit": "contain",
+          "loading": "lazy"
+        },
+        {
+          "width": 64,
+          "height": 64,
+          "loaded": true,
+          "src": "http://127.0.0.1:5173/src/assets/images/cities/city-yulin-128.png",
+          "objectFit": "contain",
+          "loading": "lazy"
+        },
+        {
+          "width": 64,
+          "height": 64,
+          "loaded": true,
+          "src": "http://127.0.0.1:5173/src/assets/images/cities/city-baise-128.png",
+          "objectFit": "contain",
+          "loading": "lazy"
+        },
+        {
+          "width": 64,
+          "height": 64,
+          "loaded": true,
+          "src": "http://127.0.0.1:5173/src/assets/images/cities/city-hezhou-128.png",
+          "objectFit": "contain",
+          "loading": "lazy"
+        },
+        {
+          "width": 64,
+          "height": 64,
+          "loaded": true,
+          "src": "http://127.0.0.1:5173/src/assets/images/cities/city-hechi-128.png",
+          "objectFit": "contain",
+          "loading": "lazy"
+        },
+        {
+          "width": 64,
+          "height": 64,
+          "loaded": true,
+          "src": "http://127.0.0.1:5173/src/assets/images/cities/city-laibin-128.png",
+          "objectFit": "contain",
+          "loading": "lazy"
+        },
+        {
+          "width": 64,
+          "height": 64,
+          "loaded": true,
+          "src": "http://127.0.0.1:5173/src/assets/images/cities/city-chongzuo-128.png",
+          "objectFit": "contain",
+          "loading": "lazy"
+        }
+      ],
+      "sticky": {
+        "position": "sticky",
+        "top": "0px"
+      },
+      "chips": [
+        {
+          "text": "ทั้งหมด307",
+          "clipped": false,
+          "ellipsis": false,
+          "hit": {
+            "width": 73.09375,
+            "height": 56
+          }
+        },
+        {
+          "text": ".scenic-cat-icon[data-state=\"selected\"]{stroke-width:2}.scenic-cat-icon[data-state=\"unknown\"]{stroke-width:1.5;stroke-dasharray:2.2 2.2;opacity:.6}.scenic-cat-icon[data-state=\"selected\"] .scenic-cat__selected-bg{opacity:.08}\nธรรมชาติ",
+          "clipped": false,
+          "ellipsis": false,
+          "hit": {
+            "width": 108.140625,
+            "height": 56
+          }
+        },
+        {
+          "text": ".scenic-cat-icon[data-state=\"selected\"]{stroke-width:2}.scenic-cat-icon[data-state=\"unknown\"]{stroke-width:1.5;stroke-dasharray:2.2 2.2;opacity:.6}.scenic-cat-icon[data-state=\"selected\"] .scenic-cat__selected-bg{opacity:.08}\nประวัติศาสตร์48",
+          "clipped": false,
+          "ellipsis": false,
+          "hit": {
+            "width": 126.109375,
+            "height": 56
+          }
+        },
+        {
+          "text": ".scenic-cat-icon[data-state=\"selected\"]{stroke-width:2}.scenic-cat-icon[data-state=\"unknown\"]{stroke-width:1.5;stroke-dasharray:2.2 2.2;opacity:.6}.scenic-cat-icon[data-state=\"selected\"] .scenic-cat__selected-bg{opacity:.08}\nสวนสนุก17",
+          "clipped": false,
+          "ellipsis": false,
+          "hit": {
+            "width": 103.484375,
+            "height": 56
+          }
+        },
+        {
+          "text": ".scenic-cat-icon[data-state=\"selected\"]{stroke-width:2}.scenic-cat-icon[data-state=\"unknown\"]{stroke-width:1.5;stroke-dasharray:2.2 2.2;opacity:.6}.scenic-cat-icon[data-state=\"selected\"] .scenic-cat__selected-bg{opacity:.08}\nมรดกสีแดง8",
+          "clipped": false,
+          "ellipsis": false,
+          "hit": {
+            "width": 115.078125,
+            "height": 56
+          }
+        },
+        {
+          "text": ".scenic-cat-icon[data-state=\"selected\"]{stroke-width:2}.scenic-cat-icon[data-state=\"unknown\"]{stroke-width:1.5;stroke-dasharray:2.2 2.2;opacity:.6}.scenic-cat-icon[data-state=\"selected\"] .scenic-cat__selected-bg{opacity:.08}\nอุตสาหกรรม9",
+          "clipped": false,
+          "ellipsis": false,
+          "hit": {
+            "width": 123.078125,
+            "height": 56
+          }
+        },
+        {
+          "text": ".scenic-cat-icon[data-state=\"selected\"]{stroke-width:2}.scenic-cat-icon[data-state=\"unknown\"]{stroke-width:1.5;stroke-dasharray:2.2 2.2;opacity:.6}.scenic-cat-icon[data-state=\"selected\"] .scenic-cat__selected-bg{opacity:.08}\nชนบท14",
+          "clipped": false,
+          "ellipsis": false,
+          "hit": {
+            "width": 90.515625,
+            "height": 56
+          }
+        },
+        {
+          "text": ".scenic-cat-icon[data-state=\"selected\"]{stroke-width:2}.scenic-cat-icon[data-state=\"unknown\"]{stroke-width:1.5;stroke-dasharray:2.2 2.2;opacity:.6}.scenic-cat-icon[data-state=\"selected\"] .scenic-cat__selected-bg{opacity:.08}\nอื่น ๆ74",
+          "clipped": false,
+          "ellipsis": false,
+          "hit": {
+            "width": 82.109375,
+            "height": 56
+          }
+        }
+      ],
+      "smallTargets": [],
+      "contrasts": {
+        ".destinations-page__subtitle": 5.09,
+        ".destinations-city__copy strong": 16.27,
+        ".destinations-city__copy > span": 5.46,
+        ".destination-filters__summary p": 5.09,
+        ".destination-filters__chip:not(.destination-filters__chip--on)": 5.09,
+        ".destination-filters__chip--on": 7.14,
+        ".destination-filters__level": 8.12
+      }
+    }
+  },
+  "interactions": {
+    "district": {
+      "slug": "urban",
+      "matched": 5
+    },
+    "disabledCities": [
+      {
+        "disabled": true,
+        "text": "该分类下暂无收录"
+      },
+      {
+        "disabled": true,
+        "text": "该分类下暂无收录"
+      },
+      {
+        "disabled": true,
+        "text": "该分类下暂无收录"
+      },
+      {
+        "disabled": true,
+        "text": "该分类下暂无收录"
+      },
+      {
+        "disabled": true,
+        "text": "该分类下暂无收录"
+      },
+      {
+        "disabled": true,
+        "text": "该分类下暂无收录"
+      },
+      {
+        "disabled": true,
+        "text": "该分类下暂无收录"
+      },
+      {
+        "disabled": true,
+        "text": "该分类下暂无收录"
+      },
+      {
+        "disabled": true,
+        "text": "该分类下暂无收录"
+      }
+    ],
+    "sheetCounts": {
+      "5A": 10,
+      "4A": 307,
+      "3A": 365,
+      "2A": 6,
+      "未评级": 0,
+      "all": 688
+    },
+    "filteredCount": 137,
+    "logoFallback": {
+      "text": "桂",
+      "width": 64,
+      "height": 64
+    }
+  },
+  "badges": {
+    "badges": [
+      {
+        "text": "5A",
+        "className": "scenic-level-badge scenic-level-badge--5A",
+        "width": 26,
+        "height": 20,
+        "borderStyle": "solid"
+      },
+      {
+        "text": "4A",
+        "className": "scenic-level-badge scenic-level-badge--4A",
+        "width": 26,
+        "height": 20,
+        "borderStyle": "solid"
+      },
+      {
+        "text": "3A",
+        "className": "scenic-level-badge scenic-level-badge--3A",
+        "width": 26,
+        "height": 20,
+        "borderStyle": "solid"
+      },
+      {
+        "text": "2A",
+        "className": "scenic-level-badge scenic-level-badge--none",
+        "width": 26,
+        "height": 20,
+        "borderStyle": "dashed"
+      },
+      {
+        "text": "未评",
+        "className": "scenic-level-badge scenic-level-badge--none",
+        "width": 26,
+        "height": 20,
+        "borderStyle": "dashed"
+      },
+      {
+        "text": "未知",
+        "className": "scenic-level-badge scenic-level-badge--none",
+        "width": 26,
+        "height": 20,
+        "borderStyle": "dashed"
+      }
+    ],
+    "icons": [
+      {
+        "width": 16,
+        "height": 16,
+        "circles": 0
+      },
+      {
+        "width": 16,
+        "height": 16,
+        "circles": 0
+      },
+      {
+        "width": 16,
+        "height": 16,
+        "circles": 0
+      },
+      {
+        "width": 16,
+        "height": 16,
+        "circles": 0
+      },
+      {
+        "width": 16,
+        "height": 16,
+        "circles": 0
+      },
+      {
+        "width": 16,
+        "height": 16,
+        "circles": 0
+      },
+      {
+        "width": 16,
+        "height": 16,
+        "circles": 1
+      },
+      {
+        "width": 16,
+        "height": 16,
+        "circles": 1
+      }
+    ],
+    "tooltip": {
+      "text": "国家 2A 级旅游景区，由文化和旅游部评定。",
+      "width": 220
+    }
+  },
+  "errors": [],
+  "failures": []
+}

@@ -21,26 +21,29 @@ const sealChar = props.citation.fact_key.includes('ticket') ? '票'
 
 <style scoped>
 .cite {
+  position: relative;
   display: inline-flex; align-items: center; gap: 5px;
-  border: 1px solid var(--cinnabar-soft);
-  background: linear-gradient(160deg, #fffdf7, var(--cinnabar-soft));
+  border: 1px solid var(--line-strong);
+  background: var(--surface);
   border-radius: 8px;
-  padding: 3px 8px 3px 4px;
+  padding: 5px 9px 5px 5px;
   cursor: pointer;
-  transition: transform var(--dur-fast) var(--ease-out), box-shadow var(--dur-fast);
+  transition: background var(--dur-fast), border-color var(--dur-fast);
   max-width: 100%;
 }
-.cite:hover { transform: translateY(-1px); box-shadow: var(--shadow-seal); }
+/* 视觉 30px，命中区补足 44px，行距已留 12px 不重叠 */
+.cite::after { content: ''; position: absolute; left: 0; right: 0; top: -7px; bottom: -7px; }
+.cite:hover { border-color: var(--jade-400); background: var(--jade-050); }
 .cite__seal {
   display: grid; place-items: center;
-  width: 18px; height: 18px;
-  background: linear-gradient(160deg, var(--cinnabar), var(--cinnabar-deep));
-  color: #fdf3ec;
+  width: 20px; height: 20px;
+  background: var(--gold-bright);
+  color: var(--ink-950);
   font-family: var(--font-display);
-  font-weight: 900; font-size: 10.5px;
+  font-weight: 900; font-size: 11px;
   border-radius: 4px;
   transform: rotate(-3deg);
   flex: none;
 }
-.cite__label { font-size: 11px; color: var(--cinnabar-deep); font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.cite__label { font-size: 12px; color: var(--text-2); font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 </style>

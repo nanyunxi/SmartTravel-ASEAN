@@ -1,0 +1,3447 @@
+{
+  "machineTranslated": true,
+  "generatedAt": "2026-12-01",
+  "source": "src/data/scenic/*.json · name",
+  "items": {
+    "baise-youjiang-0is0pb6": {
+      "en": "Baise Uprising Memorial Park Scenic Area",
+      "vi": "Khu danh thắng Vườn tưởng niệm Khởi nghĩa Baise",
+      "th": "พื้นที่ท่องเที่ยวสวนอนุสรณ์การกบฏ Baise"
+    },
+    "baise-debao-0mbtzbf": {
+      "en": "Guangxi Zhuang Autonomous Region Baise Debao County Debao Pony Kingdom Scenic Area",
+      "vi": "Khu tự trị dân tộc Choang Quảng Tây Baise Huyện Debao Khu danh thắng Vương quốc Ngựa lùn Debao",
+      "th": "เขตปกครองตนเองกว่างซีจ้วง Baise อำเภอ Debao พื้นที่ท่องเที่ยวอาณาจักรม้าแคระ Debao"
+    },
+    "baise-debao-1rncyqd": {
+      "en": "Guangxi Zhuang Autonomous Region Baise Debao County Fangshan Cultural Park Scenic Area",
+      "vi": "Khu tự trị dân tộc Choang Quảng Tây Baise Huyện Debao Khu danh thắng Công viên Văn hóa Fangshan",
+      "th": "เขตปกครองตนเองกว่างซีจ้วง Baise อำเภอ Debao พื้นที่ท่องเที่ยวสวนวัฒนธรรม Fangshan"
+    },
+    "baise-debao-11y402g": {
+      "en": "Guangxi Zhuang Autonomous Region Baise Debao County Hongye Forest Park",
+      "vi": "Khu tự trị dân tộc Choang Quảng Tây Baise Huyện Debao Vườn rừng Hongye",
+      "th": "เขตปกครองตนเองกว่างซีจ้วง Baise อำเภอ Debao สวนป่า Hongye"
+    },
+    "baise-debao-0a68dq5": {
+      "en": "Jixing Rock Scenic Area",
+      "vi": "Khu danh thắng Đá Jixing",
+      "th": "พื้นที่ท่องเที่ยวหิน Jixing"
+    },
+    "baise-jingxi-1wwafh7": {
+      "en": "Gulong Mountain Grand Canyon Scenic Area",
+      "vi": "Khu danh thắng Hẻm núi lớn Núi Gulong",
+      "th": "พื้นที่ท่องเที่ยวหุบเขาใหญ่ภูเขา Gulong"
+    },
+    "baise-jingxi-0n2j2kj": {
+      "en": "Guangxi Zhuang Autonomous Region Baise Jingxi City E'quan Spring Ecological Scenic Area",
+      "vi": "Khu tự trị dân tộc Choang Quảng Tây Baise Thành phố Jingxi Khu danh thắng Sinh thái Suối E'quan",
+      "th": "เขตปกครองตนเองกว่างซีจ้วง Baise นคร Jingxi พื้นที่ท่องเที่ยวระบบนิเวศน้ำพุ E'quan"
+    },
+    "baise-jingxi-1rkpzys": {
+      "en": "Guangxi Zhuang Autonomous Region Baise Jingxi City Jinxiu Ancient Town Tourist Area",
+      "vi": "Khu tự trị dân tộc Choang Quảng Tây Baise Thành phố Jingxi Khu du lịch Thị trấn cổ Jinxiu",
+      "th": "เขตปกครองตนเองกว่างซีจ้วง Baise นคร Jingxi เขตท่องเที่ยวเมืองโบราณ Jinxiu"
+    },
+    "baise-jingxi-1525pa6": {
+      "en": "Guangxi Zhuang Autonomous Region Baise Jingxi City Jiuzhou Scenic Area",
+      "vi": "Khu tự trị dân tộc Choang Quảng Tây Baise Thành phố Jingxi Khu danh thắng Jiuzhou",
+      "th": "เขตปกครองตนเองกว่างซีจ้วง Baise นคร Jingxi พื้นที่ท่องเที่ยว Jiuzhou"
+    },
+    "baise-jingxi-0tjuhqx": {
+      "en": "Jingxi Tongling Grand Canyon Scenic Area",
+      "vi": "Khu danh thắng Hẻm núi lớn Tongling Jingxi",
+      "th": "พื้นที่ท่องเที่ยวหุบเขาใหญ่ Tongling Jingxi"
+    },
+    "baise-jingxi-1ho8b0a": {
+      "en": "Jingxi Small Town Story Scenic Area",
+      "vi": "Khu danh thắng Câu chuyện Thị trấn nhỏ Jingxi",
+      "th": "พื้นที่ท่องเที่ยวเรื่องเล่าเมืองเล็ก Jingxi"
+    },
+    "baise-pingguo-10ebzyh": {
+      "en": "Guangxi Zhuang Autonomous Region Pingguo City Tongtian River Scenic Area",
+      "vi": "Khu tự trị dân tộc Choang Quảng Tây Thành phố Pingguo Khu danh thắng Sông Tongtian",
+      "th": "เขตปกครองตนเองกว่างซีจ้วง นคร Pingguo พื้นที่ท่องเที่ยวแม่น้ำ Tongtian"
+    },
+    "baise-tiandong-1grppbr": {
+      "en": "Tiandong County Wetland Park Scenic Area",
+      "vi": "Khu danh thắng Công viên đất ngập nước Huyện Tiandong",
+      "th": "พื้นที่ท่องเที่ยวสวนบึงน้ำอำเภอ Tiandong"
+    },
+    "baise-tianyang-0zn175g": {
+      "en": "Ganzhuang Mountain Buluotuo Site Scenic Area",
+      "vi": "Khu danh thắng Di tích Buluotuo Núi Ganzhuang",
+      "th": "พื้นที่ท่องเที่ยวแหล่งโบราณสถาน Buluotuo ภูเขา Ganzhuang"
+    },
+    "baise-tianyang-1b6i9b4": {
+      "en": "Tianzhou Ancient City Scenic Area",
+      "vi": "Khu danh thắng Thành cổ Tianzhou",
+      "th": "พื้นที่ท่องเที่ยวเมืองโบราณ Tianzhou"
+    },
+    "baise-youjiang-1nc1kj4": {
+      "en": "Guangxi Zhuang Autonomous Region Baise Youjiang District Baise Happy Town Scenic Area",
+      "vi": "Khu tự trị dân tộc Choang Quảng Tây Baise Quận Youjiang Khu danh thắng Thị trấn Vui vẻ Baise",
+      "th": "เขตปกครองตนเองกว่างซีจ้วง Baise เขต Youjiang พื้นที่ท่องเที่ยวเมืองสนุกสนาน Baise"
+    },
+    "baise-youjiang-0ehqjub": {
+      "en": "Guangxi Zhuang Autonomous Region Baise Youjiang District Dawang Ridge Scenic Area",
+      "vi": "Khu tự trị dân tộc Choang Quảng Tây Baise Quận Youjiang Khu danh thắng Dãy núi Dawang",
+      "th": "เขตปกครองตนเองกว่างซีจ้วง Baise เขต Youjiang พื้นที่ท่องเที่ยวสันเขา Dawang"
+    },
+    "baise-debao-13lmw0s": {
+      "en": "Debao Yunshan Solitary Beauty Peak Scenic Area",
+      "vi": "Khu danh thắng Đỉnh Solitary Beauty Yunshan Debao",
+      "th": "พื้นที่ท่องเที่ยวยอดเขา Solitary Beauty Yunshan Debao"
+    },
+    "baise-jingxi-1ypvfwc": {
+      "en": "Guangxi Zhuang Autonomous Region Baise Jingxi City Longtan Wetland Park",
+      "vi": "Khu tự trị dân tộc Choang Quảng Tây Baise Thành phố Jingxi Công viên đất ngập nước Longtan",
+      "th": "เขตปกครองตนเองกว่างซีจ้วง Baise นคร Jingxi สวนบึงน้ำ Longtan"
+    },
+    "baise-jingxi-00xhcmm": {
+      "en": "Guangxi Zhuang Autonomous Region Baise Jingxi City Quyang Lake Scenic Area",
+      "vi": "Khu tự trị dân tộc Choang Quảng Tây Baise Thành phố Jingxi Khu danh thắng Hồ Quyang",
+      "th": "เขตปกครองตนเองกว่างซีจ้วง Baise นคร Jingxi พื้นที่ท่องเที่ยวทะเลสาบ Quyang"
+    },
+    "baise-jingxi-193v375": {
+      "en": "Jingxi City Bameng Fudong Mountain Ecological Tourist Area",
+      "vi": "Khu du lịch Sinh thái Núi Bameng Fudong Thành phố Jingxi",
+      "th": "เขตท่องเที่ยวระบบนิเวศภูเขา Bameng Fudong นคร Jingxi"
+    },
+    "baise-tiandong-0zi23x2": {
+      "en": "Guangxi Zhuang Autonomous Region Baise Tiandong County Shili Liantang Scenic Area",
+      "vi": "Khu tự trị dân tộc Choang Quảng Tây Baise Huyện Tiandong Khu danh thắng Shili Liantang",
+      "th": "เขตปกครองตนเองกว่างซีจ้วง Baise อำเภอ Tiandong พื้นที่ท่องเที่ยว Shili Liantang"
+    },
+    "baise-tiandong-1kuamd6": {
+      "en": "Guangxi Zhuang Autonomous Region Baise Tiandong County You River Workers' and Peasants' Democratic Government Former Site Scenic Area",
+      "vi": "Khu tự trị dân tộc Choang Quảng Tây Baise Huyện Tiandong Khu danh thắng Di tích Chính phủ Dân chủ Công nông Sông You",
+      "th": "เขตปกครองตนเองกว่างซีจ้วง Baise อำเภอ Tiandong พื้นที่ท่องเที่ยวแหล่งเดิมของรัฐบาลประชาธิปไตยกรรมกรและเกษตรกรแม่น้ำ You"
+    },
+    "baise-tianyang-1ot2rx3": {
+      "en": "Tianyang District 200,000 mu Agriculture and Forestry Ecological Leisure Tourist Area",
+      "vi": "Khu du lịch Nghỉ dưỡng Sinh thái Nông lâm 200.000 mu Quận Tianyang",
+      "th": "เขตท่องเที่ยวพักผ่อนระบบนิเวศเกษตรและป่าไม้ 200,000 mu เขต Tianyang"
+    },
+    "baise-tianyang-0nkwro1": {
+      "en": "Lady Washi Cultural Park",
+      "vi": "Công viên Văn hóa Phu nhân Washi",
+      "th": "สวนสาธารณะวัฒนธรรมแม่หญิง Washi"
+    },
+    "beihai-haicheng-0ca9x0h": {
+      "en": "Weizhou Island Nanwan Eyu Mountain Scenic Area",
+      "vi": "Khu danh thắng Núi Eyu Nanwan Đảo Weizhou",
+      "th": "พื้นที่ท่องเที่ยวภูเขา Eyu Nanwan เกาะ Weizhou"
+    },
+    "beihai-haicheng-1ppieai": {
+      "en": "《Impression·1876》 Beihai Historical and Cultural Scenic Area",
+      "vi": "《Impression·1876》 Khu danh thắng Văn hóa Lịch sử Beihai",
+      "th": "《Impression·1876》 พื้นที่ท่องเที่ยววัฒนธรรมประวัติศาสตร์ Beihai"
+    },
+    "beihai-haicheng-1md7bj5": {
+      "en": "Beihai Underwater World",
+      "vi": "Thế giới Dưới đáy biển Beihai",
+      "th": "โลกใต้ทะเล Beihai"
+    },
+    "beihai-haicheng-0pvlvhp": {
+      "en": "Beihai Old City Scenic Area",
+      "vi": "Khu danh thắng Thành cổ Beihai",
+      "th": "พื้นที่ท่องเที่ยวเมืองเก่า Beihai"
+    },
+    "beihai-haicheng-15dtfpo": {
+      "en": "Weizhou Island Shengtang Scenic Area",
+      "vi": "Khu danh thắng Shengtang Đảo Weizhou",
+      "th": "พื้นที่ท่องเที่ยว Shengtang เกาะ Weizhou"
+    },
+    "beihai-hepu-0axkfoc": {
+      "en": "Beihai Hanlü Cultural Park",
+      "vi": "Công viên Văn hóa Hanlü Beihai",
+      "th": "สวนสาธารณะวัฒนธรรม Hanlü Beihai"
+    },
+    "beihai-hepu-0dy8pqm": {
+      "en": "Guangxi Zhuang Autonomous Region Beihai Hepu County Haisi Shougang·Hepu Departure Port Scenic Area",
+      "vi": "Khu tự trị dân tộc Choang Quảng Tây Beihai Huyện Hepu Khu danh thắng Haisi Shougang·Cảng khởi hành Hepu",
+      "th": "เขตปกครองตนเองกว่างซีจ้วง Beihai อำเภอ Hepu พื้นที่ท่องเที่ยว Haisi Shougang·ท่าออกเดินทาง Hepu"
+    },
+    "beihai-hepu-0ftnzrx": {
+      "en": "Guangxi Zhuang Autonomous Region Beihai Hepu County Xingdao Lake Scenic Area",
+      "vi": "Khu tự trị dân tộc Choang Quảng Tây Beihai Huyện Hepu Khu danh thắng Hồ Xingdao",
+      "th": "เขตปกครองตนเองกว่างซีจ้วง Beihai อำเภอ Hepu พื้นที่ท่องเที่ยวทะเลสาบ Xingdao"
+    },
+    "beihai-hepu-0ja2f7p": {
+      "en": "Maritime Silk Road Cultural Heritage Site Park",
+      "vi": "Công viên Di tích Văn hóa Con đường Tơ lụa Biển",
+      "th": "สวนสาธารณะแหล่งโบราณสถานวัฒนธรรมเส้นทางสายไหมทางทะเล"
+    },
+    "beihai-hepu-03vifrb": {
+      "en": "Mooncake Town",
+      "vi": "Thị trấn Bánh trung thu",
+      "th": "เมืองขนมไหว้พระจันทร์"
+    },
+    "beihai-yinhai-1diwvhj": {
+      "en": "Beihai Ocean Window",
+      "vi": "Cửa sổ Đại dương Beihai",
+      "th": "หน้าต่างมหาสมุทร Beihai"
+    },
+    "beihai-yinhai-0nnboo4": {
+      "en": "Beihai Jinhai Bay Mangrove Ecological Tourist Area",
+      "vi": "Khu du lịch Sinh thái Rừng ngập mặn Vịnh Jinhai Beihai",
+      "th": "เขตท่องเที่ยวระบบนิเวศป่าชายเลนอ่าว Jinhai Beihai"
+    },
+    "beihai-yinhai-1ql564x": {
+      "en": "Beihai Yinji Tourist Resort",
+      "vi": "Khu nghỉ dưỡng du lịch Yinji Beihai",
+      "th": "เขตพักผ่อนท่องเที่ยว Yinji Beihai"
+    },
+    "beihai-yinhai-0gicefr": {
+      "en": "Beihai Silver Beach Scenic Area",
+      "vi": "Khu danh thắng Bãi biển Silver Beihai",
+      "th": "พื้นที่ท่องเที่ยวหาดทราย Silver Beihai"
+    },
+    "beihai-yinhai-0mjp0qf": {
+      "en": "Beihai Garden Expo Park",
+      "vi": "Vườn Triển lãm Làm vườn Beihai",
+      "th": "สวนนิทรรศการพืชสวน Beihai"
+    },
+    "beihai-yinhai-1f2j11i": {
+      "en": "Qiaogang Town",
+      "vi": "Thị trấn Qiaogang",
+      "th": "เมือง Qiaogang"
+    },
+    "beihai-haicheng-04hys8h": {
+      "en": "Beihai Military Expo Park",
+      "vi": "Vườn Triển lãm Quân sự Beihai",
+      "th": "สวนนิทรรศการทหาร Beihai"
+    },
+    "beihai-haicheng-04wsv4t": {
+      "en": "Beihai Nanzhu Museum",
+      "vi": "Bảo tàng Nanzhu Beihai",
+      "th": "พิพิธภัณฑ์ Nanzhu Beihai"
+    },
+    "beihai-haicheng-0ztsg4g": {
+      "en": "Chixi Tourist Area",
+      "vi": "Khu du lịch Chixi",
+      "th": "เขตท่องเที่ยว Chixi"
+    },
+    "beihai-haicheng-0soxs7j": {
+      "en": "Guangxi Zhuang Autonomous Region Beihai Haicheng District Beihai Shell Carving Museum",
+      "vi": "Khu tự trị dân tộc Choang Quảng Tây Beihai Quận Haicheng Bảo tàng Điêu khắc Vỏ sò Beihai",
+      "th": "เขตปกครองตนเองกว่างซีจ้วง Beihai เขต Haicheng พิพิธภัณฑ์แกะสลักเปลือกหอย Beihai"
+    },
+    "beihai-haicheng-0bs2kmm": {
+      "en": "Haisi Shougang·Waisha Pier Scenic Area",
+      "vi": "Khu danh thắng Bến Waisha Haisi Shougang",
+      "th": "พื้นที่ท่องเที่ยวท่าเรือ Waisha Haisi Shougang"
+    },
+    "beihai-haicheng-0vut6it": {
+      "en": "Weizhou Island Dishui Danping Scenic Area",
+      "vi": "Khu danh thắng Dishui Danping Đảo Weizhou",
+      "th": "พื้นที่ท่องเที่ยว Dishui Danping เกาะ Weizhou"
+    },
+    "beihai-haicheng-0d9qwxb": {
+      "en": "Weizhou Island Shiluokou Scenic Area",
+      "vi": "Khu danh thắng Shiluokou Đảo Weizhou",
+      "th": "พื้นที่ท่องเที่ยว Shiluokou เกาะ Weizhou"
+    },
+    "beihai-hepu-1f1l75j": {
+      "en": "Guangxi Zhuang Autonomous Region Beihai Hepu County Dongpo Pavilion Scenic Area",
+      "vi": "Khu tự trị dân tộc Choang Quảng Tây Beihai Huyện Hepu Khu danh thắng Đình Dongpo",
+      "th": "เขตปกครองตนเองกว่างซีจ้วง Beihai อำเภอ Hepu พื้นที่ท่องเที่ยวศาลา Dongpo"
+    },
+    "beihai-hepu-0ddgcyk": {
+      "en": "Guangxi Zhuang Autonomous Region Beihai Hepu County Guhai Jiao Scenic Area",
+      "vi": "Khu tự trị dân tộc Choang Quảng Tây Beihai Huyện Hepu Khu danh thắng Guhai Jiao",
+      "th": "เขตปกครองตนเองกว่างซีจ้วง Beihai อำเภอ Hepu พื้นที่ท่องเที่ยว Guhai Jiao"
+    },
+    "beihai-hepu-154gylu": {
+      "en": "Guangxi Zhuang Autonomous Region Beihai Hepu County Quzhang Hakka Walled Village",
+      "vi": "Khu tự trị dân tộc Choang Quảng Tây Beihai Huyện Hepu Thành đất Khách gia Quzhang",
+      "th": "เขตปกครองตนเองกว่างซีจ้วง Beihai อำเภอ Hepu เมืองกำแพงดินชาวฮากกา Quzhang"
+    },
+    "beihai-hepu-153jy85": {
+      "en": "Guangxi Zhuang Autonomous Region Beihai Hepu County Yong'an Dashi Pavilion Scenic Area",
+      "vi": "Khu tự trị dân tộc Choang Quảng Tây Beihai Huyện Hepu Khu danh thắng Đình Dashi Yong'an",
+      "th": "เขตปกครองตนเองกว่างซีจ้วง Beihai อำเภอ Hepu พื้นที่ท่องเที่ยวศาลา Dashi Yong'an"
+    },
+    "beihai-hepu-1ov1uxl": {
+      "en": "Hepu Huaiyuan Scenic Area",
+      "vi": "Khu danh thắng Huaiyuan Hepu",
+      "th": "พื้นที่ท่องเที่ยว Huaiyuan Hepu"
+    },
+    "beihai-hepu-18yzvgz": {
+      "en": "Hepu County Guanyin Mountain Ecological Tourist Area",
+      "vi": "Khu du lịch Sinh thái Núi Guanyin Huyện Hepu",
+      "th": "เขตท่องเที่ยวระบบนิเวศภูเขา Guanyin อำเภอ Hepu"
+    },
+    "beihai-tieshangang-0fh1yko": {
+      "en": "Guangxi Zhuang Autonomous Region Beihai Tieshangang District Bailong Pearl City Scenic Area",
+      "vi": "Khu tự trị dân tộc Choang Quảng Tây Beihai Quận Tieshangang Khu danh thắng Thành Ngọc trai Bailong",
+      "th": "เขตปกครองตนเองกว่างซีจ้วง Beihai เขต Tieshangang พื้นที่ท่องเที่ยวเมืองไข่มุก Bailong"
+    },
+    "beihai-yinhai-1qagd7m": {
+      "en": "Beihai Danjia Town",
+      "vi": "Thị trấn Danjia Beihai",
+      "th": "เมือง Danjia Beihai"
+    },
+    "beihai-yinhai-1ufpets": {
+      "en": "Beihai Arts and Crafts Expo Park",
+      "vi": "Vườn Triển lãm Nghệ thuật Thủ công Beihai",
+      "th": "สวนนิทรรศการศิลปหัตถกรรม Beihai"
+    },
+    "beihai-yinhai-11srios": {
+      "en": "Beihai Shengbada Science and Technology Tourist Area",
+      "vi": "Khu du lịch Khoa học và Công nghệ Shengbada Beihai",
+      "th": "เขตท่องเที่ยววิทยาศาสตร์และเทคโนโลยี Shengbada Beihai"
+    },
+    "beihai-yinhai-0kcinpz": {
+      "en": "Dajiangbu Folk Customs Village",
+      "vi": "Làng phong tục dân gian Dajiangbu",
+      "th": "หมู่บ้านประเพณีพื้นเมือง Dajiangbu"
+    },
+    "beihai-yinhai-1c1um1k": {
+      "en": "Yintanli Wetland Ecological Tourist Area",
+      "vi": "Khu du lịch sinh thái đất ngập nước Yintanli",
+      "th": "เขตท่องเที่ยวเชิงนิเวศบึงน้ำ Yintanli"
+    },
+    "chongzuo-daxin-0kv6zqv": {
+      "en": "Detian Transboundary Waterfall Scenic Area",
+      "vi": "Khu danh thắng Thác nước xuyên biên giới Detian",
+      "th": "พื้นที่ท่องเที่ยวน้ำตกข้ามชาติ Detian"
+    },
+    "chongzuo-ningming-0olmllx": {
+      "en": "Chongzuo Ningming County Huashan Rock Art Scenic Area",
+      "vi": "Chongzuo Huyện Ningming Khu danh thắng Tranh đá Huashan",
+      "th": "Chongzuo อำเภอ Ningming พื้นที่ท่องเที่ยวภาพเขียนสลักหิน Huashan"
+    },
+    "chongzuo-daxin-0rljb35": {
+      "en": "Daxin County Dongna·Yuwan Scenic Area",
+      "vi": "Huyện Daxin Khu danh thắng Dongna·Yuwan",
+      "th": "อำเภอ Daxin พื้นที่ท่องเที่ยว Dongna·Yuwan"
+    },
+    "chongzuo-daxin-11ztotn": {
+      "en": "Guangxi Zhuang Autonomous Region, Chongzuo, Daxin County, Dayang Secluded Valley Scenic Area",
+      "vi": "Khu tự trị dân tộc Choang Quảng Tây, Chongzuo, Huyện Daxin, Khu danh thắng Thung lũng yên tĩnh Dayang",
+      "th": "เขตปกครองตนเองกว่างซีจ้วง, Chongzuo, อำเภอ Daxin, พื้นที่ท่องเที่ยวหุบเขาสงบเงียบ Dayang"
+    },
+    "chongzuo-daxin-0mteria": {
+      "en": "Guangxi Zhuang Autonomous Region, Chongzuo, Daxin County, Detian·Laomumian Scenic Area",
+      "vi": "Khu tự trị dân tộc Choang Quảng Tây, Chongzuo, Huyện Daxin, Khu danh thắng Detian·Laomumian",
+      "th": "เขตปกครองตนเองกว่างซีจ้วง, Chongzuo, อำเภอ Daxin, พื้นที่ท่องเที่ยว Detian·Laomumian"
+    },
+    "chongzuo-daxin-0xpykt9": {
+      "en": "Guangxi Zhuang Autonomous Region, Chongzuo, Daxin County, Longgong Fairyland Scenic Area",
+      "vi": "Khu tự trị dân tộc Choang Quảng Tây, Chongzuo, Huyện Daxin, Khu danh thắng Tiên cảnh Longgong",
+      "th": "เขตปกครองตนเองกว่างซีจ้วง, Chongzuo, อำเภอ Daxin, พื้นที่ท่องเที่ยวดินแดนเทพนิยาย Longgong"
+    },
+    "chongzuo-daxin-13grrw4": {
+      "en": "Guangxi Zhuang Autonomous Region, Chongzuo, Daxin County, Mingshi Scenic Area",
+      "vi": "Khu tự trị dân tộc Choang Quảng Tây, Chongzuo, Huyện Daxin, Khu danh thắng Mingshi",
+      "th": "เขตปกครองตนเองกว่างซีจ้วง, Chongzuo, อำเภอ Daxin, พื้นที่ท่องเที่ยว Mingshi"
+    },
+    "chongzuo-fusui-1gbnpq5": {
+      "en": "Guangxi Zhuang Autonomous Region, Chongzuo, Fusui County, Longgu Bay Scenic Area",
+      "vi": "Khu tự trị dân tộc Choang Quảng Tây, Chongzuo, Huyện Fusui, Khu danh thắng Vịnh Longgu",
+      "th": "เขตปกครองตนเองกว่างซีจ้วง, Chongzuo, อำเภอ Fusui, พื้นที่ท่องเที่ยวอ่าว Longgu"
+    },
+    "chongzuo-jiangzhou-0jyhin4": {
+      "en": "Guangxi Zhuang Autonomous Region, Chongzuo, White-headed Langur Ecological Tourist Area",
+      "vi": "Khu tự trị dân tộc Choang Quảng Tây, Chongzuo, Khu du lịch sinh thái Voọc đầu trắng",
+      "th": "เขตปกครองตนเองกว่างซีจ้วง, Chongzuo, เขตท่องเที่ยวเชิงนิเวศลิงหัวขาว"
+    },
+    "chongzuo-jiangzhou-12h3jp1": {
+      "en": "Guangxi Zhuang Autonomous Region, Chongzuo, Jiangzhou District, Taiping Ancient Town Scenic Area",
+      "vi": "Khu tự trị dân tộc Choang Quảng Tây, Chongzuo, Quận Jiangzhou, Khu danh thắng Thị trấn cổ Taiping",
+      "th": "เขตปกครองตนเองกว่างซีจ้วง, Chongzuo, เขต Jiangzhou, พื้นที่ท่องเที่ยวเมืองโบราณ Taiping"
+    },
+    "chongzuo-jiangzhou-0lfn89q": {
+      "en": "Guangxi Zhuang Autonomous Region, Chongzuo, Jiangzhou District, Yuhuashi Scenic Area",
+      "vi": "Khu tự trị dân tộc Choang Quảng Tây, Chongzuo, Quận Jiangzhou, Khu danh thắng Yuhuashi",
+      "th": "เขตปกครองตนเองกว่างซีจ้วง, Chongzuo, เขต Jiangzhou, พื้นที่ท่องเที่ยว Yuhuashi"
+    },
+    "chongzuo-jiangzhou-1scshyr": {
+      "en": "Guangxi Zhuang Autonomous Region, Chongzuo, Shijinglin·Garden Expo Park Scenic Area",
+      "vi": "Khu tự trị dân tộc Choang Quảng Tây, Chongzuo, Khu danh thắng Shijinglin·Công viên Triển lãm Làm vườn",
+      "th": "เขตปกครองตนเองกว่างซีจ้วง, Chongzuo, พื้นที่ท่องเที่ยว Shijinglin·สวนนิทรรศการพืชสวน"
+    },
+    "chongzuo-jiangzhou-1fr4zv2": {
+      "en": "Guangxi Zhuang Autonomous Region, Chongzuo, Zuo River Leaning Pagoda Scenic Area",
+      "vi": "Khu tự trị dân tộc Choang Quảng Tây, Chongzuo, Khu danh thắng Tháp nghiêng sông Zuo",
+      "th": "เขตปกครองตนเองกว่างซีจ้วง, Chongzuo, พื้นที่ท่องเที่ยวเจดีย์เอียงแม่น้ำ Zuo"
+    },
+    "chongzuo-longzhou-07ynnit": {
+      "en": "Guangxi Zhuang Autonomous Region, Chongzuo, Longzhou County, Nonggang Discovery Scenic Area",
+      "vi": "Khu tự trị dân tộc Choang Quảng Tây, Chongzuo, Huyện Longzhou, Khu danh thắng Khám phá Nonggang",
+      "th": "เขตปกครองตนเองกว่างซีจ้วง, Chongzuo, อำเภอ Longzhou, พื้นที่ท่องเที่ยวการค้นพบ Nonggang"
+    },
+    "chongzuo-longzhou-1blc5nh": {
+      "en": "Longzhou Red Army Ancient Trail Scenic Area",
+      "vi": "Khu danh thắng Đường cổ Hồng quân Longzhou",
+      "th": "พื้นที่ท่องเที่ยวทางโบราณกองทัพแดง Longzhou"
+    },
+    "chongzuo-longzhou-0a93fbz": {
+      "en": "Longzhou Uprising Memorial Park Scenic Area",
+      "vi": "Khu danh thắng Vườn tưởng niệm Khởi nghĩa Longzhou",
+      "th": "พื้นที่ท่องเที่ยวสวนอนุสรณ์การลุกฮือ Longzhou"
+    },
+    "chongzuo-longzhou-1peh3lh": {
+      "en": "Longzhou County Xiaoliancheng Scenic Area",
+      "vi": "Huyện Longzhou Khu danh thắng Xiaoliancheng",
+      "th": "อำเภอ Longzhou พื้นที่ท่องเที่ยว Xiaoliancheng"
+    },
+    "chongzuo-ningming-1s8eone": {
+      "en": "Guangxi Zhuang Autonomous Region, Chongzuo, Ningming County, Paiyang Mountain Forest Park",
+      "vi": "Khu tự trị dân tộc Choang Quảng Tây, Chongzuo, Huyện Ningming, Vườn rừng núi Paiyang",
+      "th": "เขตปกครองตนเองกว่างซีจ้วง, Chongzuo, อำเภอ Ningming, สวนป่าภูเขา Paiyang"
+    },
+    "chongzuo-tiandeng-0zhmndp": {
+      "en": "Tiandeng Lichuan Cultural Forest Park Scenic Area",
+      "vi": "Tiandeng Khu danh thắng Vườn rừng Văn hóa Lichuan",
+      "th": "Tiandeng พื้นที่ท่องเที่ยวสวนป่าวัฒนธรรม Lichuan"
+    },
+    "chongzuo-daxin-1bp9qnm": {
+      "en": "Guangxi Zhuang Autonomous Region, Chongzuo, Daxin County, Fenghuang Ridge Scenic Area",
+      "vi": "Khu tự trị dân tộc Choang Quảng Tây, Chongzuo, Huyện Daxin, Khu danh thắng Dãy núi Fenghuang",
+      "th": "เขตปกครองตนเองกว่างซีจ้วง, Chongzuo, อำเภอ Daxin, พื้นที่ท่องเที่ยวสันเขา Fenghuang"
+    },
+    "chongzuo-daxin-0bbsi4n": {
+      "en": "Guangxi Zhuang Autonomous Region, Chongzuo, Daxin County, Heishui River Scenic Area",
+      "vi": "Khu tự trị dân tộc Choang Quảng Tây, Chongzuo, Huyện Daxin, Khu danh thắng sông Heishui",
+      "th": "เขตปกครองตนเองกว่างซีจ้วง, Chongzuo, อำเภอ Daxin, พื้นที่ท่องเที่ยวแม่น้ำ Heishui"
+    },
+    "chongzuo-daxin-1kjis0y": {
+      "en": "Guangxi Zhuang Autonomous Region, Chongzuo, Daxin County, Xiaolinglong Scenic Area",
+      "vi": "Khu tự trị dân tộc Choang Quảng Tây, Chongzuo, Huyện Daxin, Khu danh thắng Xiaolinglong",
+      "th": "เขตปกครองตนเองกว่างซีจ้วง, Chongzuo, อำเภอ Daxin, พื้นที่ท่องเที่ยว Xiaolinglong"
+    },
+    "chongzuo-fusui-0wniayf": {
+      "en": "Fusui County Yanxin Scenic Area",
+      "vi": "Huyện Fusui Khu danh thắng Yanxin",
+      "th": "อำเภอ Fusui พื้นที่ท่องเที่ยว Yanxin"
+    },
+    "chongzuo-fusui-1128hta": {
+      "en": "Guangxi Zhuang Autonomous Region, Chongzuo, Fusui, Zhuyang Scenic Area",
+      "vi": "Khu tự trị dân tộc Choang Quảng Tây, Chongzuo, Fusui, Khu danh thắng Zhuyang",
+      "th": "เขตปกครองตนเองกว่างซีจ้วง, Chongzuo, Fusui, พื้นที่ท่องเที่ยว Zhuyang"
+    },
+    "chongzuo-jiangzhou-05by5f2": {
+      "en": "Chongzuo Luoyue Cultural Park",
+      "vi": "Chongzuo Vườn Văn hóa Luoyue",
+      "th": "Chongzuo สวนวัฒนธรรม Luoyue"
+    },
+    "chongzuo-jiangzhou-1j8jmj2": {
+      "en": "Chongzuo Zhuang Museum",
+      "vi": "Chongzuo Bảo tàng Choang",
+      "th": "Chongzuo พิพิธภัณฑ์จ้วง"
+    },
+    "chongzuo-jiangzhou-1ikyzzi": {
+      "en": "Longteng Rafting Scenic Area",
+      "vi": "Khu danh thắng Chèo bè Longteng",
+      "th": "พื้นที่ท่องเที่ยวล่องแก่ง Longteng"
+    },
+    "chongzuo-longzhou-01mlzfc": {
+      "en": "Guangxi Zhuang Autonomous Region, Chongzuo, Longzhou County, Paoma Cave Scenic Area",
+      "vi": "Khu tự trị dân tộc Choang Quảng Tây, Chongzuo, Huyện Longzhou, Khu danh thắng Hang Paoma",
+      "th": "เขตปกครองตนเองกว่างซีจ้วง, Chongzuo, อำเภอ Longzhou, พื้นที่ท่องเที่ยวถ้ำ Paoma"
+    },
+    "chongzuo-longzhou-0ztfmv5": {
+      "en": "Longzhou County Dushan Scenic Area",
+      "vi": "Huyện Longzhou Khu danh thắng Dushan",
+      "th": "อำเภอ Longzhou พื้นที่ท่องเที่ยว Dushan"
+    },
+    "chongzuo-longzhou-1qv8z5c": {
+      "en": "Longzhou County Ho Chi Minh Exhibition Hall",
+      "vi": "Huyện Longzhou Nhà triển lãm Ho Chi Minh",
+      "th": "อำเภอ Longzhou ห้องจัดแสดง Ho Chi Minh"
+    },
+    "chongzuo-longzhou-1olibgh": {
+      "en": "Longzhou County Yexiu Garden Scenic Area",
+      "vi": "Huyện Longzhou Khu danh thắng Vườn Yexiu",
+      "th": "อำเภอ Longzhou พื้นที่ท่องเที่ยวสวน Yexiu"
+    },
+    "chongzuo-ningming-1o64vzn": {
+      "en": "Ningming County Shizitou Forest Park",
+      "vi": "Huyện Ningming Vườn rừng Shizitou",
+      "th": "อำเภอ Ningming สวนป่า Shizitou"
+    },
+    "chongzuo-tiandeng-07xv7np": {
+      "en": "Guangxi Zhuang Autonomous Region, Chongzuo, Tiandeng County, Dukang Pastoral Scenic Area",
+      "vi": "Khu tự trị dân tộc Choang Quảng Tây, Chongzuo, Huyện Tiandeng, Khu danh thắng Đồng quê Dukang",
+      "th": "เขตปกครองตนเองกว่างซีจ้วง, Chongzuo, อำเภอ Tiandeng, พื้นที่ท่องเที่ยวชนบท Dukang"
+    },
+    "chongzuo-tiandeng-0n54ai3": {
+      "en": "Guangxi Zhuang Autonomous Region, Chongzuo, Tiandeng County, Tianjiao Paradise",
+      "vi": "Khu tự trị dân tộc Choang Quảng Tây, Chongzuo, Huyện Tiandeng, Thiên đường Tianjiao",
+      "th": "เขตปกครองตนเองกว่างซีจ้วง, Chongzuo, อำเภอ Tiandeng, สวรรค์ Tianjiao"
+    },
+    "chongzuo-tiandeng-13agewx": {
+      "en": "Tiandeng County Museum",
+      "vi": "Huyện Tiandeng Bảo tàng",
+      "th": "อำเภอ Tiandeng พิพิธภัณฑ์"
+    },
+    "fangchenggang-dongxing-1rwx8d9": {
+      "en": "Dongxing National Gate Scenic Area",
+      "vi": "Khu danh thắng Cổng quốc gia Dongxing",
+      "th": "พื้นที่ท่องเที่ยวประตูชาติ Dongxing"
+    },
+    "fangchenggang-dongxing-1ljqq84": {
+      "en": "Dongxing City Jingdao Scenic Area",
+      "vi": "Thành phố Dongxing Khu danh thắng Jingdao",
+      "th": "นคร Dongxing พื้นที่ท่องเที่ยว Jingdao"
+    },
+    "fangchenggang-dongxing-1hxa8ui": {
+      "en": "Dongxing China-Vietnam Border River Scenic Area",
+      "vi": "Dongxing Khu danh thắng Sông biên giới Trung Quốc-Việt Nam",
+      "th": "Dongxing พื้นที่ท่องเที่ยวแม่น้ำชายแดนจีน-เวียดนาม"
+    },
+    "fangchenggang-gangkou-118tf7v": {
+      "en": "Fangchenggang Jiangshan Peninsula White Wave Beach Tourist Area",
+      "vi": "Fangchenggang Khu du lịch Bán đảo Jiangshan Bãi biển White Wave",
+      "th": "Fangchenggang เขตท่องเที่ยวคาบสมุทร Jiangshan หาดทราย White Wave"
+    },
+    "fangchenggang-gangkou-1wa1mgj": {
+      "en": "Guangxi Zhuang Autonomous Region, Fangchenggang, Gangkou District, Xiwan Tourist Area",
+      "vi": "Khu tự trị dân tộc Choang Quảng Tây, Fangchenggang, Quận Gangkou, Khu du lịch Xiwan",
+      "th": "เขตปกครองตนเองกว่างซีจ้วง, Fangchenggang, เขต Gangkou, เขตท่องเที่ยว Xiwan"
+    },
+    "fangchenggang-shangsi-1x3evbp": {
+      "en": "Guangxi Zhuang Autonomous Region, Fangchenggang, Shangsi County, Bainiao Paradise Scenic Area",
+      "vi": "Khu tự trị dân tộc Choang Quảng Tây, Fangchenggang, Huyện Shangsi, Khu danh thắng Thiên đường Bainiao",
+      "th": "เขตปกครองตนเองกว่างซีจ้วง, Fangchenggang, อำเภอ Shangsi, พื้นที่ท่องเที่ยวสวรรค์ Bainiao"
+    },
+    "fangchenggang-shangsi-0fd0eqk": {
+      "en": "Shiwandashan Butou Hot Spring Scenic Area",
+      "vi": "Khu danh thắng Suối nước nóng Butou Shiwandashan",
+      "th": "พื้นที่ท่องเที่ยวบ่อน้ำร้อน Butou Shiwandashan"
+    },
+    "fangchenggang-dongxing-01vl7uw": {
+      "en": "Dongxing Pingfeng Rainforest Park",
+      "vi": "Dongxing Vườn rừng mưa Pingfeng",
+      "th": "Dongxing สวนป่าฝน Pingfeng"
+    },
+    "fangchenggang-dongxing-0qf3cjm": {
+      "en": "Dongxing City Baiye Dongxing·Rosewood Community Tourism Shopping Scenic Area",
+      "vi": "Thành phố Dongxing Khu danh thắng Mua sắm Du lịch Cộng đồng Gỗ hồng Baiye Dongxing",
+      "th": "นคร Dongxing พื้นที่ท่องเที่ยวช้อปปิงการท่องเที่ยวชุมชนไม้หอม Baiye Dongxing"
+    },
+    "fangchenggang-dongxing-0cywy5y": {
+      "en": "Dongxing City Yijing Garden Tourist Area",
+      "vi": "Thành phố Dongxing Khu du lịch Vườn Yijing",
+      "th": "นคร Dongxing เขตท่องเที่ยวสวน Yijing"
+    },
+    "fangchenggang-dongxing-1lily6r": {
+      "en": "Guangxi Zhuang Autonomous Region, Fangchenggang, Dongxing City, Chen Mansion Scenic Area",
+      "vi": "Khu tự trị dân tộc Choang Quảng Tây, Fangchenggang, Thành phố Dongxing, Khu danh thắng Dinh thự Chen",
+      "th": "เขตปกครองตนเองกว่างซีจ้วง, Fangchenggang, นคร Dongxing, พื้นที่ท่องเที่ยวคฤหาสน์ Chen"
+    },
+    "fangchenggang-fangcheng-18czhgz": {
+      "en": "Jinshashui Tourist Resort",
+      "vi": "Khu nghỉ dưỡng du lịch Jinshashui",
+      "th": "เขตพักผ่อนท่องเที่ยว Jinshashui"
+    },
+    "fangchenggang-fangcheng-0bs1i9r": {
+      "en": "Jiulong Pool Scenic Area",
+      "vi": "Khu danh thắng Ao Jiulong",
+      "th": "พื้นที่ท่องเที่ยวบ่อน้ำ Jiulong"
+    },
+    "fangchenggang-fangcheng-1kyyvaf": {
+      "en": "Yeren Valley Scenic Area",
+      "vi": "Khu danh thắng Thung lũng Yeren",
+      "th": "พื้นที่ท่องเที่ยวหุบเขา Yeren"
+    },
+    "fangchenggang-gangkou-0b5gu0z": {
+      "en": "Leshan Ancient Fishing Village Scenic Area",
+      "vi": "Khu danh thắng Làng cổ ngư dân Leshan",
+      "th": "พื้นที่ท่องเที่ยวหมู่บ้านโบราณชาวประมง Leshan"
+    },
+    "fangchenggang-shangsi-1kgxs6q": {
+      "en": "Guangxi Zhuang Autonomous Region, Fangchenggang, Shangsi County, Shiwandashan National Forest Park Scenic Area",
+      "vi": "Khu tự trị dân tộc Choang Quảng Tây, Fangchenggang, Huyện Shangsi, Khu danh thắng Vườn rừng quốc gia Shiwandashan",
+      "th": "เขตปกครองตนเองกว่างซีจ้วง, Fangchenggang, อำเภอ Shangsi, พื้นที่ท่องเที่ยวสวนป่าแห่งชาติ Shiwandashan"
+    },
+    "guigang-gangbei-020ovm1": {
+      "en": "Guigang Garden Expo Park",
+      "vi": "Công viên Triển lãm Làm vườn Guigang",
+      "th": "สวนนิทรรศการพืชสวน Guigang"
+    },
+    "guigang-gangnan-0y2kl5v": {
+      "en": "Gangnan District Anlan Scenic Area",
+      "vi": "Quận Gangnan Khu danh thắng Anlan",
+      "th": "เขต Gangnan พื้นที่ท่องเที่ยว Anlan"
+    },
+    "guigang-gangnan-0sqzcpg": {
+      "en": "Guangxi Zhuang Autonomous Region, Guigang, Gangnan District, Shanbian Tourist Area",
+      "vi": "Khu tự trị dân tộc Choang Quảng Tây, Guigang, Quận Gangnan, Khu du lịch Shanbian",
+      "th": "เขตปกครองตนเองกว่างซีจ้วง, Guigang, เขต Gangnan, เขตท่องเที่ยว Shanbian"
+    },
+    "guigang-gangnan-12dpzcz": {
+      "en": "Nanshan Scenic Area",
+      "vi": "Khu danh thắng Nanshan",
+      "th": "พื้นที่ท่องเที่ยว Nanshan"
+    },
+    "guigang-guiping-14cdloi": {
+      "en": "Guangxi Longtan National Forest Park",
+      "vi": "Quảng Tây Vườn rừng quốc gia Longtan",
+      "th": "กว่างซี สวนป่าแห่งชาติ Longtan"
+    },
+    "guigang-guiping-1ewj3xz": {
+      "en": "Guangxi Zhuang Autonomous Region, Guigang, Guiping City, Taiping Heavenly Kingdom Jintian Uprising Site Scenic Area",
+      "vi": "Khu tự trị dân tộc Choang Quảng Tây, Guigang, Thành phố Guiping, Khu danh thắng Di tích Khởi nghĩa Jintian Thiên quốc Thái bình",
+      "th": "เขตปกครองตนเองกว่างซีจ้วง, Guigang, นคร Guiping, พื้นที่ท่องเที่ยวแหล่งการลุกฮือ Jintian อาณาจักรสวรรค์ไท่ผิง"
+    },
+    "guigang-guiping-0zksn8g": {
+      "en": "Guangxi Zhuang Autonomous Region, Guigang, Guiping City, Xishan in Guiping Scenic Area",
+      "vi": "Khu tự trị dân tộc Choang Quảng Tây, Guigang, Thành phố Guiping, Khu danh thắng Xishan ở Guiping",
+      "th": "เขตปกครองตนเองกว่างซีจ้วง, Guigang, นคร Guiping, พื้นที่ท่องเที่ยว Xishan ใน Guiping"
+    },
+    "guigang-guiping-1lszc6w": {
+      "en": "Guiping City Xishan Spring Tourist Resort Scenic Area",
+      "vi": "Thành phố Guiping Khu danh thắng Khu nghỉ dưỡng du lịch Suối Xishan",
+      "th": "นคร Guiping พื้นที่ท่องเที่ยวเขตพักผ่อนท่องเที่ยวน้ำพุ Xishan"
+    },
+    "guigang-pingnan-16gfsbx": {
+      "en": "Beidi Mountain Tourist Area",
+      "vi": "Khu du lịch núi Beidi",
+      "th": "เขตท่องเที่ยวภูเขา Beidi"
+    },
+    "guigang-pingnan-06qgcb1": {
+      "en": "Fozi Ridge Wellness Tourism Resort",
+      "vi": "Khu nghỉ dưỡng Du lịch Chăm sóc sức khỏe Dãy núi Fozi",
+      "th": "เขตพักผ่อนท่องเที่ยวเพื่อสุขภาพสันเขา Fozi"
+    },
+    "guigang-pingnan-0thckx6": {
+      "en": "Guangxi Zhuang Autonomous Region, Guigang, Pingnan County, Dongmei Ecological Paradise Scenic Area",
+      "vi": "Khu tự trị dân tộc Choang Quảng Tây, Guigang, Huyện Pingnan, Khu danh thắng Thiên đường sinh thái Dongmei",
+      "th": "เขตปกครองตนเองกว่างซีจ้วง, Guigang, อำเภอ Pingnan, พื้นที่ท่องเที่ยวสวรรค์เชิงนิเวศ Dongmei"
+    },
+    "guigang-pingnan-0cqqof5": {
+      "en": "Guangxi Zhuang Autonomous Region, Guigang, Pingnan County, Gongzhou Park",
+      "vi": "Khu tự trị dân tộc Choang Quảng Tây, Guigang, Huyện Pingnan, Công viên Gongzhou",
+      "th": "เขตปกครองตนเองกว่างซีจ้วง, Guigang, อำเภอ Pingnan, สวนสาธารณะ Gongzhou"
+    },
+    "guigang-pingnan-0y0xdr8": {
+      "en": "Guigang Pingnan Xiongsen Animal World Scenic Area",
+      "vi": "Guigang Pingnan Khu danh thắng Thế giới Động vật Xiongsen",
+      "th": "Guigang Pingnan พื้นที่ท่องเที่ยวโลกสัตว์ Xiongsen"
+    },
+    "guigang-tantang-0kjbcr6": {
+      "en": "Guangxi Pingtianshan Forest Park",
+      "vi": "Quảng Tây Vườn rừng Pingtianshan",
+      "th": "กว่างซี สวนป่า Pingtianshan"
+    },
+    "guigang-tantang-1wbkli0": {
+      "en": "Guangxi Zhuang Autonomous Region, Guigang, Tantang District, Bushan Ancient Commandery Scenic Area",
+      "vi": "Khu tự trị dân tộc Choang Quảng Tây, Guigang, Quận Tantang, Khu danh thắng Quận cổ Bushan",
+      "th": "เขตปกครองตนเองกว่างซีจ้วง, Guigang, เขต Tantang, พื้นที่ท่องเที่ยวเมืองโบราณ Bushan"
+    },
+    "guigang-tantang-16fevi2": {
+      "en": "Guigang Hemei Tantang Scenic Area",
+      "vi": "Guigang Khu danh thắng Hemei Tantang",
+      "th": "Guigang พื้นที่ท่องเที่ยว Hemei Tantang"
+    },
+    "guigang-gangbei-16cf5s6": {
+      "en": "Guigang Museum",
+      "vi": "Guigang Bảo tàng",
+      "th": "Guigang พิพิธภัณฑ์"
+    },
+    "guigang-gangbei-14ijsx8": {
+      "en": "Guigang Dakai Lake Scenic Area Hejing Section",
+      "vi": "Guigang Khu danh thắng Hồ Dakai Khu vực Hejing",
+      "th": "Guigang พื้นที่ท่องเที่ยวทะเลสาบ Dakai พื้นที่ Hejing"
+    },
+    "guigang-gangbei-1yn6h4c": {
+      "en": "Guigang Macao River Ecological Park",
+      "vi": "Guigang Vườn sinh thái sông Macao",
+      "th": "Guigang สวนสาธารณะเชิงนิเวศแม่น้ำ Macao"
+    },
+    "guigang-gangbei-1jvz24n": {
+      "en": "Guigang Ethnic Culture Park",
+      "vi": "Guigang Vườn Văn hóa Dân tộc",
+      "th": "Guigang สวนวัฒนธรรมชาติพันธุ์"
+    },
+    "guigang-gangbei-05dtabi": {
+      "en": "Guigang Qingniu Valley Scenic Area",
+      "vi": "Guigang Khu danh thắng Thung lũng Qingniu",
+      "th": "Guigang พื้นที่ท่องเที่ยวหุบเขา Qingniu"
+    },
+    "guigang-gangbei-0wdn8c4": {
+      "en": "Guigang Sports Center",
+      "vi": "Guigang Trung tâm Thể thao",
+      "th": "Guigang ศูนย์กีฬา"
+    },
+    "guigang-gangnan-03dr6tw": {
+      "en": "Gangnan District Guiai Health Technology Park Scenic Area",
+      "vi": "Quận Gangnan Khu danh thắng Công viên Công nghệ Sức khỏe Guiai",
+      "th": "เขต Gangnan พื้นที่ท่องเที่ยวสวนเทคโนโลยีสุขภาพ Guiai"
+    },
+    "guigang-gangnan-0gnwyqa": {
+      "en": "Gangnan District Tonggu Bay Hot Spring Tourist Resort",
+      "vi": "Quận Gangnan Vịnh Tonggu suối nước nóng Khu nghỉ dưỡng du lịch",
+      "th": "เขต Gangnan อ่าว Tonggu บ่อน้ำร้อน เขตพักผ่อนท่องเที่ยว"
+    },
+    "guigang-gangnan-1w4mngg": {
+      "en": "Guangxi Zhuang Autonomous Region Guigang Gangnan District Menghuan Chongkou Scenic Area",
+      "vi": "Khu tự trị dân tộc Choang Quảng Tây Guigang Quận Gangnan Menghuan Chongkou Khu danh thắng",
+      "th": "เขตปกครองตนเองกว่างซีจ้วง Guigang เขต Gangnan Menghuan Chongkou พื้นที่ท่องเที่ยว"
+    },
+    "guigang-gangnan-04m2bdh": {
+      "en": "Guangxi Zhuang Autonomous Region Guigang Gangnan District Tan Shoulin Former Residence Scenic Area",
+      "vi": "Khu tự trị dân tộc Choang Quảng Tây Guigang Quận Gangnan Tan Shoulin Nhà cũ Khu danh thắng",
+      "th": "เขตปกครองตนเองกว่างซีจ้วง Guigang เขต Gangnan Tan Shoulin บ้านพักเดิม พื้นที่ท่องเที่ยว"
+    },
+    "guigang-gangnan-10br691": {
+      "en": "Guangxi Zhuang Autonomous Region Guigang Gangnan District Xiangjiang Jingdu Scenic Area",
+      "vi": "Khu tự trị dân tộc Choang Quảng Tây Guigang Quận Gangnan Xiangjiang Jingdu Khu danh thắng",
+      "th": "เขตปกครองตนเองกว่างซีจ้วง Guigang เขต Gangnan Xiangjiang Jingdu พื้นที่ท่องเที่ยว"
+    },
+    "guigang-guiping-1bg8wq9": {
+      "en": "Guangxi Zhuang Autonomous Region Guigang Guiping City Tropic of Cancer Marker Park",
+      "vi": "Khu tự trị dân tộc Choang Quảng Tây Guigang Thành phố Guiping Công viên mốc Chí tuyến Bắc",
+      "th": "เขตปกครองตนเองกว่างซีจ้วง Guigang นคร Guiping สวนสาธารณะเครื่องหมายเส้นทรอปิกเหนือ"
+    },
+    "guigang-guiping-1dnemol": {
+      "en": "Guangxi Zhuang Autonomous Region Guigang Guiping City Binjiang Cultural Park",
+      "vi": "Khu tự trị dân tộc Choang Quảng Tây Guigang Thành phố Guiping Công viên văn hóa Binjiang",
+      "th": "เขตปกครองตนเองกว่างซีจ้วง Guigang นคร Guiping สวนสาธารณะวัฒนธรรม Binjiang"
+    },
+    "guigang-guiping-1pn6pup": {
+      "en": "Guangxi Zhuang Autonomous Region Guigang Guiping City Dateng Gorge Scenic Area",
+      "vi": "Khu tự trị dân tộc Choang Quảng Tây Guigang Thành phố Guiping Hẻm núi Dateng Khu danh thắng",
+      "th": "เขตปกครองตนเองกว่างซีจ้วง Guigang นคร Guiping หุบเขา Dateng พื้นที่ท่องเที่ยว"
+    },
+    "guigang-guiping-0du5vs3": {
+      "en": "Guangxi Zhuang Autonomous Region Guigang Guiping City Dongta Scenic Area",
+      "vi": "Khu tự trị dân tộc Choang Quảng Tây Guigang Thành phố Guiping Dongta Khu danh thắng",
+      "th": "เขตปกครองตนเองกว่างซีจ้วง Guigang นคร Guiping Dongta พื้นที่ท่องเที่ยว"
+    },
+    "guigang-guiping-077xz1g": {
+      "en": "Guangxi Zhuang Autonomous Region Guigang Guiping City Revolutionary Martyrs Monument Park",
+      "vi": "Khu tự trị dân tộc Choang Quảng Tây Guigang Thành phố Guiping Công viên Đài tưởng niệm Liệt sĩ Cách mạng",
+      "th": "เขตปกครองตนเองกว่างซีจ้วง Guigang นคร Guiping สวนสาธารณะอนุสรณ์ผู้พลีชีพการปฏิวัติ"
+    },
+    "guigang-guiping-0rr0hhe": {
+      "en": "Guangxi Zhuang Autonomous Region Guigang Guiping City Luocong Rock Scenic Area",
+      "vi": "Khu tự trị dân tộc Choang Quảng Tây Guigang Thành phố Guiping Đá Luocong Khu danh thắng",
+      "th": "เขตปกครองตนเองกว่างซีจ้วง Guigang นคร Guiping หิน Luocong พื้นที่ท่องเที่ยว"
+    },
+    "guigang-guiping-1qzu6xv": {
+      "en": "Guangxi Zhuang Autonomous Region Guigang Guiping City Zhongshan Park",
+      "vi": "Khu tự trị dân tộc Choang Quảng Tây Guigang Thành phố Guiping Công viên Zhongshan",
+      "th": "เขตปกครองตนเองกว่างซีจ้วง Guigang นคร Guiping สวนสาธารณะ Zhongshan"
+    },
+    "guigang-pingnan-0y4q83h": {
+      "en": "Guangxi Zhuang Autonomous Region Guigang Pingnan County Dawuding Forest Wellness Scenic Area",
+      "vi": "Khu tự trị dân tộc Choang Quảng Tây Guigang Huyện Pingnan Dawuding rừng chữa bệnh Khu danh thắng",
+      "th": "เขตปกครองตนเองกว่างซีจ้วง Guigang อำเภอ Pingnan Dawuding ป่าสุขภาพ พื้นที่ท่องเที่ยว"
+    },
+    "guigang-pingnan-03go0gd": {
+      "en": "Guangxi Zhuang Autonomous Region Guigang Pingnan County Liang Song Zhuangyuan Memorial Hall Scenic Area",
+      "vi": "Khu tự trị dân tộc Choang Quảng Tây Guigang Huyện Pingnan Nhà tưởng niệm Liang Song Zhuangyuan Khu danh thắng",
+      "th": "เขตปกครองตนเองกว่างซีจ้วง Guigang อำเภอ Pingnan อนุสรณ์สถาน Liang Song Zhuangyuan พื้นที่ท่องเที่ยว"
+    },
+    "guigang-pingnan-17z7m0q": {
+      "en": "Pingnan Anhuai Shixia Longan Ecological Tourism Scenic Area",
+      "vi": "Pingnan Anhuai Shixia Longan du lịch sinh thái Khu danh thắng",
+      "th": "Pingnan Anhuai Shixia Longan การท่องเที่ยวระบบนิเวศ พื้นที่ท่องเที่ยว"
+    },
+    "guigang-pingnan-1i33xwg": {
+      "en": "Pingnan Changyan Huaigu Scenic Area",
+      "vi": "Pingnan Changyan Huaigu Khu danh thắng",
+      "th": "Pingnan Changyan Huaigu พื้นที่ท่องเที่ยว"
+    },
+    "guigang-pingnan-1ymdq8l": {
+      "en": "Pingnan Daan Ancient Architectural Complex Scenic Area",
+      "vi": "Pingnan Daan quần thể kiến trúc cổ Khu danh thắng",
+      "th": "Pingnan Daan หมู่อาคารโบราณ พื้นที่ท่องเที่ยว"
+    },
+    "guigang-pingnan-0kgzsll": {
+      "en": "Pingnan Daxin Shixia Longan Mother Orchard Scenic Area",
+      "vi": "Pingnan Daxin Shixia Longan vườn giống mẹ Khu danh thắng",
+      "th": "Pingnan Daxin Shixia Longan สวนแม่พันธุ์ พื้นที่ท่องเที่ยว"
+    },
+    "guigang-pingnan-1cb0x6e": {
+      "en": "Pingnan Duxing Hamlet Huanghuagang Martyrs Memorial Park",
+      "vi": "Pingnan Thôn Duxing Vườn tưởng niệm Liệt sĩ Huanghuagang",
+      "th": "Pingnan หมู่บ้านย่อย Duxing สวนอนุสรณ์ผู้พลีชีพ Huanghuagang"
+    },
+    "guigang-pingnan-0jn4fcn": {
+      "en": "Pingnan Jiangbei Poetry Cultural Park",
+      "vi": "Pingnan Jiangbei Công viên văn hóa thơ ca",
+      "th": "Pingnan Jiangbei สวนสาธารณะวัฒนธรรมกวีนิพนธ์"
+    },
+    "guigang-tantang-0xborai": {
+      "en": "Guangxi Zhuang Autonomous Region Guigang Tantang District Huashan Tea Sea Scenic Area",
+      "vi": "Khu tự trị dân tộc Choang Quảng Tây Guigang Quận Tantang Huashan biển chè Khu danh thắng",
+      "th": "เขตปกครองตนเองกว่างซีจ้วง Guigang เขต Tantang Huashan ทะเลชา พื้นที่ท่องเที่ยว"
+    },
+    "guigang-tantang-0r6h057": {
+      "en": "Guangxi Zhuang Autonomous Region Guigang Tantang District Wuzhi Mountain Scenic Area",
+      "vi": "Khu tự trị dân tộc Choang Quảng Tây Guigang Quận Tantang Núi Wuzhi Khu danh thắng",
+      "th": "เขตปกครองตนเองกว่างซีจ้วง Guigang เขต Tantang ภูเขา Wuzhi พื้นที่ท่องเที่ยว"
+    },
+    "guigang-tantang-1g98eeu": {
+      "en": "Guangxi Zhuang Autonomous Region Guigang Tantang District Zhangmu Town Gufeng Rock Scenic Area",
+      "vi": "Khu tự trị dân tộc Choang Quảng Tây Guigang Quận Tantang Thị trấn Zhangmu Đá Gufeng Khu danh thắng",
+      "th": "เขตปกครองตนเองกว่างซีจ้วง Guigang เขต Tantang ตำบล Zhangmu หิน Gufeng พื้นที่ท่องเที่ยว"
+    },
+    "guigang-tantang-0iaw9fi": {
+      "en": "Jiuling Lake Tourist Scenic Area",
+      "vi": "Hồ Jiuling Khu danh thắng du lịch",
+      "th": "ทะเลสาบ Jiuling พื้นที่ท่องเที่ยวเชิงท่องเที่ยว"
+    },
+    "guigang-tantang-1emk32p": {
+      "en": "Sanli Luocun Scenic Area",
+      "vi": "Sanli Làng Luocun Khu danh thắng",
+      "th": "Sanli หมู่บ้าน Luocun พื้นที่ท่องเที่ยว"
+    },
+    "guigang-tantang-00oh3wg": {
+      "en": "Tantang Fenghuang Mountain Scenic Area",
+      "vi": "Tantang Núi Fenghuang Khu danh thắng",
+      "th": "Tantang ภูเขา Fenghuang พื้นที่ท่องเที่ยว"
+    },
+    "guigang-tantang-0r5pb9w": {
+      "en": "Tantang Lingdong Yangshuo Shangri-La Scenic Area",
+      "vi": "Tantang Lingdong Yangshuo Shangri-La Khu danh thắng",
+      "th": "Tantang Lingdong Yangshuo Shangri-La พื้นที่ท่องเที่ยว"
+    },
+    "guilin-xiufeng-0tcgky3": {
+      "en": "Guangxi Zhuang Autonomous Region Guilin Xiufeng District Solitary Beauty Peak - Prince City Scenic Area",
+      "vi": "Khu tự trị dân tộc Choang Quảng Tây Guilin Quận Xiufeng Solitary Beauty Peak - Prince City Khu danh thắng",
+      "th": "เขตปกครองตนเองกว่างซีจ้วง Guilin เขต Xiufeng Solitary Beauty Peak - Prince City พื้นที่ท่องเที่ยว"
+    },
+    "guilin-xiufeng-1rtr3mo": {
+      "en": "Guilin Two Rivers and Four Lakes · Xiangshan Scenic Area",
+      "vi": "Guilin Two Rivers and Four Lakes · Xiangshan Khu danh thắng",
+      "th": "Guilin Two Rivers and Four Lakes · Xiangshan พื้นที่ท่องเที่ยว"
+    },
+    "guilin-yangshuo-0uj59vp": {
+      "en": "Guilin Li River Scenic Area",
+      "vi": "Guilin Sông Li Khu danh thắng",
+      "th": "Guilin แม่น้ำ Li พื้นที่ท่องเที่ยว"
+    },
+    "guilin-gongcheng-1ypiy0r": {
+      "en": "Guangxi Zhuang Autonomous Region Guilin Gongcheng Yao Autonomous County Hongyan Village Scenic Area",
+      "vi": "Khu tự trị dân tộc Choang Quảng Tây Guilin Huyện tự trị Yao Gongcheng Làng Hongyan Khu danh thắng",
+      "th": "เขตปกครองตนเองกว่างซีจ้วง Guilin อำเภอปกครองตนเอง Yao Gongcheng หมู่บ้าน Hongyan พื้นที่ท่องเที่ยว"
+    },
+    "guilin-gongcheng-199lejn": {
+      "en": "Guangxi Zhuang Autonomous Region Guilin Gongcheng Yao Autonomous County Sanmiao Liangguan Scenic Area",
+      "vi": "Khu tự trị dân tộc Choang Quảng Tây Guilin Huyện tự trị Yao Gongcheng Sanmiao Liangguan Khu danh thắng",
+      "th": "เขตปกครองตนเองกว่างซีจ้วง Guilin อำเภอปกครองตนเอง Yao Gongcheng Sanmiao Liangguan พื้นที่ท่องเที่ยว"
+    },
+    "guilin-guanyang-0u8myhq": {
+      "en": "Guangxi Zhuang Autonomous Region Guilin Guanyang County Red Army Long March Xiang River Battle Xinxu Sniping Battle Memorial Park",
+      "vi": "Khu tự trị dân tộc Choang Quảng Tây Guilin Huyện Guanyang Trận chiến Sông Xiang trong Cuộc hành quân dài của Hồng quân Vườn tưởng niệm Trận phục kích Xinxu",
+      "th": "เขตปกครองตนเองกว่างซีจ้วง Guilin อำเภอ Guanyang สนามรบแม่น้ำ Xiang ในขบวนการทางยาวของกองทัพแดง สวนอนุสรณ์การรบซุ่มโจมตี Xinxu"
+    },
+    "guilin-guanyang-1k3o254": {
+      "en": "Guangxi Zhuang Autonomous Region Guilin Guanyang County Qianjiadong Culture and Tourism Resort",
+      "vi": "Khu tự trị dân tộc Choang Quảng Tây Guilin Huyện Guanyang Qianjiadong Khu nghỉ dưỡng văn hóa và du lịch",
+      "th": "เขตปกครองตนเองกว่างซีจ้วง Guilin อำเภอ Guanyang Qianjiadong เขตพักผ่อนวัฒนธรรมและท่องเที่ยว"
+    },
+    "guilin-lipu-15a84im": {
+      "en": "Guangxi Zhuang Autonomous Region Guilin Lipu City Lishui Qingshan · Lijiang National Wetland Park",
+      "vi": "Khu tự trị dân tộc Choang Quảng Tây Guilin Thành phố Lipu Lishui Qingshan · Công viên đất ngập nước quốc gia Lijiang",
+      "th": "เขตปกครองตนเองกว่างซีจ้วง Guilin นคร Lipu Lishui Qingshan · สวนบึงน้ำแห่งชาติ Lijiang"
+    },
+    "guilin-lipu-1k3khx1": {
+      "en": "Guangxi Zhuang Autonomous Region Guilin Lipu City Silver Cave Tourist Resort",
+      "vi": "Khu tự trị dân tộc Choang Quảng Tây Guilin Thành phố Lipu Hang Silver Khu nghỉ dưỡng du lịch",
+      "th": "เขตปกครองตนเองกว่างซีจ้วง Guilin นคร Lipu ถ้ำ Silver เขตพักผ่อนท่องเที่ยว"
+    },
+    "guilin-lipu-1frqcg0": {
+      "en": "Guangxi Zhuang Autonomous Region Guilin Lipu County Fengyu Rock Tourist Resort",
+      "vi": "Khu tự trị dân tộc Choang Quảng Tây Guilin Huyện Lipu Đá Fengyu Khu nghỉ dưỡng du lịch",
+      "th": "เขตปกครองตนเองกว่างซีจ้วง Guilin อำเภอ Lipu หิน Fengyu เขตพักผ่อนท่องเที่ยว"
+    },
+    "guilin-lipu-0gg6otl": {
+      "en": "Lipu Lijiang Bay Scenic Area",
+      "vi": "Lipu Vịnh Lijiang Khu danh thắng",
+      "th": "Lipu อ่าว Lijiang พื้นที่ท่องเที่ยว"
+    },
+    "guilin-lingui-0aooqmv": {
+      "en": "Guilin Hongxi Stream Scenic Area",
+      "vi": "Guilin Suối Hongxi Khu danh thắng",
+      "th": "Guilin ลำธาร Hongxi พื้นที่ท่องเที่ยว"
+    },
+    "guilin-lingchuan-1sv6b4w": {
+      "en": "Guangxi Zhuang Autonomous Region Guilin Lingchuan County Gudong Waterfall Scenic Area",
+      "vi": "Khu tự trị dân tộc Choang Quảng Tây Guilin Huyện Lingchuan Thác nước Gudong Khu danh thắng",
+      "th": "เขตปกครองตนเองกว่างซีจ้วง Guilin อำเภอ Lingchuan น้ำตก Gudong พื้นที่ท่องเที่ยว"
+    },
+    "guilin-lingchuan-1i5628k": {
+      "en": "Lingchuan County Daxu Ancient Town Scenic Area",
+      "vi": "Huyện Lingchuan Thị trấn cổ Daxu Khu danh thắng",
+      "th": "อำเภอ Lingchuan เมืองโบราณ Daxu พื้นที่ท่องเที่ยว"
+    },
+    "guilin-lingchuan-13cij2j": {
+      "en": "Lingchuan County Dongli Ancient Village Scenic Area",
+      "vi": "Huyện Lingchuan Làng cổ Dongli Khu danh thắng",
+      "th": "อำเภอ Lingchuan หมู่บ้านโบราณ Dongli พื้นที่ท่องเที่ยว"
+    },
+    "guilin-longsheng-1kbfm9e": {
+      "en": "Guilin Longsheng Longji Rice Terraces Scenic Area",
+      "vi": "Guilin Longsheng ruộng bậc thang Longji Khu danh thắng",
+      "th": "Guilin Longsheng นาขั้นบันได Longji พื้นที่ท่องเที่ยว"
+    },
+    "guilin-qixing-0cz3bxh": {
+      "en": "Guangxi Zhuang Autonomous Region Guilin Qixing District Seven Star Park",
+      "vi": "Khu tự trị dân tộc Choang Quảng Tây Guilin Quận Qixing Công viên Seven Star",
+      "th": "เขตปกครองตนเองกว่างซีจ้วง Guilin เขต Qixing สวนสาธารณะ Seven Star"
+    },
+    "guilin-qixing-0xjortv": {
+      "en": "Guangxi Zhuang Autonomous Region Guilin Qixing District Yaoshan Mountain Scenic Area",
+      "vi": "Khu tự trị dân tộc Choang Quảng Tây Guilin Quận Qixing Núi Yaoshan Khu danh thắng",
+      "th": "เขตปกครองตนเองกว่างซีจ้วง Guilin เขต Qixing ภูเขา Yaoshan พื้นที่ท่องเที่ยว"
+    },
+    "guilin-qixing-1xxc1up": {
+      "en": "Guihai Qinglan Scenic Area",
+      "vi": "Guihai Qinglan Khu danh thắng",
+      "th": "Guihai Qinglan พื้นที่ท่องเที่ยว"
+    },
+    "guilin-quanzhou-1uc2m85": {
+      "en": "Guangxi Zhuang Autonomous Region Guilin Quanzhou County Dabitou International Tourist Resort",
+      "vi": "Khu tự trị dân tộc Choang Quảng Tây Guilin Huyện Quanzhou Dabitou Khu nghỉ dưỡng du lịch quốc tế",
+      "th": "เขตปกครองตนเองกว่างซีจ้วง Guilin อำเภอ Quanzhou Dabitou เขตพักผ่อนท่องเที่ยวนานาชาติ"
+    },
+    "guilin-quanzhou-1oueph0": {
+      "en": "Red Army Long March Xiang River Battle Memorial Park",
+      "vi": "Vườn tưởng niệm Trận chiến Sông Xiang trong Cuộc hành quân dài của Hồng quân",
+      "th": "สวนอนุสรณ์สนามรบแม่น้ำ Xiang ในขบวนการทางยาวของกองทัพแดง"
+    },
+    "guilin-xiangshan-0dpw7dq": {
+      "en": "Nanxi Mountain Scenic Area",
+      "vi": "Núi Nanxi Khu danh thắng",
+      "th": "ภูเขา Nanxi พื้นที่ท่องเที่ยว"
+    },
+    "guilin-xingan-1ph7gwg": {
+      "en": "Guangxi Guilin Xing'an County Huajiang Township Mao'er Mountain Scenic Area",
+      "vi": "Quảng Tây Guilin Huyện Xing'an Xã Huajiang Núi Mao'er Khu danh thắng",
+      "th": "กว่างซี Guilin อำเภอ Xing'an ตำบล Huajiang ภูเขา Mao'er พื้นที่ท่องเที่ยว"
+    },
+    "guilin-xingan-1k5dfca": {
+      "en": "Guangxi Zhuang Autonomous Region Guilin Xing'an County Red Army Long March Xiang River Breakthrough Martyrs Monument Park Scenic Area",
+      "vi": "Khu tự trị dân tộc Choang Quảng Tây Guilin Huyện Xing'an Vườn tưởng niệm Liệt sĩ Đột phá Sông Xiang trong Cuộc hành quân dài của Hồng quân Khu danh thắng",
+      "th": "เขตปกครองตนเองกว่างซีจ้วง Guilin อำเภอ Xing'an สวนอนุสรณ์ผู้พลีชีพการฝ่าแนวแม่น้ำ Xiang ในขบวนการทางยาวของกองทัพแดง พื้นที่ท่องเที่ยว"
+    },
+    "guilin-xingan-14u8emi": {
+      "en": "Guangxi Zhuang Autonomous Region Guilin Xing'an County Lingqu Canal Scenic Area",
+      "vi": "Khu tự trị dân tộc Choang Quảng Tây Guilin Huyện Xing'an Kênh Lingqu Khu danh thắng",
+      "th": "เขตปกครองตนเองกว่างซีจ้วง Guilin อำเภอ Xing'an คลอง Lingqu พื้นที่ท่องเที่ยว"
+    },
+    "guilin-xingan-15699u6": {
+      "en": "Guilin Merry Land Leisure World",
+      "vi": "Guilin Merry Land thế giới giải trí",
+      "th": "Guilin Merry Land โลกแห่งการพักผ่อน"
+    },
+    "guilin-xingan-0wx2839": {
+      "en": "Laoshanjie Longtan River Scenic Area",
+      "vi": "Laoshanjie Sông Longtan Khu danh thắng",
+      "th": "Laoshanjie แม่น้ำ Longtan พื้นที่ท่องเที่ยว"
+    },
+    "guilin-xiufeng-0iautck": {
+      "en": "Guilin Osmanthus Commune Scenic Area",
+      "vi": "Guilin Hợp tác xã Osmanthus Khu danh thắng",
+      "th": "Guilin สหกรณ์ Osmanthus พื้นที่ท่องเที่ยว"
+    },
+    "guilin-xiufeng-0tm8er7": {
+      "en": "Guilin Classic Liu Sanjie Grand View Garden Scenic Area",
+      "vi": "Guilin Liu Sanjie Vườn toàn cảnh cổ điển Khu danh thắng",
+      "th": "Guilin Liu Sanjie สวนวิวทิวทัศน์คลาสสิก พื้นที่ท่องเที่ยว"
+    },
+    "guilin-xiufeng-1bec9la": {
+      "en": "Guilin Reed Flute Scenic Area",
+      "vi": "Guilin Sáo lau Khu danh thắng",
+      "th": "Guilin ขลุ่ยหญ้า พื้นที่ท่องเที่ยว"
+    },
+    "guilin-xiufeng-1lgk6cr": {
+      "en": "Guilin Xishan Mountain Scenic Area",
+      "vi": "Guilin Núi Xishan Khu danh thắng",
+      "th": "Guilin ภูเขา Xishan พื้นที่ท่องเที่ยว"
+    },
+    "guilin-yanshan-0a4zzef": {
+      "en": "Guangxi Zhuang Autonomous Region Guilin Luyuan Scenic Area",
+      "vi": "Khu tự trị dân tộc Choang Quảng Tây Guilin Luyuan Khu danh thắng",
+      "th": "เขตปกครองตนเองกว่างซีจ้วง Guilin Luyuan พื้นที่ท่องเที่ยว"
+    },
+    "guilin-yanshan-1fyxd70": {
+      "en": "Guangxi Zhuang Autonomous Region Guilin Yanshan District Guanyan Cave Scenic Area",
+      "vi": "Khu tự trị dân tộc Choang Quảng Tây Guilin Quận Yanshan Hang Guanyan Khu danh thắng",
+      "th": "เขตปกครองตนเองกว่างซีจ้วง Guilin เขต Yanshan ถ้ำ Guanyan พื้นที่ท่องเที่ยว"
+    },
+    "guilin-yanshan-1j9p6ot": {
+      "en": "Guilin Yuzi Paradise Art Park",
+      "vi": "Guilin Vườn nghệ thuật Yuzi Paradise",
+      "th": "Guilin สวนศิลปะ Yuzi Paradise"
+    },
+    "guilin-yanshan-1u38ns3": {
+      "en": "Rongchuang Houhai Scenic Area",
+      "vi": "Rongchuang Houhai Khu danh thắng",
+      "th": "Rongchuang Houhai พื้นที่ท่องเที่ยว"
+    },
+    "guilin-yangshuo-19uv4lj": {
+      "en": "Guangxi Zhuang Autonomous Region Guilin Yangshuo County Hudie Spring Tourist Scenic Area",
+      "vi": "Khu tự trị dân tộc Choang Quảng Tây Guilin Huyện Yangshuo Suối Hudie Khu danh thắng du lịch",
+      "th": "เขตปกครองตนเองกว่างซีจ้วง Guilin อำเภอ Yangshuo น้ำพุ Hudie พื้นที่ท่องเที่ยวเชิงท่องเที่ยว"
+    },
+    "guilin-yangshuo-1sx6lra": {
+      "en": "Guangxi Zhuang Autonomous Region Guilin Yangshuo County Yangshuo Shangri-La Tourist Area",
+      "vi": "Khu tự trị dân tộc Choang Quảng Tây Guilin Huyện Yangshuo Yangshuo Shangri-La Khu du lịch",
+      "th": "เขตปกครองตนเองกว่างซีจ้วง Guilin อำเภอ Yangshuo Yangshuo Shangri-La เขตท่องเที่ยว"
+    },
+    "guilin-yangshuo-0cs6pb6": {
+      "en": "Shihua Yulong Scenic Area",
+      "vi": "Shihua Yulong Khu danh thắng",
+      "th": "Shihua Yulong พื้นที่ท่องเที่ยว"
+    },
+    "guilin-yangshuo-1d63ptm": {
+      "en": "Yangshuo Sanqianli Chinese Landscape and Culture Resort",
+      "vi": "Yangshuo Sanqianli khu nghỉ dưỡng phong cảnh và văn hóa Trung Quốc",
+      "th": "Yangshuo Sanqianli เขตพักผ่อนภูมิทัศน์และวัฒนธรรมจีน"
+    },
+    "guilin-yongfu-187fa3d": {
+      "en": "Guangxi Zhuang Autonomous Region Guilin Yongfu County Jinzhong Mountain Tourist Resort",
+      "vi": "Khu tự trị dân tộc Choang Quảng Tây Guilin Huyện Yongfu Núi Jinzhong Khu nghỉ dưỡng du lịch",
+      "th": "เขตปกครองตนเองกว่างซีจ้วง Guilin อำเภอ Yongfu ภูเขา Jinzhong เขตพักผ่อนท่องเที่ยว"
+    },
+    "guilin-yongfu-0r4e73y": {
+      "en": "Yongfu Zhuangyuan Nahehai Scenic Area",
+      "vi": "Yongfu Zhuangyuan Nahehai Khu danh thắng",
+      "th": "Yongfu Zhuangyuan Nahehai พื้นที่ท่องเที่ยว"
+    },
+    "guilin-ziyuan-1i64ax8": {
+      "en": "Guilin Bajiao Stockade Scenic Area",
+      "vi": "Guilin Thành trại Bajiao Khu danh thắng",
+      "th": "Guilin ป้อมปราการ Bajiao พื้นที่ท่องเที่ยว"
+    },
+    "guilin-ziyuan-0o3xv3l": {
+      "en": "Guilin Zi River · Tianmen Mountain Scenic Area",
+      "vi": "Guilin Sông Zi · Núi Tianmen Khu danh thắng",
+      "th": "Guilin แม่น้ำ Zi · ภูเขา Tianmen พื้นที่ท่องเที่ยว"
+    },
+    "guilin-d-0ztntfp-0tr4885": {
+      "en": "Guilin Lianhuayuan Ecological Pastoral Scenic Area",
+      "vi": "Guilin Lianhuayuan đồng quê sinh thái Khu danh thắng",
+      "th": "Guilin Lianhuayuan ชนบทระบบนิเวศ พื้นที่ท่องเที่ยว"
+    },
+    "guilin-gongcheng-113k9pr": {
+      "en": "Guangxi Zhuang Autonomous Region Guilin Gongcheng Yao Autonomous County Longhu Pass Scenic Area",
+      "vi": "Khu tự trị dân tộc Choang Quảng Tây Guilin Huyện tự trị Yao Gongcheng Ải Longhu Khu danh thắng",
+      "th": "เขตปกครองตนเองกว่างซีจ้วง Guilin อำเภอปกครองตนเอง Yao Gongcheng ช่องเขา Longhu พื้นที่ท่องเที่ยว"
+    },
+    "guilin-gongcheng-0r6tdll": {
+      "en": "Guangxi Zhuang Autonomous Region Guilin Gongcheng Yao Autonomous County Yangxi Stream Scenic Area",
+      "vi": "Khu tự trị dân tộc Choang Quảng Tây Guilin Huyện tự trị Yao Gongcheng Suối Yangxi Khu danh thắng",
+      "th": "เขตปกครองตนเองกว่างซีจ้วง Guilin อำเภอปกครองตนเอง Yao Gongcheng ลำธาร Yangxi พื้นที่ท่องเที่ยว"
+    },
+    "guilin-guanyang-135jbaw": {
+      "en": "Guanyang Dongjing Ancient Dwellings Scenic Area",
+      "vi": "Guanyang Làng cổ Dongjing Khu danh thắng",
+      "th": "Guanyang หมู่บ้านโบราณ Dongjing พื้นที่ท่องเที่ยว"
+    },
+    "guilin-guanyang-17z1ifm": {
+      "en": "Guanyang Shennong Rice Expo Garden",
+      "vi": "Guanyang Vườn triển lãm lúa Shennong",
+      "th": "Guanyang สวนนิทรรศการข้าว Shennong"
+    },
+    "guilin-guanyang-0apojzv": {
+      "en": "Guanyang County Wenshi Stone Forest Scenic Area",
+      "vi": "Huyện Guanyang Rừng đá Wenshi Khu danh thắng",
+      "th": "อำเภอ Guanyang ป่าหิน Wenshi พื้นที่ท่องเที่ยว"
+    },
+    "guilin-guanyang-032pf1i": {
+      "en": "Guangxi Zhuang Autonomous Region Guilin Guanyang County Tang Jingsong Hometown Scenic Area",
+      "vi": "Khu tự trị dân tộc Choang Quảng Tây Guilin Huyện Guanyang Quê hương Tang Jingsong Khu danh thắng",
+      "th": "เขตปกครองตนเองกว่างซีจ้วง Guilin อำเภอ Guanyang บ้านเกิด Tang Jingsong พื้นที่ท่องเที่ยว"
+    },
+    "guilin-lipu-08rrejy": {
+      "en": "Lipu Tianhe Waterfall Scenic Area",
+      "vi": "Lipu Thác nước Tianhe Khu danh thắng",
+      "th": "Lipu น้ำตก Tianhe พื้นที่ท่องเที่ยว"
+    },
+    "guilin-lingui-0adrbbg": {
+      "en": "Fengheli Culture and Tourism Area",
+      "vi": "Fengheli Khu văn hóa và du lịch",
+      "th": "Fengheli เขตวัฒนธรรมและท่องเที่ยว"
+    },
+    "guilin-lingui-09c7414": {
+      "en": "Guangxi Zhuang Autonomous Region Guilin Lingui District Guilin Flower Scenic Area",
+      "vi": "Khu tự trị dân tộc Choang Quảng Tây Guilin Quận Lingui Hoa Guilin Khu danh thắng",
+      "th": "เขตปกครองตนเองกว่างซีจ้วง Guilin เขต Lingui ดอกไม้ Guilin พื้นที่ท่องเที่ยว"
+    },
+    "guilin-lingui-0ke7bls": {
+      "en": "Guangxi Zhuang Autonomous Region Guilin Lingui District Huangsha Secret Land Grand Canyon Scenic Area",
+      "vi": "Khu tự trị dân tộc Choang Quảng Tây Guilin Quận Lingui Huangsha Hẻm núi lớn Vùng đất bí mật Khu danh thắng",
+      "th": "เขตปกครองตนเองกว่างซีจ้วง Guilin เขต Lingui Huangsha หุบเขาใหญ่ดินแดนลับ พื้นที่ท่องเที่ยว"
+    },
+    "guilin-lingui-1z02t2r": {
+      "en": "Guangxi Zhuang Autonomous Region Guilin Lingui District Liangjiang Town Langtou Village Li Zongren Former Residence",
+      "vi": "Khu tự trị dân tộc Choang Quảng Tây Guilin Quận Lingui Thị trấn Liangjiang Làng Langtou Nhà cũ Li Zongren",
+      "th": "เขตปกครองตนเองกว่างซีจ้วง Guilin เขต Lingui ตำบล Liangjiang หมู่บ้าน Langtou บ้านพักเดิม Li Zongren"
+    },
+    "guilin-lingui-1hmrjzv": {
+      "en": "Guangxi Zhuang Autonomous Region Guilin Lingui District American Flying Tigers Guilin Site Park",
+      "vi": "Khu tự trị dân tộc Choang Quảng Tây Guilin Quận Lingui Công viên di tích Guilin Đội Hổ bay Mỹ",
+      "th": "เขตปกครองตนเองกว่างซีจ้วง Guilin เขต Lingui สวนสาธารณะแหล่งโบราณสถาน Guilin เสือบินอเมริกัน"
+    },
+    "guilin-lingui-1hhlfob": {
+      "en": "Guilin One Institute and Two Halls Scenic Area",
+      "vi": "Guilin Một viện và hai hội trường Khu danh thắng",
+      "th": "Guilin สถาบันหนึ่งและห้องจัดแสดงสองแห่ง พื้นที่ท่องเที่ยว"
+    },
+    "guilin-lingui-19w3nlq": {
+      "en": "Huixian Karst National Wetland Park Scenic Area",
+      "vi": "Huixian Công viên đất ngập nước quốc gia karst Khu danh thắng",
+      "th": "Huixian สวนบึงน้ำแห่งชาติคาร์สต์ พื้นที่ท่องเที่ยว"
+    },
+    "guilin-lingui-14uekhl": {
+      "en": "Lingui Shiertan Rafting Scenic Area",
+      "vi": "Lingui Shiertan Khu danh thắng chèo bè",
+      "th": "Lingui Shiertan พื้นที่ท่องเที่ยวล่องแพ"
+    },
+    "guilin-lingchuan-0v7q9dp": {
+      "en": "Eighth Route Army Guilin Office Lingchuan County Lumocun Village Materials Transfer Station Scenic Area",
+      "vi": "Văn phòng Guilin của Quân lộ thứ tám Huyện Lingchuan Làng Lumocun Trạm chuyển tiếp vật tư Khu danh thắng",
+      "th": "สำนักงาน Guilin ของกองทัพเส้นทางที่แปด อำเภอ Lingchuan หมู่บ้าน Lumocun สถานีขนส่งวัสดุ พื้นที่ท่องเที่ยว"
+    },
+    "guilin-lingchuan-0c5dknw": {
+      "en": "Guangxi Zhuang Autonomous Region Guilin Lingchuan Longmen Waterfall Scenic Area",
+      "vi": "Khu tự trị dân tộc Choang Quảng Tây Guilin Lingchuan Khu danh thắng Thác nước Longmen",
+      "th": "เขตปกครองตนเองกว่างซีจ้วง Guilin Lingchuan พื้นที่ท่องเที่ยวน้ำตก Longmen"
+    },
+    "guilin-lingchuan-0qkxb9r": {
+      "en": "Guangxi Zhuang Autonomous Region Guilin Lingchuan County Jiangtou Scenic Area",
+      "vi": "Khu tự trị dân tộc Choang Quảng Tây Guilin Huyện Lingchuan Khu danh thắng Jiangtou",
+      "th": "เขตปกครองตนเองกว่างซีจ้วง Guilin อำเภอ Lingchuan พื้นที่ท่องเที่ยว Jiangtou"
+    },
+    "guilin-longsheng-114dn11": {
+      "en": "Longsheng County Baimian Yao Village Scenic Area",
+      "vi": "Huyện Longsheng Khu danh thắng Làng Yao Baimian",
+      "th": "อำเภอ Longsheng พื้นที่ท่องเที่ยวหมู่บ้าน Yao Baimian"
+    },
+    "guilin-pingle-0v2fpoi": {
+      "en": "Guangxi Zhuang Autonomous Region Guilin Pingle County Xianjia Hot Spring Scenic Area",
+      "vi": "Khu tự trị dân tộc Choang Quảng Tây Guilin Huyện Pingle Khu danh thắng Suối nước nóng Xianjia",
+      "th": "เขตปกครองตนเองกว่างซีจ้วง Guilin อำเภอ Pingle พื้นที่ท่องเที่ยวบ่อน้ำร้อน Xianjia"
+    },
+    "guilin-quanzhou-0vr3iw2": {
+      "en": "Guangxi Zhuang Autonomous Region Guilin Quanzhou County Miaotou Town Zhao Village Guilin International Camellia Valley Tourism Leisure Resort",
+      "vi": "Khu tự trị dân tộc Choang Quảng Tây Guilin Huyện Quanzhou Thị trấn Miaotou Làng Zhao Khu nghỉ dưỡng Du lịch Giải trí Thung lũng Camellia Quốc tế Guilin",
+      "th": "เขตปกครองตนเองกว่างซีจ้วง Guilin อำเภอ Quanzhou ตำบล Miaotou หมู่บ้าน Zhao เขตพักผ่อนการท่องเที่ยวและการพักผ่อนหุบเขา Camellia นานาชาติ Guilin"
+    },
+    "guilin-quanzhou-0ewlacu": {
+      "en": "Guangxi Zhuang Autonomous Region Guilin Quanzhou County Xiangshan Mountain • Xiangyuan History and Culture Tourist Area",
+      "vi": "Khu tự trị dân tộc Choang Quảng Tây Guilin Huyện Quanzhou Khu du lịch Lịch sử và Văn hóa Núi Xiangshan • Xiangyuan",
+      "th": "เขตปกครองตนเองกว่างซีจ้วง Guilin อำเภอ Quanzhou เขตท่องเที่ยวประวัติศาสตร์และวัฒนธรรมภูเขา Xiangshan • Xiangyuan"
+    },
+    "guilin-quanzhou-0bkrcm6": {
+      "en": "Guangxi Zhuang Autonomous Region Guilin Quanzhou County Yanjing Hot Spring",
+      "vi": "Khu tự trị dân tộc Choang Quảng Tây Guilin Huyện Quanzhou Suối nước nóng Yanjing",
+      "th": "เขตปกครองตนเองกว่างซีจ้วง Guilin อำเภอ Quanzhou บ่อน้ำร้อน Yanjing"
+    },
+    "guilin-quanzhou-10t9p8w": {
+      "en": "Quanzhou Xiangshan Brewing Ecological Park",
+      "vi": "Vườn Sinh thái Chưng cất rượu Xiangshan Quanzhou",
+      "th": "สวนระบบนิเวศการกลั่นเหล้า Xiangshan Quanzhou"
+    },
+    "guilin-yanshan-1tdl0hc": {
+      "en": "Guilin Shenlong Water World Scenic Area",
+      "vi": "Khu danh thắng Thế giới Nước Shenlong Guilin",
+      "th": "พื้นที่ท่องเที่ยวโลกน้ำ Shenlong Guilin"
+    },
+    "guilin-yangshuo-0zbal5r": {
+      "en": "Shanshui Yunong Garden Scenic Area",
+      "vi": "Khu danh thắng Vườn Yunong Shanshui",
+      "th": "พื้นที่ท่องเที่ยวสวน Yunong Shanshui"
+    },
+    "guilin-yangshuo-08r7a24": {
+      "en": "Yangshuo Cultural Heritage Shanshui Garden",
+      "vi": "Vườn Shanshui Di sản Văn hóa Yangshuo",
+      "th": "สวน Shanshui มรดกวัฒนธรรม Yangshuo"
+    },
+    "guilin-yongfu-1i1j5co": {
+      "en": "Baishou Rock Scenic Area",
+      "vi": "Khu danh thắng Đá Baishou",
+      "th": "พื้นที่ท่องเที่ยวหิน Baishou"
+    },
+    "guilin-yongfu-1q4xp3y": {
+      "en": "Guangxi Zhuang Autonomous Region Guilin Yongfu County Fengshan Mountain Scenic Area",
+      "vi": "Khu tự trị dân tộc Choang Quảng Tây Guilin Huyện Yongfu Khu danh thắng Núi Fengshan",
+      "th": "เขตปกครองตนเองกว่างซีจ้วง Guilin อำเภอ Yongfu พื้นที่ท่องเที่ยวภูเขา Fengshan"
+    },
+    "guilin-yongfu-189q18u": {
+      "en": "Guangxi Zhuang Autonomous Region Guilin Yongfu County Luohanguo Town",
+      "vi": "Khu tự trị dân tộc Choang Quảng Tây Guilin Huyện Yongfu Thị trấn Luohanguo",
+      "th": "เขตปกครองตนเองกว่างซีจ้วง Guilin อำเภอ Yongfu ตำบล Luohanguo"
+    },
+    "guilin-ziyuan-0hunxu5": {
+      "en": "Guangxi Zhuang Autonomous Region Guilin Ziyuan County Baoding Scenic Area",
+      "vi": "Khu tự trị dân tộc Choang Quảng Tây Guilin Huyện Ziyuan Khu danh thắng Baoding",
+      "th": "เขตปกครองตนเองกว่างซีจ้วง Guilin อำเภอ Ziyuan พื้นที่ท่องเที่ยว Baoding"
+    },
+    "guilin-ziyuan-0w587r4": {
+      "en": "Guangxi Zhuang Autonomous Region Guilin Ziyuan County Tangdong Scenic Area",
+      "vi": "Khu tự trị dân tộc Choang Quảng Tây Guilin Huyện Ziyuan Khu danh thắng Tangdong",
+      "th": "เขตปกครองตนเองกว่างซีจ้วง Guilin อำเภอ Ziyuan พื้นที่ท่องเที่ยว Tangdong"
+    },
+    "hechi-donglan-12khhgx": {
+      "en": "Donglan Zhuang Hometown General Memorial Park",
+      "vi": "Vườn tưởng niệm Tướng quân Quê hương Choang Donglan",
+      "th": "สวนอนุสรณ์นายพลบ้านเกิดจ้วง Donglan"
+    },
+    "hechi-donglan-1e70ka4": {
+      "en": "Guangxi Zhuang Autonomous Region Hechi Donglan County Red Tourism Area",
+      "vi": "Khu tự trị dân tộc Choang Quảng Tây Hechi Huyện Donglan Khu du lịch Đỏ",
+      "th": "เขตปกครองตนเองกว่างซีจ้วง Hechi อำเภอ Donglan เขตท่องเที่ยวสีแดง"
+    },
+    "hechi-donglan-0pd455h": {
+      "en": "Guangxi Zhuang Autonomous Region Hechi Donglan County Hongshui River First Bend Scenic Area",
+      "vi": "Khu tự trị dân tộc Choang Quảng Tây Hechi Huyện Donglan Khu danh thắng Khúc cua đầu tiên Sông Hongshui",
+      "th": "เขตปกครองตนเองกว่างซีจ้วง Hechi อำเภอ Donglan พื้นที่ท่องเที่ยวโค้งแรกแม่น้ำ Hongshui"
+    },
+    "hechi-fengshan-173rcey": {
+      "en": "Fengshan Bala Monkey Mountain Scenic Area",
+      "vi": "Khu danh thắng Núi Khỉ Bala Fengshan",
+      "th": "พื้นที่ท่องเที่ยวภูเขาลิง Bala Fengshan"
+    },
+    "hechi-fengshan-06hoocv": {
+      "en": "Yuanyang Cave Scenic Area",
+      "vi": "Khu danh thắng Hang Yuanyang",
+      "th": "พื้นที่ท่องเที่ยวถ้ำ Yuanyang"
+    },
+    "hechi-fengshan-1w8r9zd": {
+      "en": "Guangxi Fengshan National Geopark Scenic Area",
+      "vi": "Khu danh thắng Công viên địa chất Quốc gia Fengshan Quảng Tây",
+      "th": "พื้นที่ท่องเที่ยวอุทยานธรณีแห่งชาติ Fengshan กว่างซี"
+    },
+    "hechi-jinchengjiang-0s2fjdb": {
+      "en": "Guangxi Zhuang Autonomous Region Hechi Jinchengjiang District Zhenzhu Rock Scenic Area",
+      "vi": "Khu tự trị dân tộc Choang Quảng Tây Hechi Quận Jinchengjiang Khu danh thắng Đá Zhenzhu",
+      "th": "เขตปกครองตนเองกว่างซีจ้วง Hechi เขต Jinchengjiang พื้นที่ท่องเที่ยวหิน Zhenzhu"
+    },
+    "hechi-nandan-1a3xf9b": {
+      "en": "Guangxi Danquan Dongtian Wine Culture Tourist Area",
+      "vi": "Quảng Tây Khu du lịch Văn hóa Rượu Dongtian Danquan",
+      "th": "กว่างซีเขตท่องเที่ยววัฒนธรรมเหล้า Dongtian Danquan"
+    },
+    "hechi-nandan-0zoyr84": {
+      "en": "Guangxi Zhuang Autonomous Region Hechi Nandan County Baping Wetland Forest Wellness Tourism Area",
+      "vi": "Khu tự trị dân tộc Choang Quảng Tây Hechi Huyện Nandan Khu du lịch Chăm sóc sức khỏe Rừng Đất ngập nước Baping",
+      "th": "เขตปกครองตนเองกว่างซีจ้วง Hechi อำเภอ Nandan เขตท่องเที่ยวส่งเสริมสุขภาพป่าดินบึง Baping"
+    },
+    "hechi-nandan-0jo20kt": {
+      "en": "Guangxi Zhuang Autonomous Region Hechi Nandan County Danlu Mountain Scenic Area",
+      "vi": "Khu tự trị dân tộc Choang Quảng Tây Hechi Huyện Nandan Khu danh thắng Núi Danlu",
+      "th": "เขตปกครองตนเองกว่างซีจ้วง Hechi อำเภอ Nandan พื้นที่ท่องเที่ยวภูเขา Danlu"
+    },
+    "hechi-nandan-0c84e98": {
+      "en": "Nandan Mineral Hot Spring Ecological Tourism Area",
+      "vi": "Khu du lịch Sinh thái Suối nước nóng Khoáng vật Nandan",
+      "th": "เขตท่องเที่ยวระบบนิเวศบ่อน้ำร้อนแร่ Nandan"
+    },
+    "hechi-nandan-0jndebi": {
+      "en": "Longxianggai Fengxing Ecological Tourist Area",
+      "vi": "Khu du lịch Sinh thái Fengxing Longxianggai Nandan",
+      "th": "เขตท่องเที่ยวระบบนิเวศ Fengxing Longxianggai Nandan"
+    },
+    "hechi-nandan-0kgwwhi": {
+      "en": "Geyasi Valley · China White Trouser Yao Ecological Folk Customs Park Scenic Area",
+      "vi": "Khu danh thắng Thung lũng Geyasi · Vườn Phong tục Sinh thái Yao Quần trắng Trung Quốc",
+      "th": "พื้นที่ท่องเที่ยวหุบเขา Geyasi · สวนประเพณีระบบนิเวศ Yao กางเกงขาวจีน"
+    },
+    "hechi-nandan-14n89xs": {
+      "en": "Yunguantian Tourist Area",
+      "vi": "Khu du lịch Yunguantian Nandan",
+      "th": "เขตท่องเที่ยว Yunguantian Nandan"
+    },
+    "hechi-nandan-1mv8y6n": {
+      "en": "Yaowang Tianxia Scenic Area",
+      "vi": "Khu danh thắng Yaowang Tianxia Nandan",
+      "th": "พื้นที่ท่องเที่ยว Yaowang Tianxia Nandan"
+    },
+    "hechi-tiane-08sttii": {
+      "en": "Tianlong Grand Canyon Scenic Area",
+      "vi": "Khu danh thắng Hẻm núi lớn Tianlong",
+      "th": "พื้นที่ท่องเที่ยวหุบเขาใหญ่ Tianlong"
+    },
+    "hechi-tiane-1i7rppc": {
+      "en": "Tianshang River Valley Scenic Area",
+      "vi": "Khu danh thắng Thung lũng Sông Tianshang",
+      "th": "พื้นที่ท่องเที่ยวหุบเขาแม่น้ำ Tianshang"
+    },
+    "hechi-yizhou-0lu4bir": {
+      "en": "Yizhou Liu Sanjie Hometown Tourist Area",
+      "vi": "Khu du lịch Quê hương Liu Sanjie Yizhou",
+      "th": "เขตท่องเที่ยวบ้านเกิด Liu Sanjie Yizhou"
+    },
+    "hechi-yizhou-1l81vfk": {
+      "en": "Huixian Mountain Scenic Area",
+      "vi": "Khu danh thắng Núi Huixian Yizhou",
+      "th": "พื้นที่ท่องเที่ยวภูเขา Huixian Yizhou"
+    },
+    "hechi-donglan-1c80qcp": {
+      "en": "Sannong Nongning Yao Customs Village",
+      "vi": "Làng Phong tục Yao Nongning Sannong Donglan",
+      "th": "หมู่บ้านประเพณี Yao Nongning Sannong Donglan"
+    },
+    "hechi-donglan-0r5vnx1": {
+      "en": "Wuyihou Park",
+      "vi": "Công viên Wuyihou Donglan",
+      "th": "สวนสาธารณะ Wuyihou Donglan"
+    },
+    "hechi-donglan-00dypsd": {
+      "en": "Donglan Folk Bronze Drum Collection Hall",
+      "vi": "Nhà Sưu tập Trống đồng Dân gian Donglan",
+      "th": "ห้องจัดแสดงกลองทองสัมฤทธิ์พื้นบ้าน Donglan"
+    },
+    "hechi-donglan-0sfgjot": {
+      "en": "Tianbao Mountain Scenic Area",
+      "vi": "Khu danh thắng Núi Tianbao",
+      "th": "พื้นที่ท่องเที่ยวภูเขา Tianbao"
+    },
+    "hechi-donglan-08bz0ec": {
+      "en": "Changle Palace",
+      "vi": "Cung Changle Donglan",
+      "th": "พระราชวัง Changle Donglan"
+    },
+    "hechi-fengshan-0uk4q3c": {
+      "en": "Wanshou Valley Scenic Area",
+      "vi": "Khu danh thắng Thung lũng Wanshou",
+      "th": "พื้นที่ท่องเที่ยวหุบเขา Wanshou"
+    },
+    "hechi-jinchengjiang-0rt242l": {
+      "en": "Jinchengjiang Longjiang River First Bend Muluojia Goddess Valley Scenic Area",
+      "vi": "Khu danh thắng Thung lũng Nữ Thần Muluojia Khúc cua đầu tiên Sông Longjiang Jinchengjiang",
+      "th": "พื้นที่ท่องเที่ยวหุบเขาเทพี Muluojia โค้งแรกแม่น้ำ Longjiang Jinchengjiang"
+    },
+    "hechi-jinchengjiang-1jv1dce": {
+      "en": "Little Three Gorges Tourist Area",
+      "vi": "Khu du lịch Ba hẻm núi nhỏ Jinchengjiang",
+      "th": "เขตท่องเที่ยวสามหุบเขาน้อย Jinchengjiang"
+    },
+    "hechi-jinchengjiang-04m999z": {
+      "en": "Military Parade Memorial Hall Scenic Area",
+      "vi": "Khu danh thắng Nhà tưởng niệm Cuộc duyệt binh",
+      "th": "พื้นที่ท่องเที่ยวอนุสรณ์สถานการสวนสนาม"
+    },
+    "hechi-nandan-1mxdiiu": {
+      "en": "Guangxi Zhuang Autonomous Region Hechi Nandan County Dachang Town Yangzhou Patriotism Education Base",
+      "vi": "Khu tự trị dân tộc Choang Quảng Tây Hechi Huyện Nandan Thị trấn Dachang Cơ sở Giáo dục Yêu nước Yangzhou",
+      "th": "เขตปกครองตนเองกว่างซีจ้วง Hechi อำเภอ Nandan ตำบล Dachang ฐานการเรียนรู้ความรักชาติ Yangzhou"
+    },
+    "hechi-nandan-13smvj9": {
+      "en": "Guangxi Zhuang Autonomous Region Hechi Nandan County Manjiang Farming Tourist Area",
+      "vi": "Khu tự trị dân tộc Choang Quảng Tây Hechi Huyện Nandan Khu du lịch Canh nông Manjiang",
+      "th": "เขตปกครองตนเองกว่างซีจ้วง Hechi อำเภอ Nandan เขตท่องเที่ยวเกษตรกรรม Manjiang"
+    },
+    "hechi-nandan-03sf9ac": {
+      "en": "Guangxi Zhuang Autonomous Region Hechi Nandan County Tongjiang River Park Scenic Area",
+      "vi": "Khu tự trị dân tộc Choang Quảng Tây Hechi Huyện Nandan Khu danh thắng Công viên Sông Tongjiang",
+      "th": "เขตปกครองตนเองกว่างซีจ้วง Hechi อำเภอ Nandan พื้นที่ท่องเที่ยวสวนสาธารณะแม่น้ำ Tongjiang"
+    },
+    "hechi-nandan-1os5ux9": {
+      "en": "Guangxi Zhuang Autonomous Region Hechi Nandan County Yangjiao Mountain Park",
+      "vi": "Khu tự trị dân tộc Choang Quảng Tây Hechi Huyện Nandan Công viên Núi Yangjiao",
+      "th": "เขตปกครองตนเองกว่างซีจ้วง Hechi อำเภอ Nandan สวนสาธารณะภูเขา Yangjiao"
+    },
+    "hechi-nandan-0x0qgbh": {
+      "en": "Lihu White Trouser Yao Ecological Museum",
+      "vi": "Bảo tàng Sinh thái Yao Quần trắng Lihu",
+      "th": "พิพิธภัณฑ์ระบบนิเวศ Yao กางเกงขาว Lihu"
+    },
+    "hechi-tiane-08eptwl": {
+      "en": "Chuandong River Yanzi Lake Scenic Area",
+      "vi": "Khu danh thắng Hồ Yanzi Sông Chuandong",
+      "th": "พื้นที่ท่องเที่ยวทะเลสาบ Yanzi แม่น้ำ Chuandong"
+    },
+    "hechi-tiane-1uy9ppz": {
+      "en": "Dongxi Literature Hall Scenic Area",
+      "vi": "Khu danh thắng Nhà Văn học Dongxi",
+      "th": "พื้นที่ท่องเที่ยวห้องวรรณกรรม Dongxi"
+    },
+    "hechi-tiane-0dydegx": {
+      "en": "Tianlong Lake Scenic Area",
+      "vi": "Khu danh thắng Hồ Tianlong",
+      "th": "พื้นที่ท่องเที่ยวทะเลสาบ Tianlong"
+    },
+    "hechi-tiane-0t6nrm2": {
+      "en": "Yunling Mengxiang Scenic Area",
+      "vi": "Khu danh thắng Mengxiang Yunling",
+      "th": "พื้นที่ท่องเที่ยว Mengxiang Yunling"
+    },
+    "hechi-yizhou-1eznmuo": {
+      "en": "Guangxi Zhuang Autonomous Region Hechi Yizhou Jialian Silk Industrial Park",
+      "vi": "Khu tự trị dân tộc Choang Quảng Tây Hechi Yizhou Khu công nghiệp Tơ lụa Jialian",
+      "th": "เขตปกครองตนเองกว่างซีจ้วง Hechi Yizhou สวนอุตสาหกรรมไหม Jialian"
+    },
+    "hechi-yizhou-06zm38m": {
+      "en": "Lalang Ecological Leisure Area",
+      "vi": "Khu Giải trí Sinh thái Lalang",
+      "th": "เขตพักผ่อนระบบนิเวศ Lalang"
+    },
+    "hezhou-zhaoping-17ga0gb": {
+      "en": "Guangxi Zhuang Autonomous Region Hezhou Zhaoping County Huangyao Ancient Town",
+      "vi": "Khu tự trị dân tộc Choang Quảng Tây Hezhou Huyện Zhaoping Thị trấn cổ Huangyao",
+      "th": "เขตปกครองตนเองกว่างซีจ้วง Hezhou อำเภอ Zhaoping เมืองโบราณ Huangyao"
+    },
+    "hezhou-babu-1hz9nel": {
+      "en": "Guangxi Dagui Mountain National Forest",
+      "vi": "Rừng Quốc gia Núi Dagui Quảng Tây",
+      "th": "ป่าแห่งชาติภูเขา Dagui กว่างซี"
+    },
+    "hezhou-babu-195gfwo": {
+      "en": "Guangxi Zhuang Autonomous Region Hezhou Babu District Nanxiang Xixi Forest Hot Spring Resort Village",
+      "vi": "Khu tự trị dân tộc Choang Quảng Tây Hezhou Quận Babu Làng nghỉ dưỡng Suối nước nóng Rừng Xixi Nanxiang",
+      "th": "เขตปกครองตนเองกว่างซีจ้วง Hezhou เขต Babu หมู่บ้านพักผ่อนบ่อน้ำร้อนป่า Xixi Nanxiang"
+    },
+    "hezhou-babu-0ibf7c5": {
+      "en": "Linhe Ancient City Scenic Area",
+      "vi": "Khu danh thắng Thành cổ Linhe",
+      "th": "พื้นที่ท่องเที่ยวเมืองโบราณ Linhe"
+    },
+    "hezhou-fuchuan-03z2h6g": {
+      "en": "Guangxi Zhuang Autonomous Region Hezhou Fuchuan Yao Autonomous County Fuli Town Shenjian Stone Forest Scenic Area",
+      "vi": "Khu tự trị dân tộc Choang Quảng Tây Hezhou Huyện tự trị Yao Fuchuan Thị trấn Fuli Khu danh thắng Rừng đá Shenjian",
+      "th": "เขตปกครองตนเองกว่างซีจ้วง Hezhou อำเภอปกครองตนเอง Yao Fuchuan ตำบล Fuli พื้นที่ท่องเที่ยวป่าหิน Shenjian"
+    },
+    "hezhou-fuchuan-1wqzy1q": {
+      "en": "Guangxi Zhuang Autonomous Region Hezhou Fuchuan Yao Autonomous County Fuchuan Shenxian Lake Scenic Area",
+      "vi": "Khu tự trị dân tộc Choang Quảng Tây Hezhou Huyện tự trị Yao Fuchuan Khu danh thắng Hồ Shenxian Fuchuan",
+      "th": "เขตปกครองตนเองกว่างซีจ้วง Hezhou อำเภอปกครองตนเอง Yao Fuchuan พื้นที่ท่องเที่ยวทะเลสาบ Shenxian Fuchuan"
+    },
+    "hezhou-fuchuan-0nsbmcg": {
+      "en": "Guangxi Zhuang Autonomous Region Hezhou Fuchuan Yao Autonomous County Fuchuan Ecological High-Value Agricultural Science and Technology Demonstration Park Scenic Area",
+      "vi": "Khu tự trị dân tộc Choang Quảng Tây Hezhou Huyện tự trị Yao Fuchuan Khu danh thắng Vườn trình diễn nông nghiệp khoa học và công nghệ giá trị cao sinh thái Fuchuan",
+      "th": "เขตปกครองตนเองกว่างซีจ้วง Hezhou อำเภอปกครองตนเอง Yao Fuchuan พื้นที่ท่องเที่ยวสวนสาธิตเกษตรวิทยาศาสตร์และเทคโนโลยีมูลค่าสูงเชิงระบบนิเวศ Fuchuan"
+    },
+    "hezhou-fuchuan-07bpg8u": {
+      "en": "Guangxi Zhuang Autonomous Region Hezhou Fuchuan Yao Autonomous County Gumingcheng Scenic Area",
+      "vi": "Khu tự trị dân tộc Choang Quảng Tây Hezhou Huyện tự trị Yao Fuchuan Khu danh thắng Gumingcheng",
+      "th": "เขตปกครองตนเองกว่างซีจ้วง Hezhou อำเภอปกครองตนเอง Yao Fuchuan พื้นที่ท่องเที่ยว Gumingcheng"
+    },
+    "hezhou-pinggui-0ucbzhy": {
+      "en": "Guangxi Hezhou Ziyun Scenic Area",
+      "vi": "Quảng Tây Hezhou Khu danh thắng Ziyun",
+      "th": "กว่างซี Hezhou พื้นที่ท่องเที่ยว Ziyun"
+    },
+    "hezhou-pinggui-01c35qp": {
+      "en": "Guangxi Zhuang Autonomous Region Hezhou Pinggui Management District Shibashui Original Ecology Scenic Area",
+      "vi": "Khu tự trị dân tộc Choang Quảng Tây Hezhou Quận quản lý Pinggui Khu danh thắng sinh thái nguyên bản Shibashui",
+      "th": "เขตปกครองตนเองกว่างซีจ้วง Hezhou เขตการจัดการ Pinggui พื้นที่ท่องเที่ยวระบบนิเวศดั้งเดิม Shibashui"
+    },
+    "hezhou-pinggui-1y9t3xj": {
+      "en": "Guangxi Zhuang Autonomous Region Hezhou Pinggui Management District Yushilin Scenic Area",
+      "vi": "Khu tự trị dân tộc Choang Quảng Tây Hezhou Quận quản lý Pinggui Khu danh thắng Yushilin",
+      "th": "เขตปกครองตนเองกว่างซีจ้วง Hezhou เขตการจัดการ Pinggui พื้นที่ท่องเที่ยว Yushilin"
+    },
+    "hezhou-pinggui-1cezz76": {
+      "en": "Hezhou Guposhan Tourist Area",
+      "vi": "Hezhou Khu du lịch Guposhan",
+      "th": "Hezhou เขตท่องเที่ยว Guposhan"
+    },
+    "hezhou-zhaoping-1b6wn5f": {
+      "en": "Guangxi Zhuang Autonomous Region Hezhou Zhaoping County Gui River Ecological Tourism Scenic Area",
+      "vi": "Khu tự trị dân tộc Choang Quảng Tây Hezhou Huyện Zhaoping Khu danh thắng du lịch sinh thái Sông Gui",
+      "th": "เขตปกครองตนเองกว่างซีจ้วง Hezhou อำเภอ Zhaoping พื้นที่ท่องเที่ยวการท่องเที่ยวเชิงระบบนิเวศแม่น้ำ Gui"
+    },
+    "hezhou-zhaoping-0tw4mqy": {
+      "en": "Guangxi Zhuang Autonomous Region Hezhou Zhaoping County Huangyao Picturesque Yao River Scenic Area",
+      "vi": "Khu tự trị dân tộc Choang Quảng Tây Hezhou Huyện Zhaoping Khu danh thắng Sông Yao đẹp như tranh Huangyao",
+      "th": "เขตปกครองตนเองกว่างซีจ้วง Hezhou อำเภอ Zhaoping พื้นที่ท่องเที่ยวแม่น้ำ Yao งามราวภาพวาด Huangyao"
+    },
+    "hezhou-zhaoping-0j531fe": {
+      "en": "Nanshan Tea Sea",
+      "vi": "Biển trà Nanshan",
+      "th": "ทะเลชา Nanshan"
+    },
+    "hezhou-zhongshan-1myyz4i": {
+      "en": "CPC Guangxi Provincial Working Committee Memorial Park Scenic Area",
+      "vi": "Khu danh thắng Vườn tưởng niệm Ủy ban Công tác Tỉnh ủy Quảng Tây Đảng Cộng sản Trung Quốc",
+      "th": "พื้นที่ท่องเที่ยวสวนอนุสรณ์คณะกรรมการทำงานมณฑลกว่างซีพรรคคอมมิวนิสต์จีน"
+    },
+    "hezhou-babu-1i6oioy": {
+      "en": "Babu District Lisong Yunyao Valley Hot Spring Scenic Area",
+      "vi": "Quận Babu Khu danh thắng Suối nước nóng Thung lũng Yunyao Lisong",
+      "th": "เขต Babu พื้นที่ท่องเที่ยวบ่อน้ำร้อนหุบเขา Yunyao Lisong"
+    },
+    "hezhou-babu-0pbqsei": {
+      "en": "Guangxi Zhuang Autonomous Region Hezhou Hezhou Boxue Park",
+      "vi": "Khu tự trị dân tộc Choang Quảng Tây Hezhou Hezhou Vườn Boxue",
+      "th": "เขตปกครองตนเองกว่างซีจ้วง Hezhou Hezhou สวน Boxue"
+    },
+    "hezhou-babu-0sjd89i": {
+      "en": "Guangxi Zhuang Autonomous Region Hezhou Hakka Enclosed House",
+      "vi": "Khu tự trị dân tộc Choang Quảng Tây Hezhou Nhà bao quanh Hakka",
+      "th": "เขตปกครองตนเองกว่างซีจ้วง Hezhou บ้านล้อมรอบ Hakka"
+    },
+    "hezhou-babu-16im6xd": {
+      "en": "Shanhua Cultural and Ecological Scenic Area",
+      "vi": "Khu danh thắng sinh thái văn hóa Shanhua",
+      "th": "พื้นที่ท่องเที่ยวระบบนิเวศวัฒนธรรม Shanhua"
+    },
+    "hezhou-fuchuan-00kzuh4": {
+      "en": "Fuchuan Yao Autonomous County Baisha Pingjiang Time Memory Scenic Area",
+      "vi": "Huyện tự trị Yao Fuchuan Khu danh thắng Ký ức thời gian Pingjiang Baisha",
+      "th": "อำเภอปกครองตนเอง Yao Fuchuan พื้นที่ท่องเที่ยวความทรงจำแห่งกาลเวลา Pingjiang Baisha"
+    },
+    "hezhou-fuchuan-19st7p5": {
+      "en": "Fuchuan Yao Autonomous County Fuxi Ancient Yao Village Scenic Area",
+      "vi": "Huyện tự trị Yao Fuchuan Khu danh thắng Làng cổ Yao Fuxi",
+      "th": "อำเภอปกครองตนเอง Yao Fuchuan พื้นที่ท่องเที่ยวหมู่บ้านโบราณ Yao Fuxi"
+    },
+    "hezhou-fuchuan-004ly4n": {
+      "en": "Fuchuan Yao Autonomous County Shenpo Farming and Study Ancient Village Scenic Area",
+      "vi": "Huyện tự trị Yao Fuchuan Khu danh thắng Làng cổ canh tác và học tập Shenpo",
+      "th": "อำเภอปกครองตนเอง Yao Fuchuan พื้นที่ท่องเที่ยวหมู่บ้านโบราณทำเกษตรและเรียนรู้ Shenpo"
+    },
+    "hezhou-fuchuan-1t6ffbp": {
+      "en": "Guangxi Zhuang Autonomous Region Hezhou Fuchuan Yao Autonomous County Fuchuan Ruiguang Park Scenic Area",
+      "vi": "Khu tự trị dân tộc Choang Quảng Tây Hezhou Huyện tự trị Yao Fuchuan Khu danh thắng Công viên Ruiguang Fuchuan",
+      "th": "เขตปกครองตนเองกว่างซีจ้วง Hezhou อำเภอปกครองตนเอง Yao Fuchuan พื้นที่ท่องเที่ยวสวนสาธารณะ Ruiguang Fuchuan"
+    },
+    "hezhou-fuchuan-1ib24kh": {
+      "en": "Guangxi Zhuang Autonomous Region Hezhou Fuchuan Yao Autonomous County Fuchuan Xiushui Zhuangyuan Village Scenic Area",
+      "vi": "Khu tự trị dân tộc Choang Quảng Tây Hezhou Huyện tự trị Yao Fuchuan Khu danh thắng Làng Zhuangyuan Xiushui Fuchuan",
+      "th": "เขตปกครองตนเองกว่างซีจ้วง Hezhou อำเภอปกครองตนเอง Yao Fuchuan พื้นที่ท่องเที่ยวหมู่บ้าน Zhuangyuan Xiushui Fuchuan"
+    },
+    "hezhou-fuchuan-0j3xib9": {
+      "en": "Hezhou China Resources Circular Economy Industrial Tourism Area",
+      "vi": "Hezhou Khu du lịch công nghiệp Kinh tế tuần hoàn China Resources",
+      "th": "Hezhou เขตท่องเที่ยวอุตสาหกรรมเศรษฐกิจหมุนเวียน China Resources"
+    },
+    "hezhou-zhaoping-0sj91yu": {
+      "en": "Hometown Tea Expo Park",
+      "vi": "Vườn triển lãm trà Quê hương",
+      "th": "สวนจัดแสดงชาบ้านเกิด"
+    },
+    "hezhou-zhongshan-0gah99o": {
+      "en": "Guangxi Zhuang Autonomous Region Hezhou Zhongshan County Zhongshan Zhuangyuan Peak Scenic Area",
+      "vi": "Khu tự trị dân tộc Choang Quảng Tây Hezhou Huyện Zhongshan Khu danh thắng Đỉnh Zhuangyuan Zhongshan",
+      "th": "เขตปกครองตนเองกว่างซีจ้วง Hezhou อำเภอ Zhongshan พื้นที่ท่องเที่ยว ยอดเขา Zhuangyuan Zhongshan"
+    },
+    "hezhou-zhongshan-0i7igkw": {
+      "en": "Zhongshan Datian Ancient Village Scenic Area",
+      "vi": "Khu danh thắng Làng cổ Datian Zhongshan",
+      "th": "พื้นที่ท่องเที่ยวหมู่บ้านโบราณ Datian Zhongshan"
+    },
+    "hezhou-zhongshan-0yv3dsl": {
+      "en": "Zhongshan Shilong Local Worthies Cultural Tourism Scenic Area",
+      "vi": "Khu danh thắng du lịch văn hóa Hiền giả địa phương Shilong Zhongshan",
+      "th": "พื้นที่ท่องเที่ยวการท่องเที่ยววัฒนธรรมผู้ทรงคุณวุฒิท้องถิ่น Shilong Zhongshan"
+    },
+    "hezhou-zhongshan-0evl2fr": {
+      "en": "Zhongshan Ink-Wash Pastoral Scenic Area",
+      "vi": "Khu danh thắng đồng quê tranh mực Zhongshan",
+      "th": "พื้นที่ท่องเที่ยวชนบทแบบจิตรกรรมหมึก Zhongshan"
+    },
+    "hezhou-fuchuan-1rtijya": {
+      "en": "Fuchuan Yao Autonomous County Huangzhu Ecological Leisure Scenic Area",
+      "vi": "Huyện tự trị Yao Fuchuan Khu danh thắng giải trí sinh thái Huangzhu",
+      "th": "อำเภอปกครองตนเอง Yao Fuchuan พื้นที่ท่องเที่ยวพักผ่อนเชิงระบบนิเวศ Huangzhu"
+    },
+    "hezhou-fuchuan-1c2fmo1": {
+      "en": "Fuchuan Yao Autonomous County Xiaohe Ancient Road Gaoqiao Scenic Area",
+      "vi": "Huyện tự trị Yao Fuchuan Khu danh thắng Cầu Gaoqiao Đường cổ Xiaohe",
+      "th": "อำเภอปกครองตนเอง Yao Fuchuan พื้นที่ท่องเที่ยวสะพาน Gaoqiao ถนนโบราณ Xiaohe"
+    },
+    "laibin-heshan-0g54b2w": {
+      "en": "Guangxi Zhuang Autonomous Region Laibin Heshan City National Mine Park Scenic Area",
+      "vi": "Khu tự trị dân tộc Choang Quảng Tây Laibin Thành phố Heshan Khu danh thắng Công viên mỏ quốc gia",
+      "th": "เขตปกครองตนเองกว่างซีจ้วง Laibin นคร Heshan พื้นที่ท่องเที่ยวสวนเหมืองแห่งชาติ"
+    },
+    "laibin-jinxiu-0hlwu6b": {
+      "en": "Dayaoshan Panwangjie Scenic Area",
+      "vi": "Khu danh thắng Dayaoshan Panwangjie",
+      "th": "พื้นที่ท่องเที่ยว Dayaoshan Panwangjie"
+    },
+    "laibin-jinxiu-1beh6tm": {
+      "en": "Gushagou Scenic Area",
+      "vi": "Khu danh thắng Gushagou",
+      "th": "พื้นที่ท่องเที่ยว Gushagou"
+    },
+    "laibin-jinxiu-0y7kbc0": {
+      "en": "Guangxi Zhuang Autonomous Region Laibin Jinxiu Yao Autonomous County Shanshui Yaocheng Scenic Area",
+      "vi": "Khu tự trị dân tộc Choang Quảng Tây Laibin Huyện tự trị Yao Jinxiu Khu danh thắng Shanshui Yaocheng",
+      "th": "เขตปกครองตนเองกว่างซีจ้วง Laibin อำเภอปกครองตนเอง Yao Jinxiu พื้นที่ท่องเที่ยว Shanshui Yaocheng"
+    },
+    "laibin-jinxiu-15tz62r": {
+      "en": "Jinxiu Shengtang Grand Canyon Scenic Area",
+      "vi": "Khu danh thắng Hẻm núi lớn Shengtang Jinxiu",
+      "th": "พื้นที่ท่องเที่ยวหุบเขาใหญ่ Shengtang Jinxiu"
+    },
+    "laibin-jinxiu-13jpu52": {
+      "en": "Jinxiu County Shengtang Mountain Scenic Area",
+      "vi": "Huyện Jinxiu Khu danh thắng Núi Shengtang",
+      "th": "อำเภอ Jinxiu พื้นที่ท่องเที่ยวภูเขา Shengtang"
+    },
+    "laibin-jinxiu-1fsahtz": {
+      "en": "Shengtang Lake Scenic Area",
+      "vi": "Khu danh thắng Hồ Shengtang",
+      "th": "พื้นที่ท่องเที่ยวทะเลสาบ Shengtang"
+    },
+    "laibin-jinxiu-0zeqirl": {
+      "en": "Yinshan Forest Park Scenic Area",
+      "vi": "Khu danh thắng Vườn rừng Yinshan",
+      "th": "พื้นที่ท่องเที่ยวสวนป่า Yinshan"
+    },
+    "laibin-wuxuan-1qwwb7y": {
+      "en": "Guangxi Zhuang Autonomous Region Laibin Wuxuan County Baxian Tianchi Scenic Area",
+      "vi": "Khu tự trị dân tộc Choang Quảng Tây Laibin Huyện Wuxuan Khu danh thắng Baxian Tianchi",
+      "th": "เขตปกครองตนเองกว่างซีจ้วง Laibin อำเภอ Wuxuan พื้นที่ท่องเที่ยว Baxian Tianchi"
+    },
+    "laibin-wuxuan-073mvua": {
+      "en": "Guangxi Zhuang Autonomous Region Laibin Wuxuan County Baiya Grand Canyon Scenic Area",
+      "vi": "Khu tự trị dân tộc Choang Quảng Tây Laibin Huyện Wuxuan Khu danh thắng Hẻm núi lớn Baiya",
+      "th": "เขตปกครองตนเองกว่างซีจ้วง Laibin อำเภอ Wuxuan พื้นที่ท่องเที่ยวหุบเขาใหญ่ Baiya"
+    },
+    "laibin-wuxuan-0d5v4n4": {
+      "en": "Guangxi Zhuang Autonomous Region Laibin Wuxuan County Xialiantang Village Scenic Area",
+      "vi": "Khu tự trị dân tộc Choang Quảng Tây Laibin Huyện Wuxuan Khu danh thắng Làng Xialiantang",
+      "th": "เขตปกครองตนเองกว่างซีจ้วง Laibin อำเภอ Wuxuan พื้นที่ท่องเที่ยวหมู่บ้าน Xialiantang"
+    },
+    "laibin-xiangzhou-1f5p3gq": {
+      "en": "Guangxi Zhuang Autonomous Region Laibin Xiangzhou County Guxiang Tourist Area",
+      "vi": "Khu tự trị dân tộc Choang Quảng Tây Laibin Huyện Xiangzhou Khu du lịch Guxiang",
+      "th": "เขตปกครองตนเองกว่างซีจ้วง Laibin อำเภอ Xiangzhou เขตท่องเที่ยว Guxiang"
+    },
+    "laibin-xincheng-1miye5k": {
+      "en": "Xincheng Mo Tusi Yamen Scenic Area",
+      "vi": "Khu danh thắng Nha môn Tusi Mo Xincheng",
+      "th": "พื้นที่ท่องเที่ยวสำนักงาน Tusi Mo Xincheng"
+    },
+    "laibin-xincheng-01r7nna": {
+      "en": "Xincheng Lavender Manor Scenic Area",
+      "vi": "Khu danh thắng Điền trang hoa oải hương Xincheng",
+      "th": "พื้นที่ท่องเที่ยวคฤหาสน์ลาเวนเดอร์ Xincheng"
+    },
+    "laibin-heshan-1c4okdf": {
+      "en": "Guangxi Zhuang Autonomous Region Laibin Heshan City Century-Old Mine.First Well Historical and Cultural Scenic Area",
+      "vi": "Khu tự trị dân tộc Choang Quảng Tây Laibin Thành phố Heshan Khu danh thắng văn hóa lịch sử Mỏ cũ trăm tuổi.Giếng đầu tiên",
+      "th": "เขตปกครองตนเองกว่างซีจ้วง Laibin นคร Heshan พื้นที่ท่องเที่ยววัฒนธรรมประวัติศาสตร์เหมืองเก่าร้อยปี.บ่อน้ำแห่งแรก"
+    },
+    "laibin-heshan-02nws4b": {
+      "en": "Guangxi Zhuang Autonomous Region Laibin Heshan City National Mine Park Scenic Area Lilan Zone",
+      "vi": "Khu tự trị dân tộc Choang Quảng Tây Laibin Thành phố Heshan Khu danh thắng Công viên mỏ quốc gia Khu Lilan",
+      "th": "เขตปกครองตนเองกว่างซีจ้วง Laibin นคร Heshan พื้นที่ท่องเที่ยวสวนเหมืองแห่งชาติเขต Lilan"
+    },
+    "laibin-heshan-1d3n26o": {
+      "en": "Guangxi Zhuang Autonomous Region Laibin Heshan City Huying Industrial Tourism Area",
+      "vi": "Khu tự trị dân tộc Choang Quảng Tây Laibin Thành phố Heshan Khu du lịch công nghiệp Huying",
+      "th": "เขตปกครองตนเองกว่างซีจ้วง Laibin นคร Heshan เขตท่องเที่ยวอุตสาหกรรม Huying"
+    },
+    "laibin-heshan-0nh6bmo": {
+      "en": "Guangxi Zhuang Autonomous Region Laibin Heshan City Qishi Cultural Park Scenic Area",
+      "vi": "Khu tự trị dân tộc Choang Quảng Tây Laibin Thành phố Heshan Khu danh thắng Công viên văn hóa Qishi",
+      "th": "เขตปกครองตนเองกว่างซีจ้วง Laibin นคร Heshan พื้นที่ท่องเที่ยวสวนวัฒนธรรม Qishi"
+    },
+    "laibin-jinxiu-0cgjuai": {
+      "en": "Guangxi Zhuang Autonomous Region Laibin Jinxiu Yao Autonomous County Liuduan Lajia Scenic Area",
+      "vi": "Khu tự trị dân tộc Choang Quảng Tây Laibin Huyện tự trị Yao Jinxiu Khu danh thắng Liuduan Lajia",
+      "th": "เขตปกครองตนเอง Yao Jinxiu พื้นที่ท่องเที่ยว Liuduan Lajia"
+    },
+    "laibin-jinxiu-1hqj6uo": {
+      "en": "Guangxi Zhuang Autonomous Region Laibin Jinxiu Yao Autonomous County Qingshan Waterfall Scenic Area",
+      "vi": "Khu tự trị dân tộc Choang Quảng Tây Laibin Huyện tự trị Yao Jinxiu Khu danh thắng Thác nước Qingshan",
+      "th": "เขตปกครองตนเองกว่างซีจ้วง Laibin อำเภอปกครองตนเอง Yao Jinxiu พื้นที่ท่องเที่ยวน้ำตก Qingshan"
+    },
+    "laibin-wuxuan-1rw1l7u": {
+      "en": "Guangxi Zhuang Autonomous Region Laibin Wuxuan County Dongxiang Red Tourism Area",
+      "vi": "Khu tự trị dân tộc Choang Quảng Tây Laibin Huyện Wuxuan Khu du lịch đỏ Dongxiang",
+      "th": "เขตปกครองตนเองกว่างซีจ้วง Laibin อำเภอ Wuxuan เขตท่องเที่ยวสีแดง Dongxiang"
+    },
+    "laibin-wuxuan-0fc1z27": {
+      "en": "Guangxi Zhuang Autonomous Region Laibin Wuxuan County Wenmiao Scenic Area",
+      "vi": "Khu tự trị dân tộc Choang Quảng Tây Laibin Huyện Wuxuan Khu danh thắng Wenmiao",
+      "th": "เขตปกครองตนเองกว่างซีจ้วง Laibin อำเภอ Wuxuan พื้นที่ท่องเที่ยว Wenmiao"
+    },
+    "laibin-xiangzhou-1sou008": {
+      "en": "Guangxi Zhuang Autonomous Region Laibin Xiangzhou County Luoxiu Town Nalu Scenic Area",
+      "vi": "Khu tự trị dân tộc Choang Quảng Tây Laibin Huyện Xiangzhou Thị trấn Luoxiu Khu danh thắng Nalu",
+      "th": "เขตปกครองตนเองกว่างซีจ้วง Laibin อำเภอ Xiangzhou ตำบล Luoxiu พื้นที่ท่องเที่ยว Nalu"
+    },
+    "laibin-xiangzhou-1e87me6": {
+      "en": "Guangxi Zhuang Autonomous Region Laibin Xiangzhou County Xiangjun Cultural Park",
+      "vi": "Khu tự trị dân tộc Choang Quảng Tây Laibin Huyện Xiangzhou Công viên văn hóa Xiangjun",
+      "th": "เขตปกครองตนเองกว่างซีจ้วง Laibin อำเภอ Xiangzhou สวนวัฒนธรรม Xiangjun"
+    },
+    "laibin-xincheng-0hhopra": {
+      "en": "Guangxi Zhuang Autonomous Region Laibin Heshan City Hongshui River Park Scenic Area",
+      "vi": "Khu tự trị dân tộc Choang Quảng Tây Laibin Thành phố Heshan Khu danh thắng Công viên Sông Hongshui",
+      "th": "เขตปกครองตนเองกว่างซีจ้วง Laibin นคร Heshan พื้นที่ท่องเที่ยวสวนสาธารณะแม่น้ำ Hongshui"
+    },
+    "laibin-xincheng-1ipi3ov": {
+      "en": "Guangxi Zhuang Autonomous Region Laibin Xincheng County Panhe Ridge Forest Park",
+      "vi": "Khu tự trị dân tộc Choang Quảng Tây Laibin Huyện Xincheng Vườn rừng Dãy núi Panhe",
+      "th": "เขตปกครองตนเองกว่างซีจ้วง Laibin อำเภอ Xincheng สวนป่าสันเขา Panhe"
+    },
+    "laibin-xincheng-05thrtg": {
+      "en": "Guangxi Zhuang Autonomous Region Laibin Xincheng County Xincheng Masi Duyixin Revolutionary Base Area Scenic Area",
+      "vi": "Khu tự trị dân tộc Choang Quảng Tây Laibin Huyện Xincheng Khu danh thắng Khu căn cứ cách mạng Duyixin Masi Xincheng",
+      "th": "เขตปกครองตนเองกว่างซีจ้วง Laibin อำเภอ Xincheng พื้นที่ท่องเที่ยวฐานที่มั่นการปฏิวัติ Duyixin Masi Xincheng"
+    },
+    "laibin-xingbin-0u775hx": {
+      "en": "Guangxi Zhuang Autonomous Region Laibin Xingbin District Laibin Guizhong Water City Pangu Cultural Park Scenic Area",
+      "vi": "Khu tự trị dân tộc Choang Quảng Tây Laibin Quận Xingbin Laibin Khu danh thắng Công viên văn hóa Pangu Thành phố nước Guizhong",
+      "th": "เขตปกครองตนเองกว่างซีจ้วง Laibin เขต Xingbin Laibin พื้นที่ท่องเที่ยวสวนวัฒนธรรม Pangu เมืองน้ำ Guizhong"
+    },
+    "laibin-xingbin-0eduzbv": {
+      "en": "Jinhai Park Scenic Area",
+      "vi": "Khu danh thắng Công viên Jinhai",
+      "th": "พื้นที่ท่องเที่ยวสวนสาธารณะ Jinhai"
+    },
+    "liuzhou-chengzhong-16vk0xh": {
+      "en": "Guangxi Zhuang Autonomous Region Liuzhou Chengzhong District Baili Liu River Tourism Scenic Area",
+      "vi": "Khu tự trị dân tộc Choang Quảng Tây Liuzhou Quận Chengzhong Khu danh thắng du lịch Sông Liu Baili",
+      "th": "เขตปกครองตนเองกว่างซีจ้วง Liuzhou เขต Chengzhong พื้นที่ท่องเที่ยวการท่องเที่ยวแม่น้ำ Liu Baili"
+    },
+    "liuzhou-chengzhong-12qtz94": {
+      "en": "Guangxi Zhuang Autonomous Region Liuzhou Chengzhong District Liuhou Park",
+      "vi": "Khu tự trị dân tộc Choang Quảng Tây Liuzhou Quận Chengzhong Công viên Liuhou",
+      "th": "เขตปกครองตนเองกว่างซีจ้วง Liuzhou เขต Chengzhong สวนสาธารณะ Liuhou"
+    },
+    "liuzhou-chengzhong-040ktg1": {
+      "en": "Guangxi Zhuang Autonomous Region Liuzhou Chengzhong District Liuzhou Museum",
+      "vi": "Khu tự trị dân tộc Choang Quảng Tây Liuzhou Quận Chengzhong Bảo tàng Liuzhou",
+      "th": "เขตปกครองตนเองกว่างซีจ้วง Liuzhou เขต Chengzhong พิพิธภัณฑ์ Liuzhou"
+    },
+    "liuzhou-chengzhong-07tzo4z": {
+      "en": "Guangxi Zhuang Autonomous Region Liuzhou Chengzhong District Malushan Qishi Exhibition Park Scenic Area",
+      "vi": "Khu tự trị dân tộc Choang Quảng Tây Liuzhou Quận Chengzhong Khu danh thắng Vườn triển lãm Qishi Malushan",
+      "th": "เขตปกครองตนเองกว่างซีจ้วง Liuzhou เขต Chengzhong พื้นที่ท่องเที่ยวสวนจัดแสดง Qishi Malushan"
+    },
+    "liuzhou-chengzhong-0v0flfj": {
+      "en": "Liuzhou City Planning Exhibition Hall",
+      "vi": "Nhà triển lãm Quy hoạch Thành phố Liuzhou",
+      "th": "ห้องจัดแสดงการวางผังเมือง Liuzhou"
+    },
+    "liuzhou-liubei-0sifr9d": {
+      "en": "Oriental Dream Factory—Liukong Cultural and Creative Park",
+      "vi": "Xưởng mơ Phương Đông—Vườn văn hóa sáng tạo Liukong",
+      "th": "โรงงานฝันตะวันออก—สวนวัฒนธรรมและความคิดสร้างสรรค์ Liukong"
+    },
+    "liuzhou-liubei-01n8y2f": {
+      "en": "Guangxi Ecological Science Popularization Garden",
+      "vi": "Quảng Tây Vườn phổ biến khoa học sinh thái",
+      "th": "กว่างซี สวนเผยแพร่ความรู้วิทยาศาสตร์เชิงระบบนิเวศ"
+    },
+    "liuzhou-liubei-1w0l4ki": {
+      "en": "Guangxi Zhuang Autonomous Region Liuzhou Liubei District Que'ershan Park Scenic Area",
+      "vi": "Khu tự trị dân tộc Choang Quảng Tây Liuzhou Quận Liubei Khu danh thắng Công viên Que'ershan",
+      "th": "เขตปกครองตนเองกว่างซีจ้วง Liuzhou เขต Liubei พื้นที่ท่องเที่ยวสวนสาธารณะ Que'ershan"
+    },
+    "liuzhou-liujiang-1pnp4jv": {
+      "en": "Baipeng Lotus Garden Scenic Area",
+      "vi": "Khu danh thắng Vườn hoa sen Baipeng",
+      "th": "พื้นที่ท่องเที่ยวสวนบัว Baipeng"
+    },
+    "liuzhou-liujiang-0ts3v8n": {
+      "en": "Guangxi Zhuang Autonomous Region Liuzhou Liujiang District Biangongtang Park",
+      "vi": "Khu tự trị dân tộc Choang Quảng Tây Liuzhou Quận Liujiang Công viên Biangongtang",
+      "th": "เขตปกครองตนเองกว่างซีจ้วง Liuzhou เขต Liujiang สวนสาธารณะ Biangongtang"
+    },
+    "liuzhou-liujiang-11n6fz3": {
+      "en": "Guangxi Zhuang Autonomous Region Liuzhou Liujiang District Gulinglong Scenic Area",
+      "vi": "Khu tự trị dân tộc Choang Quảng Tây Liuzhou Quận Liujiang Khu danh thắng Gulinglong",
+      "th": "เขตปกครองตนเองกว่างซีจ้วง Liuzhou เขต Liujiang พื้นที่ท่องเที่ยว Gulinglong"
+    },
+    "liuzhou-liunan-0e9w9yu": {
+      "en": "Guangxi Zhuang Autonomous Region Liuzhou Liuzhou Zoo",
+      "vi": "Khu tự trị dân tộc Choang Quảng Tây Liuzhou Sở thú Liuzhou",
+      "th": "เขตปกครองตนเองกว่างซีจ้วง Liuzhou สวนสัตว์ Liuzhou"
+    },
+    "liuzhou-liunan-0zbq8yw": {
+      "en": "Guangxi Zhuang Autonomous Region Liuzhou Liujiang County Fenghuang River Ecological Tourism Resort",
+      "vi": "Khu tự trị dân tộc Choang Quảng Tây Liuzhou Huyện Liujiang Khu nghỉ dưỡng du lịch sinh thái Sông Fenghuang",
+      "th": "เขตปกครองตนเองกว่างซีจ้วง Liuzhou อำเภอ Liujiang เขตพักผ่อนท่องเที่ยวเชิงระบบนิเวศแม่น้ำ Fenghuang"
+    },
+    "liuzhou-liunan-09cfvev": {
+      "en": "Guangxi Zhuang Autonomous Region Liuzhou Liunan District Guangxi Liugong Machinery Co., Ltd. Tourism Scenic Area",
+      "vi": "Khu tự trị dân tộc Choang Quảng Tây Liuzhou Quận Liunan Quảng Tây Công ty TNHH Máy móc Liugong Khu danh thắng du lịch",
+      "th": "เขตปกครองตนเองกว่างซีจ้วง Liuzhou เขต Liunan กว่างซี บริษัท เครื่องจักร Liugong จำกัด พื้นที่ท่องเที่ยวเชิงท่องเที่ยว"
+    },
+    "liuzhou-liunan-0cr5324": {
+      "en": "Guangxi Zhuang Autonomous Region Liuzhou Liunan District Luosifen Town",
+      "vi": "Khu tự trị dân tộc Choang Quảng Tây Liuzhou Quận Liunan Thị trấn Luosifen",
+      "th": "เขตปกครองตนเองกว่างซีจ้วง Liuzhou เขต Liunan เมือง Luosifen"
+    },
+    "liuzhou-yufeng-06ejib2": {
+      "en": "Bailian Cave Science Museum",
+      "vi": "Hang Bailian Khoa học Bảo tàng",
+      "th": "ถ้ำ Bailian วิทยาศาสตร์ พิพิธภัณฑ์"
+    },
+    "liuzhou-yufeng-0wx4v51": {
+      "en": "Guangxi Zhuang Autonomous Region Liuzhou City Yufeng District Liuzhou Keliwan Water Park",
+      "vi": "Khu tự trị dân tộc Choang Quảng Tây Thành phố Liuzhou Quận Yufeng Liuzhou Công viên nước Keliwan",
+      "th": "เขตปกครองตนเองกว่างซีจ้วง นคร Liuzhou เขต Yufeng Liuzhou สวนน้ำ Keliwan"
+    },
+    "liuzhou-yufeng-10ddolc": {
+      "en": "Guangxi Zhuang Autonomous Region Liuzhou City Yufeng District Luosifen Industrial Park Tourist Area",
+      "vi": "Khu tự trị dân tộc Choang Quảng Tây Thành phố Liuzhou Quận Yufeng Luosifen Khu công nghiệp Khu du lịch",
+      "th": "เขตปกครองตนเองกว่างซีจ้วง นคร Liuzhou เขต Yufeng Luosifen สวนอุตสาหกรรม เขตท่องเที่ยว"
+    },
+    "liuzhou-yufeng-1yxnhm8": {
+      "en": "Keliwan Happy World Tourist Area",
+      "vi": "Keliwan Thế giới vui nhộn Khu du lịch",
+      "th": "Keliwan โลกสนุกสนาน เขตท่องเที่ยว"
+    },
+    "liuzhou-yufeng-1shzp9p": {
+      "en": "Liyu Peak Scenic Area",
+      "vi": "Đỉnh Liyu Khu danh thắng",
+      "th": "ยอดเขา Liyu พื้นที่ท่องเที่ยว"
+    },
+    "liuzhou-yufeng-1dltr4t": {
+      "en": "Liuzhou Industrial Museum Scenic Area",
+      "vi": "Liuzhou Bảo tàng Công nghiệp Khu danh thắng",
+      "th": "Liuzhou พิพิธภัณฑ์อุตสาหกรรม พื้นที่ท่องเที่ยว"
+    },
+    "liuzhou-yufeng-00sbozv": {
+      "en": "Liuzhou Longtan Pool Scenic Area",
+      "vi": "Liuzhou Ao Longtan Khu danh thắng",
+      "th": "Liuzhou บ่อน้ำ Longtan พื้นที่ท่องเที่ยว"
+    },
+    "liuzhou-yufeng-0ja8qov": {
+      "en": "Liuzhou City Dule Rock Scenic Area",
+      "vi": "Thành phố Liuzhou Đá Dule Khu danh thắng",
+      "th": "นคร Liuzhou หิน Dule พื้นที่ท่องเที่ยว"
+    },
+    "liuzhou-yufeng-072wxel": {
+      "en": "Liuzhou City Yuanboyuan Scenic Area",
+      "vi": "Thành phố Liuzhou Yuanboyuan Khu danh thắng",
+      "th": "นคร Liuzhou Yuanboyuan พื้นที่ท่องเที่ยว"
+    },
+    "liuzhou-yufeng-0wkmrg5": {
+      "en": "Liuzhou Wen Temple Scenic Area",
+      "vi": "Liuzhou Đền Wen Khu danh thắng",
+      "th": "Liuzhou วัด Wen พื้นที่ท่องเที่ยว"
+    },
+    "liuzhou-yufeng-17l49zf": {
+      "en": "SAIC-GM-Wuling Baojun Base",
+      "vi": "SAIC-GM-Wuling Baojun Căn cứ",
+      "th": "SAIC-GM-Wuling Baojun ฐาน"
+    },
+    "liuzhou-liubei-1tv9ngy": {
+      "en": "Guangxi Zhuang Autonomous Region Liuzhou City Liubei District Shatang Town Junwu Forest Park Scenic Area",
+      "vi": "Khu tự trị dân tộc Choang Quảng Tây Thành phố Liuzhou Quận Liubei Thị trấn Shatang Junwu Vườn rừng Khu danh thắng",
+      "th": "เขตปกครองตนเองกว่างซีจ้วง นคร Liuzhou เขต Liubei ตำบล Shatang Junwu สวนป่า พื้นที่ท่องเที่ยว"
+    },
+    "nanning-qingxiu-1te2rwe": {
+      "en": "Guangxi Zhuang Autonomous Region Nanning City Qingxiu District Nanning Qingxiu Mountain Scenic Tourist Area",
+      "vi": "Khu tự trị dân tộc Choang Quảng Tây Thành phố Nanning Quận Qingxiu Nanning Núi Qingxiu Khu danh thắng du lịch",
+      "th": "เขตปกครองตนเองกว่างซีจ้วง นคร Nanning เขต Qingxiu Nanning ภูเขา Qingxiu เขตท่องเที่ยวทัศนียภาพ"
+    },
+    "nanning-jiangnan-0jah5di": {
+      "en": "Guangxi Zhuang Autonomous Region Nanning City Jiangnan District Guangxi Baiyi Shanghe City Tourist Area",
+      "vi": "Khu tự trị dân tộc Choang Quảng Tây Thành phố Nanning Quận Jiangnan Quảng Tây Baiyi Shanghe City Khu du lịch",
+      "th": "เขตปกครองตนเองกว่างซีจ้วง นคร Nanning เขต Jiangnan กว่างซี Baiyi Shanghe City เขตท่องเที่ยว"
+    },
+    "nanning-jiangnan-0w9jioe": {
+      "en": "Guangxi Zhuang Autonomous Region Nanning City Jiangnan District Rongsheng Tianhe Haiyue City",
+      "vi": "Khu tự trị dân tộc Choang Quảng Tây Thành phố Nanning Quận Jiangnan Rongsheng Tianhe Haiyue City",
+      "th": "เขตปกครองตนเองกว่างซีจ้วง นคร Nanning เขต Jiangnan Rongsheng Tianhe Haiyue City"
+    },
+    "nanning-jiangnan-12aohzs": {
+      "en": "Nanning City Jiangnan Park",
+      "vi": "Thành phố Nanning Công viên Jiangnan",
+      "th": "นคร Nanning สวนสาธารณะ Jiangnan"
+    },
+    "nanning-jiangnan-0fxm1p9": {
+      "en": "Nanning City Liangfeng River Forest Tourist Area",
+      "vi": "Thành phố Nanning Sông Liangfeng Khu du lịch rừng",
+      "th": "นคร Nanning แม่น้ำ Liangfeng เขตท่องเที่ยวป่า"
+    },
+    "nanning-liangqing-1hp7c27": {
+      "en": "Guangxi Zhuang Autonomous Region Nanning City Liangqing District Guangxi Planning Exhibition Hall Scenic Area",
+      "vi": "Khu tự trị dân tộc Choang Quảng Tây Thành phố Nanning Quận Liangqing Nhà triển lãm Quy hoạch Quảng Tây Khu danh thắng",
+      "th": "เขตปกครองตนเองกว่างซีจ้วง นคร Nanning เขต Liangqing ห้องจัดแสดงผังเมือง กว่างซี พื้นที่ท่องเที่ยว"
+    },
+    "nanning-liangqing-0jd2vu9": {
+      "en": "Nanning City Cultural Tourism Art Park",
+      "vi": "Thành phố Nanning Vườn nghệ thuật du lịch văn hóa",
+      "th": "นคร Nanning สวนศิลปะการท่องเที่ยววัฒนธรรม"
+    },
+    "nanning-liangqing-0kfl06z": {
+      "en": "Wuxiang Lake Park",
+      "vi": "Công viên Hồ Wuxiang",
+      "th": "สวนสาธารณะ ทะเลสาบ Wuxiang"
+    },
+    "nanning-qingxiu-12n14tt": {
+      "en": "Fengling Children's Park",
+      "vi": "Công viên trẻ em Fengling",
+      "th": "สวนสาธารณะเด็ก Fengling"
+    },
+    "nanning-qingxiu-0p5mwss": {
+      "en": "Guangxi Science and Technology Museum",
+      "vi": "Bảo tàng Khoa học và Công nghệ Quảng Tây",
+      "th": "พิพิธภัณฑ์วิทยาศาสตร์และเทคโนโลยี กว่างซี"
+    },
+    "nanning-qingxiu-0q2xtq0": {
+      "en": "Guangxi Ethnic Museum",
+      "vi": "Bảo tàng Dân tộc Quảng Tây",
+      "th": "พิพิธภัณฑ์ชาติพันธุ์ กว่างซี"
+    },
+    "nanning-qingxiu-04hzu9w": {
+      "en": "Guangxi Zhuang Autonomous Region Museum",
+      "vi": "Bảo tàng Khu tự trị dân tộc Choang Quảng Tây",
+      "th": "พิพิธภัณฑ์เขตปกครองตนเองกว่างซีจ้วง"
+    },
+    "nanning-qingxiu-112rgx7": {
+      "en": "Guangxi Zhuang Autonomous Region Nanning City Qingxiu District Min'ge Lake Scenic Area",
+      "vi": "Khu tự trị dân tộc Choang Quảng Tây Thành phố Nanning Quận Qingxiu Hồ Min'ge Khu danh thắng",
+      "th": "เขตปกครองตนเองกว่างซีจ้วง นคร Nanning เขต Qingxiu ทะเลสาบ Min'ge พื้นที่ท่องเที่ยว"
+    },
+    "nanning-qingxiu-1s2u0b0": {
+      "en": "Guangxi Zhuang Autonomous Region Nanning City Qingxiu District Nanning Jinhua Tea Park",
+      "vi": "Khu tự trị dân tộc Choang Quảng Tây Thành phố Nanning Quận Qingxiu Nanning Công viên trà Jinhua",
+      "th": "เขตปกครองตนเองกว่างซีจ้วง นคร Nanning เขต Qingxiu Nanning สวนสาธารณะชา Jinhua"
+    },
+    "nanning-qingxiu-1g8qoy3": {
+      "en": "Huizhan·Dongbo Cultural Tourist Area",
+      "vi": "Huizhan·Dongbo Khu du lịch văn hóa",
+      "th": "Huizhan·Dongbo เขตท่องเที่ยววัฒนธรรม"
+    },
+    "nanning-wuming-1vg5j26": {
+      "en": "Guangxi Zhuang Autonomous Region Nanning City Wuming District Huahua World Scenic Area",
+      "vi": "Khu tự trị dân tộc Choang Quảng Tây Thành phố Nanning Quận Wuming Huahua World Khu danh thắng",
+      "th": "เขตปกครองตนเองกว่างซีจ้วง นคร Nanning เขต Wuming Huahua World พื้นที่ท่องเที่ยว"
+    },
+    "nanning-wuming-0nj4udb": {
+      "en": "Guangxi Zhuang Autonomous Region Nanning City Wuming District Yiling Rock Scenic Area",
+      "vi": "Khu tự trị dân tộc Choang Quảng Tây Thành phố Nanning Quận Wuming Đá Yiling Khu danh thắng",
+      "th": "เขตปกครองตนเองกว่างซีจ้วง นคร Nanning เขต Wuming หิน Yiling พื้นที่ท่องเที่ยว"
+    },
+    "nanning-wuming-16vmbp8": {
+      "en": "Mengxiang City Tourist Area",
+      "vi": "Mengxiang City Khu du lịch",
+      "th": "Mengxiang City เขตท่องเที่ยว"
+    },
+    "nanning-wuming-1mq0cgm": {
+      "en": "Nanguo Village (Guangxi Nanning)",
+      "vi": "Làng Nanguo (Quảng Tây Nanning)",
+      "th": "หมู่บ้าน Nanguo (กว่างซี Nanning)"
+    },
+    "nanning-wuming-0tqmbt9": {
+      "en": "Nanning Daming Mountain Scenic Tourist Area",
+      "vi": "Nanning Núi Daming Khu danh thắng du lịch",
+      "th": "Nanning ภูเขา Daming เขตท่องเที่ยวทัศนียภาพ"
+    },
+    "nanning-xixiangtang-0zcjtxz": {
+      "en": "Guangxi Zhuang Autonomous Region Nanning City Xixiangtang District Bagui Countryside",
+      "vi": "Khu tự trị dân tộc Choang Quảng Tây Thành phố Nanning Quận Xixiangtang Vùng quê Bagui",
+      "th": "เขตปกครองตนเองกว่างซีจ้วง นคร Nanning เขต Xixiangtang ชนบท Bagui"
+    },
+    "nanning-xixiangtang-1doljty": {
+      "en": "Longmen Shuidu Scenic Area",
+      "vi": "Longmen Shuidu Khu danh thắng",
+      "th": "Longmen Shuidu พื้นที่ท่องเที่ยว"
+    },
+    "nanning-xixiangtang-12ob7d1": {
+      "en": "Nanning City Zoo",
+      "vi": "Thành phố Nanning Sở thú",
+      "th": "นคร Nanning สวนสัตว์"
+    },
+    "nanning-xixiangtang-0t051c9": {
+      "en": "Nanning City Yongzhou Ancient City Scenic Area",
+      "vi": "Thành phố Nanning Thành cổ Yongzhou Khu danh thắng",
+      "th": "นคร Nanning เมืองโบราณ Yongzhou พื้นที่ท่องเที่ยว"
+    },
+    "nanning-xixiangtang-1ribkx8": {
+      "en": "Xiumei Yong River·Yongzhou Ancient Charm Tourist Area",
+      "vi": "Xiumei Sông Yong·Yongzhou Nét cổ Khu du lịch",
+      "th": "Xiumei แม่น้ำ Yong·Yongzhou เสน่ห์โบราณ เขตท่องเที่ยว"
+    },
+    "nanning-xingning-1660ve9": {
+      "en": "Guangxi Medicinal Botanical Garden",
+      "vi": "Vườn thực vật dược liệu Quảng Tây",
+      "th": "สวนพฤกษศาสตร์สมุนไพร กว่างซี"
+    },
+    "nanning-xingning-0ujy2c4": {
+      "en": "Guangxi Zhuang Autonomous Region Nanning City Xingning District Guangxi Gaofeng Forest Park",
+      "vi": "Khu tự trị dân tộc Choang Quảng Tây Thành phố Nanning Quận Xingning Quảng Tây Vườn rừng Gaofeng",
+      "th": "เขตปกครองตนเองกว่างซีจ้วง นคร Nanning เขต Xingning กว่างซี สวนป่า Gaofeng"
+    },
+    "nanning-xingning-1lqiyo3": {
+      "en": "Nanning Jiuqu Bay Hot Spring Scenic Area",
+      "vi": "Nanning Vịnh Jiuqu Suối nước nóng Khu danh thắng",
+      "th": "Nanning อ่าว Jiuqu บ่อน้ำร้อน พื้นที่ท่องเที่ยว"
+    },
+    "nanning-xingning-1qg8zw3": {
+      "en": "Nanning Kunlun Pass Tourist Scenic Area",
+      "vi": "Nanning Ải Kunlun Khu danh thắng du lịch",
+      "th": "Nanning ด่าน Kunlun พื้นที่ท่องเที่ยวทัศนียภาพ"
+    },
+    "nanning-xingning-0oql5lb": {
+      "en": "Nanning City People's Park",
+      "vi": "Thành phố Nanning Công viên Nhân dân",
+      "th": "นคร Nanning สวนสาธารณะประชาชน"
+    },
+    "nanning-xingning-19tz2kp": {
+      "en": "Nanning City Shouchuang Children's Paradise",
+      "vi": "Thành phố Nanning Khu vui chơi trẻ em Shouchuang",
+      "th": "นคร Nanning สวนสนุกเด็ก Shouchuang"
+    },
+    "nanning-xingning-1sz4ku1": {
+      "en": "Nanning Xiangxieli Nanguo Hot Spring Valley Scenic Area",
+      "vi": "Nanning Xiangxieli Nanguo Thung lũng suối nước nóng Khu danh thắng",
+      "th": "Nanning Xiangxieli Nanguo หุบเขาบ่อน้ำร้อน พื้นที่ท่องเที่ยว"
+    },
+    "nanning-yongning-0ezv3hr": {
+      "en": "Guangxi Zhuang Autonomous Region Nanning City Yongning District Dingsi Mountain Pastoral Scenery Area",
+      "vi": "Khu tự trị dân tộc Choang Quảng Tây Thành phố Nanning Quận Yongning Núi Dingsi Khu phong cảnh đồng quê",
+      "th": "เขตปกครองตนเองกว่างซีจ้วง นคร Nanning เขต Yongning ภูเขา Dingsi เขตทิวทัศน์ชนบท"
+    },
+    "nanning-yongning-1qquvps": {
+      "en": "Nanning Yuanboyuan Scenic Area",
+      "vi": "Nanning Yuanboyuan Khu danh thắng",
+      "th": "Nanning Yuanboyuan พื้นที่ท่องเที่ยว"
+    },
+    "nanning-yongning-1wvm18b": {
+      "en": "Wandamao Scenic Area",
+      "vi": "Wandamao Khu danh thắng",
+      "th": "Wandamao พื้นที่ท่องเที่ยว"
+    },
+    "nanning-jiangnan-0u92wpk": {
+      "en": "Guangxi Agricultural Reclamation Mingyang Xiangyanghong Modern Agricultural Manor",
+      "vi": "Quảng Tây Nông khẩn Mingyang Xiangyanghong Trang trại nông nghiệp hiện đại",
+      "th": "กว่างซี การบุกเบิกการเกษตร Mingyang Xiangyanghong คฤหาสน์เกษตรสมัยใหม่"
+    },
+    "nanning-jiangnan-1fpesew": {
+      "en": "Guangxi Zhuang Autonomous Region Nanning Jiangnan District Nanning Theater",
+      "vi": "Khu tự trị dân tộc Choang Quảng Tây Nanning Quận Jiangnan Nhà hát Nanning",
+      "th": "เขตปกครองตนเองกว่างซีจ้วง Nanning เขต Jiangnan โรงละคร Nanning"
+    },
+    "nanning-jiangnan-19pyxa9": {
+      "en": "Guangxi Zhuang Autonomous Region Nanning Jiangnan District Tingzi Pier",
+      "vi": "Khu tự trị dân tộc Choang Quảng Tây Nanning Quận Jiangnan Bến Tingzi",
+      "th": "เขตปกครองตนเองกว่างซีจ้วง Nanning เขต Jiangnan ท่าเรือ Tingzi"
+    },
+    "nanning-jiangnan-0bhdi83": {
+      "en": "Guangxi Zhuang Autonomous Region Nanning Jiangnan District Yangmei Ancient Town Scenic Area",
+      "vi": "Khu tự trị dân tộc Choang Quảng Tây Nanning Quận Jiangnan Thị trấn cổ Yangmei Khu danh thắng",
+      "th": "เขตปกครองตนเองกว่างซีจ้วง Nanning เขต Jiangnan เมืองโบราณ Yangmei พื้นที่ท่องเที่ยว"
+    },
+    "nanning-jiangnan-1gl4ywx": {
+      "en": "Guangxi Zhuang Autonomous Region Nanning Economic and Technological Development Zone Nanning Haiwang Life and Health Science Popularization Hall",
+      "vi": "Khu tự trị dân tộc Choang Quảng Tây Nanning Khu phát triển kinh tế và công nghệ Nanning Haiwang Nhà triển lãm Khoa học phổ thông Sự sống và Sức khỏe",
+      "th": "เขตปกครองตนเองกว่างซีจ้วง Nanning เขตพัฒนาเศรษฐกิจและเทคโนโลยี Nanning Haiwang ห้องจัดแสดงวิทยาศาสตร์ชีวิตและสุขภาพ"
+    },
+    "nanning-jiangnan-0pzhdmj": {
+      "en": "Jiangnan District Laokou Hub Scenic Area",
+      "vi": "Quận Jiangnan Khu danh thắng Đầu mối Laokou",
+      "th": "เขต Jiangnan พื้นที่ท่องเที่ยวศูนย์กลาง Laokou"
+    },
+    "nanning-jiangnan-1fwjuth": {
+      "en": "Two New Fields Film Party School",
+      "vi": "Trường Đảng Điện ảnh Hai lĩnh vực mới",
+      "th": "โรงเรียนพรรคภาพยนตร์สองลักษณะใหม่"
+    },
+    "nanning-jiangnan-05b0u35": {
+      "en": "Nanning Huanan City Scenic Area",
+      "vi": "Nanning Khu danh thắng Thành phố Huanan",
+      "th": "Nanning พื้นที่ท่องเที่ยวนคร Huanan"
+    },
+    "nanning-liangqing-0dr8hbx": {
+      "en": "Guangxi Culture and Art Center",
+      "vi": "Trung tâm Văn hóa và Nghệ thuật Quảng Tây",
+      "th": "ศูนย์วัฒนธรรมและศิลปะกว่างซี"
+    },
+    "nanning-liangqing-0pb31u0": {
+      "en": "Guangxi Zhuang Autonomous Region Nanning Liangqing District Dawang Beach Scenic Area",
+      "vi": "Khu tự trị dân tộc Choang Quảng Tây Nanning Quận Liangqing Khu danh thắng Bãi Dawang",
+      "th": "เขตปกครองตนเองกว่างซีจ้วง Nanning เขต Liangqing พื้นที่ท่องเที่ยวหาด Dawang"
+    },
+    "nanning-liangqing-03bljt1": {
+      "en": "Guangxi Zhuang Autonomous Region Nanning Liangqing District Greenland Binfen Tiandi Featured Block",
+      "vi": "Khu tự trị dân tộc Choang Quảng Tây Nanning Quận Liangqing Khu phố đặc sắc Greenland Binfen Tiandi",
+      "th": "เขตปกครองตนเองกว่างซีจ้วง Nanning เขต Liangqing ย่านพิเศษ Greenland Binfen Tiandi"
+    },
+    "nanning-liangqing-0yc03sx": {
+      "en": "Guangxi Zhuang Autonomous Region Nanning Liangqing District Nanning Museum",
+      "vi": "Khu tự trị dân tộc Choang Quảng Tây Nanning Quận Liangqing Bảo tàng Nanning",
+      "th": "เขตปกครองตนเองกว่างซีจ้วง Nanning เขต Liangqing พิพิธภัณฑ์ Nanning"
+    },
+    "nanning-qingxiu-1rwsu28": {
+      "en": "Guangxi Zhuang Autonomous Region Nanning Qingxiu District 289 Shanghai Tiandi",
+      "vi": "Khu tự trị dân tộc Choang Quảng Tây Nanning Quận Qingxiu 289 Shanghai Tiandi",
+      "th": "เขตปกครองตนเองกว่างซีจ้วง Nanning เขต Qingxiu 289 Shanghai Tiandi"
+    },
+    "nanning-qingxiu-0p9jv9r": {
+      "en": "Guangxi Zhuang Autonomous Region Nanning Qingxiu District Nanning Confucius Temple Museum",
+      "vi": "Khu tự trị dân tộc Choang Quảng Tây Nanning Quận Qingxiu Bảo tàng Đền Khổng Tử Nanning",
+      "th": "เขตปกครองตนเองกว่างซีจ้วง Nanning เขต Qingxiu พิพิธภัณฑ์วัดขงจื้อ Nanning"
+    },
+    "nanning-qingxiu-10bzfxx": {
+      "en": "Nanning Jinhu Diwang Yunding Sightseeing Tourist Area",
+      "vi": "Nanning Khu du lịch ngắm cảnh Yunding Diwang Jinhu",
+      "th": "Nanning เขตท่องเที่ยวชมวิว Yunding Diwang Jinhu"
+    },
+    "nanning-wuming-0oy89rl": {
+      "en": "Guangxi Zhuang Autonomous Region Nanning Wuming District Daming Mountain Han River Happy Valley",
+      "vi": "Khu tự trị dân tộc Choang Quảng Tây Nanning Quận Wuming Núi Daming Sông Han Thung lũng Happy",
+      "th": "เขตปกครองตนเองกว่างซีจ้วง Nanning เขต Wuming ภูเขา Daming แม่น้ำ Han หุบเขา Happy"
+    },
+    "nanning-wuming-10bbsjf": {
+      "en": "Guangxi Zhuang Autonomous Region Nanning Wuming District Mingxiu Garden",
+      "vi": "Khu tự trị dân tộc Choang Quảng Tây Nanning Quận Wuming Vườn Mingxiu",
+      "th": "เขตปกครองตนเองกว่างซีจ้วง Nanning เขต Wuming สวน Mingxiu"
+    },
+    "nanning-wuming-0vucvil": {
+      "en": "Guangxi Zhuang Autonomous Region Nanning Wuming District Qifeng Mountain Scenic Area",
+      "vi": "Khu tự trị dân tộc Choang Quảng Tây Nanning Quận Wuming Khu danh thắng Núi Qifeng",
+      "th": "เขตปกครองตนเองกว่างซีจ้วง Nanning เขต Wuming พื้นที่ท่องเที่ยวภูเขา Qifeng"
+    },
+    "nanning-xixiangtang-1kp5niu": {
+      "en": "Guangxi Zhuang Autonomous Region Nanning Xixiangtang District Meili Nanfang Laomubian·Jiangyuan",
+      "vi": "Khu tự trị dân tộc Choang Quảng Tây Nanning Quận Xixiangtang Meili Nanfang Laomubian·Jiangyuan",
+      "th": "เขตปกครองตนเองกว่างซีจ้วง Nanning เขต Xixiangtang Meili Nanfang Laomubian·Jiangyuan"
+    },
+    "nanning-xixiangtang-1fff644": {
+      "en": "Guangxi Zhuang Autonomous Region Nanning Xixiangtang District Nanning Flower Park",
+      "vi": "Khu tự trị dân tộc Choang Quảng Tây Nanning Quận Xixiangtang Công viên Hoa Nanning",
+      "th": "เขตปกครองตนเองกว่างซีจ้วง Nanning เขต Xixiangtang สวนดอกไม้ Nanning"
+    },
+    "nanning-xixiangtang-1atl6vu": {
+      "en": "Nanning Xinxiu Park",
+      "vi": "Công viên Xinxiu Nanning",
+      "th": "สวนสาธารณะ Xinxiu Nanning"
+    },
+    "nanning-xixiangtang-0t8s30a": {
+      "en": "Nanning Xiangsi Lake Ethnic Customs Tourist Area",
+      "vi": "Nanning Khu du lịch Phong tục dân tộc Hồ Xiangsi",
+      "th": "Nanning เขตท่องเที่ยวประเพณีชาติพันธุ์ทะเลสาบ Xiangsi"
+    },
+    "nanning-xixiangtang-1ut11dc": {
+      "en": "Xixiangtang District Luxian Mountain Scenic Area",
+      "vi": "Quận Xixiangtang Khu danh thắng Núi Luxian",
+      "th": "เขต Xixiangtang พื้นที่ท่องเที่ยวภูเขา Luxian"
+    },
+    "nanning-xingning-102qd96": {
+      "en": "Guangxi Zhuang Autonomous Region Nanning Xingning District Fenghuang Valley Scenic Area",
+      "vi": "Khu tự trị dân tộc Choang Quảng Tây Nanning Quận Xingning Khu danh thắng Thung lũng Fenghuang",
+      "th": "เขตปกครองตนเองกว่างซีจ้วง Nanning เขต Xingning พื้นที่ท่องเที่ยวหุบเขา Fenghuang"
+    },
+    "nanning-xingning-1b0ymdl": {
+      "en": "Guangxi Zhuang Autonomous Region Nanning Xingning District Shishan Park Scenic Area",
+      "vi": "Khu tự trị dân tộc Choang Quảng Tây Nanning Quận Xingning Khu danh thắng Công viên Shishan",
+      "th": "เขตปกครองตนเองกว่างซีจ้วง Nanning เขต Xingning พื้นที่ท่องเที่ยวสวนสาธารณะ Shishan"
+    },
+    "nanning-xingning-051bbnz": {
+      "en": "Nanning Xiangcun Dashijie Scenic Area",
+      "vi": "Nanning Khu danh thắng Xiangcun Dashijie",
+      "th": "Nanning พื้นที่ท่องเที่ยว Xiangcun Dashijie"
+    },
+    "nanning-yongning-173dhdx": {
+      "en": "Guangxi Xiangliu Stream Valley Agricultural Ecological Tourist Area",
+      "vi": "Quảng Tây Khu du lịch sinh thái nông nghiệp Thung lũng Suối Xiangliu",
+      "th": "กว่างซี เขตท่องเที่ยวระบบนิเวศการเกษตรหุบเขาลำธาร Xiangliu"
+    },
+    "nanning-yongning-1b45t28": {
+      "en": "Guangxi Zhuang Autonomous Region Nanning Yongning Guihe Sericulture Silk Production Experience Park",
+      "vi": "Khu tự trị dân tộc Choang Quảng Tây Nanning Quận Yongning Guihe Vườn trải nghiệm sản xuất Tơ lụa Nghề tằm",
+      "th": "เขตปกครองตนเองกว่างซีจ้วง Nanning เขต Yongning Guihe สวนเรียนรู้การผลิตผ้าไหมการเลี้ยงไหม"
+    },
+    "nanning-yongning-0ez9hqv": {
+      "en": "Guangxi Zhuang Autonomous Region Nanning Yongning District Nanning Bugu Lake Scenic Area",
+      "vi": "Khu tự trị dân tộc Choang Quảng Tây Nanning Quận Yongning Khu danh thắng Hồ Bugu Nanning",
+      "th": "เขตปกครองตนเองกว่างซีจ้วง Nanning เขต Yongning พื้นที่ท่องเที่ยวทะเลสาบ Bugu Nanning"
+    },
+    "nanning-yongning-0rmdd2v": {
+      "en": "Guangxi Zhuang Autonomous Region Nanning Yongning District Pujin Park",
+      "vi": "Khu tự trị dân tộc Choang Quảng Tây Nanning Quận Yongning Công viên Pujin",
+      "th": "เขตปกครองตนเองกว่างซีจ้วง Nanning เขต Yongning สวนสาธารณะ Pujin"
+    },
+    "nanning-yongning-01w4sc0": {
+      "en": "Xu Hanlin Red Education Base Demonstration Site",
+      "vi": "Điểm trình diễn Cơ sở Giáo dục Đỏ Xu Hanlin",
+      "th": "จุดสาธิตฐานการศึกษาสีแดง Xu Hanlin"
+    },
+    "qinzhou-lingshan-0p99wbm": {
+      "en": "Guangxi Zhuang Autonomous Region Qinzhou Lingshan County Liufeng Mountain Scenic and Historic Area",
+      "vi": "Khu tự trị dân tộc Choang Quảng Tây Qinzhou Huyện Lingshan Khu danh thắng và di tích lịch sử Núi Liufeng",
+      "th": "เขตปกครองตนเองกว่างซีจ้วง Qinzhou อำเภอ Lingshan พื้นที่ท่องเที่ยวและแหล่งประวัติศาสตร์ภูเขา Liufeng"
+    },
+    "qinzhou-lingshan-1y8cp2v": {
+      "en": "Qinzhou Dalu Ancient Village Cultural Ecological Tourist Area",
+      "vi": "Qinzhou Khu du lịch sinh thái văn hóa Làng cổ Dalu",
+      "th": "Qinzhou เขตท่องเที่ยวระบบนิเวศวัฒนธรรมหมู่บ้านโบราณ Dalu"
+    },
+    "qinzhou-pubei-0kragqa": {
+      "en": "Guangxi Zhuang Autonomous Region Qinzhou Pubei County Wuhuang Mountain Scenic Area",
+      "vi": "Khu tự trị dân tộc Choang Quảng Tây Qinzhou Huyện Pubei Khu danh thắng Núi Wuhuang",
+      "th": "เขตปกครองตนเองกว่างซีจ้วง Qinzhou อำเภอ Pubei พื้นที่ท่องเที่ยวภูเขา Wuhuang"
+    },
+    "qinzhou-pubei-04zc0ux": {
+      "en": "Shenfu Wine Manor",
+      "vi": "Trang trại Rượu Shenfu",
+      "th": "คฤหาสน์ไวน์ Shenfu"
+    },
+    "qinzhou-qinbei-1bxsgia": {
+      "en": "Guangxi Zhuang Autonomous Region Qinzhou Qinbei District Qinzhou Bazhaigou Tourist Area",
+      "vi": "Khu tự trị dân tộc Choang Quảng Tây Qinzhou Quận Qinbei Qinzhou Khu du lịch Bazhaigou",
+      "th": "เขตปกครองตนเองกว่างซีจ้วง Qinzhou เขต Qinbei Qinzhou เขตท่องเที่ยว Bazhaigou"
+    },
+    "qinzhou-qinbei-0oy6fpw": {
+      "en": "Qinzhou Linhu Forest Park",
+      "vi": "Vườn rừng Linhu Qinzhou",
+      "th": "สวนป่า Linhu Qinzhou"
+    },
+    "qinzhou-qinnan-0nhqkjx": {
+      "en": "Beibu Gulf Flower Park",
+      "vi": "Công viên Hoa Vịnh Beibu",
+      "th": "สวนดอกไม้อ่าว Beibu"
+    },
+    "qinzhou-qinnan-1yy4azf": {
+      "en": "Guangxi Zhuang Autonomous Region Qinzhou Qinnan District Qinzhou Old Street Scenic Area",
+      "vi": "Khu tự trị dân tộc Choang Quảng Tây Qinzhou Quận Qinnan Phố cũ Qinzhou Khu danh thắng",
+      "th": "เขตปกครองตนเองกว่างซีจ้วง Qinzhou เขต Qinnan ถนนเก่า Qinzhou พื้นที่ท่องเที่ยว"
+    },
+    "qinzhou-qinnan-19rvk7w": {
+      "en": "Guangxi Zhuang Autonomous Region Qinzhou Qinnan District Qinzhou Garden Expo Park",
+      "vi": "Khu tự trị dân tộc Choang Quảng Tây Qinzhou Quận Qinnan Công viên Triển lãm Vườn Qinzhou",
+      "th": "เขตปกครองตนเองกว่างซีจ้วง Qinzhou เขต Qinnan สวนสาธารณะงานนิทรรศการสวน Qinzhou"
+    },
+    "qinzhou-qinnan-0t2j5bq": {
+      "en": "Guangxi Zhuang Autonomous Region Qinzhou Qinnan District Sanniang Bay Scenic Area",
+      "vi": "Khu tự trị dân tộc Choang Quảng Tây Qinzhou Quận Qinnan Khu danh thắng Vịnh Sanniang",
+      "th": "เขตปกครองตนเองกว่างซีจ้วง Qinzhou เขต Qinnan พื้นที่ท่องเที่ยวอ่าว Sanniang"
+    },
+    "qinzhou-qinnan-19jcvj1": {
+      "en": "Qinzhou Liu Feng Former Residence Scenic Area",
+      "vi": "Qinzhou Khu danh thắng Nhà cũ Liu Feng",
+      "th": "Qinzhou พื้นที่ท่องเที่ยวบ้านพักเดิม Liu Feng"
+    },
+    "qinzhou-qinnan-0cq2qyf": {
+      "en": "Qinzhou Nawu Mountain Forest Park",
+      "vi": "Vườn rừng Núi Nawu Qinzhou",
+      "th": "สวนป่าภูเขา Nawu Qinzhou"
+    },
+    "qinzhou-lingshan-1skkuoq": {
+      "en": "Guangxi Zhuang Autonomous Region Qinzhou Lingshan County Pingtang Ancient Village Red Cultural Tourist Area",
+      "vi": "Khu tự trị dân tộc Choang Quảng Tây Qinzhou Huyện Lingshan Làng cổ Pingtang Khu du lịch Văn hóa Đỏ",
+      "th": "เขตปกครองตนเองกว่างซีจ้วง Qinzhou อำเภอ Lingshan หมู่บ้านโบราณ Pingtang เขตท่องเที่ยววัฒนธรรมสีแดง"
+    },
+    "qinzhou-lingshan-1pnq96v": {
+      "en": "Lingshan Man Site Park",
+      "vi": "Công viên Di tích Người Lingshan",
+      "th": "สวนสาธารณะแหล่งโบราณสถานมนุษย์ Lingshan"
+    },
+    "qinzhou-lingshan-02txkpp": {
+      "en": "Lingshan County Museum",
+      "vi": "Bảo tàng Huyện Lingshan",
+      "th": "พิพิธภัณฑ์อำเภอ Lingshan"
+    },
+    "qinzhou-pubei-0eq5uzu": {
+      "en": "Guangxi Zhuang Autonomous Region Qinzhou Pubei County Museum",
+      "vi": "Khu tự trị dân tộc Choang Quảng Tây Qinzhou Huyện Pubei Bảo tàng",
+      "th": "เขตปกครองตนเองกว่างซีจ้วง Qinzhou อำเภอ Pubei พิพิธภัณฑ์"
+    },
+    "qinzhou-pubei-1rn70ff": {
+      "en": "Guangxi Zhuang Autonomous Region Qinzhou Pubei County Dongfeng Street No. 29 Pubei Xiaojiang Porcelain Art Museum",
+      "vi": "Khu tự trị dân tộc Choang Quảng Tây Qinzhou Huyện Pubei Phố Dongfeng Số 29 Bảo tàng Nghệ thuật Sứ Xiaojiang Pubei",
+      "th": "เขตปกครองตนเองกว่างซีจ้วง Qinzhou อำเภอ Pubei ถนน Dongfeng เลขที่ 29 พิพิธภัณฑ์ศิลปะเครื่องเคลือบ Xiaojiang Pubei"
+    },
+    "qinzhou-pubei-04sl80y": {
+      "en": "Guangxi Zhuang Autonomous Region Qinzhou Pubei County Dalang Academy Scenic Area",
+      "vi": "Khu tự trị dân tộc Choang Quảng Tây Qinzhou Huyện Pubei Khu danh thắng Học viện Dalang",
+      "th": "เขตปกครองตนเองกว่างซีจ้วง Qinzhou อำเภอ Pubei พื้นที่ท่องเที่ยวสถาบัน Dalang"
+    },
+    "qinzhou-pubei-1597jaq": {
+      "en": "Guangxi Zhuang Autonomous Region Qinzhou Pubei County Ganzigen Party Branch Former Site Scenic Area",
+      "vi": "Khu tự trị dân tộc Choang Quảng Tây Qinzhou Huyện Pubei Khu danh thắng Di tích Chi bộ Đảng Ganzigen",
+      "th": "เขตปกครองตนเองกว่างซีจ้วง Qinzhou อำเภอ Pubei พื้นที่ท่องเที่ยวแหล่งเดิมของสาขาพรรค Ganzigen"
+    },
+    "qinzhou-pubei-1i7ov5y": {
+      "en": "Guangxi Zhuang Autonomous Region Qinzhou Pubei County Gongzhu Ridge Scenic Area",
+      "vi": "Khu tự trị dân tộc Choang Quảng Tây Qinzhou Huyện Pubei Khu danh thắng Dãy núi Gongzhu",
+      "th": "เขตปกครองตนเองกว่างซีจ้วง Qinzhou อำเภอ Pubei พื้นที่ท่องเที่ยวสันเขา Gongzhu"
+    },
+    "qinzhou-pubei-1x8ad1b": {
+      "en": "Guangxi Zhuang Autonomous Region Qinzhou Pubei County Wenchang Scenic Area",
+      "vi": "Khu tự trị dân tộc Choang Quảng Tây Qinzhou Huyện Pubei Khu danh thắng Wenchang",
+      "th": "เขตปกครองตนเองกว่างซีจ้วง Qinzhou อำเภอ Pubei พื้นที่ท่องเที่ยว Wenchang"
+    },
+    "qinzhou-pubei-0zj00ff": {
+      "en": "Guangxi Zhuang Autonomous Region Qinzhou Pubei County Yuezhou Tianhu Lake Scenic Area",
+      "vi": "Khu tự trị dân tộc Choang Quảng Tây Qinzhou Huyện Pubei Khu danh thắng Hồ Tianhu Yuezhou",
+      "th": "เขตปกครองตนเองกว่างซีจ้วง Qinzhou อำเภอ Pubei พื้นที่ท่องเที่ยวทะเลสาบ Tianhu Yuezhou"
+    },
+    "qinzhou-qinbei-1u89lbw": {
+      "en": "Guangxi Qinzhou Beibu Gulf Wanghai Ridge International Paragliding Base",
+      "vi": "Quảng Tây Qinzhou Vịnh Beibu Dãy núi Wanghai Căn cứ Dù lượn Quốc tế",
+      "th": "กว่างซี Qinzhou อ่าว Beibu สันเขา Wanghai ฐานร่อนร่มนานาชาติ"
+    },
+    "qinzhou-qinbei-14lyvha": {
+      "en": "Guangxi Qinzhou Linhu Autonomous Region-level Forest Park Wanggang Mountain Scenic Area",
+      "vi": "Quảng Tây Qinzhou Vườn rừng cấp Khu tự trị Linhu Khu danh thắng Núi Wanggang",
+      "th": "กว่างซี Qinzhou สวนป่าระดับเขตปกครองตนเอง Linhu พื้นที่ท่องเที่ยวภูเขา Wanggang"
+    },
+    "qinzhou-qinbei-00ro45d": {
+      "en": "Guangxi Zhuang Autonomous Region Qinzhou Qinbei District Bancheng Town Wanyao Pear Blossom Valley Scenic Area",
+      "vi": "Khu tự trị dân tộc Choang Quảng Tây Qinzhou Quận Qinbei Thị trấn Bancheng Thung lũng Hoa lê Wanyao Khu danh thắng",
+      "th": "เขตปกครองตนเองกว่างซีจ้วง Qinzhou เขต Qinbei ตำบล Bancheng หุบเขาดอกสาลี่ Wanyao พื้นที่ท่องเที่ยว"
+    },
+    "qinzhou-qinnan-1z13btm": {
+      "en": "Guangxi Qinzhou Bonded Port Zone International Commodity Direct Sales Center Tourist Area",
+      "vi": "Quảng Tây Qinzhou Khu Cảng thuế quan Trung tâm Bán trực tiếp Hàng hóa Quốc tế Khu du lịch",
+      "th": "กว่างซี Qinzhou เขตท่าบอนด์ ศูนย์จำหน่ายตรงสินค้านานาชาติ เขตท่องเที่ยว"
+    },
+    "qinzhou-qinnan-1gqkj4x": {
+      "en": "Guangxi Zhuang Autonomous Region Qinzhou Qinnan District Beibu Gulf University Scenic Area",
+      "vi": "Khu tự trị dân tộc Choang Quảng Tây Qinzhou Quận Qinnan Đại học Vịnh Beibu Khu danh thắng",
+      "th": "เขตปกครองตนเองกว่างซีจ้วง Qinzhou เขต Qinnan มหาวิทยาลัยอ่าว Beibu พื้นที่ท่องเที่ยว"
+    },
+    "qinzhou-qinnan-1m8nn3d": {
+      "en": "Guangxi Zhuang Autonomous Region Qinzhou Qinnan District Dengfeng Pottery Art Hall",
+      "vi": "Khu tự trị dân tộc Choang Quảng Tây Qinzhou Quận Qinnan Nhà Nghệ thuật Gốm Dengfeng",
+      "th": "เขตปกครองตนเองกว่างซีจ้วง Qinzhou เขต Qinnan ห้องศิลปะเครื่องปั้นดินเผา Dengfeng"
+    },
+    "qinzhou-qinnan-06h20nt": {
+      "en": "Guangxi Zhuang Autonomous Region Qinzhou Qinnan District China Guangxi ASEAN Trade City",
+      "vi": "Khu tự trị dân tộc Choang Quảng Tây Qinzhou Quận Qinnan Trung Quốc Quảng Tây Thành Thương mại ASEAN",
+      "th": "เขตปกครองตนเองกว่างซีจ้วง Qinzhou เขต Qinnan จีนกว่างซีนครการค้าอาเซียน"
+    },
+    "qinzhou-qinnan-0g5xo70": {
+      "en": "Qinzhou Baishi Lake Scenic Area",
+      "vi": "Qinzhou Khu danh thắng Hồ Baishi",
+      "th": "Qinzhou พื้นที่ท่องเที่ยวทะเลสาบ Baishi"
+    },
+    "qinzhou-qinnan-1bf41lq": {
+      "en": "Qinzhou Blue Bay Scenic Area",
+      "vi": "Qinzhou Khu danh thắng Vịnh Xanh",
+      "th": "Qinzhou พื้นที่ท่องเที่ยวอ่าวสีฟ้า"
+    },
+    "qinzhou-qinnan-1enm607": {
+      "en": "Qinzhou Longmen Islands Marine Ecological Park",
+      "vi": "Công viên sinh thái biển Quần đảo Longmen Qinzhou",
+      "th": "สวนสาธารณะระบบนิเวศทางทะเลหมู่เกาะ Longmen Qinzhou"
+    },
+    "qinzhou-qinnan-1j7qufp": {
+      "en": "Qinzhou Nixing Pottery Art Hall",
+      "vi": "Nhà Nghệ thuật Gốm Nixing Qinzhou",
+      "th": "ห้องศิลปะเครื่องปั้นดินเผา Nixing Qinzhou"
+    },
+    "qinzhou-qinnan-0kf2ann": {
+      "en": "Qinzhou Millennium Ancient Pottery City Scenic Area",
+      "vi": "Qinzhou Khu danh thắng Thành phố Gốm cổ ngàn năm",
+      "th": "Qinzhou พื้นที่ท่องเที่ยวนครเครื่องปั้นดินเผาโบราณพันปี"
+    },
+    "qinzhou-qinnan-1hxwhin": {
+      "en": "Qinzhou Bay Lajiaochui Coastal Tourist Resort",
+      "vi": "Khu nghỉ dưỡng du lịch ven biển Lajiaochui Vịnh Qinzhou",
+      "th": "เขตพักผ่อนท่องเที่ยวชายฝั่ง Lajiaochui อ่าว Qinzhou"
+    },
+    "qinzhou-qinnan-014wsmu": {
+      "en": "Qinzhou West Service Area",
+      "vi": "Khu Dịch vụ Qinzhou Tây",
+      "th": "พื้นที่บริการ Qinzhou ตะวันตก"
+    },
+    "qinzhou-qinnan-0rzludt": {
+      "en": "China（Guangxi）Pilot Free Trade Zone Qinzhou Port Area Kongque Bay Tourist Area",
+      "vi": "Trung Quốc（Quảng Tây）Khu Thử nghiệm Thương mại Tự do Khu vực Cảng Qinzhou Khu du lịch Vịnh Kongque",
+      "th": "จีน（กว่างซี）เขตการค้าเสรีนำร่องพื้นที่ท่าเรือ Qinzhou เขตท่องเที่ยวอ่าว Kongque"
+    },
+    "qinzhou-lingshan-063gk7s": {
+      "en": "Guangxi Zhuang Autonomous Region Qinzhou Lingshan County Jinquan Ecological Tourist Resort Village",
+      "vi": "Khu tự trị dân tộc Choang Quảng Tây Qinzhou Huyện Lingshan Làng nghỉ dưỡng du lịch sinh thái Jinquan",
+      "th": "เขตปกครองตนเองกว่างซีจ้วง Qinzhou อำเภอ Lingshan หมู่บ้านพักผ่อนท่องเที่ยวระบบนิเวศ Jinquan"
+    },
+    "qinzhou-qinnan-1mi5zjs": {
+      "en": "Guangxi Zhuang Autonomous Region Qinzhou Qinnan District Qinzhou Beibu Gulf Nixing Jade Pottery Scenic Area",
+      "vi": "Khu tự trị dân tộc Choang Quảng Tây Qinzhou Quận Qinnan Qinzhou Vịnh Beibu Khu danh thắng Gốm ngọc Nixing",
+      "th": "เขตปกครองตนเองกว่างซีจ้วง Qinzhou เขต Qinnan Qinzhou อ่าว Beibu พื้นที่ท่องเที่ยวเครื่องปั้นดินเผาหยก Nixing"
+    },
+    "wuzhou-cangwu-0mm8f5f": {
+      "en": "Guangxi Zhuang Autonomous Region Wuzhou Cangwu County Liubao Tea Ecological Tourist Area",
+      "vi": "Khu tự trị dân tộc Choang Quảng Tây Wuzhou Huyện Cangwu Khu du lịch sinh thái Trà Liubao",
+      "th": "เขตปกครองตนเองกว่างซีจ้วง Wuzhou อำเภอ Cangwu เขตท่องเที่ยวระบบนิเวศชา Liubao"
+    },
+    "wuzhou-longwei-1ay4hjd": {
+      "en": "Guangxi Zhuang Autonomous Region Wuzhou Longxu District Canghai Tourist Area",
+      "vi": "Khu tự trị dân tộc Choang Quảng Tây Wuzhou Quận Longxu Khu du lịch Canghai",
+      "th": "เขตปกครองตนเองกว่างซีจ้วง Wuzhou เขต Longxu เขตท่องเที่ยว Canghai"
+    },
+    "wuzhou-longwei-1tbz638": {
+      "en": "Guangxi Zhuang Autonomous Region Wuzhou Longxu District Li Jishen Hometown Cultural Tourism Area",
+      "vi": "Khu tự trị dân tộc Choang Quảng Tây Wuzhou Quận Longxu Khu du lịch Văn hóa Quê hương Li Jishen",
+      "th": "เขตปกครองตนเองกว่างซีจ้วง Wuzhou เขต Longxu เขตท่องเที่ยววัฒนธรรมบ้านเกิด Li Jishen"
+    },
+    "wuzhou-mengshan-0tij1gc": {
+      "en": "Guangxi Zhuang Autonomous Region Wuzhou Mengshan County Tianshu Xia Valley Scenic Area",
+      "vi": "Khu tự trị dân tộc Choang Quảng Tây Wuzhou Huyện Mengshan Khu danh thắng Thung lũng Xia Tianshu",
+      "th": "เขตปกครองตนเองกว่างซีจ้วง Wuzhou อำเภอ Mengshan พื้นที่ท่องเที่ยวหุบเขา Xia Tianshu"
+    },
+    "wuzhou-mengshan-0kg5koq": {
+      "en": "Guangxi Zhuang Autonomous Region Wuzhou Mengshan County Changping Shuiyun Yao Village Scenic Area",
+      "vi": "Khu tự trị dân tộc Choang Quảng Tây Wuzhou Huyện Mengshan Khu danh thắng Làng Yao Shuiyun Changping",
+      "th": "เขตปกครองตนเองกว่างซีจ้วง Wuzhou อำเภอ Mengshan พื้นที่ท่องเที่ยวหมู่บ้าน Yao Shuiyun Changping"
+    },
+    "wuzhou-tengxian-1eb5gvu": {
+      "en": "Guangxi Zhuang Autonomous Region Wuzhou Tengxian County Shibiaoshan Leisure Tourism Scenic Area",
+      "vi": "Khu tự trị dân tộc Choang Quảng Tây Wuzhou Huyện Tengxian Khu danh thắng Du lịch giải trí Núi Shibiaoshan",
+      "th": "เขตปกครองตนเองกว่างซีจ้วง Wuzhou อำเภอ Tengxian พื้นที่ท่องเที่ยวการท่องเที่ยวเพื่อพักผ่อนภูเขา Shibiaoshan"
+    },
+    "wuzhou-wanxiu-1nnv1q3": {
+      "en": "Baiyun Mountain Scenic Area",
+      "vi": "Khu danh thắng Núi Baiyun",
+      "th": "พื้นที่ท่องเที่ยวภูเขา Baiyun"
+    },
+    "wuzhou-wanxiu-1o5ij65": {
+      "en": "Guangxi Zhuang Autonomous Region Wuzhou Zhongshan Park",
+      "vi": "Khu tự trị dân tộc Choang Quảng Tây Wuzhou Công viên Zhongshan",
+      "th": "เขตปกครองตนเองกว่างซีจ้วง Wuzhou สวนสาธารณะ Zhongshan"
+    },
+    "wuzhou-wanxiu-003ag73": {
+      "en": "Lingnan Cultural Park",
+      "vi": "Công viên Văn hóa Lingnan",
+      "th": "สวนสาธารณะวัฒนธรรม Lingnan"
+    },
+    "wuzhou-wanxiu-1lw9k8f": {
+      "en": "Wuzhou Qilou Arcade Streets—Longmu Temple Scenic Area",
+      "vi": "Wuzhou Khu danh thắng Phố mái vòm Qilou—Chùa Longmu",
+      "th": "Wuzhou พื้นที่ท่องเที่ยวถนนอาคารอาร์เคด Qilou—วัด Longmu"
+    },
+    "wuzhou-changzhou-1es4fji": {
+      "en": "Wuzhou Meigui Lake Park",
+      "vi": "Wuzhou Công viên Hồ Meigui",
+      "th": "Wuzhou สวนสาธารณะทะเลสาบ Meigui"
+    },
+    "wuzhou-cangwu-174kjym": {
+      "en": "Jingnan Rice Noodle Cultural Expo Park",
+      "vi": "Vườn Triển lãm Văn hóa Bún gạo Jingnan",
+      "th": "สวนจัดแสดงวัฒนธรรมก๋วยเตี๋ยวข้าว Jingnan"
+    },
+    "wuzhou-cangwu-011i1n7": {
+      "en": "Wuzhou Liubao Tea City Tourist Area",
+      "vi": "Wuzhou Khu du lịch Thành phố Trà Liubao",
+      "th": "Wuzhou เขตท่องเที่ยวนครชา Liubao"
+    },
+    "wuzhou-longwei-0zzgek7": {
+      "en": "Canghai Wetland Scenic Area",
+      "vi": "Khu danh thắng Đất ngập nước Canghai",
+      "th": "พื้นที่ท่องเที่ยวบึงน้ำ Canghai"
+    },
+    "wuzhou-longwei-0iwl9mj": {
+      "en": "24 Solar Terms Farming Culture Park Scenic Area",
+      "vi": "Khu danh thắng Vườn Văn hóa Nông nghiệp 24 Tiết khí",
+      "th": "พื้นที่ท่องเที่ยวสวนวัฒนธรรมเกษตร 24 ฤดูกาล"
+    },
+    "wuzhou-longwei-0ygat6n": {
+      "en": "Guiyin Resort",
+      "vi": "Khu nghỉ dưỡng Guiyin",
+      "th": "เขตพักผ่อน Guiyin"
+    },
+    "wuzhou-longwei-0pu8mgw": {
+      "en": "Jingmai Industrial Park Environmental Protection Education Base",
+      "vi": "Cơ sở Giáo dục Bảo vệ môi trường Khu công nghiệp Jingmai",
+      "th": "ฐานการศึกษาการคุ้มครองสิ่งแวดล้อมสวนอุตสาหกรรม Jingmai"
+    },
+    "wuzhou-longwei-1pbf05o": {
+      "en": "Qidi Hongxing Xuelifang Ice and Snow World",
+      "vi": "Thế giới Băng tuyết Xuelifang Qidi Hongxing",
+      "th": "โลกน้ำแข็งและหิมะ Xuelifang Qidi Hongxing"
+    },
+    "wuzhou-longwei-1k8lek9": {
+      "en": "Tianyu Liubao Tea Culture Expo Park",
+      "vi": "Vườn Triển lãm Văn hóa Trà Liubao Tianyu",
+      "th": "สวนจัดแสดงวัฒนธรรมชา Liubao Tianyu"
+    },
+    "wuzhou-longwei-08qj1us": {
+      "en": "Changzhou Ship Lock Scenic Area",
+      "vi": "Khu danh thắng Cửa tàu Changzhou",
+      "th": "พื้นที่ท่องเที่ยวประตูเรือ Changzhou"
+    },
+    "wuzhou-mengshan-1jmrmq7": {
+      "en": "Guangxi Zhuang Autonomous Region Wuzhou Mengshan County Chentang Shiyan Mountain Scenic Area",
+      "vi": "Khu tự trị dân tộc Choang Quảng Tây Wuzhou Huyện Mengshan Khu danh thắng Núi Shiyan Chentang",
+      "th": "เขตปกครองตนเองกว่างซีจ้วง Wuzhou อำเภอ Mengshan พื้นที่ท่องเที่ยวภูเขา Shiyan Chentang"
+    },
+    "wuzhou-mengshan-0jnnh0t": {
+      "en": "Guangxi Zhuang Autonomous Region Wuzhou Mengshan County Gupi Orange Persimmon Family Valley",
+      "vi": "Khu tự trị dân tộc Choang Quảng Tây Wuzhou Huyện Mengshan Thung lũng Gia đình Cam Hồng Gupi",
+      "th": "เขตปกครองตนเองกว่างซีจ้วง Wuzhou อำเภอ Mengshan หุบเขาครอบครัวส้มพลับ Gupi"
+    },
+    "wuzhou-mengshan-0ijoetx": {
+      "en": "Guangxi Zhuang Autonomous Region Wuzhou Mengshan County Liang Yusheng Park",
+      "vi": "Khu tự trị dân tộc Choang Quảng Tây Wuzhou Huyện Mengshan Công viên Liang Yusheng",
+      "th": "เขตปกครองตนเองกว่างซีจ้วง Wuzhou อำเภอ Mengshan สวนสาธารณะ Liang Yusheng"
+    },
+    "wuzhou-mengshan-0h7zz4p": {
+      "en": "Guangxi Zhuang Autonomous Region Wuzhou Mengshan County Silk Industrial Tourism Scenic Area",
+      "vi": "Khu tự trị dân tộc Choang Quảng Tây Wuzhou Huyện Mengshan Khu danh thắng Du lịch công nghiệp Tơ lụa",
+      "th": "เขตปกครองตนเองกว่างซีจ้วง Wuzhou อำเภอ Mengshan พื้นที่ท่องเที่ยวการท่องเที่ยวอุตสาหกรรมผ้าไหม"
+    },
+    "wuzhou-mengshan-1q2d0fp": {
+      "en": "Guangxi Zhuang Autonomous Region Wuzhou Mengshan County Xipaotai Park",
+      "vi": "Khu tự trị dân tộc Choang Quảng Tây Wuzhou Huyện Mengshan Công viên Xipaotai",
+      "th": "เขตปกครองตนเองกว่างซีจ้วง Wuzhou อำเภอ Mengshan สวนสาธารณะ Xipaotai"
+    },
+    "wuzhou-mengshan-13nqrpq": {
+      "en": "Guangxi Zhuang Autonomous Region Wuzhou Mengshan County Xiayi Zuimei Yao Hometown",
+      "vi": "Khu tự trị dân tộc Choang Quảng Tây Wuzhou Huyện Mengshan Quê hương Yao Zuimei Xiayi",
+      "th": "เขตปกครองตนเองกว่างซีจ้วง Wuzhou อำเภอ Mengshan บ้านเกิด Yao Zuimei Xiayi"
+    },
+    "wuzhou-mengshan-1gkv984": {
+      "en": "Guangxi Zhuang Autonomous Region Wuzhou Mengshan County Yong'an Prince City Scenic Area",
+      "vi": "Khu tự trị dân tộc Choang Quảng Tây Wuzhou Huyện Mengshan Khu danh thắng Thành Vương Yong'an",
+      "th": "เขตปกครองตนเองกว่างซีจ้วง Wuzhou อำเภอ Mengshan พื้นที่ท่องเที่ยวเมืองกษัตริย์ Yong'an"
+    },
+    "wuzhou-tengxian-0mvy1jx": {
+      "en": "Yuan Chonghuan Hometown Cultural Tourism Area",
+      "vi": "Khu du lịch Văn hóa Quê hương Yuan Chonghuan",
+      "th": "เขตท่องเที่ยววัฒนธรรมบ้านเกิด Yuan Chonghuan"
+    },
+    "wuzhou-wanxiu-05h21w0": {
+      "en": "Fenghuang Village Red Tourism Scenic Area",
+      "vi": "Khu danh thắng Du lịch đỏ Làng Fenghuang",
+      "th": "พื้นที่ท่องเที่ยวการท่องเที่ยวสีแดงหมู่บ้าน Fenghuang"
+    },
+    "wuzhou-wanxiu-14av451": {
+      "en": "Guangxi Zhuang Autonomous Region Wuzhou Wanxiu District Maosheng Liubao Tea Cultural Center",
+      "vi": "Khu tự trị dân tộc Choang Quảng Tây Wuzhou Quận Wanxiu Trung tâm Văn hóa Trà Liubao Maosheng",
+      "th": "เขตปกครองตนเองกว่างซีจ้วง Wuzhou เขต Wanxiu ศูนย์วัฒนธรรมชา Liubao Maosheng"
+    },
+    "wuzhou-wanxiu-0ofc08x": {
+      "en": "Guangxi Zhuang Autonomous Region Wuzhou Wanxiu District Shenguan Collagen Cultural Expo Center",
+      "vi": "Khu tự trị dân tộc Choang Quảng Tây Wuzhou Quận Wanxiu Trung tâm Triển lãm Văn hóa Collagen Shenguan",
+      "th": "เขตปกครองตนเองกว่างซีจ้วง Wuzhou เขต Wanxiu ศูนย์จัดแสดงวัฒนธรรมคอลลาเจน Shenguan"
+    },
+    "wuzhou-wanxiu-1tyvh1q": {
+      "en": "Guangxi Zhuang Autonomous Region Wuzhou Wanxiu District Tianmijia Ecological Beekeeping Park",
+      "vi": "Khu tự trị dân tộc Choang Quảng Tây Wuzhou Quận Wanxiu Vườn nuôi ong Sinh thái Tianmijia",
+      "th": "เขตปกครองตนเองกว่างซีจ้วง Wuzhou เขต Wanxiu สวนเลี้ยงผึ้งระบบนิเวศ Tianmijia"
+    },
+    "wuzhou-wanxiu-0tzo7q9": {
+      "en": "Guangxi Zhuang Autonomous Region Wuzhou Wanxiu District Wuzhou Taihe Park",
+      "vi": "Khu tự trị dân tộc Choang Quảng Tây Wuzhou Quận Wanxiu Wuzhou Công viên Taihe",
+      "th": "เขตปกครองตนเองกว่างซีจ้วง Wuzhou เขต Wanxiu Wuzhou สวนสาธารณะ Taihe"
+    },
+    "wuzhou-wanxiu-1no0mc8": {
+      "en": "Guangxi Zhuang Autonomous Region Wuzhou Zhushan Park",
+      "vi": "Khu tự trị dân tộc Choang Quảng Tây Wuzhou Công viên Zhushan",
+      "th": "เขตปกครองตนเองกว่างซีจ้วง Wuzhou สวนสาธารณะ Zhushan"
+    },
+    "wuzhou-wanxiu-1mnkhvl": {
+      "en": "Wuzhou University Museum",
+      "vi": "Bảo tàng Đại học Wuzhou",
+      "th": "พิพิธภัณฑ์มหาวิทยาลัย Wuzhou"
+    },
+    "wuzhou-changzhou-1w8ate5": {
+      "en": "Fuwan Ecological Tourist Area",
+      "vi": "Khu du lịch Sinh thái Fuwan",
+      "th": "เขตท่องเที่ยวระบบนิเวศ Fuwan"
+    },
+    "wuzhou-changzhou-17832qt": {
+      "en": "Red Pinglang Tourist Area",
+      "vi": "Khu du lịch Pinglang Đỏ",
+      "th": "เขตท่องเที่ยว Pinglang สีแดง"
+    },
+    "wuzhou-changzhou-1guzhji": {
+      "en": "Sizhou Island Ecological Tourist Area",
+      "vi": "Khu du lịch Sinh thái Đảo Sizhou",
+      "th": "เขตท่องเที่ยวระบบนิเวศเกาะ Sizhou"
+    },
+    "yulin-beiliu-0io8k2n": {
+      "en": "Guangxi Zhuang Autonomous Region Yulin Beiliu City Goulou Cave Scenic Area",
+      "vi": "Khu tự trị dân tộc Choang Quảng Tây Yulin Thành phố Beiliu Khu danh thắng Hang Goulou",
+      "th": "เขตปกครองตนเองกว่างซีจ้วง Yulin นคร Beiliu พื้นที่ท่องเที่ยวถ้ำ Goulou"
+    },
+    "yulin-beiliu-1680mxa": {
+      "en": "Guangxi Zhuang Autonomous Region Yulin Beiliu City Ceramic Town",
+      "vi": "Khu tự trị dân tộc Choang Quảng Tây Yulin Thành phố Beiliu Thị trấn Gốm sứ",
+      "th": "เขตปกครองตนเองกว่างซีจ้วง Yulin นคร Beiliu เมืองเซรามิก"
+    },
+    "yulin-beiliu-1bggbkr": {
+      "en": "Tongshi Ridge International Tourist Resort",
+      "vi": "Khu nghỉ dưỡng du lịch Quốc tế Dãy núi Tongshi",
+      "th": "เขตพักผ่อนท่องเที่ยวนานาชาติสันเขา Tongshi"
+    },
+    "yulin-beiliu-1796xkr": {
+      "en": "Yulin Darong Mountain National Forest Park",
+      "vi": "Yulin Vườn rừng quốc gia Núi Darong",
+      "th": "Yulin สวนป่าแห่งชาติภูเขา Darong"
+    },
+    "yulin-bobai-1510kbz": {
+      "en": "Bobai Wang Li·Shuxiang Scenic Area",
+      "vi": "Khu danh thắng Wang Li·Shuxiang Bobai",
+      "th": "พื้นที่ท่องเที่ยว Wang Li·Shuxiang Bobai"
+    },
+    "yulin-fumian-027d3q5": {
+      "en": "Liuwan Dashan Forest Park",
+      "vi": "Vườn rừng Liuwan Dashan",
+      "th": "สวนป่า Liuwan Dashan"
+    },
+    "yulin-luchuan-0zb4irf": {
+      "en": "Luchuan County Guiling Valley Scenic Area",
+      "vi": "Huyện Luchuan Khu danh thắng Thung lũng Guiling",
+      "th": "อำเภอ Luchuan พื้นที่ท่องเที่ยวหุบเขา Guiling"
+    },
+    "yulin-luchuan-16awevd": {
+      "en": "Luchuan Xielu Hot Spring Leisure Scenic Area",
+      "vi": "Luchuan Khu danh thắng Suối nước nóng Xielu giải trí",
+      "th": "Luchuan พื้นที่ท่องเที่ยวบ่อน้ำร้อน Xielu เพื่อพักผ่อน"
+    },
+    "yulin-rongxian-14enbmw": {
+      "en": "Guangxi Zhuang Autonomous Region Yulin Rongxian County Duqiao Mountain Scenic Area",
+      "vi": "Khu tự trị dân tộc Choang Quảng Tây Yulin Huyện Rongxian Khu danh thắng Núi Duqiao",
+      "th": "เขตปกครองตนเองกว่างซีจ้วง Yulin อำเภอ Rongxian พื้นที่ท่องเที่ยวภูเขา Duqiao"
+    },
+    "yulin-rongxian-0j56p6o": {
+      "en": "Rongzhou Ancient City",
+      "vi": "Thành cổ Rongzhou",
+      "th": "เมืองโบราณ Rongzhou"
+    },
+    "yulin-d-03s7e9i-07mesv7": {
+      "en": "Guangxi Zhuang Autonomous Region Yulin Municipal District “Wucai Tianyuan” Modern Characteristic Agriculture Demonstration Zone",
+      "vi": "Khu tự trị dân tộc Choang Quảng Tây Yulin Quận đô thị Khu trình diễn Nông nghiệp đặc sắc hiện đại “Wucai Tianyuan”",
+      "th": "เขตปกครองตนเองกว่างซีจ้วง Yulin เขตเมือง เขตสาธิตการเกษตรเอกลักษณ์สมัยใหม่ “Wucai Tianyuan”"
+    },
+    "yulin-yuzhou-0o112ba": {
+      "en": "Guangxi Yulin Yuntian Folk Culture World",
+      "vi": "Quảng Tây Yulin Thế giới Văn hóa Dân tục Yuntian",
+      "th": "กว่างซี Yulin โลกวัฒนธรรมพื้นบ้าน Yuntian"
+    },
+    "yulin-yuzhou-0f6lkxw": {
+      "en": "Kelawan Water Park",
+      "vi": "Công viên nước Kelawan",
+      "th": "สวนน้ำ Kelawan"
+    },
+    "yulin-d-0ztntfp-13yep7g": {
+      "en": "Rongxian County Guantang Red Revolutionary Education Base",
+      "vi": "Huyện Rongxian Cơ sở Giáo dục Cách mạng Đỏ Guantang",
+      "th": "อำเภอ Rongxian ฐานการศึกษาการปฏิวัติสีแดง Guantang"
+    },
+    "yulin-beiliu-0rdv3x0": {
+      "en": "Beiliu City Fuxin Bairen Ecological Tourism Scenic Area",
+      "vi": "Thành phố Beiliu Khu danh thắng Du lịch Sinh thái Fuxin Bairen",
+      "th": "นคร Beiliu พื้นที่ท่องเที่ยวการท่องเที่ยวเชิงนิเวศ Fuxin Bairen"
+    },
+    "yulin-beiliu-08eml7f": {
+      "en": "Guangxi Zhuang Autonomous Region Yulin Beiliu City Chengxi Park",
+      "vi": "Khu tự trị dân tộc Choang Quảng Tây Yulin Thành phố Beiliu Công viên Chengxi",
+      "th": "เขตปกครองตนเองกว่างซีจ้วง Yulin นคร Beiliu สวนสาธารณะ Chengxi"
+    },
+    "yulin-beiliu-15fiz9g": {
+      "en": "Guangxi Zhuang Autonomous Region Yulin Beiliu City Huixian River Park",
+      "vi": "Khu tự trị dân tộc Choang Quảng Tây Yulin Thành phố Beiliu Công viên Sông Huixian",
+      "th": "เขตปกครองตนเองกว่างซีจ้วง Yulin นคร Beiliu สวนสาธารณะแม่น้ำ Huixian"
+    },
+    "yulin-beiliu-1hh0gnm": {
+      "en": "Guangxi Zhuang Autonomous Region Yulin Beiliu City Jindou Ridge Ecological Tourism Resort",
+      "vi": "Khu tự trị dân tộc Choang Quảng Tây Yulin Thành phố Beiliu Khu nghỉ dưỡng du lịch Sinh thái Dãy núi Jindou",
+      "th": "เขตปกครองตนเองกว่างซีจ้วง Yulin นคร Beiliu เขตพักผ่อนท่องเที่ยวเชิงนิเวศสันเขา Jindou"
+    },
+    "yulin-beiliu-0o7btav": {
+      "en": "Guangxi Zhuang Autonomous Region Yulin Beiliu City Jiulong Bay Ecological Tourism Resort",
+      "vi": "Khu tự trị dân tộc Choang Quảng Tây Yulin Thành phố Beiliu Khu nghỉ dưỡng du lịch Sinh thái Vịnh Jiulong",
+      "th": "เขตปกครองตนเองกว่างซีจ้วง Yulin นคร Beiliu เขตพักผ่อนท่องเที่ยวเชิงนิเวศอ่าว Jiulong"
+    },
+    "yulin-beiliu-1guhhgb": {
+      "en": "Guangxi Zhuang Autonomous Region Yulin Beiliu City Famous Ceramic City",
+      "vi": "Khu tự trị dân tộc Choang Quảng Tây Yulin Thành phố Beiliu Thành phố Gốm sứ nổi tiếng",
+      "th": "เขตปกครองตนเองกว่างซีจ้วง Yulin นคร Beiliu นครเซรามิกชื่อดัง"
+    },
+    "yulin-beiliu-01ejn8a": {
+      "en": "Guangxi Zhuang Autonomous Region Yulin Beiliu City Wucun Village Shifeng Peak Ecological Tourist Area",
+      "vi": "Khu tự trị dân tộc Choang Quảng Tây Yulin Thành phố Beiliu Làng Wucun Khu du lịch Sinh thái Đỉnh Shifeng",
+      "th": "เขตปกครองตนเองกว่างซีจ้วง Yulin นคร Beiliu หมู่บ้าน Wucun เขตท่องเที่ยวระบบนิเวศยอดเขา Shifeng"
+    },
+    "yulin-beiliu-03ktrfi": {
+      "en": "Rongxin Valley Ecological Tourism Resort",
+      "vi": "Khu nghỉ dưỡng du lịch Sinh thái Thung lũng Rongxin",
+      "th": "เขตพักผ่อนท่องเที่ยวเชิงนิเวศหุบเขา Rongxin"
+    },
+    "yulin-bobai-0xc94i6": {
+      "en": "Bobai County Yanshi Mountain Scenic Area",
+      "vi": "Huyện Bobai Khu danh thắng Núi Yanshi",
+      "th": "อำเภอ Bobai พื้นที่ท่องเที่ยวภูเขา Yanshi"
+    },
+    "yulin-luchuan-015ohjr": {
+      "en": "Guangxi Zhuang Autonomous Region Yulin Luchuan County Longjing Waterfall Scenic Area",
+      "vi": "Khu tự trị dân tộc Choang Quảng Tây Yulin Huyện Luchuan Khu danh thắng Thác nước Longjing",
+      "th": "เขตปกครองตนเองกว่างซีจ้วง Yulin อำเภอ Luchuan พื้นที่ท่องเที่ยวน้ำตก Longjing"
+    },
+    "yulin-luchuan-07upvxg": {
+      "en": "Guangxi Zhuang Autonomous Region Yulin Luchuan County Longzhu Lake Scenic Area",
+      "vi": "Khu tự trị dân tộc Choang Quảng Tây Yulin Huyện Luchuan Khu danh thắng Hồ Longzhu",
+      "th": "เขตปกครองตนเองกว่างซีจ้วง Yulin อำเภอ Luchuan พื้นที่ท่องเที่ยวทะเลสาบ Longzhu"
+    },
+    "yulin-luchuan-1acs3uc": {
+      "en": "Guangxi Zhuang Autonomous Region Yulin Luchuan County Luchuan Shike City",
+      "vi": "Khu tự trị dân tộc Choang Quảng Tây Yulin Huyện Luchuan Luchuan Thành phố Shike",
+      "th": "เขตปกครองตนเองกว่างซีจ้วง Yulin อำเภอ Luchuan Luchuan นคร Shike"
+    },
+    "yulin-rongxian-12t2vsu": {
+      "en": "Guangxi Rongxian County Tiantang Lake Hot Spring Resort Villa",
+      "vi": "Quảng Tây Huyện Rongxian Khu nghỉ dưỡng Suối nước nóng Hồ Tiantang",
+      "th": "กว่างซี อำเภอ Rongxian รีสอร์ตบ่อน้ำร้อนทะเลสาบ Tiantang"
+    },
+    "yulin-rongxian-0y9k5n1": {
+      "en": "Guangxi Zhuang Autonomous Region Yulin Rongxian County Duqiao Mountain Forest Park",
+      "vi": "Khu tự trị dân tộc Choang Quảng Tây Yulin Huyện Rongxian Vườn rừng Núi Duqiao",
+      "th": "เขตปกครองตนเองกว่างซีจ้วง Yulin อำเภอ Rongxian สวนป่าภูเขา Duqiao"
+    },
+    "yulin-rongxian-04vr6op": {
+      "en": "Guangxi Zhuang Autonomous Region Yulin Rongxian County Huang Shaohong Former Residence",
+      "vi": "Khu tự trị dân tộc Choang Quảng Tây Yulin Huyện Rongxian Nhà cũ Huang Shaohong",
+      "th": "เขตปกครองตนเองกว่างซีจ้วง Yulin อำเภอ Rongxian บ้านพักเดิม Huang Shaohong"
+    },
+    "yulin-rongxian-0tiy43f": {
+      "en": "Guangxi Zhuang Autonomous Region Yulin Rongxian County Anti-Japanese Martyrs Memorial Hall",
+      "vi": "Khu tự trị dân tộc Choang Quảng Tây Yulin Huyện Rongxian Nhà tưởng niệm Liệt sĩ chống Nhật",
+      "th": "เขตปกครองตนเองกว่างซีจ้วง Yulin อำเภอ Rongxian อนุสรณ์สถานผู้พลีชีพต่อต้านญี่ปุ่น"
+    },
+    "yulin-rongxian-1effb04": {
+      "en": "Guangxi Zhuang Autonomous Region Yulin Rongxian County Lubi Mountain",
+      "vi": "Khu tự trị dân tộc Choang Quảng Tây Yulin Huyện Rongxian Núi Lubi",
+      "th": "เขตปกครองตนเองกว่างซีจ้วง Yulin อำเภอ Rongxian ภูเขา Lubi"
+    },
+    "yulin-rongxian-0dpwa9k": {
+      "en": "Guangxi Zhuang Autonomous Region Yulin Rongxian County Shatian Pomelo Kingdom",
+      "vi": "Khu tự trị dân tộc Choang Quảng Tây Yulin Huyện Rongxian Vương quốc Bưởi Shatian",
+      "th": "เขตปกครองตนเองกว่างซีจ้วง Yulin อำเภอ Rongxian อาณาจักรส้มโอ Shatian"
+    },
+    "yulin-rongxian-0c22xcp": {
+      "en": "Rongxian County Orchid Ecological Park",
+      "vi": "Huyện Rongxian Vườn Sinh thái Hoa lan",
+      "th": "อำเภอ Rongxian สวนระบบนิเวศกล้วยไม้"
+    },
+    "yulin-yuzhou-1ecfd70": {
+      "en": "Guangxi Zhuang Autonomous Region Yulin Museum",
+      "vi": "Khu tự trị dân tộc Choang Quảng Tây Bảo tàng Yulin",
+      "th": "เขตปกครองตนเองกว่างซีจ้วง พิพิธภัณฑ์ Yulin"
+    },
+    "yulin-yuzhou-0p47tjn": {
+      "en": "Guangxi Zhuang Autonomous Region Yulin City Garden Expo Park",
+      "vi": "Khu tự trị dân tộc Choang Quảng Tây Yulin Vườn Triển lãm Làm vườn Thành phố",
+      "th": "เขตปกครองตนเองกว่างซีจ้วง Yulin สวนจัดแสดงพืชสวนเมือง"
+    },
+    "yulin-yuzhou-1duqi4k": {
+      "en": "Guangxi Zhuang Autonomous Region Yulin Yuzhou District Guishan Park Scenic Area",
+      "vi": "Khu tự trị dân tộc Choang Quảng Tây Yulin Quận Yuzhou Khu danh thắng Công viên Guishan",
+      "th": "เขตปกครองตนเองกว่างซีจ้วง Yulin เขต Yuzhou พื้นที่ท่องเที่ยวสวนสาธารณะ Guishan"
+    },
+    "yulin-yuzhou-02ne3zg": {
+      "en": "Guangxi Zhuang Autonomous Region Yulin Yuzhou District Shizishan Park",
+      "vi": "Khu tự trị dân tộc Choang Quảng Tây Yulin Quận Yuzhou Công viên Shizishan",
+      "th": "เขตปกครองตนเองกว่างซีจ้วง Yulin เขต Yuzhou สวนสาธารณะ Shizishan"
+    },
+    "yulin-yuzhou-13vwksz": {
+      "en": "Yulin Shuiyue Rock Scenic Area",
+      "vi": "Yulin Khu danh thắng Đá Shuiyue",
+      "th": "Yulin พื้นที่ท่องเที่ยวหิน Shuiyue"
+    },
+    "yulin-beiliu-0xqku04": {
+      "en": "Yulin Huantianxidi Horticulture Paradise",
+      "vi": "Yulin Vườn Nghệ thuật Làm vườn Huantianxidi",
+      "th": "Yulin สวนสนุกพืชสวน Huantianxidi"
+    },
+    "baise-leye-15w43bp": {
+      "en": "Guangxi Zhuang Autonomous Region Baise Leye County Leye Dashiwei Karst Tiankeng Group Scenic Area",
+      "vi": "Khu tự trị dân tộc Choang Quảng Tây Baise Huyện Leye Khu danh thắng Nhóm Hố sụt karst Dashiwei Leye",
+      "th": "เขตปกครองตนเองกว่างซีจ้วง Baise อำเภอ Leye พื้นที่ท่องเที่ยวกลุ่มหลุมยุบคาร์สต์ Dashiwei Leye"
+    },
+    "baise-leye-1paki6m": {
+      "en": "Leye County Longyun Mountain Story Town Scenic Area",
+      "vi": "Khu danh thắng Thị trấn Câu chuyện Núi Longyun Huyện Leye",
+      "th": "พื้นที่ท่องเที่ยวเมืองเรื่องเล่าภูเขา Longyun อำเภอ Leye"
+    },
+    "baise-lingyun-1ggqb83": {
+      "en": "Lingyun County Around Haokun Lake Landscape Ecological Experience Area",
+      "vi": "Khu trải nghiệm Sinh thái Cảnh quan quanh Hồ Haokun Huyện Lingyun",
+      "th": "เขตสัมผัสประสบการณ์ระบบนิเวศภูมิทัศน์รอบทะเลสาบ Haokun อำเภอ Lingyun"
+    },
+    "baise-napo-0gvrfo3": {
+      "en": "Guangxi Zhuang Autonomous Region Baise Napo County Zhen'an Park",
+      "vi": "Khu tự trị dân tộc Choang Quảng Tây Baise Huyện Napo Công viên Zhen'an",
+      "th": "เขตปกครองตนเองกว่างซีจ้วง Baise อำเภอ Napo สวนสาธารณะ Zhen'an"
+    },
+    "baise-xilin-0jteede": {
+      "en": "Gongbao Mansion Scenic Area",
+      "vi": "Khu danh thắng Phủ Gongbao",
+      "th": "พื้นที่ท่องเที่ยวคฤหาสน์ Gongbao"
+    },
+    "baise-leye-1m2gvhw": {
+      "en": "Guangxi Zhuang Autonomous Region Baise Leye County Chuandong Karst Tiankeng Scenic Area",
+      "vi": "Khu tự trị dân tộc Choang Quảng Tây Baise Huyện Leye Khu danh thắng Hố sụt karst Chuandong",
+      "th": "เขตปกครองตนเองกว่างซีจ้วง Baise อำเภอ Leye พื้นที่ท่องเที่ยวหลุมยุบคาร์สต์ Chuandong"
+    },
+    "baise-leye-0r787wa": {
+      "en": "Guangxi Zhuang Autonomous Region Baise Leye County Leye Buliu River Xianren Bridge Scenic Area",
+      "vi": "Khu tự trị dân tộc Choang Quảng Tây Baise Huyện Leye Khu danh thắng Cầu Xianren Sông Buliu Leye",
+      "th": "เขตปกครองตนเองกว่างซีจ้วง Baise อำเภอ Leye พื้นที่ท่องเที่ยวสะพาน Xianren แม่น้ำ Buliu Leye"
+    },
+    "baise-leye-0hpczjy": {
+      "en": "Guangxi Zhuang Autonomous Region Baise Leye County Luomei Lianhua Cave Scenic Area",
+      "vi": "Khu tự trị dân tộc Choang Quảng Tây Baise Huyện Leye Khu danh thắng Hang Lianhua Luomei",
+      "th": "เขตปกครองตนเองกว่างซีจ้วง Baise อำเภอ Leye พื้นที่ท่องเที่ยวถ้ำ Lianhua Luomei"
+    },
+    "baise-leye-0pkpi1g": {
+      "en": "Guangxi Zhuang Autonomous Region Baise Leye County Wutai Mountain Forest Park Scenic Area",
+      "vi": "Khu tự trị dân tộc Choang Quảng Tây Baise Huyện Leye Khu danh thắng Vườn rừng Núi Wutai",
+      "th": "เขตปกครองตนเองกว่างซีจ้วง Baise อำเภอ Leye พื้นที่ท่องเที่ยวสวนป่าภูเขา Wutai"
+    },
+    "baise-leye-1l2c4xo": {
+      "en": "Leye Fengshan World Geopark Scenic Area",
+      "vi": "Khu danh thắng Công viên địa chất Thế giới Fengshan Leye",
+      "th": "พื้นที่ท่องเที่ยวอุทยานธรณีโลก Fengshan Leye"
+    },
+    "baise-leye-1modm4n": {
+      "en": "Leye County Red Seventh and Red Eighth Armies Memorial Hall Scenic Area",
+      "vi": "Khu danh thắng Nhà tưởng niệm Quân đỏ Thứ bảy và Thứ tám Huyện Leye",
+      "th": "พื้นที่ท่องเที่ยวอนุสรณ์สถานกองทัพแดงที่เจ็ดและที่แปดอำเภอ Leye"
+    },
+    "baise-leye-1811vyl": {
+      "en": "Leye County Huomai Outdoor Adventure and Wellness Base",
+      "vi": "Căn cứ Du lịch mạo hiểm ngoài trời và Dưỡng sinh Huomai Huyện Leye",
+      "th": "ฐานผจญภัยกลางแจ้งและส่งเสริมสุขภาพ Huomai อำเภอ Leye"
+    },
+    "baise-leye-0k15iam": {
+      "en": "Leye County Orchid Science Park Scenic Area",
+      "vi": "Khu danh thắng Vườn Khoa học Phổ thông Hoa lan Huyện Leye",
+      "th": "พื้นที่ท่องเที่ยวสวนวิทยาศาสตร์กล้วยไม้อำเภอ Leye"
+    },
+    "baise-leye-01i33uy": {
+      "en": "Leye County Xiumei Baini Scenic Area",
+      "vi": "Khu danh thắng Xiumei Baini Huyện Leye",
+      "th": "พื้นที่ท่องเที่ยว Xiumei Baini อำเภอ Leye"
+    },
+    "baise-lingyun-1ty2slz": {
+      "en": "Guangxi Zhuang Autonomous Region Baise Lingyun County Museum Scenic Area",
+      "vi": "Khu tự trị dân tộc Choang Quảng Tây Baise Huyện Lingyun Khu danh thắng Bảo tàng",
+      "th": "เขตปกครองตนเองกว่างซีจ้วง Baise อำเภอ Lingyun พื้นที่ท่องเที่ยวพิพิธภัณฑ์"
+    },
+    "baise-lingyun-0ns4tkm": {
+      "en": "Guangxi Zhuang Autonomous Region Baise Lingyun County Solitary Beauty Peak Scenic Area",
+      "vi": "Khu tự trị dân tộc Choang Quảng Tây Baise Huyện Lingyun Khu danh thắng Đỉnh Solitary Beauty",
+      "th": "เขตปกครองตนเองกว่างซีจ้วง Baise อำเภอ Lingyun พื้นที่ท่องเที่ยวยอดเขา Solitary Beauty"
+    },
+    "baise-lingyun-0re1vxs": {
+      "en": "Guangxi Zhuang Autonomous Region Baise Lingyun County Shuiyuan Cave Scenic Area",
+      "vi": "Khu tự trị dân tộc Choang Quảng Tây Baise Huyện Lingyun Khu danh thắng Hang Shuiyuan",
+      "th": "เขตปกครองตนเองกว่างซีจ้วง Baise อำเภอ Lingyun พื้นที่ท่องเที่ยวถ้ำ Shuiyuan"
+    },
+    "baise-lingyun-1a283lp": {
+      "en": "Guangxi Zhuang Autonomous Region Baise Lingyun County Sicheng Confucian Temple Scenic Area",
+      "vi": "Khu tự trị dân tộc Choang Quảng Tây Baise Huyện Lingyun Khu danh thắng Văn Miếu Sicheng",
+      "th": "เขตปกครองตนเองกว่างซีจ้วง Baise อำเภอ Lingyun พื้นที่ท่องเที่ยวศาลเจ้าขงจื้อ Sicheng"
+    },
+    "baise-lingyun-0r5hwxn": {
+      "en": "Guangxi Zhuang Autonomous Region Baise Lingyun County Sicheng Prefecture Government Scenic Area",
+      "vi": "Khu tự trị dân tộc Choang Quảng Tây Baise Huyện Lingyun Khu danh thắng Chính quyền Châu Sicheng",
+      "th": "เขตปกครองตนเองกว่างซีจ้วง Baise อำเภอ Lingyun พื้นที่ท่องเที่ยวรัฐบาลเมือง Sicheng"
+    },
+    "baise-lingyun-10ilxa0": {
+      "en": "Lingyun County Naling River Valley Scenic Area",
+      "vi": "Khu danh thắng Thung lũng Sông Naling Huyện Lingyun",
+      "th": "พื้นที่ท่องเที่ยวหุบเขาแม่น้ำ Naling อำเภอ Lingyun"
+    },
+    "baise-lingyun-1clhgo8": {
+      "en": "Lingyun County Sishui Binfen·Hongse Caijia Scenic Area",
+      "vi": "Khu danh thắng Sishui Binfen·Hongse Caijia Huyện Lingyun",
+      "th": "พื้นที่ท่องเที่ยว Sishui Binfen·Hongse Caijia อำเภอ Lingyun"
+    },
+    "baise-lingyun-1muh92s": {
+      "en": "Lingyun County Sishui Binfen·Sangzi Pinghuai Scenic Area",
+      "vi": "Khu danh thắng Sishui Binfen·Sangzi Pinghuai Huyện Lingyun",
+      "th": "พื้นที่ท่องเที่ยว Sishui Binfen·Sangzi Pinghuai อำเภอ Lingyun"
+    },
+    "baise-longlin-1o9qaxs": {
+      "en": "Longlin Various Nationalities Autonomous County Laren Happy Water Town Scenic Area",
+      "vi": "Huyện tự trị đa dân tộc Longlin Khu danh thắng Thị trấn Nước Vui vẻ Laren",
+      "th": "อำเภอปกครองตนเอง หลายชาติพันธุ์ Longlin พื้นที่ท่องเที่ยวเมืองน้ำสนุกสนาน Laren"
+    },
+    "baise-longlin-1uw2pl2": {
+      "en": "Longlin Sanchong Yuan High Mountain Tea Garden Tourist Area",
+      "vi": "Khu du lịch Vườn chè Núi cao Sanchong Yuan Longlin",
+      "th": "เขตท่องเที่ยวสวนชาภูเขาสูง Sanchong Yuan Longlin"
+    },
+    "baise-longlin-0uv117o": {
+      "en": "Longlin County Houlong Mountain Forest Park Scenic Area",
+      "vi": "Khu danh thắng Vườn rừng Núi Houlong Huyện Longlin",
+      "th": "พื้นที่ท่องเที่ยวสวนป่าภูเขา Houlong อำเภอ Longlin"
+    },
+    "baise-longlin-187dsmj": {
+      "en": "Longlin County Zhangjia Folk Customs Village Scenic Area",
+      "vi": "Khu danh thắng Làng Phong tục dân gian Zhangjia Huyện Longlin",
+      "th": "พื้นที่ท่องเที่ยวหมู่บ้านประเพณีพื้นบ้าน Zhangjia อำเภอ Longlin"
+    },
+    "baise-tianlin-1yu4smv": {
+      "en": "Guangxi Zhuang Autonomous Region Baise Tianlin County Wanji Mountain Forest Park Scenic Area",
+      "vi": "Khu tự trị dân tộc Choang Quảng Tây Baise Huyện Tianlin Khu danh thắng Vườn rừng Núi Wanji",
+      "th": "เขตปกครองตนเองกว่างซีจ้วง Baise อำเภอ Tianlin พื้นที่ท่องเที่ยวสวนป่าภูเขา Wanji"
+    },
+    "baise-tianlin-1ocvrkr": {
+      "en": "Xilin Missionary Case Site Scenic Area",
+      "vi": "Khu danh thắng Địa điểm xảy ra Vụ án giáo hội Xilin",
+      "th": "พื้นที่ท่องเที่ยวสถานที่เกิดเหตุคดีศาสนจักร Xilin"
+    },
+    "chongzuo-pingxiang-13ostx4": {
+      "en": "Guangxi Zhuang Autonomous Region, Chongzuo, Pingxiang City, Daliancheng Scenic Area",
+      "vi": "Khu tự trị dân tộc Choang Quảng Tây, Chongzuo, Thành phố Pingxiang, Khu danh thắng Daliancheng",
+      "th": "เขตปกครองตนเองกว่างซีจ้วง, Chongzuo, นคร Pingxiang, พื้นที่ท่องเที่ยว Daliancheng"
+    },
+    "chongzuo-pingxiang-103t47y": {
+      "en": "Guangxi Zhuang Autonomous Region, Chongzuo, Pingxiang City, Rosewood Culture Exhibition City Scenic Area",
+      "vi": "Khu tự trị dân tộc Choang Quảng Tây, Chongzuo, Thành phố Pingxiang, Khu danh thắng Thành phố Triển lãm Văn hóa Gỗ hồng",
+      "th": "เขตปกครองตนเองกว่างซีจ้วง, Chongzuo, นคร Pingxiang, พื้นที่ท่องเที่ยวเมืองจัดแสดงวัฒนธรรมไม้หอม"
+    },
+    "chongzuo-pingxiang-1ckneyn": {
+      "en": "Guangxi Zhuang Autonomous Region, Chongzuo, Pingxiang City, Friendship Pass Scenic Area",
+      "vi": "Khu tự trị dân tộc Choang Quảng Tây, Chongzuo, Thành phố Pingxiang, Khu danh thắng Đèo Friendship",
+      "th": "เขตปกครองตนเองกว่างซีจ้วง, Chongzuo, นคร Pingxiang, พื้นที่ท่องเที่ยวช่องเขา Friendship"
+    },
+    "chongzuo-pingxiang-0f7xgyy": {
+      "en": "Guangxi Zhuang Autonomous Region, Chongzuo, Pingxiang City, Baiyun Mountain Ecological Park",
+      "vi": "Khu tự trị dân tộc Choang Quảng Tây, Chongzuo, Thành phố Pingxiang, Vườn sinh thái núi Baiyun",
+      "th": "เขตปกครองตนเองกว่างซีจ้วง, Chongzuo, นคร Pingxiang, สวนสาธารณะเชิงนิเวศภูเขา Baiyun"
+    },
+    "chongzuo-pingxiang-0sci2yw": {
+      "en": "Guangxi Zhuang Autonomous Region, Chongzuo, Pingxiang City, City Planning Exhibition Hall",
+      "vi": "Khu tự trị dân tộc Choang Quảng Tây, Chongzuo, Thành phố Pingxiang, Nhà triển lãm Quy hoạch Thành phố",
+      "th": "เขตปกครองตนเองกว่างซีจ้วง, Chongzuo, นคร Pingxiang, ห้องจัดแสดงผังเมือง"
+    },
+    "chongzuo-pingxiang-0vyhqal": {
+      "en": "Guangxi Zhuang Autonomous Region, Chongzuo, Pingxiang City, Lanhua Valley Scenic Area",
+      "vi": "Khu tự trị dân tộc Choang Quảng Tây, Chongzuo, Thành phố Pingxiang, Khu danh thắng Thung lũng Lanhua",
+      "th": "เขตปกครองตนเองกว่างซีจ้วง, Chongzuo, นคร Pingxiang, พื้นที่ท่องเที่ยวหุบเขา Lanhua"
+    },
+    "chongzuo-pingxiang-0n81rag": {
+      "en": "Guangxi Zhuang Autonomous Region, Chongzuo, Pingxiang City, Pinggang Ridge Underground Great Wall Scenic Area",
+      "vi": "Khu tự trị dân tộc Choang Quảng Tây, Chongzuo, Thành phố Pingxiang, Khu danh thắng Vạn Lý Thành ngầm Dãy núi Pinggang",
+      "th": "เขตปกครองตนเองกว่างซีจ้วง, Chongzuo, นคร Pingxiang, พื้นที่ท่องเที่ยวกำแพงเมืองจีนใต้ดินสันเขา Pinggang"
+    },
+    "chongzuo-pingxiang-0oa36oy": {
+      "en": "Guangxi Zhuang Autonomous Region, Chongzuo, Pingxiang City, Puzhai Cultural Tourism Sleepless City Scenic Area",
+      "vi": "Khu tự trị dân tộc Choang Quảng Tây, Chongzuo, Thành phố Pingxiang, Khu danh thắng Thành phố không ngủ Du lịch Văn hóa Puzhai",
+      "th": "เขตปกครองตนเองกว่างซีจ้วง, Chongzuo, นคร Pingxiang, พื้นที่ท่องเที่ยวเมืองไม่หลับการท่องเที่ยววัฒนธรรม Puzhai"
+    },
+    "chongzuo-pingxiang-03zy5vi": {
+      "en": "Guangxi Zhuang Autonomous Region, Chongzuo, Pingxiang City, World Rare Trees Ecological Park Scenic Area",
+      "vi": "Khu tự trị dân tộc Choang Quảng Tây, Chongzuo, Thành phố Pingxiang, Khu danh thắng Vườn sinh thái Cây quý hiếm Thế giới",
+      "th": "เขตปกครองตนเองกว่างซีจ้วง, Chongzuo, นคร Pingxiang, พื้นที่ท่องเที่ยวสวนนิเวศต้นไม้หายากโลก"
+    },
+    "chongzuo-pingxiang-0u6msci": {
+      "en": "Pingxiang City Huaxia Turtle Valley Ecotourism Resort",
+      "vi": "Thành phố Pingxiang Khu nghỉ dưỡng du lịch sinh thái Thung lũng Rùa Huaxia",
+      "th": "นคร Pingxiang เขตพักผ่อนท่องเที่ยวเชิงนิเวศหุบเขาเต่า Huaxia"
+    },
+    "hechi-bama-0320mi6": {
+      "en": "Guangxi Zhuang Autonomous Region Hechi Bama Yao Autonomous County Panyang River Scenic Area",
+      "vi": "Khu tự trị dân tộc Choang Quảng Tây Hechi Huyện tự trị Yao Bama Khu danh thắng Sông Panyang",
+      "th": "เขตปกครองตนเองกว่างซีจ้วง Hechi อำเภอปกครองตนเอง Yao Bama พื้นที่ท่องเที่ยวแม่น้ำ Panyang"
+    },
+    "hechi-bama-1p63m03": {
+      "en": "Guangxi Zhuang Autonomous Region Hechi Bama Yao Autonomous County Crystal Palace Cave Scenic Area",
+      "vi": "Khu tự trị dân tộc Choang Quảng Tây Hechi Huyện tự trị Yao Bama Khu danh thắng Hang Crystal Palace",
+      "th": "เขตปกครองตนเองกว่างซีจ้วง Hechi อำเภอปกครองตนเอง Yao Bama พื้นที่ท่องเที่ยวถ้ำ Crystal Palace"
+    },
+    "hechi-bama-12womq3": {
+      "en": "Guangxi Zhuang Autonomous Region Hechi Bama Yao Autonomous County Longevity Island Scenic Area",
+      "vi": "Khu tự trị dân tộc Choang Quảng Tây Hechi Huyện tự trị Yao Bama Khu danh thắng Đảo Longevity",
+      "th": "เขตปกครองตนเองกว่างซีจ้วง Hechi อำเภอปกครองตนเอง Yao Bama พื้นที่ท่องเที่ยวเกาะ Longevity"
+    },
+    "hechi-dahua-03mxmhx": {
+      "en": "Dahua Hongshui River Baili Folk Customs Gallery",
+      "vi": "Hành lang Phong tục Baili Sông Hongshui Dahua",
+      "th": "แกลเลอรีประเพณี Baili แม่น้ำ Hongshui Dahua"
+    },
+    "hechi-dahua-0ovpn5m": {
+      "en": "Yantan Tourist Area",
+      "vi": "Khu du lịch Yantan",
+      "th": "เขตท่องเที่ยว Yantan"
+    },
+    "hechi-dahua-0d1pn2z": {
+      "en": "Guangxi Zhuang Autonomous Region Hechi Dahua Qibainong National Geopark Scenic Area",
+      "vi": "Khu tự trị dân tộc Choang Quảng Tây Hechi Huyện tự trị Yao Dahua Khu danh thắng Công viên địa chất Quốc gia Qibainong",
+      "th": "เขตปกครองตนเองกว่างซีจ้วง Hechi อำเภอปกครองตนเอง Yao Dahua พื้นที่ท่องเที่ยวอุทยานธรณีแห่งชาติ Qibainong"
+    },
+    "hechi-dahua-1y00ijj": {
+      "en": "Guangxi Zhuang Autonomous Region Hechi Dahua Yao Autonomous County Dahua Qimei Water City Scenic Area",
+      "vi": "Khu tự trị dân tộc Choang Quảng Tây Hechi Huyện tự trị Yao Dahua Khu danh thắng Thành phố Nước Qimei Dahua",
+      "th": "เขตปกครองตนเองกว่างซีจ้วง Hechi อำเภอปกครองตนเอง Yao Dahua พื้นที่ท่องเที่ยวเมืองน้ำ Qimei Dahua"
+    },
+    "hechi-duan-04me6vg": {
+      "en": "Guangxi Hongshui River Du'an Sandao Bay International Tourist Resort",
+      "vi": "Quảng Tây Sông Hongshui Du'an Vịnh Sandao Khu nghỉ dưỡng du lịch Quốc tế",
+      "th": "กว่างซีแม่น้ำ Hongshui Du'an อ่าว Sandao เขตพักผ่อนท่องเที่ยวนานาชาติ"
+    },
+    "hechi-huanjiang-0eu1bqf": {
+      "en": "Guangxi Zhuang Autonomous Region Hechi Huanjiang Maonan Autonomous County Duocai Maonan Scenic Area",
+      "vi": "Khu tự trị dân tộc Choang Quảng Tây Hechi Huyện tự trị Maonan Huanjiang Khu danh thắng Duocai Maonan",
+      "th": "เขตปกครองตนเองกว่างซีจ้วง Hechi อำเภอปกครองตนเอง Maonan Huanjiang พื้นที่ท่องเที่ยว Duocai Maonan"
+    },
+    "hechi-huanjiang-11cjbwx": {
+      "en": "Guangxi Zhuang Autonomous Region Hechi Huanjiang Maonan Autonomous County Mulun Karst Ecological Tourist Area",
+      "vi": "Khu tự trị dân tộc Choang Quảng Tây Hechi Huyện tự trị Maonan Huanjiang Khu du lịch Sinh thái Karst Mulun",
+      "th": "เขตปกครองตนเองกว่างซีจ้วง Hechi อำเภอปกครองตนเอง Maonan Huanjiang เขตท่องเที่ยวระบบนิเวศคาร์สต์ Mulun"
+    },
+    "hechi-huanjiang-0mfvost": {
+      "en": "Guangxi Zhuang Autonomous Region Hechi Huanjiang Maonan Autonomous County Niujiaozhai Waterfall Group Scenic Area",
+      "vi": "Khu tự trị dân tộc Choang Quảng Tây Hechi Huyện tự trị Maonan Huanjiang Khu danh thắng Nhóm Thác nước Niujiaozhai",
+      "th": "เขตปกครองตนเองกว่างซีจ้วง Hechi อำเภอปกครองตนเอง Maonan Huanjiang พื้นที่ท่องเที่ยวกลุ่มน้ำตก Niujiaozhai"
+    },
+    "hechi-luocheng-0nrrtw1": {
+      "en": "Guangxi Luocheng Mianhua Karst Tiankeng Resort",
+      "vi": "Quảng Tây Luocheng Khu nghỉ dưỡng Hố sụt karst Mianhua",
+      "th": "กว่างซี Luocheng เขตพักผ่อนหลุมยุบคาร์สต์ Mianhua"
+    },
+    "hechi-luocheng-1y2zv1q": {
+      "en": "Luocheng Chenglong Lake Scenic Area",
+      "vi": "Khu danh thắng Hồ Chenglong Luocheng",
+      "th": "พื้นที่ท่องเที่ยวทะเลสาบ Chenglong Luocheng"
+    },
+    "hechi-luocheng-0cjw3el": {
+      "en": "Luocheng Mulao Autonomous County Changsheng Cave Scenic Area",
+      "vi": "Huyện tự trị Luocheng Mulao Khu danh thắng Hang Changsheng",
+      "th": "อำเภอปกครองตนเอง Luocheng Mulao พื้นที่ท่องเที่ยวถ้ำ Changsheng"
+    },
+    "hechi-bama-17gzekl": {
+      "en": "Guangxi Zhuang Autonomous Region Hechi Bama Yao Autonomous County Huoquan Water Culture Scenic Area",
+      "vi": "Khu tự trị dân tộc Choang Quảng Tây Hechi Huyện tự trị Yao Bama Khu danh thắng Văn hóa Nước Huoquan",
+      "th": "เขตปกครองตนเองกว่างซีจ้วง Hechi อำเภอปกครองตนเอง Yao Bama พื้นที่ท่องเที่ยววัฒนธรรมน้ำ Huoquan"
+    },
+    "hechi-bama-1q8u4rs": {
+      "en": "Guangxi Zhuang Autonomous Region Hechi Bama Yao Autonomous County Xishan Red Tourism Area",
+      "vi": "Khu tự trị dân tộc Choang Quảng Tây Hechi Huyện tự trị Yao Bama Khu du lịch Đỏ Xishan",
+      "th": "เขตปกครองตนเองกว่างซีจ้วง Hechi อำเภอปกครองตนเอง Yao Bama เขตท่องเที่ยวสีแดง Xishan"
+    },
+    "hechi-dahua-0em83yp": {
+      "en": "Dahua County Dianguiqian Border Column Guixi District Headquarters Former Site",
+      "vi": "Huyện Dahua Di tích Trụ sở Chỉ huy Khu vực Guixi Đội quân Biên giới Dianguiqian",
+      "th": "อำเภอ Dahua แหล่งโบราณสถานกองบัญชาการเขต Guixi กองทัพชายแดน Dianguiqian"
+    },
+    "hechi-dahua-1ngg899": {
+      "en": "Guangxi Zhuang Autonomous Region Hechi Dahua Yao Autonomous County “Night Street” Scenic Area",
+      "vi": "Khu tự trị dân tộc Choang Quảng Tây Hechi Huyện tự trị Yao Dahua Khu danh thắng “Phố Đêm”",
+      "th": "เขตปกครองตนเองกว่างซีจ้วง Hechi อำเภอปกครองตนเอง Yao Dahua พื้นที่ท่องเที่ยว “ถนนกลางคืน”"
+    },
+    "hechi-dahua-0ocd0hg": {
+      "en": "Guangxi Zhuang Autonomous Region Hechi Dahua Yao Autonomous County Shui'an Covered Bridge Scenic Area",
+      "vi": "Khu tự trị dân tộc Choang Quảng Tây Hechi Huyện tự trị Yao Dahua Khu danh thắng Cầu mái che Shui'an",
+      "th": "เขตปกครองตนเองกว่างซีจ้วง Hechi อำเภอปกครองตนเอง Yao Dahua พื้นที่ท่องเที่ยวสะพานมีหลังคา Shui'an"
+    },
+    "hechi-duan-0efpu7z": {
+      "en": "Du'an Miluotuo Wild Grape Red Wine Brewing Base",
+      "vi": "Cơ sở Chưng cất Rượu vang đỏ Nho hoang dã Miluotuo Du'an",
+      "th": "ฐานการกลั่นไวน์แดงองุ่นป่า Miluotuo Du'an"
+    },
+    "hechi-duan-0gbqs6k": {
+      "en": "Du'an Shuhuazhi Paper Industrial Tourism Area",
+      "vi": "Khu du lịch Công nghiệp Giấy Shuhuazhi Du'an",
+      "th": "เขตท่องเที่ยวอุตสาหกรรมกระดาษ Shuhuazhi Du'an"
+    },
+    "hechi-duan-11iqinu": {
+      "en": "Guangxi Zhuang Autonomous Region Hechi Du'an Yao Autonomous County Ethnic Museum",
+      "vi": "Khu tự trị dân tộc Choang Quảng Tây Hechi Huyện tự trị Yao Du'an Bảo tàng Dân tộc",
+      "th": "เขตปกครองตนเองกว่างซีจ้วง Hechi อำเภอปกครองตนเอง Yao Du'an พิพิธภัณฑ์ชาติพันธุ์"
+    },
+    "hechi-luocheng-0jfoux6": {
+      "en": "Luocheng Tianhe Caihong Valley Scenic Area",
+      "vi": "Khu danh thắng Thung lũng Caihong Tianhe Luocheng",
+      "th": "พื้นที่ท่องเที่ยวหุบเขา Caihong Tianhe Luocheng"
+    },
+    "hechi-luocheng-150pet8": {
+      "en": "Tianlong Spring Scenic Area",
+      "vi": "Khu danh thắng Suối Tianlong Luocheng",
+      "th": "พื้นที่ท่องเที่ยวน้ำพุ Tianlong Luocheng"
+    },
+    "hechi-luocheng-0j31w8l": {
+      "en": "Tianmen Mountain Scenic Area",
+      "vi": "Khu danh thắng Núi Tianmen Luocheng",
+      "th": "พื้นที่ท่องเที่ยวภูเขา Tianmen Luocheng"
+    },
+    "liuzhou-sanjiang-1xgtxum": {
+      "en": "Guangxi Zhuang Autonomous Region Liuzhou Sanjiang Dong Autonomous County Chengyang Eight Villages Scenic Area",
+      "vi": "Khu tự trị dân tộc Choang Quảng Tây Liuzhou Huyện tự trị Dong Sanjiang Khu danh thắng Tám làng Chengyang",
+      "th": "เขตปกครองตนเองกว่างซีจ้วง Liuzhou อำเภอปกครองตนเอง Dong Sanjiang พื้นที่ท่องเที่ยวแปดหมู่บ้าน Chengyang"
+    },
+    "liuzhou-liucheng-0h16o9s": {
+      "en": "Guangxi Zhuang Autonomous Region Liuzhou Liucheng County Zhiqing City Scenic Area",
+      "vi": "Khu tự trị dân tộc Choang Quảng Tây Liuzhou Huyện Liucheng Khu danh thắng Thành phố Zhiqing",
+      "th": "เขตปกครองตนเองกว่างซีจ้วง Liuzhou อำเภอ Liucheng พื้นที่ท่องเที่ยวเมือง Zhiqing"
+    },
+    "liuzhou-luzhai-1v649gl": {
+      "en": "Guangxi Zhuang Autonomous Region Liuzhou Luzhai County Guangxi Luzhai Xiangqiao Rock Scenic Area",
+      "vi": "Khu tự trị dân tộc Choang Quảng Tây Liuzhou Huyện Luzhai Quảng Tây Khu danh thắng Đá Xiangqiao Luzhai",
+      "th": "เขตปกครองตนเองกว่างซีจ้วง Liuzhou อำเภอ Luzhai กว่างซี พื้นที่ท่องเที่ยวหิน Xiangqiao Luzhai"
+    },
+    "liuzhou-luzhai-0lztde3": {
+      "en": "Guangxi Zhuang Autonomous Region Liuzhou Luzhai County Zhongdu Ancient Town",
+      "vi": "Khu tự trị dân tộc Choang Quảng Tây Liuzhou Huyện Luzhai Thị trấn cổ Zhongdu",
+      "th": "เขตปกครองตนเองกว่างซีจ้วง Liuzhou อำเภอ Luzhai เมืองโบราณ Zhongdu"
+    },
+    "liuzhou-luzhai-1kjwf9e": {
+      "en": "Xianghe Rural Charm Scenic Area",
+      "vi": "Khu danh thắng nét quyến rũ nông thôn Xianghe",
+      "th": "พื้นที่ท่องเที่ยวเสน่ห์ชนบท Xianghe"
+    },
+    "liuzhou-rongan-18j7ywy": {
+      "en": "Guangxi Zhuang Autonomous Region Liuzhou Rong'an Shimen Xianhu Tourism Scenic Area",
+      "vi": "Khu tự trị dân tộc Choang Quảng Tây Liuzhou Khu danh thắng du lịch Rong'an Shimen Xianhu",
+      "th": "เขตปกครองตนเองกว่างซีจ้วง Liuzhou พื้นที่ท่องเที่ยวเชิงท่องเที่ยว Rong'an Shimen Xianhu"
+    },
+    "liuzhou-rongan-005lgj3": {
+      "en": "Xiancaotang Ecological Lingzhi Transparent Factory",
+      "vi": "Nhà máy minh bạch Lingzhi sinh thái Xiancaotang",
+      "th": "โรงงานโปร่งใสหลิงจื่อเชิงระบบนิเวศ Xiancaotang"
+    },
+    "liuzhou-rongshui-0isrre6": {
+      "en": "Guangxi Zhuang Autonomous Region Liuzhou Rongshui Miao Autonomous County Rongshui Mengwu Miao Village Folk Culture Experience Park",
+      "vi": "Khu tự trị dân tộc Choang Quảng Tây Liuzhou Huyện tự trị Miao Rongshui Vườn trải nghiệm văn hóa dân tục Làng Miao Mengwu Rongshui",
+      "th": "เขตปกครองตนเองกว่างซีจ้วง Liuzhou อำเภอปกครองตนเอง Miao Rongshui สวนประสบการณ์วัฒนธรรมพื้นบ้านหมู่บ้าน Miao Mengwu Rongshui"
+    },
+    "liuzhou-rongshui-0wkx71s": {
+      "en": "Guangxi Zhuang Autonomous Region Liuzhou Rongshui Miao Autonomous County Rongshui Shuanglonggou Primitive Forest Resort",
+      "vi": "Khu tự trị dân tộc Choang Quảng Tây Liuzhou Huyện tự trị Miao Rongshui Khu nghỉ dưỡng Rừng nguyên sinh Shuanglonggou Rongshui",
+      "th": "เขตปกครองตนเองกว่างซีจ้วง Liuzhou อำเภอปกครองตนเอง Miao Rongshui เขตพักผ่อนป่าดั้งเดิม Shuanglonggou Rongshui"
+    },
+    "liuzhou-rongshui-01pll9t": {
+      "en": "Guangxi Zhuang Autonomous Region Liuzhou Rongshui County Laojun Cave Scenic Area",
+      "vi": "Khu tự trị dân tộc Choang Quảng Tây Liuzhou Huyện Rongshui Khu danh thắng Hang Laojun",
+      "th": "เขตปกครองตนเองกว่างซีจ้วง Liuzhou อำเภอ Rongshui พื้นที่ท่องเที่ยวถ้ำ Laojun"
+    },
+    "liuzhou-rongshui-1nozttx": {
+      "en": "Liuzhou Rongshui·Yuanbaoshan Longnugou Scenic Area",
+      "vi": "Khu danh thắng Liuzhou Rongshui·Yuanbaoshan Longnugou",
+      "th": "พื้นที่ท่องเที่ยว Liuzhou Rongshui·Yuanbaoshan Longnugou"
+    },
+    "liuzhou-sanjiang-0mm6juv": {
+      "en": "Guangxi Zhuang Autonomous Region Liuzhou Sanjiang Dong Autonomous County Dongtiangong Cultural Scenic Area",
+      "vi": "Khu tự trị dân tộc Choang Quảng Tây Liuzhou Huyện tự trị Dong Sanjiang Khu danh thắng văn hóa Dongtiangong",
+      "th": "เขตปกครองตนเองกว่างซีจ้วง Liuzhou อำเภอปกครองตนเอง Dong Sanjiang พื้นที่ท่องเที่ยววัฒนธรรม Dongtiangong"
+    },
+    "liuzhou-sanjiang-103dq01": {
+      "en": "Guangxi Zhuang Autonomous Region Liuzhou Sanjiang Dong Autonomous County Sanjiang Xianrenshan Scenic Area",
+      "vi": "Khu tự trị dân tộc Choang Quảng Tây Liuzhou Huyện tự trị Dong Sanjiang Khu danh thắng Xianrenshan Sanjiang",
+      "th": "เขตปกครองตนเองกว่างซีจ้วง Liuzhou อำเภอปกครองตนเอง Dong Sanjiang พื้นที่ท่องเที่ยว Xianrenshan Sanjiang"
+    },
+    "liuzhou-sanjiang-0xetbl4": {
+      "en": "Guangxi Zhuang Autonomous Region Liuzhou Sanjiang Dong Autonomous County Yueye Dong Village",
+      "vi": "Khu tự trị dân tộc Choang Quảng Tây Liuzhou Huyện tự trị Dong Sanjiang Làng Dong Yueye",
+      "th": "เขตปกครองตนเองกว่างซีจ้วง Liuzhou อำเภอปกครองตนเอง Dong Sanjiang หมู่บ้าน Dong Yueye"
+    },
+    "liuzhou-sanjiang-19bk8yn": {
+      "en": "Guangxi Zhuang Autonomous Region Liuzhou Sanjiang County Danzhou Scenic Area",
+      "vi": "Khu tự trị dân tộc Choang Quảng Tây Liuzhou Huyện Sanjiang Khu danh thắng Danzhou",
+      "th": "เขตปกครองตนเองกว่างซีจ้วง Liuzhou อำเภอ Sanjiang พื้นที่ท่องเที่ยว Danzhou"
+    },
+    "liuzhou-sanjiang-0k2jy7i": {
+      "en": "Liuzhou City Sanjiang County Dadongzhai Scenic Area",
+      "vi": "Thành phố Liuzhou Huyện Sanjiang Dadongzhai Khu danh thắng",
+      "th": "นคร Liuzhou อำเภอ Sanjiang Dadongzhai พื้นที่ท่องเที่ยว"
+    },
+    "liuzhou-sanjiang-0etmc9v": {
+      "en": "Sanjiangkou Ecological Tourist Area",
+      "vi": "Sanjiangkou Sinh thái Khu du lịch",
+      "th": "Sanjiangkou ระบบนิเวศ เขตท่องเที่ยว"
+    },
+    "liuzhou-liucheng-0rnnwxb": {
+      "en": "Liucheng County Hongma Mountain Scenic Area",
+      "vi": "Huyện Liucheng Núi Hongma Khu danh thắng",
+      "th": "อำเภอ Liucheng ภูเขา Hongma พื้นที่ท่องเที่ยว"
+    },
+    "liuzhou-liucheng-1rwpr5m": {
+      "en": "Liuzhou Liucheng Guzhai Mulao Ethnic Township Folk Customs Tourist Area",
+      "vi": "Liuzhou Liucheng Guzhai Xã dân tộc Mulao Phong tục dân gian Khu du lịch",
+      "th": "Liuzhou Liucheng Guzhai ตำบลชาติพันธุ์ Mulao ประเพณีพื้นบ้าน เขตท่องเที่ยว"
+    },
+    "liuzhou-luzhai-1gfca18": {
+      "en": "Guangxi Zhuang Autonomous Region Liuzhou City Luzhai County Daojiang Township Shanzha Zhilian Scenic Area",
+      "vi": "Khu tự trị dân tộc Choang Quảng Tây Thành phố Liuzhou Huyện Luzhai Xã Daojiang Shanzha Zhilian Khu danh thắng",
+      "th": "เขตปกครองตนเองกว่างซีจ้วง นคร Liuzhou อำเภอ Luzhai ตำบล Daojiang Shanzha Zhilian พื้นที่ท่องเที่ยว"
+    },
+    "liuzhou-luzhai-1j55dq2": {
+      "en": "Guangxi Zhuang Autonomous Region Liuzhou City Luzhai County Luming Valley Scenic Area",
+      "vi": "Khu tự trị dân tộc Choang Quảng Tây Thành phố Liuzhou Huyện Luzhai Luming Thung lũng Khu danh thắng",
+      "th": "เขตปกครองตนเองกว่างซีจ้วง นคร Liuzhou อำเภอ Luzhai Luming หุบเขา พื้นที่ท่องเที่ยว"
+    },
+    "liuzhou-luzhai-1burnxa": {
+      "en": "Guangxi Zhuang Autonomous Region Liuzhou City Luzhai County Cultural Arts Center",
+      "vi": "Khu tự trị dân tộc Choang Quảng Tây Thành phố Liuzhou Huyện Luzhai Trung tâm Nghệ thuật Văn hóa",
+      "th": "เขตปกครองตนเองกว่างซีจ้วง นคร Liuzhou อำเภอ Luzhai ศูนย์ศิลปวัฒนธรรม"
+    },
+    "liuzhou-luzhai-0cl8r4s": {
+      "en": "Guangxi Zhuang Autonomous Region Liuzhou City Luzhai County Xiaoyuan Scenic Area",
+      "vi": "Khu tự trị dân tộc Choang Quảng Tây Thành phố Liuzhou Huyện Luzhai Xiaoyuan Khu danh thắng",
+      "th": "เขตปกครองตนเองกว่างซีจ้วง นคร Liuzhou อำเภอ Luzhai Xiaoyuan พื้นที่ท่องเที่ยว"
+    },
+    "liuzhou-luzhai-17auv1u": {
+      "en": "Luzhai Lagou Township Wujia Scenic Area",
+      "vi": "Luzhai Xã Lagou Wujia Khu danh thắng",
+      "th": "Luzhai ตำบล Lagou Wujia พื้นที่ท่องเที่ยว"
+    },
+    "liuzhou-rongan-0c0le6a": {
+      "en": "Guangxi Zhuang Autonomous Region Liuzhou City Rong'an County Shazi Shiyan Ecological Tourist Area",
+      "vi": "Khu tự trị dân tộc Choang Quảng Tây Thành phố Liuzhou Huyện Rong'an Shazi Shiyan Sinh thái Khu du lịch",
+      "th": "เขตปกครองตนเองกว่างซีจ้วง นคร Liuzhou อำเภอ Rong'an Shazi Shiyan ระบบนิเวศ เขตท่องเที่ยว"
+    },
+    "liuzhou-rongan-0g6w4mo": {
+      "en": "Xiaocun Zhilian·Guangxi Langxi River Baili Ecological Corridor",
+      "vi": "Xiaocun Zhilian·Quảng Tây Sông Langxi Baili Hành lang sinh thái",
+      "th": "Xiaocun Zhilian·กว่างซี แม่น้ำ Langxi Baili ระเบียงนิเวศ"
+    },
+    "liuzhou-rongshui-0l2kx0e": {
+      "en": "Guangxi Zhuang Autonomous Region Liuzhou City Rongshui Laozi Mountain Scenic Area",
+      "vi": "Khu tự trị dân tộc Choang Quảng Tây Thành phố Liuzhou Rongshui Núi Laozi Khu danh thắng",
+      "th": "เขตปกครองตนเองกว่างซีจ้วง นคร Liuzhou Rongshui ภูเขา Laozi พื้นที่ท่องเที่ยว"
+    },
+    "liuzhou-rongshui-1t3l1yl": {
+      "en": "Guangxi Zhuang Autonomous Region Liuzhou City Rongshui Miao Autonomous County Longbao Grand Canyon Scenic Area",
+      "vi": "Khu tự trị dân tộc Choang Quảng Tây Thành phố Liuzhou Huyện tự trị Miao Rongshui Longbao Hẻm núi lớn Khu danh thắng",
+      "th": "เขตปกครองตนเองกว่างซีจ้วง นคร Liuzhou อำเภอปกครองตนเอง Miao Rongshui Longbao หุบเขาใหญ่ พื้นที่ท่องเที่ยว"
+    },
+    "liuzhou-rongshui-0ax37je": {
+      "en": "Guangxi Zhuang Autonomous Region Liuzhou City Rongshui Miao Autonomous County Tiantang Yao Village Scenic Area",
+      "vi": "Khu tự trị dân tộc Choang Quảng Tây Thành phố Liuzhou Huyện tự trị Miao Rongshui Tiantang Làng Yao Khu danh thắng",
+      "th": "เขตปกครองตนเองกว่างซีจ้วง นคร Liuzhou อำเภอปกครองตนเอง Miao Rongshui Tiantang หมู่บ้าน Yao พื้นที่ท่องเที่ยว"
+    },
+    "liuzhou-rongshui-143uyw4": {
+      "en": "Guangxi Zhuang Autonomous Region Liuzhou City Rongshui County Tiantou Miao Village Scenic Area",
+      "vi": "Khu tự trị dân tộc Choang Quảng Tây Thành phố Liuzhou Huyện Rongshui Tiantou Làng Miao Khu danh thắng",
+      "th": "เขตปกครองตนเองกว่างซีจ้วง นคร Liuzhou อำเภอ Rongshui Tiantou หมู่บ้าน Miao พื้นที่ท่องเที่ยว"
+    },
+    "liuzhou-rongshui-1cv0z6z": {
+      "en": "Guangxi Zhuang Autonomous Region Liuzhou City Rongshui Yubu Miao Village Scenic Area",
+      "vi": "Khu tự trị dân tộc Choang Quảng Tây Thành phố Liuzhou Rongshui Yubu Làng Miao Khu danh thắng",
+      "th": "เขตปกครองตนเองกว่างซีจ้วง นคร Liuzhou Rongshui Yubu หมู่บ้าน Miao พื้นที่ท่องเที่ยว"
+    },
+    "liuzhou-sanjiang-1ol1bkw": {
+      "en": "Guangxi Zhuang Autonomous Region Liuzhou City Sanjiang County Dong Ethnic Museum",
+      "vi": "Khu tự trị dân tộc Choang Quảng Tây Thành phố Liuzhou Huyện Sanjiang Bảo tàng dân tộc Dong",
+      "th": "เขตปกครองตนเองกว่างซีจ้วง นคร Liuzhou อำเภอ Sanjiang พิพิธภัณฑ์ชาติพันธุ์ Dong"
+    },
+    "liuzhou-sanjiang-0ydmxbp": {
+      "en": "Sanjiang County Guandong Scenic Area",
+      "vi": "Huyện Sanjiang Guandong Khu danh thắng",
+      "th": "อำเภอ Sanjiang Guandong พื้นที่ท่องเที่ยว"
+    },
+    "nanning-binyang-1i1j34a": {
+      "en": "Guangxi Zhuang Autonomous Region Nanning City Binyang County Gula Daohua Xiangli Tourist Area",
+      "vi": "Khu tự trị dân tộc Choang Quảng Tây Thành phố Nanning Huyện Binyang Gula Daohua Xiangli Khu du lịch",
+      "th": "เขตปกครองตนเองกว่างซีจ้วง นคร Nanning อำเภอ Binyang Gula Daohua Xiangli เขตท่องเที่ยว"
+    },
+    "nanning-binyang-1s5zxwk": {
+      "en": "Guangxi Zhuang Autonomous Region Nanning City Binyang County Mingshan Mountain Ecological Tourist Area",
+      "vi": "Khu tự trị dân tộc Choang Quảng Tây Thành phố Nanning Huyện Binyang Núi Mingshan Sinh thái Khu du lịch",
+      "th": "เขตปกครองตนเองกว่างซีจ้วง นคร Nanning อำเภอ Binyang ภูเขา Mingshan ระบบนิเวศ เขตท่องเที่ยว"
+    },
+    "nanning-hengzhou-1b6p91c": {
+      "en": "Jiulong Waterfall Group Scenic Area",
+      "vi": "Jiulong Nhóm thác nước Khu danh thắng",
+      "th": "Jiulong กลุ่มน้ำตก พื้นที่ท่องเที่ยว"
+    },
+    "nanning-hengzhou-0byx33y": {
+      "en": "Zhonghua Moli Garden Scenic Area",
+      "vi": "Zhonghua Moli Vườn Khu danh thắng",
+      "th": "Zhonghua Moli สวน พื้นที่ท่องเที่ยว"
+    },
+    "nanning-longan-17sw8yt": {
+      "en": "Longhu Mountain Tourist Area",
+      "vi": "Núi Longhu Khu du lịch",
+      "th": "ภูเขา Longhu เขตท่องเที่ยว"
+    },
+    "nanning-mashan-14bsw6b": {
+      "en": "Guangxi Zhuang Autonomous Region Nanning City Mashan Nongla Tourist Area",
+      "vi": "Khu tự trị dân tộc Choang Quảng Tây Thành phố Nanning Mashan Nongla Khu du lịch",
+      "th": "เขตปกครองตนเองกว่างซีจ้วง นคร Nanning Mashan Nongla เขตท่องเที่ยว"
+    },
+    "nanning-mashan-1ditdjb": {
+      "en": "Nanning City Mashan County Xiaodubai Tourist Area",
+      "vi": "Thành phố Nanning Huyện Mashan Xiaodubai Khu du lịch",
+      "th": "นคร Nanning อำเภอ Mashan Xiaodubai เขตท่องเที่ยว"
+    },
+    "nanning-mashan-0z6vedi": {
+      "en": "Shuijin·Shunzhuang",
+      "vi": "Shuijin·Shunzhuang",
+      "th": "Shuijin·Shunzhuang"
+    },
+    "nanning-shanglin-0j004a4": {
+      "en": "Guangxi Zhuang Autonomous Region Nanning City Shanglin County Dalong Lake Scenic Area",
+      "vi": "Khu tự trị dân tộc Choang Quảng Tây Thành phố Nanning Huyện Shanglin Hồ Dalong Khu danh thắng",
+      "th": "เขตปกครองตนเองกว่างซีจ้วง นคร Nanning อำเภอ Shanglin ทะเลสาบ Dalong พื้นที่ท่องเที่ยว"
+    },
+    "nanning-shanglin-00ezsam": {
+      "en": "Guangxi Zhuang Autonomous Region Nanning City Shanglin County Damiao River Ecological Tourist Area",
+      "vi": "Khu tự trị dân tộc Choang Quảng Tây Thành phố Nanning Huyện Shanglin Sông Damiao Sinh thái Khu du lịch",
+      "th": "เขตปกครองตนเองกว่างซีจ้วง นคร Nanning อำเภอ Shanglin แม่น้ำ Damiao ระบบนิเวศ เขตท่องเที่ยว"
+    },
+    "nanning-shanglin-0xnzzfz": {
+      "en": "Guangxi Zhuang Autonomous Region Nanning City Shanglin County Guming Village Resort Scenic Area",
+      "vi": "Khu tự trị dân tộc Choang Quảng Tây Thành phố Nanning Huyện Shanglin Guming Làng Khu danh thắng nghỉ dưỡng",
+      "th": "เขตปกครองตนเองกว่างซีจ้วง นคร Nanning อำเภอ Shanglin Guming หมู่บ้าน พื้นที่ท่องเที่ยวพักผ่อน"
+    },
+    "nanning-binyang-11ux09q": {
+      "en": "Binyang County Maling Agricultural Cultural Ecological Park",
+      "vi": "Huyện Binyang Vườn sinh thái văn hóa nông nghiệp Maling",
+      "th": "อำเภอ Binyang สวนนิเวศวัฒนธรรมเกษตร Maling"
+    },
+    "nanning-binyang-0hxmdn2": {
+      "en": "Guangxi Zhuang Autonomous Region Nanning City Binyang County Baihe Temple Tourist Resort",
+      "vi": "Khu tự trị dân tộc Choang Quảng Tây Thành phố Nanning Huyện Binyang Đền Baihe Khu nghỉ dưỡng du lịch",
+      "th": "เขตปกครองตนเองกว่างซีจ้วง นคร Nanning อำเภอ Binyang วัด Baihe เขตพักผ่อนท่องเที่ยว"
+    },
+    "nanning-binyang-0bngjcp": {
+      "en": "Guangxi Zhuang Autonomous Region Nanning City Binyang County Cheng Siyuan Former Residence",
+      "vi": "Khu tự trị dân tộc Choang Quảng Tây Thành phố Nanning Huyện Binyang Nhà cũ Cheng Siyuan",
+      "th": "เขตปกครองตนเองกว่างซีจ้วง นคร Nanning อำเภอ Binyang บ้านพักเดิม Cheng Siyuan"
+    },
+    "nanning-binyang-1rbdrk6": {
+      "en": "Guangxi Zhuang Autonomous Region Nanning City Binyang County Gula Town Dalu Village Rice Field Art Scenic Area",
+      "vi": "Khu tự trị dân tộc Choang Quảng Tây Thành phố Nanning Huyện Binyang Thị trấn Gula Làng Dalu Nghệ thuật ruộng lúa Khu danh thắng",
+      "th": "เขตปกครองตนเองกว่างซีจ้วง นคร Nanning อำเภอ Binyang ตำบล Gula หมู่บ้าน Dalu ศิลปะนาข้าว พื้นที่ท่องเที่ยว"
+    },
+    "nanning-binyang-04dcie2": {
+      "en": "China Binyang Wanxing Paolong Cultural Park",
+      "vi": "Trung Quốc Binyang Vườn văn hóa Wanxing Paolong",
+      "th": "จีน Binyang สวนวัฒนธรรม Wanxing Paolong"
+    },
+    "nanning-hengzhou-1iihi3q": {
+      "en": "Guangxi Jinhua Tea Industry Industrial Tourism Park",
+      "vi": "Vườn du lịch công nghiệp trà Jinhua Quảng Tây",
+      "th": "สวนการท่องเที่ยวอุตสาหกรรมชา Jinhua กว่างซี"
+    },
+    "nanning-hengzhou-1pxfyrk": {
+      "en": "Guangxi Zhuang Autonomous Region Nanning City Hengzhou City Liantang Shengcha Valley Scenic Area",
+      "vi": "Khu tự trị dân tộc Choang Quảng Tây Thành phố Nanning Thành phố Hengzhou Liantang Thung lũng Shengcha Khu danh thắng",
+      "th": "เขตปกครองตนเองกว่างซีจ้วง นคร Nanning นคร Hengzhou Liantang หุบเขา Shengcha พื้นที่ท่องเที่ยว"
+    },
+    "nanning-hengzhou-06y5n88": {
+      "en": "Guangxi Zhuang Autonomous Region Nanning City Hengzhou City Shunlai Moli Flower Tea Exhibition Hall",
+      "vi": "Khu tự trị dân tộc Choang Quảng Tây Thành phố Nanning Thành phố Hengzhou Nhà triển lãm trà hoa Moli Shunlai",
+      "th": "เขตปกครองตนเองกว่างซีจ้วง นคร Nanning นคร Hengzhou ห้องจัดแสดงชาดอก Moli Shunlai"
+    },
+    "nanning-hengzhou-02gvltq": {
+      "en": "Hengzhou City Feilong Old Train Theme Park",
+      "vi": "Thành phố Hengzhou Công viên chủ đề Tàu cũ Feilong",
+      "th": "นคร Hengzhou สวนสนุกเชิงหัวข้อ รถไฟเก่า Feilong"
+    },
+    "nanning-hengzhou-1bp3l0d": {
+      "en": "Hengzhou City Fubo Scenic Area",
+      "vi": "Thành phố Hengzhou Fubo Khu danh thắng",
+      "th": "นคร Hengzhou Fubo พื้นที่ท่องเที่ยว"
+    },
+    "nanning-hengzhou-1xffbwa": {
+      "en": "Hengzhou City Xijin National Wetland Park Shabu Scenic Area",
+      "vi": "Thành phố Hengzhou Công viên đất ngập nước Quốc gia Xijin Khu danh thắng Shabu",
+      "th": "นคร Hengzhou สวนบึงน้ำแห่งชาติ Xijin พื้นที่ท่องเที่ยว Shabu"
+    },
+    "nanning-longan-06hb3oz": {
+      "en": "Buquan Longhui Scenic Area",
+      "vi": "Khu danh thắng Buquan Longhui",
+      "th": "พื้นที่ท่องเที่ยว Buquan Longhui"
+    },
+    "nanning-mashan-0hjn3ua": {
+      "en": "Gulang Yao Township Jinyinhua Park",
+      "vi": "Xã Yao Gulang Công viên Jinyinhua",
+      "th": "ตำบล Yao Gulang สวนสาธารณะ Jinyinhua"
+    },
+    "nanning-mashan-1mnby35": {
+      "en": "Lingyang Temple Tourist Area",
+      "vi": "Khu du lịch Chùa Lingyang",
+      "th": "เขตท่องเที่ยววัด Lingyang"
+    },
+    "nanning-mashan-1r9geyb": {
+      "en": "Mashan County Brown Sugar Cultural Industry Demonstration Park",
+      "vi": "Huyện Mashan Vườn trình diễn Công nghiệp Văn hóa Đường nâu",
+      "th": "อำเภอ Mashan สวนสาธิตอุตสาหกรรมวัฒนธรรมน้ำตาลทรายแดง"
+    },
+    "nanning-mashan-0fk6kxh": {
+      "en": "Mashan County Sanjia Rock Climbing Town",
+      "vi": "Huyện Mashan Thị trấn Leo núi Sanjia",
+      "th": "อำเภอ Mashan ตำบลปีนเขา Sanjia"
+    },
+    "nanning-mashan-08lecic": {
+      "en": "Nanning Mashan Jinlun Cave Scenic Area",
+      "vi": "Nanning Mashan Khu danh thắng Hang Jinlun",
+      "th": "Nanning Mashan พื้นที่ท่องเที่ยวถ้ำ Jinlun"
+    },
+    "nanning-shanglin-0o1ye7b": {
+      "en": "Guangxi Zhuang Autonomous Region Nanning Shanglin County Furen Lake Ecological Tourist Area",
+      "vi": "Khu tự trị dân tộc Choang Quảng Tây Nanning Huyện Shanglin Khu du lịch sinh thái Hồ Furen",
+      "th": "เขตปกครองตนเองกว่างซีจ้วง Nanning อำเภอ Shanglin เขตท่องเที่ยวระบบนิเวศทะเลสาบ Furen"
+    },
+    "nanning-shanglin-00s6nhh": {
+      "en": "Guangxi Zhuang Autonomous Region Nanning Shanglin County Xiake Taoyuan Zhuang Village Tourist Resort",
+      "vi": "Khu tự trị dân tộc Choang Quảng Tây Nanning Huyện Shanglin Khu nghỉ dưỡng du lịch Làng Choang Xiake Taoyuan",
+      "th": "เขตปกครองตนเองกว่างซีจ้วง Nanning อำเภอ Shanglin เขตพักผ่อนท่องเที่ยวหมู่บ้านจ้วง Xiake Taoyuan"
+    },
+    "nanning-shanglin-0xq7312": {
+      "en": "Nongfu Spring Daming Mountain Industrial Tourist Area",
+      "vi": "Khu du lịch công nghiệp Núi Daming Nongfu Spring",
+      "th": "เขตท่องเที่ยวอุตสาหกรรมภูเขา Daming Nongfu Spring"
+    },
+    "nanning-shanglin-0mei35w": {
+      "en": "Shanglin Nangai Revolutionary Site",
+      "vi": "Di tích Cách mạng Nangai Shanglin",
+      "th": "แหล่งโบราณสถานการปฏิวัติ Nangai Shanglin"
+    },
+    "nanning-shanglin-1tcr49l": {
+      "en": "Shanglin County Daming Mountain Tea Garden Scenic Area",
+      "vi": "Huyện Shanglin Khu danh thắng Vườn chè Núi Daming",
+      "th": "อำเภอ Shanglin พื้นที่ท่องเที่ยวสวนชาภูเขา Daming"
+    },
+    "nanning-shanglin-0wh9a8q": {
+      "en": "Shanglin County Hetian Farming Culture Park",
+      "vi": "Huyện Shanglin Vườn Văn hóa Canh nông Hetian",
+      "th": "อำเภอ Shanglin สวนวัฒนธรรมการเกษตร Hetian"
+    },
+    "nanning-shanglin-1af6yfc": {
+      "en": "Zhenlin（Yuegui）Ecological Industrial Park—Yuhuo Renjia Manor",
+      "vi": "Zhenlin（Yuegui）Vườn công nghiệp sinh thái—Trang trại Yuhuo Renjia",
+      "th": "Zhenlin（Yuegui）สวนอุตสาหกรรมระบบนิเวศ—คฤหาสน์ Yuhuo Renjia"
+    },
+    "wuzhou-cenxi-0s94lfj": {
+      "en": "Guangxi Zhuang Autonomous Region Wuzhou Cenxi City Dongshan Cultural Park Scenic Area",
+      "vi": "Khu tự trị dân tộc Choang Quảng Tây Wuzhou Thành phố Cenxi Khu danh thắng Công viên Văn hóa Núi Dongshan",
+      "th": "เขตปกครองตนเองกว่างซีจ้วง Wuzhou นคร Cenxi พื้นที่ท่องเที่ยวสวนวัฒนธรรมภูเขา Dongshan"
+    },
+    "wuzhou-cenxi-03wxehm": {
+      "en": "Guangxi Zhuang Autonomous Region Wuzhou Cenxi City Tianlongding Mountain Park Scenic Area",
+      "vi": "Khu tự trị dân tộc Choang Quảng Tây Wuzhou Thành phố Cenxi Khu danh thắng Công viên Núi Tianlongding",
+      "th": "เขตปกครองตนเองกว่างซีจ้วง Wuzhou นคร Cenxi พื้นที่ท่องเที่ยวสวนสาธารณะภูเขา Tianlongding"
+    },
+    "wuzhou-cenxi-0gb62jv": {
+      "en": "Ding Xiaozi Shrine",
+      "vi": "Đền Ding Xiaozi",
+      "th": "ศาล Ding Xiaozi"
+    },
+    "wuzhou-cenxi-0fvcli0": {
+      "en": "Gan Naiguang Memorial Hall",
+      "vi": "Nhà tưởng niệm Gan Naiguang",
+      "th": "อนุสรณ์สถาน Gan Naiguang"
+    },
+    "wuzhou-cenxi-158tmh3": {
+      "en": "Qiaoyi Tongtianding Scenic Area",
+      "vi": "Khu danh thắng Qiaoyi Tongtianding",
+      "th": "พื้นที่ท่องเที่ยว Qiaoyi Tongtianding"
+    },
+    "wuzhou-cenxi-1gcczic": {
+      "en": "Wushi Yanxiang Longevity Park",
+      "vi": "Công viên Trường thọ Wushi Yanxiang",
+      "th": "สวนสาธารณะอายุยืน Wushi Yanxiang"
+    },
+    "yulin-xingye-0y1ypoo": {
+      "en": "Guidongnan Anti-Japanese Armed Uprising Scenic Area",
+      "vi": "Khu danh thắng Khởi nghĩa vũ trang chống Nhật Guidongnan",
+      "th": "พื้นที่ท่องเที่ยวการลุกฮือต่อต้านญี่ปุ่นด้วยอาวุธ Guidongnan"
+    },
+    "yulin-xingye-1oqm3kq": {
+      "en": "Xingye Lufeng Mountain Scenic Area",
+      "vi": "Huyện Xingye Khu danh thắng Núi Lufeng",
+      "th": "อำเภอ Xingye พื้นที่ท่องเที่ยวภูเขา Lufeng"
+    },
+    "yulin-xingye-1ts9va1": {
+      "en": "Xingye County Bangshan Ancient Village Scenic Area",
+      "vi": "Huyện Xingye Khu danh thắng Làng cổ Bangshan",
+      "th": "อำเภอ Xingye พื้นที่ท่องเที่ยวหมู่บ้านโบราณ Bangshan"
+    },
+    "yulin-xingye-1j4wvxl": {
+      "en": "Xingye County Culture and Sports Complex Scenic Area",
+      "vi": "Huyện Xingye Khu danh thắng Trung tâm Văn hóa và Thể thao",
+      "th": "อำเภอ Xingye พื้นที่ท่องเที่ยวศูนย์วัฒนธรรมและกีฬา"
+    },
+    "yulin-xingye-1pl17md": {
+      "en": "Xingye County Yanshan Scenic Area",
+      "vi": "Huyện Xingye Khu danh thắng Yanshan",
+      "th": "อำเภอ Xingye พื้นที่ท่องเที่ยว Yanshan"
+    }
+  }
+}

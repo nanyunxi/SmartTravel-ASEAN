@@ -1,4 +1,4 @@
-import type { Citation, ConflictOption, DayPlan, Itinerary, Locale, Plan, Poi, ReplanDiff, Slots, SolverStats, Stop, TravelLeg, ValidatorReport } from '../types'
+import type { Citation, ConflictOption, DayOrigin, DayPlan, Itinerary, Locale, Plan, Poi, ReplanChange, ReplanDiff, Slots, SolverStats, Stop, TravelLeg, ValidatorReport } from '../types'
 import { db, nextId, persist } from './db'
 import { ORIGIN_CANDIDATES, ROUTE_MATRIX } from './seed'
 import { QUOTE_TRANS } from './trans'
@@ -28,6 +28,38 @@ const walkOf = (poi: Poi): number => (poi.category === 'food' ? 10 : WALK_BY_INT
 const REFERENCE_BUFFER = 30 // 评审 v3 N2：reference 级时间窗整体收窄 ±30 分钟
 const DAY_START = '08:00'
 const DAY_END = '21:00'
+
+/* ---- 餐饮估算常量表（B5：餐饮并入预算口径） ----
+   人均每餐区间（元），档位锚点与 preferences.ts 的 BUDGET_PER_DAY_CNY 对齐：
+   300 元/人/天 → economy；600 → comfort；无锚点（不限制）→ unlimited。
+   口径：每天按午 + 晚 2 餐；当天无停留点不计餐。只做展示与预算超支上限口径，
+   不写入 day.cost_cny（cost_cny 仍为门票 + 交通，与卡片门票合计一致）。 */
+type MealTier = 'economy' | 'comfort' | 'unlimited'
+const MEAL_ESTIMATE_PER_MEAL: Record<MealTier, [number, number]> = {
+  economy: [15, 30],
+  comfort: [30, 60],
+  unlimited: [50, 100]
+}
+const MEALS_PER_DAY = 2
+
+function mealTierOf(slots: Slots): MealTier {
+  const per = slots.budget_per_day_cny ?? null
+  if (per != null && per <= 300) return 'economy'
+  if (per != null && per <= 600) return 'comfort'
+  return 'unlimited'
+}
+
+function mealRangeForDay(slots: Slots, stopCount: number): { min: number; max: number } {
+  if (!stopCount) return { min: 0, max: 0 }
+  const [lo, hi] = MEAL_ESTIMATE_PER_MEAL[mealTierOf(slots)]
+  const heads = slots.party.adults + slots.party.elders + slots.party.children
+  return { min: lo * MEALS_PER_DAY * heads, max: hi * MEALS_PER_DAY * heads }
+}
+
+function costNoteOf(ticket: number, transit: number, meal: { min: number; max: number }): string {
+  if (ticket === 0 && transit === 0) return `门票 ¥0 + 交通估算 ¥0 + 餐饮估算 ¥${meal.min}-${meal.max}（按档位估算）`
+  return `门票 ¥${ticket} + 交通估算 ¥${transit} + 餐饮估算 ¥${meal.min}-${meal.max}（按档位估算）`
+}
 
 export function defaultSlots(locale: Locale): Slots {
   return {
@@ -217,11 +249,17 @@ function answerTrans(factId: number, locale: Locale): string {
   return t?.en.answer ?? f.answer_text
 }
 
+/* 求解期还没有 plan_json.days[n].origin，统一走全局出发地 */
+function originForDay(slots: Slots, _i: number): number | undefined {
+  return slots.origin?.poi_id
+}
+
 /* ============ 求解（确定性演示求解器：全排列 + 时间窗模拟） ============ */
 interface SimResult { stops: Stop[]; dropped: { id: number; reason: string }[]; travelMin: number; walkMin: number; ticketCost: number; transitCost: number; endTime: number; mealCovered: boolean; spansMeal: boolean }
 
-function simulateDay(subset: number[], slots: Slots, dayStart: number, forceEstimate: boolean, taxi: boolean): SimResult {
-  const originId = slots.origin?.poi_id ?? 13
+function simulateDay(subset: number[], slots: Slots, dayStart: number, forceEstimate: boolean, taxi: boolean, dayOriginId?: number): SimResult {
+  /* 当天出发地优先：计划里 plan_json.days[n].origin 存在时，用它替代全局 request_json.origin */
+  const originId = dayOriginId ?? slots.origin?.poi_id ?? 13
   let t = dayStart
   let prev = originId
   const stops: Stop[] = []
@@ -295,7 +333,7 @@ function makeStop(poiId: number, arriveMin: number, stay: number, leg: TravelLeg
   const citations = [...factIds].map(id => citationFor(id, slots.locale)).filter((c): c is Citation => !!c)
   return {
     seq, poi_id: poiId,
-    name_zh: poi.name_zh, name_vi: poi.name_vi, name_en: poi.name_en,
+    name_zh: poi.name_zh, name_vi: poi.name_vi, name_en: poi.name_en, name_th: poi.name_th,
     address_zh: poi.address_zh, category: poi.category,
     arrive: toHHMM(arriveMin), leave: toHHMM(arriveMin + stay),
     stay_minutes: stay, walk_minutes: walkOf(poi),
@@ -316,11 +354,11 @@ function permutations<T>(arr: T[]): T[][] {
   return out
 }
 
-function bestOrder(subset: number[], slots: Slots, dayStart: number, forceEstimate: boolean, taxi: boolean): SimResult {
+function bestOrder(subset: number[], slots: Slots, dayStart: number, forceEstimate: boolean, taxi: boolean, dayOriginId?: number): SimResult {
   let best: SimResult | null = null
   let bestScore = Infinity
   for (const perm of permutations(subset)) {
-    const r = simulateDay(perm, slots, dayStart, forceEstimate, taxi)
+    const r = simulateDay(perm, slots, dayStart, forceEstimate, taxi, dayOriginId)
     const score = r.dropped.length * 10000 + r.travelMin + (r.mealCovered ? 0 : 300)
     if (score < bestScore) { bestScore = score; best = r }
   }
@@ -347,7 +385,7 @@ export function solve(slots: Slots, opts: { forceEstimate?: boolean; taxi?: bool
   const south = candidates.filter(p => p.lat <= 24.88).map(p => p.id)
   const days = Math.max(1, Math.min(5, slots.days))
   const cap = slots.rhythm === 'relaxed' ? 5 : 8
-  const walkLimit = (slots.rhythm === 'relaxed' ? 120 : 240) * (slots.party.elders > 0 ? 0.6 : 1)
+  const walkLimit = (slots.rhythm === 'relaxed' ? 120 : 240) * (slots.party.elders > 0 ? 0.6 : 1) * (slots.strength === 'weak' ? 0.7 : 1)
 
   let daySubsets: number[][]
   let dayStarts: number[]
@@ -394,12 +432,15 @@ export function solve(slots: Slots, opts: { forceEstimate?: boolean; taxi?: bool
   const dayPlans: DayPlan[] = []
   const droppedAll: { id: number; reason: string }[] = [...trimmed]
   let totalCost = 0
+  let totalCostMax = 0 // 预算判定口径：门票 + 交通 + 餐饮估算上限
   let maxWalk = 0
   for (let i = 0; i < days; i++) {
-    const r = bestOrder(daySubsets[i], slots, dayStarts[i], forceEstimate, taxi)
+    const r = bestOrder(daySubsets[i], slots, dayStarts[i], forceEstimate, taxi, originForDay(slots, i))
     droppedAll.push(...r.dropped)
     const cost = r.ticketCost + r.transitCost
+    const meal = mealRangeForDay(slots, r.stops.length)
     totalCost += cost
+    totalCostMax += cost + meal.max
     maxWalk = Math.max(maxWalk, r.walkMin)
     const last = r.stops[r.stops.length - 1]
     dayPlans.push({
@@ -409,7 +450,7 @@ export function solve(slots: Slots, opts: { forceEstimate?: boolean; taxi?: bool
       end_time: toHHMM(r.endTime),
       walk_minutes: r.walkMin,
       cost_cny: cost,
-      cost_note: r.ticketCost === 0 && r.transitCost === 0 ? null : `门票 ¥${r.ticketCost} + 交通估算 ¥${r.transitCost}；餐饮未计入（人均待核实）`,
+      cost_note: costNoteOf(r.ticketCost, r.transitCost, meal),
       stops: r.stops
     })
     if (!r.mealCovered && r.spansMeal) {
@@ -430,8 +471,8 @@ export function solve(slots: Slots, opts: { forceEstimate?: boolean; taxi?: bool
   }
 
   let infeasible: SolveOutcome['infeasible'] = null
-  if (!opts.relaxBudget && slots.budget_cny != null && totalCost > slots.budget_cny) {
-    infeasible = { reason: 'budget', over: totalCost - slots.budget_cny }
+  if (!opts.relaxBudget && slots.budget_cny != null && totalCostMax > slots.budget_cny) {
+    infeasible = { reason: 'budget', over: totalCostMax - slots.budget_cny }
     stats.feasible = false
   }
   if (!opts.relaxWalk && !taxi && maxWalk > walkLimit) {
@@ -447,10 +488,11 @@ export function validate(plan: Plan, slots: Slots, opts: { relaxWalk?: boolean; 
   const warnings: ValidatorReport['warnings'] = []
   const unverified: ValidatorReport['unverified_segments'] = []
   const referenceStops: number[] = []
-  const walkLimit = (slots.rhythm === 'relaxed' ? 120 : 240) * (slots.party.elders > 0 ? 0.6 : 1)
-  const originId = slots.origin?.poi_id ?? 13
+  const walkLimit = (slots.rhythm === 'relaxed' ? 120 : 240) * (slots.party.elders > 0 ? 0.6 : 1) * (slots.strength === 'weak' ? 0.7 : 1)
 
   for (const day of plan.days) {
+    /* 当天出发地优先，和卡片上显示的出发地保持一致 */
+    const originId = day.origin?.poi_id ?? slots.origin?.poi_id ?? 13
     let prevLeave = toMin(day.start_time)
     let prevId = originId
     let walk = 0
@@ -494,13 +536,16 @@ export function validate(plan: Plan, slots: Slots, opts: { relaxWalk?: boolean; 
     const back = legBetween(prevId, originId)
     prevLeave += back.minutes
     if (!opts.relaxWalk && walk > walkLimit + 1) errors.push({ code: 'WALK_EXCEEDED', message: `第 ${day.day_index} 天步行 ${walk} 分钟超上限 ${Math.round(walkLimit)}` })
-    if (!opts.relaxBudget && slots.budget_cny != null) {
-      const total = plan.days.reduce((s, dd) => s + dd.cost_cny, 0)
-      if (total > slots.budget_cny + 1) errors.push({ code: 'BUDGET_EXCEEDED', message: `总花费 ¥${total} 超预算 ¥${slots.budget_cny}` })
-    }
     if (spansMeal && !hasFood) warnings.push({ code: 'MEAL_UNCOVERED', refs: [] })
     if (prevLeave > toMin(DAY_END) + 30) warnings.push({ code: 'LATE_RETURN', refs: [] })
     void cost
+  }
+  /* 预算口径与求解一致：门票 + 交通 + 餐饮估算上限（行程级，独立重算，不复用 solve 中间值） */
+  if (!opts.relaxBudget && slots.budget_cny != null) {
+    const tripCost = plan.days.reduce((s, dd) => s + dd.cost_cny, 0)
+    const tripMealMax = plan.days.reduce((s, dd) => s + mealRangeForDay(slots, dd.stops.length).max, 0)
+    const total = tripCost + tripMealMax
+    if (total > slots.budget_cny + 1) errors.push({ code: 'BUDGET_EXCEEDED', message: `总花费（含餐饮估算上限）¥${total} 超预算 ¥${slots.budget_cny}` })
   }
   for (const mid of slots.must_visit) {
     const present = plan.days.some(dd => dd.stops.some(s => s.poi_id === mid))
@@ -539,7 +584,7 @@ export function explainText(plan: Plan, slots: Slots, status: Itinerary['status'
   const cost = plan.days.reduce((s, d) => s + d.cost_cny, 0)
   const maxWalk = Math.max(...plan.days.map(d => d.walk_minutes), 0)
   const dayLines = plan.days.map(d => {
-    const names = d.stops.map(s => locale === 'zh-CN' ? s.name_zh : locale === 'vi-VN' ? s.name_vi : s.name_en)
+    const names = d.stops.map(s => locale === 'zh-CN' ? s.name_zh : locale === 'vi-VN' ? s.name_vi : locale === 'th-TH' ? s.name_th : s.name_en)
     return locale === 'zh-CN' ? `第${d.day_index}天 ${names.join(' → ')}（${d.stops.length} 站）`
       : locale === 'vi-VN' ? `Ngày ${d.day_index}: ${names.join(' → ')} (${d.stops.length} điểm)`
         : `Day ${d.day_index}: ${names.join(' → ')} (${d.stops.length} stops)`
@@ -629,18 +674,32 @@ export function conflictOptions(slots: Slots, reason: 'budget' | 'walk', over: n
   return { options, reason_key: reason === 'budget' ? 'conflict.reason.budget' : 'conflict.reason.walk' }
 }
 
-/* ============ 局部重排 ============ */
-export function replanItinerary(itin: Itinerary, change: { type: 'add_poi' | 'remove_poi' | 'lock' | 'unlock'; poi_id: number; day_index?: number }): { itinerary: Itinerary; diff: ReplanDiff } | { error: string } {
+/* ============ 局部重排（C2：支持天级锁定 / swap_poi / 重排整天，错误码化） ============ */
+export function replanItinerary(itin: Itinerary, change: ReplanChange): { itinerary: Itinerary; diff: ReplanDiff } | { error: string } {
   const slots = itin.request_json
   const oldPlan = itin.plan_json
   const dayIdx = (change.day_index ?? 1) - 1
   const day = oldPlan.days[dayIdx]
   if (!day) return { error: 'INVALID_DAY' }
+  /* 当天出发地（用户自填）优先于全局出发地 */
+  const dayOrigin = day.origin?.poi_id ?? slots.origin?.poi_id ?? 13
   const before = JSON.parse(JSON.stringify(oldPlan)) as Plan
-  let noteKey: 'add' | 'remove' | 'lock' | 'unlock' = 'add'
-  let poiName = poiById(change.poi_id)?.name_zh ?? ''
+  let noteKey: 'add' | 'remove' | 'lock' | 'unlock' | 'lock_day' | 'unlock_day' | 'swap' = 'add'
+  let poiName = poiById(change.poi_id ?? -1)?.name_zh ?? ''
 
-  if (change.type === 'lock' || change.type === 'unlock') {
+  /* 锁定天：任何增删换都被拒（业务错误码 LOCKED_DAY_CONFLICT，per-point 锁定/解锁仍允许） */
+  if (day.locked_day && (change.type === 'add_poi' || change.type === 'remove_poi' || change.type === 'swap_poi')) {
+    return { error: 'LOCKED_DAY_CONFLICT' }
+  }
+
+  if (change.type === 'lock_day') {
+    day.locked_day = true
+    noteKey = 'lock_day'
+  } else if (change.type === 'unlock_day') {
+    day.locked_day = false
+    noteKey = 'unlock_day'
+  } else if (change.type === 'lock' || change.type === 'unlock') {
+    if (change.poi_id == null) return { error: 'STOP_NOT_FOUND' }
     const stop = day.stops.find(s => s.poi_id === change.poi_id)
     if (!stop) return { error: 'STOP_NOT_FOUND' }
     stop.locked = change.type === 'lock'
@@ -648,19 +707,42 @@ export function replanItinerary(itin: Itinerary, change: { type: 'add_poi' | 're
     if (change.type === 'unlock') slots.must_visit = slots.must_visit.filter(x => x !== change.poi_id)
     noteKey = change.type
   } else if (change.type === 'remove_poi') {
+    if (change.poi_id == null) return { error: 'STOP_NOT_FOUND' }
     const i = day.stops.findIndex(s => s.poi_id === change.poi_id)
     if (i < 0) return { error: 'STOP_NOT_FOUND' }
     poiName = day.stops[i].name_zh
     day.stops.splice(i, 1)
-    retimeDay(day, slots)
+    retimeDay(day, slots, dayOrigin)
     noteKey = 'remove'
+  } else if (change.type === 'swap_poi') {
+    if (change.poi_id == null || change.replacement_poi_id == null) return { error: 'SWAP_POI_NOT_FOUND' }
+    const removedId = change.poi_id
+    const replacementId = change.replacement_poi_id
+    const fromStop = day.stops.find(s => s.poi_id === removedId)
+    if (!fromStop) return { error: 'STOP_NOT_FOUND' }
+    const rep = poiById(replacementId)
+    if (!rep) return { error: 'SWAP_POI_NOT_FOUND' }
+    if (rep.grade === 'blocked') return { error: 'POI_BLOCKED' }
+    if (oldPlan.days.some(dd => dd.stops.some(s => s.poi_id === replacementId))) return { error: 'POI_EXISTS' }
+    const win = poiWindow(replacementId, slots.opt_in)
+    if (!win) return { error: 'NO_WINDOW' }
+    const ids = day.stops.map(s => (s.poi_id === removedId ? replacementId : s.poi_id)).filter((id): id is number => id != null)
+    const r = simulateDay(ids, slots, toMin(day.start_time), false, false, dayOrigin)
+    if (r.dropped.length || !r.stops.some(s => s.poi_id === replacementId)) return { error: 'NO_FIT' }
+    poiName = `「${fromStop.name_zh}」→「${rep.name_zh}」`
+    day.stops = r.stops
+    day.walk_minutes = r.walkMin
+    day.cost_cny = r.ticketCost + r.transitCost
+    day.cost_note = costNoteOf(r.ticketCost, r.transitCost, mealRangeForDay(slots, r.stops.length))
+    day.end_time = toHHMM(r.endTime)
+    noteKey = 'swap'
   } else {
-    const poi = poiById(change.poi_id)
+    const poi = poiById(change.poi_id ?? -1)
     if (!poi) return { error: 'POI_NOT_FOUND' }
     if (poi.grade === 'blocked') return { error: 'POI_BLOCKED' }
     if (oldPlan.days.some(dd => dd.stops.some(s => s.poi_id === change.poi_id))) return { error: 'POI_EXISTS' }
     poiName = poi.name_zh
-    const win = poiWindow(change.poi_id, slots.opt_in)
+    const win = poiWindow(change.poi_id!, slots.opt_in)
     if (!win) return { error: 'NO_WINDOW' }
     // 找插入位：模拟每个位置，取可行且绕行最少
     let bestSeq = -1
@@ -668,8 +750,8 @@ export function replanItinerary(itin: Itinerary, change: { type: 'add_poi' | 're
     for (let pos = 0; pos <= day.stops.length; pos++) {
       const trial = JSON.parse(JSON.stringify(day)) as DayPlan
       const ids = trial.stops.map(s => s.poi_id)
-      ids.splice(pos, 0, change.poi_id)
-      const r = simulateDay(ids, slots, toMin(trial.start_time), false, false)
+      ids.splice(pos, 0, change.poi_id!)
+      const r = simulateDay(ids, slots, toMin(trial.start_time), false, false, dayOrigin)
       if (r.stops.some(s => s.poi_id === change.poi_id) && r.dropped.length === 0) {
         const detour = r.travelMin
         if (detour < bestDetour) { bestDetour = detour; bestSeq = pos }
@@ -677,8 +759,8 @@ export function replanItinerary(itin: Itinerary, change: { type: 'add_poi' | 're
     }
     if (bestSeq < 0) return { error: 'NO_FIT' }
     const ids = day.stops.map(s => s.poi_id)
-    ids.splice(bestSeq, 0, change.poi_id)
-    const r = simulateDay(ids, slots, toMin(day.start_time), false, false)
+    ids.splice(bestSeq, 0, change.poi_id!)
+    const r = simulateDay(ids, slots, toMin(day.start_time), false, false, dayOrigin)
     day.stops = r.stops
     day.walk_minutes = r.walkMin
     day.cost_cny = r.ticketCost + r.transitCost
@@ -734,39 +816,171 @@ export function replanItinerary(itin: Itinerary, change: { type: 'add_poi' | 're
   return { itinerary: itin, diff }
 }
 
-function retimeDay(day: DayPlan, slots: Slots) {
+function retimeDay(day: DayPlan, slots: Slots, dayOriginId?: number) {
   const ids = day.stops.map(s => s.poi_id)
-  const r = simulateDay(ids, slots, toMin(day.start_time), false, false)
+  const r = simulateDay(ids, slots, toMin(day.start_time), false, false, dayOriginId)
   day.stops = r.stops
   day.walk_minutes = r.walkMin
   day.cost_cny = r.ticketCost + r.transitCost
   day.end_time = toHHMM(r.endTime)
 }
 
-function replanNote(kind: 'add' | 'remove' | 'lock' | 'unlock', poi: string, day: number, locale: Locale): string {
+/* ============ 本地行程编辑（出发地 / 排序 / 移动 / 移出） ============
+   这些操作只改本地行程数据，不跑求解器、不改校验报告：
+   - 出发地写在 plan_json.days[n].origin（新字段）
+   - 「移出当天」的点位进 plan_json.unplanned（新字段）
+   改完按给定顺序就地重算时刻，保证卡片顺序与 arrive/leave 一致。 */
+export function dayOriginPoiId(itin: Itinerary, day: DayPlan): number {
+  return day.origin?.poi_id ?? itin.request_json.origin?.poi_id ?? 13
+}
+
+function retimeDayInOrder(day: DayPlan, slots: Slots, originId: number) {
+  const people = slots.party.adults + slots.party.elders + slots.party.children
+  let t = toMin(day.start_time)
+  let prev = originId
+  let walk = 0
+  let ticket = 0
+  let transit = 0
+  day.stops.forEach((s, i) => {
+    const leg = legBetween(prev, s.poi_id)
+    let arrive = roundUp30(t + leg.minutes)
+    const win = poiWindow(s.poi_id, slots.opt_in)
+    if (win && arrive < win.open) arrive = roundUp30(win.open)
+    s.seq = i + 1
+    s.travel = { ...leg }
+    s.arrive = toHHMM(arrive)
+    s.leave = toHHMM(arrive + s.stay_minutes)
+    t = arrive + s.stay_minutes
+    prev = s.poi_id
+    walk += s.walk_minutes + (leg.mode === 'walking' ? leg.minutes : 0)
+    ticket += s.ticket_cny
+    transit += legCost(leg, people)
+  })
+  const back = legBetween(prev, originId)
+  day.walk_minutes = walk
+  day.cost_cny = ticket + transit
+  day.cost_note = costNoteOf(ticket, transit, mealRangeForDay(slots, day.stops.length))
+  day.end_time = toHHMM(t + back.minutes)
+}
+
+export function setDayOrigin(itin: Itinerary, dayIndex: number, origin: DayOrigin | null): Itinerary {
+  const day = itin.plan_json.days[dayIndex - 1]
+  if (!day) return itin
+  if (origin) day.origin = { ...origin }
+  else delete day.origin
+  retimeDayInOrder(day, itin.request_json, dayOriginPoiId(itin, day))
+  persist()
+  return itin
+}
+
+/* 同一天内排序 + 跨天移动：toIndex 省略时追加到目标天末尾 */
+export function moveStopLocal(itin: Itinerary, fromDayIndex: number, poiId: number, toDayIndex: number, toIndex?: number): Itinerary {
+  const days = itin.plan_json.days
+  const from = days[fromDayIndex - 1]
+  const to = days[toDayIndex - 1]
+  if (!from || !to) return itin
+  const at = from.stops.findIndex(s => s.poi_id === poiId)
+  if (at < 0) return itin
+  const [stop] = from.stops.splice(at, 1)
+  const insert = Math.max(0, Math.min(toIndex ?? to.stops.length, to.stops.length))
+  to.stops.splice(insert, 0, stop)
+  retimeDayInOrder(from, itin.request_json, dayOriginPoiId(itin, from))
+  if (to !== from) retimeDayInOrder(to, itin.request_json, dayOriginPoiId(itin, to))
+  persist()
+  return itin
+}
+
+/* 移出当天：从当天移除并存入 unplanned，仍可用于其它天 */
+export function removeStopToUnplanned(itin: Itinerary, dayIndex: number, poiId: number): Itinerary {
+  const day = itin.plan_json.days[dayIndex - 1]
+  if (!day) return itin
+  const at = day.stops.findIndex(s => s.poi_id === poiId)
+  if (at < 0) return itin
+  const [stop] = day.stops.splice(at, 1)
+  const pool = itin.plan_json.unplanned ?? (itin.plan_json.unplanned = [])
+  if (!pool.some(s => s.poi_id === poiId)) pool.push(stop)
+  retimeDayInOrder(day, itin.request_json, dayOriginPoiId(itin, day))
+  persist()
+  return itin
+}
+
+/* 删除：从行程里彻底去掉（本地数据，不跑求解器） */
+export function deleteStopLocal(itin: Itinerary, dayIndex: number, poiId: number): Itinerary {
+  const day = itin.plan_json.days[dayIndex - 1]
+  if (!day) return itin
+  const at = day.stops.findIndex(s => s.poi_id === poiId)
+  if (at < 0) return itin
+  day.stops.splice(at, 1)
+  if (itin.plan_json.unplanned) itin.plan_json.unplanned = itin.plan_json.unplanned.filter(s => s.poi_id !== poiId)
+  retimeDayInOrder(day, itin.request_json, dayOriginPoiId(itin, day))
+  persist()
+  return itin
+}
+
+/* 重新排入行程的点位从「未安排」池里清掉 */
+export function clearUnplanned(itin: Itinerary, poiId: number): Itinerary {
+  if (itin.plan_json.unplanned) itin.plan_json.unplanned = itin.plan_json.unplanned.filter(s => s.poi_id !== poiId)
+  persist()
+  return itin
+}
+
+type ReplanNoteKind = 'add' | 'remove' | 'lock' | 'unlock' | 'lock_day' | 'unlock_day' | 'swap'
+function replanNote(kind: ReplanNoteKind, poi: string, day: number, locale: Locale): string {
   if (locale === 'zh-CN') {
     if (kind === 'add') return `加了「${poi}」，第 ${day} 天后续时刻已顺延，其余天未动。`
     if (kind === 'remove') return `去掉「${poi}」后，第 ${day} 天已重新计时，其余天保持不变。`
     if (kind === 'lock') return `已锁定「${poi}」，之后重排它的位置不动。`
-    return `已解锁「${poi}」，重排时它可以移动。`
+    if (kind === 'unlock') return `已解锁「${poi}」，重排时它可以移动。`
+    if (kind === 'lock_day') return `已锁定第 ${day} 天，之后重排整天保持不动。`
+    if (kind === 'unlock_day') return `已解锁第 ${day} 天，之后可以调整。`
+    return `第 ${day} 天已把${poi}替换，后续时刻已重新计时。`
   }
   if (locale === 'vi-VN') {
     if (kind === 'add') return `Đã thêm "${poi}", giờ các điểm sau trong ngày ${day} đã dời lại, các ngày khác giữ nguyên.`
     if (kind === 'remove') return `Đã bỏ "${poi}", ngày ${day} đã tính lại giờ, các ngày khác giữ nguyên.`
     if (kind === 'lock') return `Đã khóa "${poi}", vị trí sẽ cố định khi xếp lại.`
-    return `Đã mở khóa "${poi}", có thể di chuyển khi xếp lại.`
+    if (kind === 'unlock') return `Đã mở khóa "${poi}", có thể di chuyển khi xếp lại.`
+    if (kind === 'lock_day') return `Đã khóa ngày ${day}, cả ngày sẽ giữ nguyên khi xếp lại.`
+    if (kind === 'unlock_day') return `Đã mở khóa ngày ${day}, có thể chỉnh sửa lại.`
+    return `Ngày ${day} đã thay ${poi} — các giờ sau được tính lại.`
   }
   if (kind === 'add') return `Added "${poi}" — later times on day ${day} shifted; other days untouched.`
   if (kind === 'remove') return `Removed "${poi}" — day ${day} retimed; other days unchanged.`
   if (kind === 'lock') return `Locked "${poi}" — its position stays fixed on replans.`
-  return `Unlocked "${poi}" — it may move on replans.`
+  if (kind === 'unlock') return `Unlocked "${poi}" — it may move on replans.`
+  if (kind === 'lock_day') return `Locked day ${day} — it will stay unchanged on replans.`
+  if (kind === 'unlock_day') return `Unlocked day ${day} — it can be changed again.`
+  return `Day ${day}: swapped ${poi} — later times retimed.`
 }
 
 /* ============ 示例行程（首页免登录可看） ============ */
+function sampleStayOrigin(): DayOrigin {
+  return {
+    name: '阳朔县城（酒店）',
+    address: '桂林市阳朔县阳朔镇',
+    kind: 'stay',
+    located: false,
+    lat: 24.776,
+    lng: 110.494,
+    poi_id: 13
+  }
+}
+
 export function ensureSampleItinerary(): Itinerary {
   const d = db()
   const found = d.itineraries.find(i => i.share_token === 'demo-sample')
-  if (found) return found
+  if (found) {
+    /* 老设备里已存在的示例行程不会重新生成：只做一次迁移补上住宿出发地。
+       标记保证用户之后主动删除出发地不会被再次写回。 */
+    if (!found.sample_origin_seeded) {
+      if (found.plan_json.days[0] && !found.plan_json.days[0].origin) {
+        found.plan_json.days[0].origin = sampleStayOrigin()
+      }
+      found.sample_origin_seeded = true
+      persist()
+    }
+    return found
+  }
   const slots: Slots = {
     ...defaultSlots('zh-CN'),
     days: 2,
@@ -777,9 +991,13 @@ export function ensureSampleItinerary(): Itinerary {
     start_date: todayISO()
   }
   const out = solve(slots)
+  /* 示例行程第一天从住处出发：酒店名只是地点文案（plan_json.days[0].origin），
+     没有价格、房型、可订状态，也没有任何预订入口。第二天留空，展示「未设置出发地」态。 */
+  out.plan.days[0].origin = sampleStayOrigin()
   const report = validate(out.plan, slots)
   const itin = makeItinerary(slots, out.plan, out.stats, report, { user_id: null, guest_id: null, conversation_id: null }, '示例行程 · 阳朔两天一晚')
   itin.share_token = 'demo-sample'
+  itin.sample_origin_seeded = true
   persist()
   return itin
 }

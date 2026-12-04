@@ -18,3 +18,10 @@ Thumbs.db
 .vscode/
 coverage/
 *.tsbuildinfo
+web/scripts/
+web/.i18n-work/
+web/.city-photo-work/
+web/dist-*/
+web/.scenic-image-work/
+web/.scenic-intro-work/
+docs/polish/

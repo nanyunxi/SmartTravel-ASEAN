@@ -1,0 +1,566 @@
+{
+  "generatedAt": "2026-12-01",
+  "source": "glossary.json districts",
+  "items": {
+    "nanning|青秀区": {
+      "en": "Qingxiu District",
+      "vi": "Quận Qingxiu",
+      "th": "เขต Qingxiu"
+    },
+    "nanning|兴宁区": {
+      "en": "Xingning District",
+      "vi": "Quận Xingning",
+      "th": "เขต Xingning"
+    },
+    "nanning|江南区": {
+      "en": "Jiangnan District",
+      "vi": "Quận Jiangnan",
+      "th": "เขต Jiangnan"
+    },
+    "nanning|西乡塘区": {
+      "en": "Xixiangtang District",
+      "vi": "Quận Xixiangtang",
+      "th": "เขต Xixiangtang"
+    },
+    "nanning|良庆区": {
+      "en": "Liangqing District",
+      "vi": "Quận Liangqing",
+      "th": "เขต Liangqing"
+    },
+    "nanning|邕宁区": {
+      "en": "Yongning District",
+      "vi": "Quận Yongning",
+      "th": "เขต Yongning"
+    },
+    "nanning|武鸣区": {
+      "en": "Wuming District",
+      "vi": "Quận Wuming",
+      "th": "เขต Wuming"
+    },
+    "nanning|隆安县": {
+      "en": "Long'an County",
+      "vi": "Huyện Long'an",
+      "th": "อำเภอ Long'an"
+    },
+    "nanning|马山县": {
+      "en": "Mashan County",
+      "vi": "Huyện Mashan",
+      "th": "อำเภอ Mashan"
+    },
+    "nanning|上林县": {
+      "en": "Shanglin County",
+      "vi": "Huyện Shanglin",
+      "th": "อำเภอ Shanglin"
+    },
+    "nanning|宾阳县": {
+      "en": "Binyang County",
+      "vi": "Huyện Binyang",
+      "th": "อำเภอ Binyang"
+    },
+    "nanning|横州市": {
+      "en": "Hengzhou City",
+      "vi": "Thành phố Hengzhou",
+      "th": "นคร Hengzhou"
+    },
+    "liuzhou|城中区": {
+      "en": "Chengzhong District",
+      "vi": "Quận Chengzhong",
+      "th": "เขต Chengzhong"
+    },
+    "liuzhou|鱼峰区": {
+      "en": "Yufeng District",
+      "vi": "Quận Yufeng",
+      "th": "เขต Yufeng"
+    },
+    "liuzhou|柳南区": {
+      "en": "Liunan District",
+      "vi": "Quận Liunan",
+      "th": "เขต Liunan"
+    },
+    "liuzhou|柳北区": {
+      "en": "Liubei District",
+      "vi": "Quận Liubei",
+      "th": "เขต Liubei"
+    },
+    "liuzhou|柳江区": {
+      "en": "Liujiang District",
+      "vi": "Quận Liujiang",
+      "th": "เขต Liujiang"
+    },
+    "liuzhou|柳城县": {
+      "en": "Liucheng County",
+      "vi": "Huyện Liucheng",
+      "th": "อำเภอ Liucheng"
+    },
+    "liuzhou|鹿寨县": {
+      "en": "Luzhai County",
+      "vi": "Huyện Luzhai",
+      "th": "อำเภอ Luzhai"
+    },
+    "liuzhou|融安县": {
+      "en": "Rong'an County",
+      "vi": "Huyện Rong'an",
+      "th": "อำเภอ Rong'an"
+    },
+    "liuzhou|融水苗族自治县": {
+      "en": "Rongshui Miao Autonomous County",
+      "vi": "Huyện tự trị Miao Rongshui",
+      "th": "อำเภอปกครองตนเอง Miao Rongshui"
+    },
+    "liuzhou|三江侗族自治县": {
+      "en": "Sanjiang Dong Autonomous County",
+      "vi": "Huyện tự trị Dong Sanjiang",
+      "th": "อำเภอปกครองตนเอง Dong Sanjiang"
+    },
+    "guilin|秀峰区": {
+      "en": "Xiufeng District",
+      "vi": "Quận Xiufeng",
+      "th": "เขต Xiufeng"
+    },
+    "guilin|叠彩区": {
+      "en": "Diecai District",
+      "vi": "Quận Diecai",
+      "th": "เขต Diecai"
+    },
+    "guilin|象山区": {
+      "en": "Xiangshan District",
+      "vi": "Quận Xiangshan",
+      "th": "เขต Xiangshan"
+    },
+    "guilin|七星区": {
+      "en": "Qixing District",
+      "vi": "Quận Qixing",
+      "th": "เขต Qixing"
+    },
+    "guilin|雁山区": {
+      "en": "Yanshan District",
+      "vi": "Quận Yanshan",
+      "th": "เขต Yanshan"
+    },
+    "guilin|临桂区": {
+      "en": "Lingui District",
+      "vi": "Quận Lingui",
+      "th": "เขต Lingui"
+    },
+    "guilin|阳朔县": {
+      "en": "Yangshuo County",
+      "vi": "Huyện Yangshuo",
+      "th": "อำเภอ Yangshuo"
+    },
+    "guilin|灵川县": {
+      "en": "Lingchuan County",
+      "vi": "Huyện Lingchuan",
+      "th": "อำเภอ Lingchuan"
+    },
+    "guilin|全州县": {
+      "en": "Quanzhou County",
+      "vi": "Huyện Quanzhou",
+      "th": "อำเภอ Quanzhou"
+    },
+    "guilin|兴安县": {
+      "en": "Xing'an County",
+      "vi": "Huyện Xing'an",
+      "th": "อำเภอ Xing'an"
+    },
+    "guilin|永福县": {
+      "en": "Yongfu County",
+      "vi": "Huyện Yongfu",
+      "th": "อำเภอ Yongfu"
+    },
+    "guilin|灌阳县": {
+      "en": "Guanyang County",
+      "vi": "Huyện Guanyang",
+      "th": "อำเภอ Guanyang"
+    },
+    "guilin|龙胜各族自治县": {
+      "en": "Longsheng Various Nationalities Autonomous County",
+      "vi": "Huyện tự trị đa dân tộc Longsheng",
+      "th": "อำเภอปกครองตนเอง หลายชาติพันธุ์ Longsheng"
+    },
+    "guilin|资源县": {
+      "en": "Ziyuan County",
+      "vi": "Huyện Ziyuan",
+      "th": "อำเภอ Ziyuan"
+    },
+    "guilin|平乐县": {
+      "en": "Pingle County",
+      "vi": "Huyện Pingle",
+      "th": "อำเภอ Pingle"
+    },
+    "guilin|恭城瑶族自治县": {
+      "en": "Gongcheng Yao Autonomous County",
+      "vi": "Huyện tự trị Yao Gongcheng",
+      "th": "อำเภอปกครองตนเอง Yao Gongcheng"
+    },
+    "guilin|荔浦市": {
+      "en": "Lipu City",
+      "vi": "Thành phố Lipu",
+      "th": "นคร Lipu"
+    },
+    "wuzhou|万秀区": {
+      "en": "Wanxiu District",
+      "vi": "Quận Wanxiu",
+      "th": "เขต Wanxiu"
+    },
+    "wuzhou|长洲区": {
+      "en": "Changzhou District",
+      "vi": "Quận Changzhou",
+      "th": "เขต Changzhou"
+    },
+    "wuzhou|龙圩区": {
+      "en": "Longxu District",
+      "vi": "Quận Longxu",
+      "th": "เขต Longxu"
+    },
+    "wuzhou|苍梧县": {
+      "en": "Cangwu County",
+      "vi": "Huyện Cangwu",
+      "th": "อำเภอ Cangwu"
+    },
+    "wuzhou|藤县": {
+      "en": "Tengxian County",
+      "vi": "Huyện Tengxian",
+      "th": "อำเภอ Tengxian"
+    },
+    "wuzhou|蒙山县": {
+      "en": "Mengshan County",
+      "vi": "Huyện Mengshan",
+      "th": "อำเภอ Mengshan"
+    },
+    "wuzhou|岑溪市": {
+      "en": "Cenxi City",
+      "vi": "Thành phố Cenxi",
+      "th": "นคร Cenxi"
+    },
+    "beihai|海城区": {
+      "en": "Haicheng District",
+      "vi": "Quận Haicheng",
+      "th": "เขต Haicheng"
+    },
+    "beihai|银海区": {
+      "en": "Yinhai District",
+      "vi": "Quận Yinhai",
+      "th": "เขต Yinhai"
+    },
+    "beihai|铁山港区": {
+      "en": "Tieshangang District",
+      "vi": "Quận Tieshangang",
+      "th": "เขต Tieshangang"
+    },
+    "beihai|合浦县": {
+      "en": "Hepu County",
+      "vi": "Huyện Hepu",
+      "th": "อำเภอ Hepu"
+    },
+    "fangchenggang|港口区": {
+      "en": "Gangkou District",
+      "vi": "Quận Gangkou",
+      "th": "เขต Gangkou"
+    },
+    "fangchenggang|防城区": {
+      "en": "Fangcheng District",
+      "vi": "Quận Fangcheng",
+      "th": "เขต Fangcheng"
+    },
+    "fangchenggang|上思县": {
+      "en": "Shangsi County",
+      "vi": "Huyện Shangsi",
+      "th": "อำเภอ Shangsi"
+    },
+    "fangchenggang|东兴市": {
+      "en": "Dongxing City",
+      "vi": "Thành phố Dongxing",
+      "th": "นคร Dongxing"
+    },
+    "qinzhou|钦南区": {
+      "en": "Qinnan District",
+      "vi": "Quận Qinnan",
+      "th": "เขต Qinnan"
+    },
+    "qinzhou|钦北区": {
+      "en": "Qinbei District",
+      "vi": "Quận Qinbei",
+      "th": "เขต Qinbei"
+    },
+    "qinzhou|灵山县": {
+      "en": "Lingshan County",
+      "vi": "Huyện Lingshan",
+      "th": "อำเภอ Lingshan"
+    },
+    "qinzhou|浦北县": {
+      "en": "Pubei County",
+      "vi": "Huyện Pubei",
+      "th": "อำเภอ Pubei"
+    },
+    "guigang|港北区": {
+      "en": "Gangbei District",
+      "vi": "Quận Gangbei",
+      "th": "เขต Gangbei"
+    },
+    "guigang|港南区": {
+      "en": "Gangnan District",
+      "vi": "Quận Gangnan",
+      "th": "เขต Gangnan"
+    },
+    "guigang|覃塘区": {
+      "en": "Tantang District",
+      "vi": "Quận Tantang",
+      "th": "เขต Tantang"
+    },
+    "guigang|平南县": {
+      "en": "Pingnan County",
+      "vi": "Huyện Pingnan",
+      "th": "อำเภอ Pingnan"
+    },
+    "guigang|桂平市": {
+      "en": "Guiping City",
+      "vi": "Thành phố Guiping",
+      "th": "นคร Guiping"
+    },
+    "yulin|玉州区": {
+      "en": "Yuzhou District",
+      "vi": "Quận Yuzhou",
+      "th": "เขต Yuzhou"
+    },
+    "yulin|福绵区": {
+      "en": "Fumian District",
+      "vi": "Quận Fumian",
+      "th": "เขต Fumian"
+    },
+    "yulin|玉东新区": {
+      "en": "Yudong New Area",
+      "vi": "Yudong New Area",
+      "th": "Yudong New Area"
+    },
+    "yulin|容县": {
+      "en": "Rongxian County",
+      "vi": "Huyện Rongxian",
+      "th": "อำเภอ Rongxian"
+    },
+    "yulin|陆川县": {
+      "en": "Luchuan County",
+      "vi": "Huyện Luchuan",
+      "th": "อำเภอ Luchuan"
+    },
+    "yulin|博白县": {
+      "en": "Bobai County",
+      "vi": "Huyện Bobai",
+      "th": "อำเภอ Bobai"
+    },
+    "yulin|兴业县": {
+      "en": "Xingye County",
+      "vi": "Huyện Xingye",
+      "th": "อำเภอ Xingye"
+    },
+    "yulin|北流市": {
+      "en": "Beiliu City",
+      "vi": "Thành phố Beiliu",
+      "th": "นคร Beiliu"
+    },
+    "baise|右江区": {
+      "en": "Youjiang District",
+      "vi": "Quận Youjiang",
+      "th": "เขต Youjiang"
+    },
+    "baise|田阳区": {
+      "en": "Tianyang District",
+      "vi": "Quận Tianyang",
+      "th": "เขต Tianyang"
+    },
+    "baise|田东县": {
+      "en": "Tiandong County",
+      "vi": "Huyện Tiandong",
+      "th": "อำเภอ Tiandong"
+    },
+    "baise|德保县": {
+      "en": "Debao County",
+      "vi": "Huyện Debao",
+      "th": "อำเภอ Debao"
+    },
+    "baise|那坡县": {
+      "en": "Napo County",
+      "vi": "Huyện Napo",
+      "th": "อำเภอ Napo"
+    },
+    "baise|凌云县": {
+      "en": "Lingyun County",
+      "vi": "Huyện Lingyun",
+      "th": "อำเภอ Lingyun"
+    },
+    "baise|乐业县": {
+      "en": "Leye County",
+      "vi": "Huyện Leye",
+      "th": "อำเภอ Leye"
+    },
+    "baise|田林县": {
+      "en": "Tianlin County",
+      "vi": "Huyện Tianlin",
+      "th": "อำเภอ Tianlin"
+    },
+    "baise|西林县": {
+      "en": "Xilin County",
+      "vi": "Huyện Xilin",
+      "th": "อำเภอ Xilin"
+    },
+    "baise|隆林各族自治县": {
+      "en": "Longlin Various Nationalities Autonomous County",
+      "vi": "Huyện tự trị đa dân tộc Longlin",
+      "th": "อำเภอปกครองตนเอง หลายชาติพันธุ์ Longlin"
+    },
+    "baise|靖西市": {
+      "en": "Jingxi City",
+      "vi": "Thành phố Jingxi",
+      "th": "นคร Jingxi"
+    },
+    "baise|平果市": {
+      "en": "Pingguo City",
+      "vi": "Thành phố Pingguo",
+      "th": "นคร Pingguo"
+    },
+    "hezhou|八步区": {
+      "en": "Babu District",
+      "vi": "Quận Babu",
+      "th": "เขต Babu"
+    },
+    "hezhou|平桂区": {
+      "en": "Pinggui District",
+      "vi": "Quận Pinggui",
+      "th": "เขต Pinggui"
+    },
+    "hezhou|昭平县": {
+      "en": "Zhaoping County",
+      "vi": "Huyện Zhaoping",
+      "th": "อำเภอ Zhaoping"
+    },
+    "hezhou|钟山县": {
+      "en": "Zhongshan County",
+      "vi": "Huyện Zhongshan",
+      "th": "อำเภอ Zhongshan"
+    },
+    "hezhou|富川瑶族自治县": {
+      "en": "Fuchuan Yao Autonomous County",
+      "vi": "Huyện tự trị Yao Fuchuan",
+      "th": "อำเภอปกครองตนเอง Yao Fuchuan"
+    },
+    "hechi|金城江区": {
+      "en": "Jinchengjiang District",
+      "vi": "Quận Jinchengjiang",
+      "th": "เขต Jinchengjiang"
+    },
+    "hechi|宜州区": {
+      "en": "Yizhou District",
+      "vi": "Quận Yizhou",
+      "th": "เขต Yizhou"
+    },
+    "hechi|南丹县": {
+      "en": "Nandan County",
+      "vi": "Huyện Nandan",
+      "th": "อำเภอ Nandan"
+    },
+    "hechi|天峨县": {
+      "en": "Tian'e County",
+      "vi": "Huyện Tian'e",
+      "th": "อำเภอ Tian'e"
+    },
+    "hechi|凤山县": {
+      "en": "Fengshan County",
+      "vi": "Huyện Fengshan",
+      "th": "อำเภอ Fengshan"
+    },
+    "hechi|东兰县": {
+      "en": "Donglan County",
+      "vi": "Huyện Donglan",
+      "th": "อำเภอ Donglan"
+    },
+    "hechi|罗城仫佬族自治县": {
+      "en": "Luocheng Mulao Autonomous County",
+      "vi": "Huyện tự trị Luocheng Mulao",
+      "th": "อำเภอปกครองตนเอง Luocheng Mulao"
+    },
+    "hechi|环江毛南族自治县": {
+      "en": "Huanjiang Maonan Autonomous County",
+      "vi": "Huyện tự trị Maonan Huanjiang",
+      "th": "อำเภอปกครองตนเอง Maonan Huanjiang"
+    },
+    "hechi|巴马瑶族自治县": {
+      "en": "Bama Yao Autonomous County",
+      "vi": "Huyện tự trị Yao Bama",
+      "th": "อำเภอปกครองตนเอง Yao Bama"
+    },
+    "hechi|都安瑶族自治县": {
+      "en": "Du'an Yao Autonomous County",
+      "vi": "Huyện tự trị Yao Du'an",
+      "th": "อำเภอปกครองตนเอง Yao Du'an"
+    },
+    "hechi|大化瑶族自治县": {
+      "en": "Dahua Yao Autonomous County",
+      "vi": "Huyện tự trị Yao Dahua",
+      "th": "อำเภอปกครองตนเอง Yao Dahua"
+    },
+    "laibin|兴宾区": {
+      "en": "Xingbin District",
+      "vi": "Quận Xingbin",
+      "th": "เขต Xingbin"
+    },
+    "laibin|忻城县": {
+      "en": "Xincheng County",
+      "vi": "Huyện Xincheng",
+      "th": "อำเภอ Xincheng"
+    },
+    "laibin|象州县": {
+      "en": "Xiangzhou County",
+      "vi": "Huyện Xiangzhou",
+      "th": "อำเภอ Xiangzhou"
+    },
+    "laibin|武宣县": {
+      "en": "Wuxuan County",
+      "vi": "Huyện Wuxuan",
+      "th": "อำเภอ Wuxuan"
+    },
+    "laibin|金秀瑶族自治县": {
+      "en": "Jinxiu Yao Autonomous County",
+      "vi": "Huyện tự trị Yao Jinxiu",
+      "th": "อำเภอปกครองตนเอง Yao Jinxiu"
+    },
+    "laibin|合山市": {
+      "en": "Heshan City",
+      "vi": "Thành phố Heshan",
+      "th": "นคร Heshan"
+    },
+    "chongzuo|江州区": {
+      "en": "Jiangzhou District",
+      "vi": "Quận Jiangzhou",
+      "th": "เขต Jiangzhou"
+    },
+    "chongzuo|扶绥县": {
+      "en": "Fusui County",
+      "vi": "Huyện Fusui",
+      "th": "อำเภอ Fusui"
+    },
+    "chongzuo|宁明县": {
+      "en": "Ningming County",
+      "vi": "Huyện Ningming",
+      "th": "อำเภอ Ningming"
+    },
+    "chongzuo|龙州县": {
+      "en": "Longzhou County",
+      "vi": "Huyện Longzhou",
+      "th": "อำเภอ Longzhou"
+    },
+    "chongzuo|大新县": {
+      "en": "Daxin County",
+      "vi": "Huyện Daxin",
+      "th": "อำเภอ Daxin"
+    },
+    "chongzuo|天等县": {
+      "en": "Tiandeng County",
+      "vi": "Huyện Tiandeng",
+      "th": "อำเภอ Tiandeng"
+    },
+    "chongzuo|凭祥市": {
+      "en": "Pingxiang City",
+      "vi": "Thành phố Pingxiang",
+      "th": "นคร Pingxiang"
+    }
+  }
+}

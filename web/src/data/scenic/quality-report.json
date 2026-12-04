@@ -1,0 +1,180 @@
+{
+  "sourceFile": "C:\\Users\\Nanxi_New\\.trae-cn\\attachments\\e6529da4-d5a5-421b-986b-99499fe6eb6b_05a98c80-df79-45c6-af2c-57f6d35f12e0_广西A级景区台账_全量.txt",
+  "declaredTotal": 688,
+  "parsedTotal": 688,
+  "outputTotal": 688,
+  "removedDuplicates": 0,
+  "exactDuplicateGroups": 0,
+  "suspectedDuplicateGroups": 0,
+  "levelDistribution": {
+    "5A": 10,
+    "4A": 307,
+    "3A": 365,
+    "2A": 6,
+    "未评级": 0,
+    "未知": 0
+  },
+  "levelRatios": {
+    "5A": 1.45,
+    "4A": 44.62,
+    "3A": 53.05,
+    "2A": 0.87,
+    "未评级": 0,
+    "未知": 0
+  },
+  "categoryDistribution": {
+    "自然山水": 276,
+    "历史人文": 126,
+    "主题乐园": 27,
+    "红色": 30,
+    "工业": 24,
+    "乡村": 35,
+    "其他": 170
+  },
+  "categoryRatios": {
+    "自然山水": 40.12,
+    "历史人文": 18.31,
+    "主题乐园": 3.92,
+    "红色": 4.36,
+    "工业": 3.49,
+    "乡村": 5.09,
+    "其他": 24.71
+  },
+  "otherRatio": 24.71,
+  "otherSamples": [
+    {
+      "city": "南宁市",
+      "district": "马山县",
+      "name": "水锦·顺庄"
+    },
+    {
+      "city": "南宁市",
+      "district": "兴宁区",
+      "name": "南宁市人民公园"
+    },
+    {
+      "city": "南宁市",
+      "district": "青秀区",
+      "name": "会展·东博文化旅游区"
+    },
+    {
+      "city": "南宁市",
+      "district": "邕宁区",
+      "name": "南宁园博园景区"
+    },
+    {
+      "city": "南宁市",
+      "district": "邕宁区",
+      "name": "万达茂景区"
+    },
+    {
+      "city": "南宁市",
+      "district": "邕宁区",
+      "name": "广西壮族自治区南宁市邕宁区蒲津公园"
+    },
+    {
+      "city": "南宁市",
+      "district": "武鸣区",
+      "name": "梦想城旅游景区"
+    },
+    {
+      "city": "南宁市",
+      "district": "江南区",
+      "name": "南宁市华南城景区"
+    },
+    {
+      "city": "南宁市",
+      "district": "青秀区",
+      "name": "广西壮族自治区南宁市青秀区289上海天地"
+    },
+    {
+      "city": "南宁市",
+      "district": "西乡塘区",
+      "name": "南宁市新秀公园"
+    },
+    {
+      "city": "南宁市",
+      "district": "良庆区",
+      "name": "广西壮族自治区南宁市良庆区绿地缤纷天地特色街区"
+    },
+    {
+      "city": "南宁市",
+      "district": "武鸣区",
+      "name": "广西壮族自治区南宁市武鸣区明秀园"
+    },
+    {
+      "city": "柳州市",
+      "district": "城中区",
+      "name": "广西壮族自治区柳州市城中区柳侯公园"
+    },
+    {
+      "city": "柳州市",
+      "district": "鱼峰区",
+      "name": "柳州市园博园景区"
+    },
+    {
+      "city": "桂林市",
+      "district": "全州县",
+      "name": "广西壮族自治区桂林市全州县大碧头国际旅游度假区"
+    },
+    {
+      "city": "桂林市",
+      "district": "永福县",
+      "name": "永福状元哪嗬嗨景区"
+    },
+    {
+      "city": "桂林市",
+      "district": "阳朔县",
+      "name": "诗画遇龙景区"
+    },
+    {
+      "city": "桂林市",
+      "district": "阳朔县",
+      "name": "广西壮族自治区桂林市阳朔县世外桃源旅游区"
+    },
+    {
+      "city": "桂林市",
+      "district": "秀峰区",
+      "name": "桂林市芦笛景区"
+    },
+    {
+      "city": "桂林市",
+      "district": "秀峰区",
+      "name": "桂林桂花公社景区"
+    }
+  ],
+  "cityDistribution": {
+    "南宁市": 101,
+    "柳州市": 60,
+    "桂林市": 76,
+    "梧州市": 44,
+    "北海市": 35,
+    "防城港市": 16,
+    "钦州市": 39,
+    "贵港市": 49,
+    "玉林市": 44,
+    "百色市": 53,
+    "贺州市": 33,
+    "河池市": 64,
+    "来宾市": 29,
+    "崇左市": 45
+  },
+  "fieldCompleteness": {
+    "address": {
+      "count": 688,
+      "total": 688,
+      "rate": 100
+    },
+    "ticket": {
+      "count": 0,
+      "total": 688,
+      "rate": 0
+    },
+    "open_hours": {
+      "count": 0,
+      "total": 688,
+      "rate": 0
+    }
+  },
+  "generatedAt": "2026-11-26T12:12:48.346Z"
+}

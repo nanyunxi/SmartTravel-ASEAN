@@ -1,0 +1,492 @@
+{
+  "hierarchy": {
+    "before": 0,
+    "children": 0,
+    "counties": [
+      "yangshuo",
+      "lingchuan",
+      "quanzhou",
+      "xingan",
+      "yongfu",
+      "guanyang",
+      "longsheng",
+      "ziyuan",
+      "pingle",
+      "gongcheng",
+      "lipu"
+    ],
+    "urban": {
+      "label": "市区秀峰 · 叠彩 · 象山 · 七星 · 雁山 · 临桂24 个景区5A",
+      "matched": 24,
+      "disabled": false
+    },
+    "url": "http://127.0.0.1:5181/destinations/guilin/urban"
+  },
+  "selection": {
+    "limit": {
+      "selected": 8,
+      "disabled": 12,
+      "toast": "最多选择 8 个景区"
+    },
+    "currentItinerary": {
+      "checked": "true",
+      "disabled": true,
+      "label": "已在行程中"
+    }
+  },
+  "detail": {
+    "url": "http://127.0.0.1:5181/destinations/guilin/xiufeng/guilin-xiufeng-0tcgky3",
+    "title": "广西壮族自治区桂林市秀峰区独秀峰-王城景区",
+    "crumbs": [
+      "广西",
+      "桂林",
+      "市区",
+      "秀峰区",
+      "广西壮族自治区桂林市秀峰区独秀峰-王城景区"
+    ],
+    "back": "返回秀峰区",
+    "rows": [
+      "开放时间暂无官方数据桂林日报／桂林生活网 · 2026-11-29",
+      "门票暂无官方数据桂林日报／桂林生活网 · 2026-11-29",
+      "建议时长暂无官方数据桂林日报／桂林生活网 · 2026-11-29",
+      "地址广西壮族自治区桂林市秀峰区文教街王城1号1栋1号桂林日报／桂林生活网 · 2026-11-29"
+    ],
+    "gallery": 1,
+    "action": "添加途径地"
+  },
+  "navigation": {
+    "deepStack": [
+      "/destinations",
+      "/destinations/guilin",
+      "/destinations/guilin/xiufeng",
+      "/destinations/guilin/xiufeng/guilin-xiufeng-0tcgky3"
+    ],
+    "tabRestore": "http://127.0.0.1:5181/destinations/guilin/yangshuo"
+  },
+  "widths": {
+    "375": {
+      "gallery": {
+        "viewport": 375,
+        "scrollWidth": 375,
+        "checks": [
+          {
+            "width": 44,
+            "height": 90
+          },
+          {
+            "width": 44,
+            "height": 90
+          },
+          {
+            "width": 44,
+            "height": 91
+          },
+          {
+            "width": 44,
+            "height": 90
+          },
+          {
+            "width": 44,
+            "height": 90
+          },
+          {
+            "width": 44,
+            "height": 90
+          },
+          {
+            "width": 44,
+            "height": 90
+          },
+          {
+            "width": 44,
+            "height": 90
+          },
+          {
+            "width": 44,
+            "height": 90
+          },
+          {
+            "width": 44,
+            "height": 90
+          },
+          {
+            "width": 44,
+            "height": 90
+          },
+          {
+            "width": 44,
+            "height": 90
+          },
+          {
+            "width": 44,
+            "height": 90
+          },
+          {
+            "width": 44,
+            "height": 90
+          },
+          {
+            "width": 44,
+            "height": 90
+          },
+          {
+            "width": 44,
+            "height": 90
+          },
+          {
+            "width": 44,
+            "height": 90
+          },
+          {
+            "width": 44,
+            "height": 90
+          },
+          {
+            "width": 44,
+            "height": 90
+          },
+          {
+            "width": 44,
+            "height": 91
+          }
+        ],
+        "action": null
+      },
+      "detail": {
+        "viewport": 375,
+        "scrollWidth": 375,
+        "checks": [],
+        "action": {
+          "width": 96,
+          "height": 44
+        }
+      }
+    },
+    "390": {
+      "gallery": {
+        "viewport": 390,
+        "scrollWidth": 390,
+        "checks": [
+          {
+            "width": 44,
+            "height": 90
+          },
+          {
+            "width": 44,
+            "height": 90
+          },
+          {
+            "width": 44,
+            "height": 91
+          },
+          {
+            "width": 44,
+            "height": 90
+          },
+          {
+            "width": 44,
+            "height": 90
+          },
+          {
+            "width": 44,
+            "height": 90
+          },
+          {
+            "width": 44,
+            "height": 90
+          },
+          {
+            "width": 44,
+            "height": 90
+          },
+          {
+            "width": 44,
+            "height": 90
+          },
+          {
+            "width": 44,
+            "height": 90
+          },
+          {
+            "width": 44,
+            "height": 90
+          },
+          {
+            "width": 44,
+            "height": 90
+          },
+          {
+            "width": 44,
+            "height": 90
+          },
+          {
+            "width": 44,
+            "height": 90
+          },
+          {
+            "width": 44,
+            "height": 90
+          },
+          {
+            "width": 44,
+            "height": 90
+          },
+          {
+            "width": 44,
+            "height": 90
+          },
+          {
+            "width": 44,
+            "height": 90
+          },
+          {
+            "width": 44,
+            "height": 90
+          },
+          {
+            "width": 44,
+            "height": 91
+          }
+        ],
+        "action": null
+      },
+      "detail": {
+        "viewport": 390,
+        "scrollWidth": 390,
+        "checks": [],
+        "action": {
+          "width": 96,
+          "height": 44
+        }
+      }
+    },
+    "414": {
+      "gallery": {
+        "viewport": 414,
+        "scrollWidth": 414,
+        "checks": [
+          {
+            "width": 44,
+            "height": 90
+          },
+          {
+            "width": 44,
+            "height": 90
+          },
+          {
+            "width": 44,
+            "height": 91
+          },
+          {
+            "width": 44,
+            "height": 90
+          },
+          {
+            "width": 44,
+            "height": 90
+          },
+          {
+            "width": 44,
+            "height": 90
+          },
+          {
+            "width": 44,
+            "height": 90
+          },
+          {
+            "width": 44,
+            "height": 90
+          },
+          {
+            "width": 44,
+            "height": 90
+          },
+          {
+            "width": 44,
+            "height": 90
+          },
+          {
+            "width": 44,
+            "height": 90
+          },
+          {
+            "width": 44,
+            "height": 90
+          },
+          {
+            "width": 44,
+            "height": 90
+          },
+          {
+            "width": 44,
+            "height": 90
+          },
+          {
+            "width": 44,
+            "height": 90
+          },
+          {
+            "width": 44,
+            "height": 90
+          },
+          {
+            "width": 44,
+            "height": 90
+          },
+          {
+            "width": 44,
+            "height": 90
+          },
+          {
+            "width": 44,
+            "height": 90
+          },
+          {
+            "width": 44,
+            "height": 91
+          }
+        ],
+        "action": null
+      },
+      "detail": {
+        "viewport": 414,
+        "scrollWidth": 414,
+        "checks": [],
+        "action": {
+          "width": 96,
+          "height": 44
+        }
+      }
+    },
+    "520": {
+      "gallery": {
+        "viewport": 520,
+        "scrollWidth": 520,
+        "checks": [
+          {
+            "width": 44,
+            "height": 90
+          },
+          {
+            "width": 44,
+            "height": 90
+          },
+          {
+            "width": 44,
+            "height": 91
+          },
+          {
+            "width": 44,
+            "height": 90
+          },
+          {
+            "width": 44,
+            "height": 90
+          },
+          {
+            "width": 44,
+            "height": 90
+          },
+          {
+            "width": 44,
+            "height": 90
+          },
+          {
+            "width": 44,
+            "height": 90
+          },
+          {
+            "width": 44,
+            "height": 90
+          },
+          {
+            "width": 44,
+            "height": 90
+          },
+          {
+            "width": 44,
+            "height": 90
+          },
+          {
+            "width": 44,
+            "height": 90
+          },
+          {
+            "width": 44,
+            "height": 90
+          },
+          {
+            "width": 44,
+            "height": 90
+          },
+          {
+            "width": 44,
+            "height": 90
+          },
+          {
+            "width": 44,
+            "height": 90
+          },
+          {
+            "width": 44,
+            "height": 90
+          },
+          {
+            "width": 44,
+            "height": 90
+          },
+          {
+            "width": 44,
+            "height": 90
+          },
+          {
+            "width": 44,
+            "height": 91
+          }
+        ],
+        "action": null
+      },
+      "detail": {
+        "viewport": 520,
+        "scrollWidth": 520,
+        "checks": [],
+        "action": {
+          "width": 96,
+          "height": 44
+        }
+      }
+    }
+  },
+  "locales": {
+    "zh-CN": {
+      "lang": "zh-CN",
+      "back": "返回秀峰区",
+      "action": "添加途径地",
+      "overflow": 0
+    },
+    "en": {
+      "lang": "en",
+      "back": "Back to Xiufeng District",
+      "action": "Add waypoint",
+      "overflow": 0
+    },
+    "vi-VN": {
+      "lang": "vi-VN",
+      "back": "Quay lại 秀峰区",
+      "action": "Thêm điểm đường đi",
+      "overflow": 0
+    },
+    "th-TH": {
+      "lang": "th-TH",
+      "back": "กลับไป秀峰区",
+      "action": "เพิ่มจุดแวะพัก",
+      "overflow": 0
+    }
+  },
+  "trial": {
+    "json": 60,
+    "missing": []
+  },
+  "errors": [],
+  "failures": []
+}

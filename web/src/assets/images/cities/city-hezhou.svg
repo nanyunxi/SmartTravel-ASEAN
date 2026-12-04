@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="1024" height="1024" role="img" aria-labelledby="title desc" shape-rendering="geometricPrecision">
+  <title id="title">贺州 · Hezhou · Hạ Châu · เห่อโจว</title>
+  <desc id="desc">贺州：黄姚古镇青瓦屋脊群、姑婆山雾带与玉石林尖石 | Hezhou: Huangyao Ancient Town tile-roof clusters, Gupo Mountain mist bands and sharp jade-forest rocks | Hạ Châu: quần thể mái ngói cổ trấn Hoàng Dao, dải sương núi Cô Bà và đá nhọn rừng ngọc | เห่อโจว: กลุ่มหลังคาหม้อเก่าเมืองหววงเย่า หมอกภูเขาคูโป และหินแหลมในป่ากับจิว</desc>
+  
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#D7F8FB"/>
+      <stop offset="0.58" stop-color="#EEF2F1"/>
+      <stop offset="1" stop-color="#F8FAF9"/>
+    </linearGradient>
+    <linearGradient id="bottomFade" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#F8FAF9" stop-opacity="0"/>
+      <stop offset="1" stop-color="#F8FAF9"/>
+    </linearGradient>
+    <pattern id="grain" width="18" height="18" patternUnits="userSpaceOnUse">
+      <circle cx="3" cy="4" r="0.85" fill="#10313B" opacity="0.07"/>
+      <circle cx="12" cy="10" r="0.7" fill="#FFFFFF" opacity="0.55"/>
+      <circle cx="7" cy="15" r="0.55" fill="#10313B" opacity="0.04"/>
+    </pattern>
+  </defs>
+  <rect width="1024" height="1024" fill="url(#sky)"/>
+  
+      <path d="M0 650C86 586 156 552 230 570C304 588 346 640 414 622C474 606 512 562 574 574L574 704H0Z" fill="#236874" opacity="0.25"/>
+      <path d="M0 606C160 570 286 606 418 580C512 564 574 584 636 610V640C556 620 500 604 414 622C298 646 166 606 0 644Z" fill="#EEF2F1" opacity="0.82"/>
+      <path d="M0 664C152 628 282 662 412 638C506 622 568 638 636 660V684C560 664 502 650 414 672C286 700 154 664 0 700Z" fill="#FFFFFF" opacity="0.66"/>
+      <path d="M0 740C178 698 316 750 474 722C640 692 790 740 1024 696V834H0Z" fill="#B5F4FA"/>
+      <g>
+        <rect x="486" y="574" width="118" height="126" fill="#EEF2F1"/>
+        <path d="M455.68 567.6Q545 535.4 634.32 567.6Q609.6800000000001 584.4 588.12 580.2L495.72 580.2Q474.16 585.8 455.68 567.6Z" fill="#10313B"/>
+        <rect x="604" y="536" width="132" height="164" fill="#EEF2F1"/>
+        <path d="M572.56 527.28Q670 492.32 767.44 527.28Q740.56 545.52 717.04 540.96L616.24 540.96Q592.72 547.04 572.56 527.28Z" fill="#10313B"/>
+        <rect x="736" y="568" width="120" height="132" fill="#EEF2F1"/>
+        <path d="M705.52 559.6Q796 527.4 886.48 559.6Q861.52 576.4 839.6800000000001 572.2L746.08 572.2Q724.24 577.8 705.52 559.6Z" fill="#10313B"/>
+        <rect x="852" y="590" width="92" height="110" fill="#EEF2F1"/>
+        <path d="M826.08 583.36Q898 554.84 969.9200000000001 583.36Q950.08 598.24 932.72 594.52L858.32 594.52Q840.96 599.48 826.08 583.36Z" fill="#10313B"/>
+        <path d="M494 590C532 566 574 566 606 590V604C568 586 532 586 494 604ZM614 548C656 522 704 522 738 548V564C700 544 654 544 614 564ZM746 584C782 562 824 562 850 584V598C822 582 784 582 746 598Z" fill="#6F9188"/>
+        <g fill="#164451"><rect x="514" y="624" width="28" height="38"/><rect x="556" y="624" width="24" height="38"/><rect x="632" y="590" width="30" height="40"/><rect x="680" y="590" width="28" height="40"/><rect x="762" y="620" width="26" height="36"/><rect x="804" y="620" width="24" height="36"/></g>
+      </g>
+      <path d="M76 824L120 682L166 734L206 650L258 824Z" fill="#164451"/>
+      <path d="M120 682L142 742L166 734L206 650L226 742L258 824L206 796L178 750L142 742Z" fill="#236874"/>
+      <path d="M282 824L318 720L354 770L392 704L438 824Z" fill="#006C78"/>
+      <path d="M0 856C188 814 338 844 506 862C680 882 850 850 1024 836V900H0Z" fill="#EEF2F1"/>
+  <rect width="1024" height="1024" fill="url(#grain)" opacity="0.42"/>
+  <rect y="838" width="1024" height="186" fill="url(#bottomFade)"/>
+</svg>

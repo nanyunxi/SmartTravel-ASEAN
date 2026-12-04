@@ -1,0 +1,1155 @@
+{
+  "checkedAt": "2026-11-29T16:27:49.289Z",
+  "baseURL": "http://127.0.0.1:5180/",
+  "runtimeErrors": [],
+  "reducedMotion": {
+    "transition": "1e-05s",
+    "transform": "matrix(1, 0, 0, 1, -88, 0)"
+  },
+  "results": [
+    {
+      "locale": "zh-CN",
+      "metrics": {
+        "count": 14,
+        "labels": [
+          {
+            "slug": "beihai",
+            "text": "北海",
+            "width": 21,
+            "height": 16,
+            "shift": 0,
+            "anchorInside": true,
+            "anchorClamped": false,
+            "inside": true,
+            "withinStage": true,
+            "leader": false,
+            "rect": {
+              "left": 224.984375,
+              "top": 616.671875,
+              "right": 245.984375,
+              "bottom": 632.671875
+            }
+          },
+          {
+            "slug": "fangchenggang",
+            "text": "防城港",
+            "width": 31.5,
+            "height": 16,
+            "shift": 0,
+            "anchorInside": true,
+            "anchorClamped": false,
+            "inside": true,
+            "withinStage": true,
+            "leader": false,
+            "rect": {
+              "left": 161.4375,
+              "top": 607.515625,
+              "right": 192.9375,
+              "bottom": 623.515625
+            }
+          },
+          {
+            "slug": "guigang",
+            "text": "贵港",
+            "width": 21,
+            "height": 16,
+            "shift": 0,
+            "anchorInside": true,
+            "anchorClamped": false,
+            "inside": true,
+            "withinStage": true,
+            "leader": false,
+            "rect": {
+              "left": 254.015625,
+              "top": 544.421875,
+              "right": 275.015625,
+              "bottom": 560.421875
+            }
+          },
+          {
+            "slug": "qinzhou",
+            "text": "钦州",
+            "width": 21,
+            "height": 16,
+            "shift": 0,
+            "anchorInside": true,
+            "anchorClamped": false,
+            "inside": true,
+            "withinStage": true,
+            "leader": false,
+            "rect": {
+              "left": 210.78125,
+              "top": 594.296875,
+              "right": 231.78125,
+              "bottom": 610.296875
+            }
+          },
+          {
+            "slug": "hezhou",
+            "text": "贺州",
+            "width": 21,
+            "height": 16,
+            "shift": 0,
+            "anchorInside": true,
+            "anchorClamped": false,
+            "inside": true,
+            "withinStage": true,
+            "leader": false,
+            "rect": {
+              "left": 313.90625,
+              "top": 498.328125,
+              "right": 334.90625,
+              "bottom": 514.328125
+            }
+          },
+          {
+            "slug": "wuzhou",
+            "text": "梧州",
+            "width": 21,
+            "height": 16,
+            "shift": 0,
+            "anchorInside": true,
+            "anchorClamped": false,
+            "inside": true,
+            "withinStage": true,
+            "leader": false,
+            "rect": {
+              "left": 297.609375,
+              "top": 536.921875,
+              "right": 318.609375,
+              "bottom": 552.921875
+            }
+          },
+          {
+            "slug": "yulin",
+            "text": "玉林",
+            "width": 21,
+            "height": 16,
+            "shift": 0,
+            "anchorInside": true,
+            "anchorClamped": false,
+            "inside": true,
+            "withinStage": true,
+            "leader": false,
+            "rect": {
+              "left": 262.03125,
+              "top": 582.53125,
+              "right": 283.03125,
+              "bottom": 598.53125
+            }
+          },
+          {
+            "slug": "laibin",
+            "text": "来宾",
+            "width": 21,
+            "height": 16,
+            "shift": 0,
+            "anchorInside": true,
+            "anchorClamped": false,
+            "inside": true,
+            "withinStage": true,
+            "leader": false,
+            "rect": {
+              "left": 228.15625,
+              "top": 520.546875,
+              "right": 249.15625,
+              "bottom": 536.546875
+            }
+          },
+          {
+            "slug": "chongzuo",
+            "text": "崇左",
+            "width": 21,
+            "height": 16,
+            "shift": 0,
+            "anchorInside": true,
+            "anchorClamped": false,
+            "inside": true,
+            "withinStage": true,
+            "leader": false,
+            "rect": {
+              "left": 134.296875,
+              "top": 579.828125,
+              "right": 155.296875,
+              "bottom": 595.828125
+            }
+          },
+          {
+            "slug": "liuzhou",
+            "text": "柳州",
+            "width": 21,
+            "height": 16,
+            "shift": 0,
+            "anchorInside": true,
+            "anchorClamped": false,
+            "inside": true,
+            "withinStage": true,
+            "leader": false,
+            "rect": {
+              "left": 226.390625,
+              "top": 472.5,
+              "right": 247.390625,
+              "bottom": 488.5
+            }
+          },
+          {
+            "slug": "nanning",
+            "text": "南宁",
+            "width": 21,
+            "height": 16,
+            "shift": 0,
+            "anchorInside": true,
+            "anchorClamped": false,
+            "inside": true,
+            "withinStage": true,
+            "leader": false,
+            "rect": {
+              "left": 186.5625,
+              "top": 555.484375,
+              "right": 207.5625,
+              "bottom": 571.484375
+            }
+          },
+          {
+            "slug": "guilin",
+            "text": "桂林",
+            "width": 21,
+            "height": 16,
+            "shift": 0,
+            "anchorInside": true,
+            "anchorClamped": false,
+            "inside": true,
+            "withinStage": true,
+            "leader": false,
+            "rect": {
+              "left": 276.609375,
+              "top": 454.609375,
+              "right": 297.609375,
+              "bottom": 470.609375
+            }
+          },
+          {
+            "slug": "hechi",
+            "text": "河池",
+            "width": 21,
+            "height": 16,
+            "shift": 0,
+            "anchorInside": true,
+            "anchorClamped": false,
+            "inside": true,
+            "withinStage": true,
+            "leader": false,
+            "rect": {
+              "left": 159.25,
+              "top": 485.859375,
+              "right": 180.25,
+              "bottom": 501.859375
+            }
+          },
+          {
+            "slug": "baise",
+            "text": "百色",
+            "width": 21,
+            "height": 16,
+            "shift": 0,
+            "anchorInside": true,
+            "anchorClamped": false,
+            "inside": true,
+            "withinStage": true,
+            "leader": false,
+            "rect": {
+              "left": 90.921875,
+              "top": 514.734375,
+              "right": 111.921875,
+              "bottom": 530.734375
+            }
+          }
+        ],
+        "overlaps": [],
+        "noPageOverflow": true,
+        "stage": {
+          "width": 347,
+          "height": 254.75
+        }
+      },
+      "card": {
+        "text": "南宁去过 2 次最近 10-12",
+        "role": "status",
+        "fixedTop": 10,
+        "centeredDelta": 0,
+        "after": {
+          "stage": {
+            "top": 412.1875,
+            "height": 254.75
+          },
+          "section": {
+            "top": 293.4375,
+            "height": 1070.25
+          },
+          "scrollHeight": 2861,
+          "scrollY": 0
+        }
+      },
+      "unlitText": "防城港还没去过",
+      "failures": []
+    },
+    {
+      "locale": "en",
+      "metrics": {
+        "count": 14,
+        "labels": [
+          {
+            "slug": "fangchenggang",
+            "text": "Fangchenggang",
+            "width": 76.203125,
+            "height": 16,
+            "shift": 0,
+            "anchorInside": true,
+            "anchorClamped": false,
+            "inside": true,
+            "withinStage": true,
+            "leader": false,
+            "rect": {
+              "left": 139.0859375,
+              "top": 607.515625,
+              "right": 215.2890625,
+              "bottom": 623.515625
+            }
+          },
+          {
+            "slug": "qinzhou",
+            "text": "Qinzhou",
+            "width": 40.203125,
+            "height": 16,
+            "shift": 3,
+            "anchorInside": true,
+            "anchorClamped": false,
+            "inside": true,
+            "withinStage": true,
+            "leader": true,
+            "rect": {
+              "left": 201.1796875,
+              "top": 591.296875,
+              "right": 241.3828125,
+              "bottom": 607.296875
+            }
+          },
+          {
+            "slug": "beihai",
+            "text": "Beihai",
+            "width": 29,
+            "height": 16,
+            "shift": 0,
+            "anchorInside": true,
+            "anchorClamped": false,
+            "inside": true,
+            "withinStage": true,
+            "leader": false,
+            "rect": {
+              "left": 220.984375,
+              "top": 616.671875,
+              "right": 249.984375,
+              "bottom": 632.671875
+            }
+          },
+          {
+            "slug": "guigang",
+            "text": "Guigang",
+            "width": 40.453125,
+            "height": 16,
+            "shift": 0,
+            "anchorInside": true,
+            "anchorClamped": false,
+            "inside": true,
+            "withinStage": true,
+            "leader": false,
+            "rect": {
+              "left": 244.2890625,
+              "top": 544.421875,
+              "right": 284.7421875,
+              "bottom": 560.421875
+            }
+          },
+          {
+            "slug": "hezhou",
+            "text": "Hezhou",
+            "width": 36.6875,
+            "height": 16,
+            "shift": 0,
+            "anchorInside": true,
+            "anchorClamped": false,
+            "inside": true,
+            "withinStage": true,
+            "leader": false,
+            "rect": {
+              "left": 306.0625,
+              "top": 498.328125,
+              "right": 342.75,
+              "bottom": 514.328125
+            }
+          },
+          {
+            "slug": "wuzhou",
+            "text": "Wuzhou",
+            "width": 39.65625,
+            "height": 16,
+            "shift": 0,
+            "anchorInside": true,
+            "anchorClamped": false,
+            "inside": true,
+            "withinStage": true,
+            "leader": false,
+            "rect": {
+              "left": 288.28125,
+              "top": 536.921875,
+              "right": 327.9375,
+              "bottom": 552.921875
+            }
+          },
+          {
+            "slug": "yulin",
+            "text": "Yulin",
+            "width": 23.109375,
+            "height": 16,
+            "shift": 0,
+            "anchorInside": true,
+            "anchorClamped": false,
+            "inside": true,
+            "withinStage": true,
+            "leader": false,
+            "rect": {
+              "left": 260.9765625,
+              "top": 582.53125,
+              "right": 284.0859375,
+              "bottom": 598.53125
+            }
+          },
+          {
+            "slug": "laibin",
+            "text": "Laibin",
+            "width": 28.5625,
+            "height": 16,
+            "shift": 0,
+            "anchorInside": true,
+            "anchorClamped": false,
+            "inside": true,
+            "withinStage": true,
+            "leader": false,
+            "rect": {
+              "left": 224.375,
+              "top": 520.546875,
+              "right": 252.9375,
+              "bottom": 536.546875
+            }
+          },
+          {
+            "slug": "chongzuo",
+            "text": "Chongzuo",
+            "width": 48.640625,
+            "height": 16,
+            "shift": 0,
+            "anchorInside": true,
+            "anchorClamped": false,
+            "inside": true,
+            "withinStage": true,
+            "leader": false,
+            "rect": {
+              "left": 120.4765625,
+              "top": 579.828125,
+              "right": 169.1171875,
+              "bottom": 595.828125
+            }
+          },
+          {
+            "slug": "liuzhou",
+            "text": "Liuzhou",
+            "width": 37.390625,
+            "height": 16,
+            "shift": 0,
+            "anchorInside": true,
+            "anchorClamped": false,
+            "inside": true,
+            "withinStage": true,
+            "leader": false,
+            "rect": {
+              "left": 218.1953125,
+              "top": 472.5,
+              "right": 255.5859375,
+              "bottom": 488.5
+            }
+          },
+          {
+            "slug": "nanning",
+            "text": "Nanning",
+            "width": 41,
+            "height": 16,
+            "shift": 0,
+            "anchorInside": true,
+            "anchorClamped": false,
+            "inside": true,
+            "withinStage": true,
+            "leader": false,
+            "rect": {
+              "left": 176.5625,
+              "top": 555.484375,
+              "right": 217.5625,
+              "bottom": 571.484375
+            }
+          },
+          {
+            "slug": "guilin",
+            "text": "Guilin",
+            "width": 27.8125,
+            "height": 16,
+            "shift": 0,
+            "anchorInside": true,
+            "anchorClamped": false,
+            "inside": true,
+            "withinStage": true,
+            "leader": false,
+            "rect": {
+              "left": 273.203125,
+              "top": 454.609375,
+              "right": 301.015625,
+              "bottom": 470.609375
+            }
+          },
+          {
+            "slug": "hechi",
+            "text": "Hechi",
+            "width": 27.09375,
+            "height": 16,
+            "shift": 0,
+            "anchorInside": true,
+            "anchorClamped": false,
+            "inside": true,
+            "withinStage": true,
+            "leader": false,
+            "rect": {
+              "left": 156.203125,
+              "top": 485.859375,
+              "right": 183.296875,
+              "bottom": 501.859375
+            }
+          },
+          {
+            "slug": "baise",
+            "text": "Baise",
+            "width": 24.671875,
+            "height": 16,
+            "shift": 0,
+            "anchorInside": true,
+            "anchorClamped": false,
+            "inside": true,
+            "withinStage": true,
+            "leader": false,
+            "rect": {
+              "left": 89.0859375,
+              "top": 514.734375,
+              "right": 113.7578125,
+              "bottom": 530.734375
+            }
+          }
+        ],
+        "overlaps": [],
+        "noPageOverflow": true,
+        "stage": {
+          "width": 347,
+          "height": 254.75
+        }
+      },
+      "card": {
+        "text": "NanningVisited 2 timesLatest 10-12",
+        "role": "status",
+        "fixedTop": 10,
+        "centeredDelta": 0,
+        "after": {
+          "stage": {
+            "top": 412.1875,
+            "height": 254.75
+          },
+          "section": {
+            "top": 293.4375,
+            "height": 1070.25
+          },
+          "scrollHeight": 2914,
+          "scrollY": 0
+        }
+      },
+      "unlitText": "FangchenggangNot visited yet",
+      "failures": []
+    },
+    {
+      "locale": "vi-VN",
+      "metrics": {
+        "count": 14,
+        "labels": [
+          {
+            "slug": "fangchenggang",
+            "text": "Phòng Thành Cảng",
+            "width": 90.828125,
+            "height": 16,
+            "shift": 0,
+            "anchorInside": true,
+            "anchorClamped": false,
+            "inside": true,
+            "withinStage": true,
+            "leader": false,
+            "rect": {
+              "left": 131.7734375,
+              "top": 607.515625,
+              "right": 222.6015625,
+              "bottom": 623.515625
+            }
+          },
+          {
+            "slug": "qinzhou",
+            "text": "Khâm Châu",
+            "width": 54.4375,
+            "height": 16,
+            "shift": 3,
+            "anchorInside": true,
+            "anchorClamped": false,
+            "inside": true,
+            "withinStage": true,
+            "leader": true,
+            "rect": {
+              "left": 194.0625,
+              "top": 591.296875,
+              "right": 248.5,
+              "bottom": 607.296875
+            }
+          },
+          {
+            "slug": "guigang",
+            "text": "Quý Cảng",
+            "width": 46.75,
+            "height": 16,
+            "shift": 0,
+            "anchorInside": true,
+            "anchorClamped": false,
+            "inside": true,
+            "withinStage": true,
+            "leader": false,
+            "rect": {
+              "left": 241.140625,
+              "top": 544.421875,
+              "right": 287.890625,
+              "bottom": 560.421875
+            }
+          },
+          {
+            "slug": "wuzhou",
+            "text": "Ngô Châu",
+            "width": 47.78125,
+            "height": 16,
+            "shift": 7,
+            "anchorInside": true,
+            "anchorClamped": false,
+            "inside": true,
+            "withinStage": true,
+            "leader": true,
+            "rect": {
+              "left": 291.21875,
+              "top": 536.921875,
+              "right": 339,
+              "bottom": 552.921875
+            }
+          },
+          {
+            "slug": "beihai",
+            "text": "Bắc Hải",
+            "width": 35.59375,
+            "height": 16,
+            "shift": 7.62,
+            "anchorInside": true,
+            "anchorClamped": false,
+            "inside": true,
+            "withinStage": true,
+            "leader": true,
+            "rect": {
+              "left": 220.6875,
+              "top": 623.671875,
+              "right": 256.28125,
+              "bottom": 639.671875
+            }
+          },
+          {
+            "slug": "yulin",
+            "text": "Ngọc Lâm",
+            "width": 48.390625,
+            "height": 16,
+            "shift": 4,
+            "anchorInside": true,
+            "anchorClamped": false,
+            "inside": true,
+            "withinStage": true,
+            "leader": true,
+            "rect": {
+              "left": 252.3359375,
+              "top": 582.53125,
+              "right": 300.7265625,
+              "bottom": 598.53125
+            }
+          },
+          {
+            "slug": "hezhou",
+            "text": "Hạ Châu",
+            "width": 40.34375,
+            "height": 16,
+            "shift": 0,
+            "anchorInside": true,
+            "anchorClamped": false,
+            "inside": true,
+            "withinStage": true,
+            "leader": false,
+            "rect": {
+              "left": 304.234375,
+              "top": 498.328125,
+              "right": 344.578125,
+              "bottom": 514.328125
+            }
+          },
+          {
+            "slug": "laibin",
+            "text": "Lai Tân",
+            "width": 32.640625,
+            "height": 16,
+            "shift": 0,
+            "anchorInside": true,
+            "anchorClamped": false,
+            "inside": true,
+            "withinStage": true,
+            "leader": false,
+            "rect": {
+              "left": 222.3359375,
+              "top": 520.546875,
+              "right": 254.9765625,
+              "bottom": 536.546875
+            }
+          },
+          {
+            "slug": "chongzuo",
+            "text": "Sùng Tả",
+            "width": 38.46875,
+            "height": 16,
+            "shift": 0,
+            "anchorInside": true,
+            "anchorClamped": false,
+            "inside": true,
+            "withinStage": true,
+            "leader": false,
+            "rect": {
+              "left": 125.5625,
+              "top": 579.828125,
+              "right": 164.03125,
+              "bottom": 595.828125
+            }
+          },
+          {
+            "slug": "liuzhou",
+            "text": "Liễu Châu",
+            "width": 46.71875,
+            "height": 16,
+            "shift": 0,
+            "anchorInside": true,
+            "anchorClamped": false,
+            "inside": true,
+            "withinStage": true,
+            "leader": false,
+            "rect": {
+              "left": 213.53125,
+              "top": 472.5,
+              "right": 260.25,
+              "bottom": 488.5
+            }
+          },
+          {
+            "slug": "nanning",
+            "text": "Nam Ninh",
+            "width": 48.765625,
+            "height": 16,
+            "shift": 0,
+            "anchorInside": true,
+            "anchorClamped": false,
+            "inside": true,
+            "withinStage": true,
+            "leader": false,
+            "rect": {
+              "left": 172.6796875,
+              "top": 555.484375,
+              "right": 221.4453125,
+              "bottom": 571.484375
+            }
+          },
+          {
+            "slug": "guilin",
+            "text": "Quế Lâm",
+            "width": 42.453125,
+            "height": 16,
+            "shift": 0,
+            "anchorInside": true,
+            "anchorClamped": false,
+            "inside": true,
+            "withinStage": true,
+            "leader": false,
+            "rect": {
+              "left": 265.8828125,
+              "top": 454.609375,
+              "right": 308.3359375,
+              "bottom": 470.609375
+            }
+          },
+          {
+            "slug": "hechi",
+            "text": "Hà Trì",
+            "width": 27.65625,
+            "height": 16,
+            "shift": 0,
+            "anchorInside": true,
+            "anchorClamped": false,
+            "inside": true,
+            "withinStage": true,
+            "leader": false,
+            "rect": {
+              "left": 155.921875,
+              "top": 485.859375,
+              "right": 183.578125,
+              "bottom": 501.859375
+            }
+          },
+          {
+            "slug": "baise",
+            "text": "Bách Sắc",
+            "width": 41.90625,
+            "height": 16,
+            "shift": 0,
+            "anchorInside": true,
+            "anchorClamped": false,
+            "inside": true,
+            "withinStage": true,
+            "leader": false,
+            "rect": {
+              "left": 80.46875,
+              "top": 514.734375,
+              "right": 122.375,
+              "bottom": 530.734375
+            }
+          }
+        ],
+        "overlaps": [],
+        "noPageOverflow": true,
+        "stage": {
+          "width": 347,
+          "height": 254.75
+        }
+      },
+      "card": {
+        "text": "Nam NinhĐã đi 2 lầnGần nhất 10-12",
+        "role": "status",
+        "fixedTop": 10,
+        "centeredDelta": 0,
+        "after": {
+          "stage": {
+            "top": 412.1875,
+            "height": 254.75
+          },
+          "section": {
+            "top": 293.4375,
+            "height": 1086
+          },
+          "scrollHeight": 2898,
+          "scrollY": 0
+        }
+      },
+      "unlitText": "Phòng Thành CảngChưa từng đến",
+      "failures": []
+    },
+    {
+      "locale": "th-TH",
+      "metrics": {
+        "count": 14,
+        "labels": [
+          {
+            "slug": "beihai",
+            "text": "เป่ยไห่",
+            "width": 26.21875,
+            "height": 16,
+            "shift": 0,
+            "anchorInside": true,
+            "anchorClamped": false,
+            "inside": true,
+            "withinStage": true,
+            "leader": false,
+            "rect": {
+              "left": 222.375,
+              "top": 616.671875,
+              "right": 248.59375,
+              "bottom": 632.671875
+            }
+          },
+          {
+            "slug": "fangchenggang",
+            "text": "ฝางเฉิงกัง",
+            "width": 44.21875,
+            "height": 16,
+            "shift": 0,
+            "anchorInside": true,
+            "anchorClamped": false,
+            "inside": true,
+            "withinStage": true,
+            "leader": false,
+            "rect": {
+              "left": 155.078125,
+              "top": 607.515625,
+              "right": 199.296875,
+              "bottom": 623.515625
+            }
+          },
+          {
+            "slug": "guigang",
+            "text": "กุ้ยกัง",
+            "width": 24.109375,
+            "height": 16,
+            "shift": 0,
+            "anchorInside": true,
+            "anchorClamped": false,
+            "inside": true,
+            "withinStage": true,
+            "leader": false,
+            "rect": {
+              "left": 252.4609375,
+              "top": 544.421875,
+              "right": 276.5703125,
+              "bottom": 560.421875
+            }
+          },
+          {
+            "slug": "qinzhou",
+            "text": "ชินโจว",
+            "width": 29.921875,
+            "height": 16,
+            "shift": 0,
+            "anchorInside": true,
+            "anchorClamped": false,
+            "inside": true,
+            "withinStage": true,
+            "leader": false,
+            "rect": {
+              "left": 206.3203125,
+              "top": 594.296875,
+              "right": 236.2421875,
+              "bottom": 610.296875
+            }
+          },
+          {
+            "slug": "hezhou",
+            "text": "เฮ่อโจว",
+            "width": 30.3125,
+            "height": 16,
+            "shift": 0,
+            "anchorInside": true,
+            "anchorClamped": false,
+            "inside": true,
+            "withinStage": true,
+            "leader": false,
+            "rect": {
+              "left": 309.25,
+              "top": 498.328125,
+              "right": 339.5625,
+              "bottom": 514.328125
+            }
+          },
+          {
+            "slug": "wuzhou",
+            "text": "อู๋โจว",
+            "width": 22.515625,
+            "height": 16,
+            "shift": 0,
+            "anchorInside": true,
+            "anchorClamped": false,
+            "inside": true,
+            "withinStage": true,
+            "leader": false,
+            "rect": {
+              "left": 296.8515625,
+              "top": 536.921875,
+              "right": 319.3671875,
+              "bottom": 552.921875
+            }
+          },
+          {
+            "slug": "yulin",
+            "text": "ยู่หลิน",
+            "width": 27.3125,
+            "height": 16,
+            "shift": 0,
+            "anchorInside": true,
+            "anchorClamped": false,
+            "inside": true,
+            "withinStage": true,
+            "leader": false,
+            "rect": {
+              "left": 258.875,
+              "top": 582.53125,
+              "right": 286.1875,
+              "bottom": 598.53125
+            }
+          },
+          {
+            "slug": "laibin",
+            "text": "ไหลปิน",
+            "width": 32.578125,
+            "height": 16,
+            "shift": 0,
+            "anchorInside": true,
+            "anchorClamped": false,
+            "inside": true,
+            "withinStage": true,
+            "leader": false,
+            "rect": {
+              "left": 222.3671875,
+              "top": 520.546875,
+              "right": 254.9453125,
+              "bottom": 536.546875
+            }
+          },
+          {
+            "slug": "chongzuo",
+            "text": "ฉงจั่ว",
+            "width": 23.78125,
+            "height": 16,
+            "shift": 0,
+            "anchorInside": true,
+            "anchorClamped": false,
+            "inside": true,
+            "withinStage": true,
+            "leader": false,
+            "rect": {
+              "left": 132.90625,
+              "top": 579.828125,
+              "right": 156.6875,
+              "bottom": 595.828125
+            }
+          },
+          {
+            "slug": "liuzhou",
+            "text": "หลิวโจว",
+            "width": 33.921875,
+            "height": 16,
+            "shift": 0,
+            "anchorInside": true,
+            "anchorClamped": false,
+            "inside": true,
+            "withinStage": true,
+            "leader": false,
+            "rect": {
+              "left": 219.9296875,
+              "top": 472.5,
+              "right": 253.8515625,
+              "bottom": 488.5
+            }
+          },
+          {
+            "slug": "nanning",
+            "text": "หนานหนิง",
+            "width": 46.640625,
+            "height": 16,
+            "shift": 0,
+            "anchorInside": true,
+            "anchorClamped": false,
+            "inside": true,
+            "withinStage": true,
+            "leader": false,
+            "rect": {
+              "left": 173.7421875,
+              "top": 555.484375,
+              "right": 220.3828125,
+              "bottom": 571.484375
+            }
+          },
+          {
+            "slug": "guilin",
+            "text": "กุ้ยหลิน",
+            "width": 33.828125,
+            "height": 16,
+            "shift": 0,
+            "anchorInside": true,
+            "anchorClamped": false,
+            "inside": true,
+            "withinStage": true,
+            "leader": false,
+            "rect": {
+              "left": 270.1953125,
+              "top": 454.609375,
+              "right": 304.0234375,
+              "bottom": 470.609375
+            }
+          },
+          {
+            "slug": "hechi",
+            "text": "เหอฉือ",
+            "width": 30.046875,
+            "height": 16,
+            "shift": 0,
+            "anchorInside": true,
+            "anchorClamped": false,
+            "inside": true,
+            "withinStage": true,
+            "leader": false,
+            "rect": {
+              "left": 154.7265625,
+              "top": 485.859375,
+              "right": 184.7734375,
+              "bottom": 501.859375
+            }
+          },
+          {
+            "slug": "baise",
+            "text": "ไป่เซ่อ",
+            "width": 28.546875,
+            "height": 16,
+            "shift": 0,
+            "anchorInside": true,
+            "anchorClamped": false,
+            "inside": true,
+            "withinStage": true,
+            "leader": false,
+            "rect": {
+              "left": 87.1484375,
+              "top": 514.734375,
+              "right": 115.6953125,
+              "bottom": 530.734375
+            }
+          }
+        ],
+        "overlaps": [],
+        "noPageOverflow": true,
+        "stage": {
+          "width": 347,
+          "height": 254.75
+        }
+      },
+      "card": {
+        "text": "หนานหนิงไป 2 ครั้งล่าสุด 10-12",
+        "role": "status",
+        "fixedTop": 10,
+        "centeredDelta": 0,
+        "after": {
+          "stage": {
+            "top": 412.1875,
+            "height": 254.75
+          },
+          "section": {
+            "top": 293.4375,
+            "height": 1070.25
+          },
+          "scrollHeight": 2863,
+          "scrollY": 0
+        }
+      },
+      "unlitText": "ฝางเฉิงกังยังไม่เคยไป",
+      "failures": []
+    }
+  ]
+}

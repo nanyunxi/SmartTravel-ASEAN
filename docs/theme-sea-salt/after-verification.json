@@ -1,0 +1,254 @@
+{
+  "phase": "after",
+  "widths": [
+    375,
+    390,
+    414,
+    520
+  ],
+  "pages": {
+    "home-375": {
+      "route": "/",
+      "viewport": 375,
+      "scrollWidth": 375,
+      "bodyScrollWidth": 375,
+      "horizontalOverflow": false,
+      "contrastChecked": 37
+    },
+    "chat-375": {
+      "route": "/chat/new",
+      "viewport": 375,
+      "scrollWidth": 375,
+      "bodyScrollWidth": 375,
+      "horizontalOverflow": false,
+      "contrastChecked": 6
+    },
+    "itinerary-375": {
+      "route": "/itinerary/1001",
+      "viewport": 375,
+      "scrollWidth": 375,
+      "bodyScrollWidth": 375,
+      "horizontalOverflow": false,
+      "contrastChecked": 117
+    },
+    "me-375": {
+      "route": "/me",
+      "viewport": 375,
+      "scrollWidth": 375,
+      "bodyScrollWidth": 375,
+      "horizontalOverflow": false,
+      "contrastChecked": 31
+    },
+    "local-card-375": {
+      "route": "/itinerary/1001/local-card",
+      "viewport": 375,
+      "scrollWidth": 375,
+      "bodyScrollWidth": 375,
+      "horizontalOverflow": false,
+      "contrastChecked": 69
+    },
+    "share-375": {
+      "route": "/share/demo-sample",
+      "viewport": 375,
+      "scrollWidth": 375,
+      "bodyScrollWidth": 375,
+      "horizontalOverflow": false,
+      "contrastChecked": 104
+    },
+    "offline-375": {
+      "route": "/offline",
+      "viewport": 375,
+      "scrollWidth": 375,
+      "bodyScrollWidth": 375,
+      "horizontalOverflow": false,
+      "contrastChecked": 5
+    },
+    "home-390": {
+      "route": "/",
+      "viewport": 390,
+      "scrollWidth": 390,
+      "bodyScrollWidth": 390,
+      "horizontalOverflow": false,
+      "contrastChecked": 37
+    },
+    "chat-390": {
+      "route": "/chat/new",
+      "viewport": 390,
+      "scrollWidth": 390,
+      "bodyScrollWidth": 390,
+      "horizontalOverflow": false,
+      "contrastChecked": 6
+    },
+    "itinerary-390": {
+      "route": "/itinerary/1001",
+      "viewport": 390,
+      "scrollWidth": 390,
+      "bodyScrollWidth": 390,
+      "horizontalOverflow": false,
+      "contrastChecked": 117
+    },
+    "me-390": {
+      "route": "/me",
+      "viewport": 390,
+      "scrollWidth": 390,
+      "bodyScrollWidth": 390,
+      "horizontalOverflow": false,
+      "contrastChecked": 31
+    },
+    "local-card-390": {
+      "route": "/itinerary/1001/local-card",
+      "viewport": 390,
+      "scrollWidth": 390,
+      "bodyScrollWidth": 390,
+      "horizontalOverflow": false,
+      "contrastChecked": 69
+    },
+    "share-390": {
+      "route": "/share/demo-sample",
+      "viewport": 390,
+      "scrollWidth": 390,
+      "bodyScrollWidth": 390,
+      "horizontalOverflow": false,
+      "contrastChecked": 104
+    },
+    "offline-390": {
+      "route": "/offline",
+      "viewport": 390,
+      "scrollWidth": 390,
+      "bodyScrollWidth": 390,
+      "horizontalOverflow": false,
+      "contrastChecked": 5
+    },
+    "home-414": {
+      "route": "/",
+      "viewport": 414,
+      "scrollWidth": 414,
+      "bodyScrollWidth": 414,
+      "horizontalOverflow": false,
+      "contrastChecked": 37
+    },
+    "chat-414": {
+      "route": "/chat/new",
+      "viewport": 414,
+      "scrollWidth": 414,
+      "bodyScrollWidth": 414,
+      "horizontalOverflow": false,
+      "contrastChecked": 6
+    },
+    "itinerary-414": {
+      "route": "/itinerary/1001",
+      "viewport": 414,
+      "scrollWidth": 414,
+      "bodyScrollWidth": 414,
+      "horizontalOverflow": false,
+      "contrastChecked": 117
+    },
+    "me-414": {
+      "route": "/me",
+      "viewport": 414,
+      "scrollWidth": 414,
+      "bodyScrollWidth": 414,
+      "horizontalOverflow": false,
+      "contrastChecked": 31
+    },
+    "local-card-414": {
+      "route": "/itinerary/1001/local-card",
+      "viewport": 414,
+      "scrollWidth": 414,
+      "bodyScrollWidth": 414,
+      "horizontalOverflow": false,
+      "contrastChecked": 69
+    },
+    "share-414": {
+      "route": "/share/demo-sample",
+      "viewport": 414,
+      "scrollWidth": 414,
+      "bodyScrollWidth": 414,
+      "horizontalOverflow": false,
+      "contrastChecked": 104
+    },
+    "offline-414": {
+      "route": "/offline",
+      "viewport": 414,
+      "scrollWidth": 414,
+      "bodyScrollWidth": 414,
+      "horizontalOverflow": false,
+      "contrastChecked": 5
+    },
+    "home-520": {
+      "route": "/",
+      "viewport": 520,
+      "scrollWidth": 520,
+      "bodyScrollWidth": 520,
+      "horizontalOverflow": false,
+      "contrastChecked": 37
+    },
+    "chat-520": {
+      "route": "/chat/new",
+      "viewport": 520,
+      "scrollWidth": 520,
+      "bodyScrollWidth": 520,
+      "horizontalOverflow": false,
+      "contrastChecked": 6
+    },
+    "itinerary-520": {
+      "route": "/itinerary/1001",
+      "viewport": 520,
+      "scrollWidth": 520,
+      "bodyScrollWidth": 520,
+      "horizontalOverflow": false,
+      "contrastChecked": 117
+    },
+    "me-520": {
+      "route": "/me",
+      "viewport": 520,
+      "scrollWidth": 520,
+      "bodyScrollWidth": 520,
+      "horizontalOverflow": false,
+      "contrastChecked": 31
+    },
+    "local-card-520": {
+      "route": "/itinerary/1001/local-card",
+      "viewport": 520,
+      "scrollWidth": 520,
+      "bodyScrollWidth": 520,
+      "horizontalOverflow": false,
+      "contrastChecked": 69
+    },
+    "share-520": {
+      "route": "/share/demo-sample",
+      "viewport": 520,
+      "scrollWidth": 520,
+      "bodyScrollWidth": 520,
+      "horizontalOverflow": false,
+      "contrastChecked": 104
+    },
+    "offline-520": {
+      "route": "/offline",
+      "viewport": 520,
+      "scrollWidth": 520,
+      "bodyScrollWidth": 520,
+      "horizontalOverflow": false,
+      "contrastChecked": 5
+    }
+  },
+  "contrast": {},
+  "errors": [],
+  "assetContrast": {
+    "heroTitle": {
+      "foreground": "#14313A",
+      "background": "#F8FAF9",
+      "ratio": 13.09
+    },
+    "heroCta": {
+      "foreground": "#0C6E75",
+      "background": "#FFFFFF",
+      "ratio": 6
+    }
+  },
+  "summary": {
+    "horizontalOverflow": 0,
+    "contrastFailures": 0,
+    "consoleErrors": 0
+  }
+}

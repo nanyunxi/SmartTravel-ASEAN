@@ -1,0 +1,234 @@
+{
+  "counts": [
+    {
+      "city": "guilin",
+      "total": 76,
+      "urban": 24
+    },
+    {
+      "city": "nanning",
+      "total": 101,
+      "urban": 66
+    },
+    {
+      "city": "liuzhou",
+      "total": 60,
+      "urban": 27
+    },
+    {
+      "city": "wuzhou",
+      "total": 44,
+      "urban": 24
+    },
+    {
+      "city": "beihai",
+      "total": 35,
+      "urban": 24
+    },
+    {
+      "city": "fangchenggang",
+      "total": 16,
+      "urban": 6
+    },
+    {
+      "city": "qinzhou",
+      "total": 39,
+      "urban": 24
+    },
+    {
+      "city": "guigang",
+      "total": 49,
+      "urban": 25
+    },
+    {
+      "city": "yulin",
+      "total": 44,
+      "urban": 8
+    },
+    {
+      "city": "baise",
+      "total": 53,
+      "urban": 7
+    },
+    {
+      "city": "hezhou",
+      "total": 33,
+      "urban": 11
+    },
+    {
+      "city": "hechi",
+      "total": 64,
+      "urban": 8
+    },
+    {
+      "city": "laibin",
+      "total": 29,
+      "urban": 2
+    },
+    {
+      "city": "chongzuo",
+      "total": 45,
+      "urban": 8
+    }
+  ],
+  "hierarchy": {
+    "children": 0,
+    "urbanLabel": "市区秀峰 · 叠彩 · 象山 · 七星 · 雁山 · 临桂24 个景区5A",
+    "urbanCount": 24,
+    "urbanDisabled": false,
+    "counties": [
+      "yangshuo",
+      "lingchuan",
+      "quanzhou",
+      "xingan",
+      "yongfu",
+      "guanyang",
+      "longsheng",
+      "ziyuan",
+      "pingle",
+      "gongcheng",
+      "lipu"
+    ]
+  },
+  "gallery": {
+    "title": "桂林 · 市区",
+    "groups": [
+      "5A 级2",
+      "4A 级13",
+      "3A 级9"
+    ],
+    "rows": 24,
+    "districtChips": 0,
+    "collapsibleGroups": 0,
+    "loadMore": 0,
+    "firstRows": [
+      {
+        "name": "广西壮族自治区桂林市秀峰区独秀峰-王城景区",
+        "level": "5A",
+        "meta": "秀峰区 · 自然山水"
+      },
+      {
+        "name": "桂林两江四湖·象山景区",
+        "level": "5A",
+        "meta": "秀峰区 · 自然山水"
+      },
+      {
+        "name": "桂林红溪景区",
+        "level": "4A",
+        "meta": "临桂区 · 自然山水"
+      },
+      {
+        "name": "广西壮族自治区桂林市七星区七星景区",
+        "level": "4A",
+        "meta": "七星区 · 其他综合"
+      },
+      {
+        "name": "广西壮族自治区桂林市七星区尧山景区",
+        "level": "4A",
+        "meta": "七星区 · 自然山水"
+      },
+      {
+        "name": "桂海晴岚景区",
+        "level": "4A",
+        "meta": "七星区 · 其他综合"
+      }
+    ],
+    "ordering": {
+      "expected": 66,
+      "actual": 66,
+      "matches": true
+    }
+  },
+  "empty": {
+    "pathname": "/destinations/guilin/urban",
+    "text": "没有符合这些条件的景区清除筛选"
+  },
+  "navigation": {
+    "savedScroll": 188.796875,
+    "returned": {
+      "scrollY": 189,
+      "expanded": "true",
+      "urbanVisible": true,
+      "urbanTop": 130.68490600585938,
+      "urbanBottom": 180.68490600585938
+    }
+  },
+  "widths": {
+    "375": {
+      "gallery": {
+        "viewport": 375,
+        "scrollWidth": 375,
+        "smallTargets": []
+      },
+      "destinations": {
+        "viewport": 375,
+        "scrollWidth": 375,
+        "smallTargets": []
+      }
+    },
+    "390": {
+      "gallery": {
+        "viewport": 390,
+        "scrollWidth": 390,
+        "smallTargets": []
+      },
+      "destinations": {
+        "viewport": 390,
+        "scrollWidth": 390,
+        "smallTargets": []
+      }
+    },
+    "414": {
+      "gallery": {
+        "viewport": 414,
+        "scrollWidth": 414,
+        "smallTargets": []
+      },
+      "destinations": {
+        "viewport": 414,
+        "scrollWidth": 414,
+        "smallTargets": []
+      }
+    },
+    "520": {
+      "gallery": {
+        "viewport": 520,
+        "scrollWidth": 520,
+        "smallTargets": []
+      },
+      "destinations": {
+        "viewport": 520,
+        "scrollWidth": 520,
+        "smallTargets": []
+      }
+    }
+  },
+  "locales": {
+    "zh-CN": {
+      "title": "桂林 · 市区",
+      "viewport": 375,
+      "scrollWidth": 375,
+      "smallTargets": []
+    },
+    "en": {
+      "title": "Guilin · Urban core",
+      "viewport": 375,
+      "scrollWidth": 375,
+      "smallTargets": []
+    },
+    "vi-VN": {
+      "title": "Quế Lâm · Khu đô thịNguyên văn",
+      "viewport": 375,
+      "scrollWidth": 375,
+      "smallTargets": []
+    },
+    "th-TH": {
+      "title": "กุ้ยหลิน · ตัวเมืองต้นฉบับ",
+      "viewport": 375,
+      "scrollWidth": 375,
+      "smallTargets": []
+    }
+  },
+  "errors": [],
+  "failures": []
+}

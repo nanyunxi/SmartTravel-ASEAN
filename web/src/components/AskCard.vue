@@ -23,8 +23,8 @@ const emit = defineEmits<{ answer: [slot: string, value: unknown, label: string]
 </template>
 
 <style scoped>
-.ask { padding: 12px 14px; border-left: 3px solid var(--amber); }
-.ask--done { opacity: 0.65; }
+.ask { padding: 12px 14px; border-color: var(--amber); }
+.ask--done { opacity: 0.9; }
 .ask__q { display: flex; align-items: center; gap: 7px; font-size: 14px; color: var(--ink-800); margin-bottom: 10px; }
 .ask__opts { display: flex; flex-wrap: wrap; gap: 8px; }
 .ask__opt {
@@ -32,7 +32,7 @@ const emit = defineEmits<{ answer: [slot: string, value: unknown, label: string]
   background: var(--jade-050);
   color: var(--jade-700);
   border-radius: 999px;
-  padding: 8px 16px;
+  padding: 8px 16px; min-height: 44px;
   font-size: 13.5px; font-weight: 700;
   cursor: pointer;
   transition: all var(--dur-fast) var(--ease-out);

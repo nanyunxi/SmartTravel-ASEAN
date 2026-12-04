@@ -1,0 +1,26 @@
+{
+  "intro": "黄姚古镇景区位于贺州市昭平县东北部，距贺州市区60公里，景区面积3.2平方公里，是一座岭南文化与峰丛山水融合的千年古镇。古镇发祥于宋朝开宝年间，经历明代兴建和清代鼎盛，抗战后期成为广西革命指挥中心和广西民盟发源地。古镇以典型的岩溶山水景观、神秘的龙文化崇拜、精巧的明清建筑、地道的广府民俗风情和革命史迹闻名，小桥流水、参天古榕、青石古街、楹联牌匾被称为“黄姚四绝”。",
+  "openHours": "07:30-18:00",
+  "ticket": "门票基准价 77 元/人·次，可在基准价基础上上下浮动 15% 内调整（现行挂牌价 88 元/人）",
+  "address": "广西壮族自治区贺州市昭平县黄姚镇黄姚街",
+  "images": [
+    {
+      "webp": "scenic-details/hezhou-zhaoping-17ga0gb/hezhou-zhaoping-17ga0gb-01-1600.webp",
+      "jpg": "scenic-details/hezhou-zhaoping-17ga0gb/hezhou-zhaoping-17ga0gb-01-1600.jpg",
+      "alt": "广西壮族自治区贺州市昭平县黄姚古镇",
+      "source": "http://www.gxhz.gov.cn/ywzx/hzyw/W020261108585929930889_ORIGIN.jpg",
+      "copyright": "版权归原发布单位所有；本站仅作行程示意。"
+    }
+  ],
+  "source": {
+    "name": "广西昭平县人民政府门户网站（黄姚镇人民政府）",
+    "url": "http://www.gxzp.gov.cn/zwgk/xxgkml/zpxxzzq/zpxhyz/gzjl_70316/t12915103.shtml",
+    "capturedAt": "2026-11-29"
+  },
+  "rawQuote": "古镇发祥于宋朝开宝年间，经历了明代兴建和清代鼎盛，到抗战后期更成为广西革命指挥中心和广西民盟的发源地。",
+  "basicSource": {
+    "name": "昭平县发展和改革局关于降低黄姚古镇景区门票价格的通知；黄姚古镇景区官网（营业时间）",
+    "url": "http://www.gxzp.gov.cn/zwgk/xxgkml/zpxzfzcbm/zpxfzhggj/bjwj_69518/W020200401185056771329.pdf",
+    "capturedAt": "2026-12-01"
+  }
+}

@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="1024" height="1024" role="img" aria-labelledby="title desc" shape-rendering="geometricPrecision">
+  <title id="title">梧州 · Wuzhou · Ngô Châu · อู่โจว</title>
+  <desc id="desc">梧州：西江与桂江交汇、骑楼连续拱廊与龙母庙檐角 | Wuzhou: Xijiang–Guijiang confluence, continuous arcade façades and Longmu Temple eaves | Ngô Châu: giao lưu sông Tây và Quế, dãy nhà mái vòm và mái chùa Long Mẫu | อู่โจว: ปากแม่น้ำซีเชียงและกุ้ยเจียง ร้านค้าชานเมืองและหลังคาวัดหลงหม่อ</desc>
+  
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#D7F8FB"/>
+      <stop offset="0.58" stop-color="#EEF2F1"/>
+      <stop offset="1" stop-color="#F8FAF9"/>
+    </linearGradient>
+    <linearGradient id="bottomFade" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#F8FAF9" stop-opacity="0"/>
+      <stop offset="1" stop-color="#F8FAF9"/>
+    </linearGradient>
+    <pattern id="grain" width="18" height="18" patternUnits="userSpaceOnUse">
+      <circle cx="3" cy="4" r="0.85" fill="#10313B" opacity="0.07"/>
+      <circle cx="12" cy="10" r="0.7" fill="#FFFFFF" opacity="0.55"/>
+      <circle cx="7" cy="15" r="0.55" fill="#10313B" opacity="0.04"/>
+    </pattern>
+  </defs>
+  <rect width="1024" height="1024" fill="url(#sky)"/>
+  
+      <path d="M0 558C188 590 260 544 390 576C502 604 570 654 664 688L542 838H0Z" fill="#B5F4FA"/>
+      <path d="M1024 530C846 574 786 548 674 590C568 630 520 704 470 834H1024Z" fill="#66E8F5" opacity="0.74"/>
+      <path d="M390 576C502 604 570 654 664 688C590 714 548 752 542 838H470C520 704 568 630 674 590C786 548 846 574 1024 530V588C862 626 806 606 704 642C604 678 556 736 542 838H390C410 746 438 674 482 628C526 582 468 560 390 576Z" fill="#00C2D6"/>
+      <path d="M170 590C232 556 276 538 324 548L306 574C268 566 230 580 196 610Z" fill="#10313B"/>
+      <path d="M206 548C238 522 272 512 306 516C286 532 270 548 258 570Z" fill="#164451"/>
+      <path d="M224 590h44v72h-44zM214 584h64v12h-64z" fill="#EEF2F1"/>
+      <g>
+        <rect x="506" y="474" width="92" height="202" rx="3" fill="#D7C29A"/>
+        <path d="M487.04 469.12Q552 444.28 616.96 469.12Q599.04 482.08 583.36 478.84L516.16 478.84Q500.48 483.16 487.04 469.12Z" fill="#10313B"/>
+        <rect x="598" y="442" width="96" height="234" rx="3" fill="#D7C29A"/>
+        <path d="M578.72 436.24Q646 409.56 713.28 436.24Q694.72 450.16 678.48 446.68L608.88 446.68Q592.64 451.32 578.72 436.24Z" fill="#10313B"/>
+        <rect x="694" y="462" width="92" height="214" rx="3" fill="#D7C29A"/>
+        <path d="M675.04 457.12Q740 432.28 804.96 457.12Q787.04 470.08 771.36 466.84L704.16 466.84Q688.48 471.16 675.04 457.12Z" fill="#10313B"/>
+        <rect x="786" y="486" width="96" height="190" rx="3" fill="#D7C29A"/>
+        <path d="M766.72 481.12Q834 456.28 901.28 481.12Q882.72 494.08 866.48 490.84L796.88 490.84Q780.64 495.16 766.72 481.12Z" fill="#10313B"/>
+        <path d="M520 676V605A31 31 0 0 1 582 605V676Z" fill="#10313B"/>
+        <path d="M614 676V588A32 32 0 0 1 678 588V676Z" fill="#10313B"/>
+        <path d="M710 676V596A30 30 0 0 1 770 596V676Z" fill="#10313B"/>
+        <path d="M802 676V613A31 31 0 0 1 864 613V676Z" fill="#10313B"/>
+        <g fill="#EEF2F1"><rect x="526" y="506" width="22" height="32"/><rect x="556" y="506" width="22" height="32"/><rect x="618" y="486" width="24" height="34"/><rect x="650" y="486" width="24" height="34"/><rect x="710" y="500" width="20" height="30"/><rect x="740" y="500" width="20" height="30"/><rect x="802" y="520" width="22" height="30"/><rect x="834" y="520" width="22" height="30"/></g>
+      </g>
+      <path d="M0 812C176 770 300 804 430 836C544 864 646 842 742 798C838 754 930 768 1024 792V866H0Z" fill="#164451" opacity="0.88"/>
+  <rect width="1024" height="1024" fill="url(#grain)" opacity="0.42"/>
+  <rect y="838" width="1024" height="186" fill="url(#bottomFade)"/>
+</svg>

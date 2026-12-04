@@ -18,10 +18,10 @@ onUnmounted(() => {
   if (saved && saved !== 'zh-CN') i18n.global.locale.value = saved
 })
 
+/* 第二轮规格：管理端收敛为三页 imports / facts(反馈复核) / eval(只读) */
 const tabs = [
-  { path: '/admin/facts', key: 'admin.facts', icon: 'doc' },
   { path: '/admin/imports', key: 'admin.imports', icon: 'download' },
-  { path: '/admin/feedback', key: 'admin.feedback', icon: 'flag' },
+  { path: '/admin/facts', key: 'admin.facts', icon: 'flag' },
   { path: '/admin/eval', key: 'admin.eval', icon: 'spark' }
 ]
 </script>
@@ -57,7 +57,7 @@ const tabs = [
 .adm__top {
   display: flex; align-items: center; justify-content: space-between; gap: 12px;
   padding: 14px 20px;
-  background: linear-gradient(150deg, var(--ink-800), var(--ink-950));
+  background: var(--ink-900);
   color: var(--text-inverse);
   position: sticky; top: 0; z-index: 50;
 }

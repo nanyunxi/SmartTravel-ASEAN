@@ -30,17 +30,17 @@ const candidates = api.originCandidates()
 </template>
 
 <style scoped>
-.origin { padding: 12px 14px; border-left: 3px solid var(--river-blue); }
-.origin--done { opacity: 0.65; }
+.origin { padding: 12px 14px; border-color: var(--river-blue); }
+.origin--done { opacity: 0.9; }
 .origin__head { display: flex; align-items: center; gap: 7px; font-size: 14px; color: var(--ink-800); margin-bottom: 4px; }
 .origin__desc { font-size: 12px; color: var(--text-3); margin-bottom: 10px; }
 .origin__grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
 .origin__opt {
   display: flex; flex-direction: column; align-items: flex-start; gap: 2px;
-  border: 1.5px solid var(--line);
+  border: 1.5px solid var(--line-strong);
   background: var(--surface);
   border-radius: 12px;
-  padding: 10px 12px;
+  padding: 10px 12px; min-height: 44px;
   cursor: pointer; text-align: left;
   color: var(--river-blue-deep);
   transition: all var(--dur-fast) var(--ease-out);
@@ -48,5 +48,5 @@ const candidates = api.originCandidates()
 .origin__opt:hover:not(:disabled) { border-color: var(--river-blue); background: var(--blue-soft); transform: translateY(-1px); }
 .origin__opt:disabled { cursor: default; opacity: 0.7; }
 .origin__name { font-size: 13.5px; font-weight: 800; color: var(--ink-900); }
-.origin__sub { font-size: 10.5px; color: var(--text-3); }
+.origin__sub { font-size: 11.5px; color: var(--text-3); }
 </style>

@@ -2,11 +2,11 @@
 import { computed } from 'vue'
 import { useI18n } from 'vue-i18n'
 import type { Slots } from '@/api/types'
-import { useLocaleStore } from '@/stores/locale'
+import { useAuthStore } from '@/stores/auth'
 import Icon from './Icon.vue'
 
 const props = defineProps<{ slots: Slots; missing: string[] }>()
-const localeStore = useLocaleStore()
+const localeStore = useAuthStore()
 const { t } = useI18n()
 
 const rows = computed(() => {
@@ -50,10 +50,10 @@ const rows = computed(() => {
 </template>
 
 <style scoped>
-.slots { padding: 12px 14px; border-left: 3px solid var(--jade-500); }
+.slots { padding: 12px 14px; border-color: var(--jade-200); }
 .slots__head { display: flex; align-items: center; gap: 7px; font-size: 13.5px; color: var(--ink-800); margin-bottom: 10px; flex-wrap: wrap; }
 .slots__grid { display: grid; grid-template-columns: 1fr 1fr; gap: 6px 14px; }
-.slots__row { display: flex; justify-content: space-between; gap: 8px; font-size: 12.5px; padding: 3px 0; border-bottom: 1px dashed var(--line-soft); }
+.slots__row { display: flex; justify-content: space-between; gap: 8px; font-size: 12.5px; padding: 3px 0; border-bottom: 1px solid var(--line-soft); }
 .slots__k { color: var(--text-3); flex: none; }
 .slots__v { font-weight: 700; color: var(--text); text-align: right; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .slots__row--miss .slots__v { color: var(--amber-deep); }

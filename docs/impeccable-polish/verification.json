@@ -1,0 +1,743 @@
+{
+  "layouts": {
+    "zh-CN-375": {
+      "viewport": 375,
+      "scrollWidth": 375,
+      "horizontalOverflow": false,
+      "heroButtonCount": 1,
+      "languageShort": "ZH",
+      "trigger": {
+        "x": 319,
+        "y": 12,
+        "width": 44,
+        "height": 44,
+        "right": 363,
+        "bottom": 56
+      },
+      "hero": {
+        "x": 0,
+        "y": 0,
+        "width": 375,
+        "height": 220.578125,
+        "right": 375,
+        "bottom": 220.578125
+      },
+      "triggerInsideHero": true,
+      "bar": {
+        "x": 0,
+        "y": 844,
+        "width": 375,
+        "height": 56,
+        "right": 375,
+        "bottom": 900
+      },
+      "assistant": {
+        "x": 149.5,
+        "y": 797,
+        "width": 76,
+        "height": 76,
+        "right": 225.5,
+        "bottom": 873
+      },
+      "logo": {
+        "x": 158.5,
+        "y": 806,
+        "width": 58,
+        "height": 58,
+        "right": 216.5,
+        "bottom": 864
+      },
+      "assistantCenterOffset": -9,
+      "assistantHitEnough": true,
+      "visualGaps": [
+        9,
+        9
+      ],
+      "tabCount": 5,
+      "floatingAssistantCount": 0,
+      "overflowText": []
+    },
+    "zh-CN-390": {
+      "viewport": 390,
+      "scrollWidth": 390,
+      "horizontalOverflow": false,
+      "heroButtonCount": 1,
+      "languageShort": "ZH",
+      "trigger": {
+        "x": 334,
+        "y": 12,
+        "width": 44,
+        "height": 44,
+        "right": 378,
+        "bottom": 56
+      },
+      "hero": {
+        "x": 0,
+        "y": 0,
+        "width": 390,
+        "height": 229.40625,
+        "right": 390,
+        "bottom": 229.40625
+      },
+      "triggerInsideHero": true,
+      "bar": {
+        "x": 0,
+        "y": 844,
+        "width": 390,
+        "height": 56,
+        "right": 390,
+        "bottom": 900
+      },
+      "assistant": {
+        "x": 157,
+        "y": 797,
+        "width": 76,
+        "height": 76,
+        "right": 233,
+        "bottom": 873
+      },
+      "logo": {
+        "x": 166,
+        "y": 806,
+        "width": 58,
+        "height": 58,
+        "right": 224,
+        "bottom": 864
+      },
+      "assistantCenterOffset": -9,
+      "assistantHitEnough": true,
+      "visualGaps": [
+        9,
+        9
+      ],
+      "tabCount": 5,
+      "floatingAssistantCount": 0,
+      "overflowText": []
+    },
+    "zh-CN-414": {
+      "viewport": 414,
+      "scrollWidth": 414,
+      "horizontalOverflow": false,
+      "heroButtonCount": 1,
+      "languageShort": "ZH",
+      "trigger": {
+        "x": 358,
+        "y": 12,
+        "width": 44,
+        "height": 44,
+        "right": 402,
+        "bottom": 56
+      },
+      "hero": {
+        "x": 0,
+        "y": 0,
+        "width": 414,
+        "height": 243.515625,
+        "right": 414,
+        "bottom": 243.515625
+      },
+      "triggerInsideHero": true,
+      "bar": {
+        "x": 0,
+        "y": 844,
+        "width": 414,
+        "height": 56,
+        "right": 414,
+        "bottom": 900
+      },
+      "assistant": {
+        "x": 169,
+        "y": 797,
+        "width": 76,
+        "height": 76,
+        "right": 245,
+        "bottom": 873
+      },
+      "logo": {
+        "x": 178,
+        "y": 806,
+        "width": 58,
+        "height": 58,
+        "right": 236,
+        "bottom": 864
+      },
+      "assistantCenterOffset": -9,
+      "assistantHitEnough": true,
+      "visualGaps": [
+        9,
+        9
+      ],
+      "tabCount": 5,
+      "floatingAssistantCount": 0,
+      "overflowText": []
+    },
+    "zh-CN-520": {
+      "viewport": 520,
+      "scrollWidth": 520,
+      "horizontalOverflow": false,
+      "heroButtonCount": 1,
+      "languageShort": "ZH",
+      "trigger": {
+        "x": 464,
+        "y": 12,
+        "width": 44,
+        "height": 44,
+        "right": 508,
+        "bottom": 56
+      },
+      "hero": {
+        "x": 0,
+        "y": 0,
+        "width": 520,
+        "height": 305.875,
+        "right": 520,
+        "bottom": 305.875
+      },
+      "triggerInsideHero": true,
+      "bar": {
+        "x": 0,
+        "y": 844,
+        "width": 520,
+        "height": 56,
+        "right": 520,
+        "bottom": 900
+      },
+      "assistant": {
+        "x": 222,
+        "y": 797,
+        "width": 76,
+        "height": 76,
+        "right": 298,
+        "bottom": 873
+      },
+      "logo": {
+        "x": 231,
+        "y": 806,
+        "width": 58,
+        "height": 58,
+        "right": 289,
+        "bottom": 864
+      },
+      "assistantCenterOffset": -9,
+      "assistantHitEnough": true,
+      "visualGaps": [
+        9,
+        9
+      ],
+      "tabCount": 5,
+      "floatingAssistantCount": 0,
+      "overflowText": []
+    },
+    "vi-VN-375": {
+      "viewport": 375,
+      "scrollWidth": 375,
+      "horizontalOverflow": false,
+      "heroButtonCount": 1,
+      "languageShort": "VI",
+      "trigger": {
+        "x": 319,
+        "y": 12,
+        "width": 44,
+        "height": 44,
+        "right": 363,
+        "bottom": 56
+      },
+      "hero": {
+        "x": 0,
+        "y": 0,
+        "width": 375,
+        "height": 220.578125,
+        "right": 375,
+        "bottom": 220.578125
+      },
+      "triggerInsideHero": true,
+      "bar": {
+        "x": 0,
+        "y": 844,
+        "width": 375,
+        "height": 56,
+        "right": 375,
+        "bottom": 900
+      },
+      "assistant": {
+        "x": 149.5,
+        "y": 797,
+        "width": 76,
+        "height": 76,
+        "right": 225.5,
+        "bottom": 873
+      },
+      "logo": {
+        "x": 158.5,
+        "y": 806,
+        "width": 58,
+        "height": 58,
+        "right": 216.5,
+        "bottom": 864
+      },
+      "assistantCenterOffset": -9,
+      "assistantHitEnough": true,
+      "visualGaps": [
+        9,
+        9
+      ],
+      "tabCount": 5,
+      "floatingAssistantCount": 0,
+      "overflowText": []
+    },
+    "vi-VN-390": {
+      "viewport": 390,
+      "scrollWidth": 390,
+      "horizontalOverflow": false,
+      "heroButtonCount": 1,
+      "languageShort": "VI",
+      "trigger": {
+        "x": 334,
+        "y": 12,
+        "width": 44,
+        "height": 44,
+        "right": 378,
+        "bottom": 56
+      },
+      "hero": {
+        "x": 0,
+        "y": 0,
+        "width": 390,
+        "height": 229.40625,
+        "right": 390,
+        "bottom": 229.40625
+      },
+      "triggerInsideHero": true,
+      "bar": {
+        "x": 0,
+        "y": 844,
+        "width": 390,
+        "height": 56,
+        "right": 390,
+        "bottom": 900
+      },
+      "assistant": {
+        "x": 157,
+        "y": 797,
+        "width": 76,
+        "height": 76,
+        "right": 233,
+        "bottom": 873
+      },
+      "logo": {
+        "x": 166,
+        "y": 806,
+        "width": 58,
+        "height": 58,
+        "right": 224,
+        "bottom": 864
+      },
+      "assistantCenterOffset": -9,
+      "assistantHitEnough": true,
+      "visualGaps": [
+        9,
+        9
+      ],
+      "tabCount": 5,
+      "floatingAssistantCount": 0,
+      "overflowText": []
+    },
+    "vi-VN-414": {
+      "viewport": 414,
+      "scrollWidth": 414,
+      "horizontalOverflow": false,
+      "heroButtonCount": 1,
+      "languageShort": "VI",
+      "trigger": {
+        "x": 358,
+        "y": 12,
+        "width": 44,
+        "height": 44,
+        "right": 402,
+        "bottom": 56
+      },
+      "hero": {
+        "x": 0,
+        "y": 0,
+        "width": 414,
+        "height": 243.515625,
+        "right": 414,
+        "bottom": 243.515625
+      },
+      "triggerInsideHero": true,
+      "bar": {
+        "x": 0,
+        "y": 844,
+        "width": 414,
+        "height": 56,
+        "right": 414,
+        "bottom": 900
+      },
+      "assistant": {
+        "x": 169,
+        "y": 797,
+        "width": 76,
+        "height": 76,
+        "right": 245,
+        "bottom": 873
+      },
+      "logo": {
+        "x": 178,
+        "y": 806,
+        "width": 58,
+        "height": 58,
+        "right": 236,
+        "bottom": 864
+      },
+      "assistantCenterOffset": -9,
+      "assistantHitEnough": true,
+      "visualGaps": [
+        9,
+        9
+      ],
+      "tabCount": 5,
+      "floatingAssistantCount": 0,
+      "overflowText": []
+    },
+    "vi-VN-520": {
+      "viewport": 520,
+      "scrollWidth": 520,
+      "horizontalOverflow": false,
+      "heroButtonCount": 1,
+      "languageShort": "VI",
+      "trigger": {
+        "x": 464,
+        "y": 12,
+        "width": 44,
+        "height": 44,
+        "right": 508,
+        "bottom": 56
+      },
+      "hero": {
+        "x": 0,
+        "y": 0,
+        "width": 520,
+        "height": 305.875,
+        "right": 520,
+        "bottom": 305.875
+      },
+      "triggerInsideHero": true,
+      "bar": {
+        "x": 0,
+        "y": 844,
+        "width": 520,
+        "height": 56,
+        "right": 520,
+        "bottom": 900
+      },
+      "assistant": {
+        "x": 222,
+        "y": 797,
+        "width": 76,
+        "height": 76,
+        "right": 298,
+        "bottom": 873
+      },
+      "logo": {
+        "x": 231,
+        "y": 806,
+        "width": 58,
+        "height": 58,
+        "right": 289,
+        "bottom": 864
+      },
+      "assistantCenterOffset": -9,
+      "assistantHitEnough": true,
+      "visualGaps": [
+        9,
+        9
+      ],
+      "tabCount": 5,
+      "floatingAssistantCount": 0,
+      "overflowText": []
+    },
+    "th-TH-375": {
+      "viewport": 375,
+      "scrollWidth": 375,
+      "horizontalOverflow": false,
+      "heroButtonCount": 1,
+      "languageShort": "TH",
+      "trigger": {
+        "x": 319,
+        "y": 44.1875,
+        "width": 44,
+        "height": 44,
+        "right": 363,
+        "bottom": 88.1875
+      },
+      "hero": {
+        "x": 0,
+        "y": 32.1875,
+        "width": 375,
+        "height": 220.578125,
+        "right": 375,
+        "bottom": 252.765625
+      },
+      "triggerInsideHero": true,
+      "bar": {
+        "x": 0,
+        "y": 844,
+        "width": 375,
+        "height": 56,
+        "right": 375,
+        "bottom": 900
+      },
+      "assistant": {
+        "x": 149.5,
+        "y": 797,
+        "width": 76,
+        "height": 76,
+        "right": 225.5,
+        "bottom": 873
+      },
+      "logo": {
+        "x": 158.5,
+        "y": 806,
+        "width": 58,
+        "height": 58,
+        "right": 216.5,
+        "bottom": 864
+      },
+      "assistantCenterOffset": -9,
+      "assistantHitEnough": true,
+      "visualGaps": [
+        9,
+        9
+      ],
+      "tabCount": 5,
+      "floatingAssistantCount": 0,
+      "overflowText": []
+    },
+    "th-TH-390": {
+      "viewport": 390,
+      "scrollWidth": 390,
+      "horizontalOverflow": false,
+      "heroButtonCount": 1,
+      "languageShort": "TH",
+      "trigger": {
+        "x": 334,
+        "y": 44.1875,
+        "width": 44,
+        "height": 44,
+        "right": 378,
+        "bottom": 88.1875
+      },
+      "hero": {
+        "x": 0,
+        "y": 32.1875,
+        "width": 390,
+        "height": 229.40625,
+        "right": 390,
+        "bottom": 261.59375
+      },
+      "triggerInsideHero": true,
+      "bar": {
+        "x": 0,
+        "y": 844,
+        "width": 390,
+        "height": 56,
+        "right": 390,
+        "bottom": 900
+      },
+      "assistant": {
+        "x": 157,
+        "y": 797,
+        "width": 76,
+        "height": 76,
+        "right": 233,
+        "bottom": 873
+      },
+      "logo": {
+        "x": 166,
+        "y": 806,
+        "width": 58,
+        "height": 58,
+        "right": 224,
+        "bottom": 864
+      },
+      "assistantCenterOffset": -9,
+      "assistantHitEnough": true,
+      "visualGaps": [
+        9,
+        9
+      ],
+      "tabCount": 5,
+      "floatingAssistantCount": 0,
+      "overflowText": []
+    },
+    "th-TH-414": {
+      "viewport": 414,
+      "scrollWidth": 414,
+      "horizontalOverflow": false,
+      "heroButtonCount": 1,
+      "languageShort": "TH",
+      "trigger": {
+        "x": 358,
+        "y": 44.1875,
+        "width": 44,
+        "height": 44,
+        "right": 402,
+        "bottom": 88.1875
+      },
+      "hero": {
+        "x": 0,
+        "y": 32.1875,
+        "width": 414,
+        "height": 243.515625,
+        "right": 414,
+        "bottom": 275.703125
+      },
+      "triggerInsideHero": true,
+      "bar": {
+        "x": 0,
+        "y": 844,
+        "width": 414,
+        "height": 56,
+        "right": 414,
+        "bottom": 900
+      },
+      "assistant": {
+        "x": 169,
+        "y": 797,
+        "width": 76,
+        "height": 76,
+        "right": 245,
+        "bottom": 873
+      },
+      "logo": {
+        "x": 178,
+        "y": 806,
+        "width": 58,
+        "height": 58,
+        "right": 236,
+        "bottom": 864
+      },
+      "assistantCenterOffset": -9,
+      "assistantHitEnough": true,
+      "visualGaps": [
+        9,
+        9
+      ],
+      "tabCount": 5,
+      "floatingAssistantCount": 0,
+      "overflowText": []
+    },
+    "th-TH-520": {
+      "viewport": 520,
+      "scrollWidth": 520,
+      "horizontalOverflow": false,
+      "heroButtonCount": 1,
+      "languageShort": "TH",
+      "trigger": {
+        "x": 464,
+        "y": 44.1875,
+        "width": 44,
+        "height": 44,
+        "right": 508,
+        "bottom": 88.1875
+      },
+      "hero": {
+        "x": 0,
+        "y": 32.1875,
+        "width": 520,
+        "height": 305.875,
+        "right": 520,
+        "bottom": 338.0625
+      },
+      "triggerInsideHero": true,
+      "bar": {
+        "x": 0,
+        "y": 844,
+        "width": 520,
+        "height": 56,
+        "right": 520,
+        "bottom": 900
+      },
+      "assistant": {
+        "x": 222,
+        "y": 797,
+        "width": 76,
+        "height": 76,
+        "right": 298,
+        "bottom": 873
+      },
+      "logo": {
+        "x": 231,
+        "y": 806,
+        "width": 58,
+        "height": 58,
+        "right": 289,
+        "bottom": 864
+      },
+      "assistantCenterOffset": -9,
+      "assistantHitEnough": true,
+      "visualGaps": [
+        9,
+        9
+      ],
+      "tabCount": 5,
+      "floatingAssistantCount": 0,
+      "overflowText": []
+    }
+  },
+  "errors": [],
+  "interactions": {
+    "languageOptions": [
+      "中文 · 中文",
+      "English · 英语",
+      "Tiếng Việt · 越南语",
+      "ภาษาไทย · 泰语"
+    ],
+    "languageShort": "VI"
+  },
+  "states": {
+    "hover": {
+      "background": "rgb(0, 194, 214)",
+      "transform": "none",
+      "filter": "brightness(0.97)"
+    },
+    "active": {
+      "background": "rgb(0, 194, 214)",
+      "transform": "matrix(0.971104, 0, 0, 0.971104, 0, 0)",
+      "filter": "brightness(0.929585)"
+    },
+    "focus": {
+      "outline": "rgb(0, 108, 120) solid 2px",
+      "outlineColor": "rgb(0, 108, 120)",
+      "outlineStyle": "solid",
+      "outlineWidth": "2px",
+      "outlineOffset": "2px",
+      "focusVisible": true
+    }
+  },
+  "screenshots": [
+    "C:\\Users\\Nanxi_New\\Documents\\Qoder\\2026-11-25\\c900c43c\\SmartTravel-ASEAN\\docs\\impeccable-polish\\home-375.png",
+    "C:\\Users\\Nanxi_New\\Documents\\Qoder\\2026-11-25\\c900c43c\\SmartTravel-ASEAN\\docs\\impeccable-polish\\tabbar-375.png",
+    "C:\\Users\\Nanxi_New\\Documents\\Qoder\\2026-11-25\\c900c43c\\SmartTravel-ASEAN\\docs\\impeccable-polish\\home-390.png",
+    "C:\\Users\\Nanxi_New\\Documents\\Qoder\\2026-11-25\\c900c43c\\SmartTravel-ASEAN\\docs\\impeccable-polish\\tabbar-390.png",
+    "C:\\Users\\Nanxi_New\\Documents\\Qoder\\2026-11-25\\c900c43c\\SmartTravel-ASEAN\\docs\\impeccable-polish\\home-414.png",
+    "C:\\Users\\Nanxi_New\\Documents\\Qoder\\2026-11-25\\c900c43c\\SmartTravel-ASEAN\\docs\\impeccable-polish\\tabbar-414.png",
+    "C:\\Users\\Nanxi_New\\Documents\\Qoder\\2026-11-25\\c900c43c\\SmartTravel-ASEAN\\docs\\impeccable-polish\\home-520.png",
+    "C:\\Users\\Nanxi_New\\Documents\\Qoder\\2026-11-25\\c900c43c\\SmartTravel-ASEAN\\docs\\impeccable-polish\\tabbar-520.png",
+    "C:\\Users\\Nanxi_New\\Documents\\Qoder\\2026-11-25\\c900c43c\\SmartTravel-ASEAN\\docs\\impeccable-polish\\home-vi-VN-375.png",
+    "C:\\Users\\Nanxi_New\\Documents\\Qoder\\2026-11-25\\c900c43c\\SmartTravel-ASEAN\\docs\\impeccable-polish\\home-th-TH-375.png"
+  ],
+  "summary": {
+    "layouts": 12,
+    "horizontalOverflow": 0,
+    "heroExtraButtons": 0,
+    "languageOutsideHero": 0,
+    "wrongTabCount": 0,
+    "assistantHitFailures": 0,
+    "assistantOffsetFailures": 0,
+    "visualGapFailures": 0,
+    "floatingAssistantOverlapRisk": 0,
+    "textOverflow": 0,
+    "errors": 0
+  }
+}

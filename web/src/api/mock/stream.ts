@@ -1,4 +1,4 @@
-import type { ConflictOption, Conversation, Locale, Slots, SseEvent } from '../types'
+import type { ConflictOption, Conversation, Itinerary, Locale, Slots, SseEvent, StreamInput } from '../types'
 import { db, persist } from './db'
 import { ORIGIN_CANDIDATES } from './seed'
 import { conflictOptions, defaultSlots, explainText, makeItinerary, poiById, solve, statusOf, validate } from './engine'
@@ -19,22 +19,60 @@ const CN_MONEY: Record<string, number> = { 一百: 100, 两百: 200, 三百: 300
 const EN_NUM: Record<string, number> = { one: 1, two: 2, three: 3, four: 4, five: 5 }
 const VI_NUM: Record<string, number> = { một: 1, hai: 2, ba: 3, bốn: 4, năm: 5 }
 
+/* ---- 出发日期（可选槽位，B3）：识别不了保持默认今天，缺省不追问 ---- */
+function extractStartDate(t: string): string | null {
+  const fmt = (d: Date) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`
+  const addDays = (n: number) => { const d = new Date(); d.setDate(d.getDate() + n); return fmt(d) }
+  if (/大后天/.test(t)) return addDays(3)
+  if (/后天|ngày mốt|มะรืนนี้/.test(t)) return addDays(2)
+  if (/明天|明日|tomorrow|ngày mai|พรุ่งนี้/.test(t)) return addDays(1)
+  const inDays = t.match(/([一两二三四五\d]+)\s*(?:天|ngày|days?)\s*(?:后|後|sau|later)/) || t.match(/in\s*([一两二三四五\d]+)\s*days?/)
+  if (inDays) {
+    const n = CN_NUM[inDays[1]] ?? parseInt(inDays[1], 10)
+    if (Number.isFinite(n) && n >= 1 && n <= 30) return addDays(n)
+  }
+  const iso = t.match(/(\d{4})-(\d{1,2})-(\d{1,2})/)
+  if (iso) {
+    const d = new Date(Number(iso[1]), Number(iso[2]) - 1, Number(iso[3]))
+    if (!isNaN(d.getTime())) return fmt(d)
+  }
+  const cn = t.match(/(\d{1,2})月(\d{1,2})[日号]/)
+  if (cn) {
+    const now = new Date()
+    let d = new Date(now.getFullYear(), Number(cn[1]) - 1, Number(cn[2]))
+    if (isNaN(d.getTime())) return null
+    if (d < new Date(now.getFullYear(), now.getMonth(), now.getDate())) d = new Date(now.getFullYear() + 1, Number(cn[1]) - 1, Number(cn[2]))
+    return fmt(d)
+  }
+  const vi = t.match(/ngày\s*(\d{1,2})\s*tháng\s*(\d{1,2})/)
+  if (vi) {
+    const now = new Date()
+    let d = new Date(now.getFullYear(), Number(vi[2]) - 1, Number(vi[1]))
+    if (isNaN(d.getTime())) return null
+    if (d < new Date(now.getFullYear(), now.getMonth(), now.getDate())) d = new Date(now.getFullYear() + 1, Number(vi[2]) - 1, Number(vi[1]))
+    return fmt(d)
+  }
+  return null
+}
+
 export function extractSlots(text: string, base: Slots): { slots: Slots; understood: boolean } {
   const s: Slots = JSON.parse(JSON.stringify(base))
   const t = text.toLowerCase()
   let understood = false
+  let daysChanged = false
+  let partyChanged = false
 
   const daysMatch =
-    t.match(/([一两二三四五\d])\s*天/) ||
+    t.match(/([一两二三四五\d])\s*天(?!\s*[后後])/) ||
     t.match(/(\d+|one|two|three|four|five)\s*day/) ||
     t.match(/(\d+|một|hai|ba|bốn|năm)\s*ngày/) ||
     t.match(/(\d+)\s*วัน/)
   if (daysMatch) {
     const raw = daysMatch[1]
     const n = CN_NUM[raw] ?? EN_NUM[raw] ?? VI_NUM[raw] ?? parseInt(raw, 10)
-    if (n >= 1 && n <= 5) { s.days = n; understood = true }
+    if (n >= 1 && n <= 5) { s.days = n; daysChanged = true; understood = true }
   }
-  if (/两天一晚|hai ngày một đêm|two days one night/.test(t)) { s.days = 2; understood = true }
+  if (/两天一晚|hai ngày một đêm|two days one night/.test(t)) { s.days = 2; daysChanged = true; understood = true }
 
   const budgetMatch = t.match(/预算\s*(\d+|[一两二三四五六七八九][百千])/) || t.match(/budget\s*(\d+)/) || t.match(/ngân sách\s*(\d+)/) || t.match(/งบประมาณ\s*(\d+)/)
   if (budgetMatch) {
@@ -43,11 +81,11 @@ export function extractSlots(text: string, base: Slots): { slots: Slots; underst
     if (!isNaN(n)) { s.budget_cny = n; understood = true }
   }
 
-  if (/带老人|老人|elder|senior|người già|ผู้สูงอายุ/.test(t)) { s.party.elders = Math.max(1, s.party.elders); understood = true }
-  if (/小孩|孩子|child|kid|trẻ em|เด็ก/.test(t)) { s.party.children = Math.max(1, s.party.children); understood = true }
-  if (/两个人|两人|2人|couple|two of us|hai người|สองคน/.test(t)) { s.party.adults = 2; understood = true }
-  if (/一个人|独自|solo|alone|một mình|คนเดียว/.test(t)) { s.party.adults = 1; understood = true }
-  if (/一家人|family|gia đình|ครอบครัว/.test(t)) { s.party.adults = 2; s.party.children = Math.max(1, s.party.children); understood = true }
+  if (/带老人|老人|elder|senior|người già|ผู้สูงอายุ/.test(t)) { s.party.elders = Math.max(1, s.party.elders); partyChanged = true; understood = true }
+  if (/小孩|孩子|child|kid|trẻ em|เด็ก/.test(t)) { s.party.children = Math.max(1, s.party.children); partyChanged = true; understood = true }
+  if (/两个人|两人|2人|couple|two of us|hai người|สองคน/.test(t)) { s.party.adults = 2; partyChanged = true; understood = true }
+  if (/一个人|独自|solo|alone|một mình|คนเดียว/.test(t)) { s.party.adults = 1; partyChanged = true; understood = true }
+  if (/一家人|family|gia đình|ครอบครัว/.test(t)) { s.party.adults = 2; s.party.children = Math.max(1, s.party.children); partyChanged = true; understood = true }
 
   if (/不吃辣|不要辣|no spicy|không ăn cay|ไม่เผ็ด|ไม่กินเผ็ด/.test(t)) { if (!s.diet.includes('no_spicy')) s.diet.push('no_spicy'); understood = true }
   if (/清真|halal/.test(t)) { if (!s.diet.includes('halal')) s.diet.push('halal'); understood = true }
@@ -62,7 +100,7 @@ export function extractSlots(text: string, base: Slots): { slots: Slots; underst
 
   for (const poi of db().pois) {
     if (poi.category === 'transport' || poi.category === 'hotel' || poi.category === 'food') continue
-    const names = [poi.name_zh, poi.name_en.toLowerCase(), poi.name_vi.toLowerCase()]
+    const names = [poi.name_zh, poi.name_en.toLowerCase(), poi.name_vi.toLowerCase(), poi.name_th.toLowerCase()]
     const hit = names.some(n => n && t.includes(n.toLowerCase()))
     if (hit) {
       if (/必须|一定|must|nhất định|ต้อง/.test(t)) {
@@ -101,19 +139,41 @@ export function extractSlots(text: string, base: Slots): { slots: Slots; underst
     if (h >= 0 && h <= 23) { s.start_time = `${String(h).padStart(2, '0')}:${timeMatch[2] && !/am|pm/.test(timeMatch[2]) ? timeMatch[2] : '00'}`; understood = true }
   }
 
+  /* 出发日期：可选槽位，识别到才覆盖；不进 missing 列表（缺省不追问） */
+  const startDate = extractStartDate(t)
+  if (startDate) { s.start_date = startDate; understood = true }
+
+  /* 偏好预置了预算档锚点、且用户口头改了天数/同行人（没报具体数字）时，按「每人每天 × 天数 × 人数」重算总预算 */
+  if (s.budget_per_day_cny != null && !budgetMatch && (daysChanged || partyChanged)) {
+    const heads = s.party.adults + s.party.elders + s.party.children
+    s.budget_cny = s.budget_per_day_cny * s.days * heads
+  }
+
   return { slots: s, understood }
 }
 
 /* ============ SSE 流 ============ */
-export interface StreamInput {
-  text?: string
-  choice?: { slot: string; value: unknown }
-  conflictChoice?: { key: 'less' | 'more'; options: ConflictOption[]; reason_key: string }
+export type { StreamInput }
+
+export interface StreamOpts { anon?: boolean; turnKey?: string }
+
+/* 断流恢复重跑时，按 turnKey 复用已生成的行程，避免重复落库 */
+function itineraryForTurn(slots: Slots, plan: Parameters<typeof makeItinerary>[1], stats: Parameters<typeof makeItinerary>[2], report: Parameters<typeof makeItinerary>[3], owner: Parameters<typeof makeItinerary>[4], turnKey?: string): Itinerary {
+  if (turnKey) {
+    const existingId = db().turnItineraries[turnKey]
+    const existing = existingId ? db().itineraries.find(i => i.id === existingId) : null
+    if (existing) return existing
+  }
+  const itin = makeItinerary(slots, plan, stats, report, owner)
+  if (turnKey) {
+    db().turnItineraries[turnKey] = itin.id
+    persist()
+  }
+  return itin
 }
 
-export async function* agentStream(conv: Conversation, input: StreamInput, opts: { anon?: boolean } = {}): AsyncGenerator<SseEvent> {
+export async function* agentStream(conv: Conversation, input: StreamInput, opts: StreamOpts = {}): AsyncGenerator<SseEvent> {
   const t0 = performance.now()
-  const d = db()
   const declared = conv.slots.locale
 
   /* 冲突选择分支 */
@@ -126,7 +186,7 @@ export async function* agentStream(conv: Conversation, input: StreamInput, opts:
       relaxWalk: opt.stats.relaxations.includes('体力上限（改打车）')
     }
     const report = validate(opt.plan, conv.slots, relax)
-    const itin = makeItinerary(conv.slots, opt.plan, { feasible: true, optimal: false, solve_ms: 500, dropped: opt.stats.dropped ?? [], relaxations: opt.stats.relaxations }, report, { user_id: conv.user_id, guest_id: conv.guest_id, conversation_id: conv.id })
+    const itin = itineraryForTurn(conv.slots, opt.plan, { feasible: true, optimal: false, solve_ms: 500, dropped: opt.stats.dropped ?? [], relaxations: opt.stats.relaxations }, report, { user_id: conv.user_id, guest_id: conv.guest_id, conversation_id: conv.id }, opts.turnKey)
     yield { event: 'plan', data: { itinerary_id: itin.id, plan: itin.plan_json } }
     yield* explainStream(itin, conv)
     yield { event: 'done', data: { message_id: 0, latency_ms: Math.round(performance.now() - t0), awaiting_user: false } }
@@ -166,7 +226,13 @@ export async function* agentStream(conv: Conversation, input: StreamInput, opts:
     yield { event: 'locale', data: { detected, declared, action: 'forced_declared' } }
   }
   const { slots, understood } = extractSlots(text, conv.slots)
-  if (opts.anon) slots.days = 2
+  if (opts.anon) {
+    slots.days = 2
+    if (slots.budget_per_day_cny != null) {
+      const heads = slots.party.adults + slots.party.elders + slots.party.children
+      slots.budget_cny = slots.budget_per_day_cny * 2 * heads
+    }
+  }
   conv.slots = slots
   if (!understood) {
     yield { event: 'warning', data: { code: 'UNDERSTANDING_UNCERTAIN', message: '理解可能不准，请确认槽位', refs: [] } }
@@ -189,12 +255,12 @@ export async function* agentStream(conv: Conversation, input: StreamInput, opts:
     conv.ask_round += 1
     persist()
     const options = slot === 'days'
-      ? [1, 2, 3].map(n => ({ label_key: `ask.days.${n}`, value: n }))
+      ? [1, 2, 3].map(n => ({ label_key: `ask.daysOpts.${n}`, value: n }))
       : [
-          { label_key: 'ask.party.solo', value: { adults: 1, elders: 0, children: 0 } },
-          { label_key: 'ask.party.couple', value: { adults: 2, elders: 0, children: 0 } },
-          { label_key: 'ask.party.elders', value: { adults: 2, elders: 1, children: 0 } },
-          { label_key: 'ask.party.children', value: { adults: 2, elders: 0, children: 1 } }
+          { label_key: 'ask.partyOpts.solo', value: { adults: 1, elders: 0, children: 0 } },
+          { label_key: 'ask.partyOpts.couple', value: { adults: 2, elders: 0, children: 0 } },
+          { label_key: 'ask.partyOpts.elders', value: { adults: 2, elders: 1, children: 0 } },
+          { label_key: 'ask.partyOpts.children', value: { adults: 2, elders: 0, children: 1 } }
         ]
     yield { event: 'ask', data: { slot, question_key: `ask.${slot}`, options } }
     yield { event: 'done', data: { message_id: 0, latency_ms: Math.round(performance.now() - t0), awaiting_user: true } }
@@ -203,7 +269,7 @@ export async function* agentStream(conv: Conversation, input: StreamInput, opts:
   yield* continueAfterSlots(conv, opts, t0)
 }
 
-async function* continueAfterSlots(conv: Conversation, opts: { anon?: boolean }, t0: number): AsyncGenerator<SseEvent> {
+async function* continueAfterSlots(conv: Conversation, opts: StreamOpts, t0: number): AsyncGenerator<SseEvent> {
   const d = db()
   const slots = conv.slots
   const missing: string[] = []
@@ -233,7 +299,7 @@ async function* continueAfterSlots(conv: Conversation, opts: { anon?: boolean },
   }
 
   const report = validate(out.plan, slots)
-  const itin = makeItinerary(slots, out.plan, out.stats, report, { user_id: conv.user_id, guest_id: conv.guest_id, conversation_id: conv.id })
+  const itin = itineraryForTurn(slots, out.plan, out.stats, report, { user_id: conv.user_id, guest_id: conv.guest_id, conversation_id: conv.id }, opts.turnKey)
   yield { event: 'plan', data: { itinerary_id: itin.id, plan: itin.plan_json } }
   for (const dItem of out.stats.dropped) {
     yield { event: 'warning', data: { code: 'POI_DROPPED', message: dItem, refs: [] } }
@@ -244,6 +310,7 @@ async function* continueAfterSlots(conv: Conversation, opts: { anon?: boolean },
 
 async function* explainStream(itin: ReturnType<typeof makeItinerary>, conv: Conversation): AsyncGenerator<SseEvent> {
   const d = db()
+  yield { event: 'state', data: { state: 'EXPLAIN' } }
   if (d.demoFlags.llmTimeout) {
     yield { event: 'warning', data: { code: 'LLM_TIMEOUT', message: '行程已生成，解释暂不可用', refs: [] } }
     return

@@ -2,23 +2,24 @@
 import { ref, computed } from 'vue'
 import { Popup as VanPopup } from 'vant'
 import { api } from '@/api/client'
-import { useLocaleStore } from '@/stores/locale'
+import { useAuthStore } from '@/stores/auth'
 import Icon from './Icon.vue'
 
 const props = defineProps<{ show: boolean; excludeIds: number[] }>()
 const emit = defineEmits<{ 'update:show': [boolean]; pick: [poiId: number] }>()
-const localeStore = useLocaleStore()
+const localeStore = useAuthStore()
 const keyword = ref('')
 
 const pois = computed(() => {
   const all = api.listPois().filter(p => (p.category === 'scenic' || p.category === 'market' || p.category === 'food') && !props.excludeIds.includes(p.id))
   const k = keyword.value.trim().toLowerCase()
   if (!k) return all
-  return all.filter(p => p.name_zh.toLowerCase().includes(k) || p.name_en.toLowerCase().includes(k) || p.name_vi.toLowerCase().includes(k))
+  return all.filter(p => p.name_zh.toLowerCase().includes(k) || p.name_en.toLowerCase().includes(k) || p.name_vi.toLowerCase().includes(k) || p.name_th.toLowerCase().includes(k))
 })
-function nameOf(p: { name_zh: string; name_en: string; name_vi: string }) {
+function nameOf(p: { name_zh: string; name_en: string; name_vi: string; name_th: string }) {
   if (localeStore.locale === 'zh-CN') return p.name_zh
   if (localeStore.locale === 'vi-VN') return p.name_vi || p.name_en
+  if (localeStore.locale === 'th-TH') return p.name_th || p.name_en
   return p.name_en || p.name_zh
 }
 </script>
@@ -55,7 +56,7 @@ function nameOf(p: { name_zh: string; name_en: string; name_vi: string }) {
 <style scoped>
 .picker { padding: 18px 16px 24px; }
 .picker__title { font-family: var(--font-display); font-weight: 900; font-size: 17px; color: var(--ink-900); margin-bottom: 12px; }
-.picker__search { display: flex; align-items: center; gap: 8px; border: 1.5px solid var(--line); border-radius: 12px; padding: 8px 12px; margin-bottom: 12px; color: var(--text-3); }
+.picker__search { display: flex; align-items: center; gap: 8px; border: 1.5px solid var(--line-strong); border-radius: 12px; padding: 0 12px; min-height: 44px; margin-bottom: 12px; color: var(--text-3); }
 .picker__input { border: none; outline: none; flex: 1; font-size: 14px; background: transparent; color: var(--text); }
 .picker__list { display: flex; flex-direction: column; gap: 8px; max-height: 48vh; overflow-y: auto; }
 .picker__item {
@@ -68,6 +69,6 @@ function nameOf(p: { name_zh: string; name_en: string; name_vi: string }) {
 .picker__item--blocked { opacity: 0.6; cursor: not-allowed; }
 .picker__names { display: flex; flex-direction: column; min-width: 0; }
 .picker__names b { font-size: 14px; color: var(--ink-900); }
-.picker__names span { font-size: 11px; color: var(--text-3); }
+.picker__names span { font-size: 12px; color: var(--text-3); }
 .picker__empty { text-align: center; color: var(--text-3); font-size: 13px; padding: 20px; }
 </style>

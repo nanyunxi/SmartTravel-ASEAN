@@ -1,0 +1,4581 @@
+{
+  "widths": {
+    "375": {
+      "viewport": 375,
+      "scrollWidth": 375,
+      "stageRatio": 1.3621197252208046,
+      "viewBoxRatio": 1.3620689655172415,
+      "stageRadius": "16px",
+      "paths": 14,
+      "lit": 4,
+      "badges": [
+        "3",
+        "2"
+      ],
+      "fills": [
+        {
+          "fill": "rgb(22, 119, 255)",
+          "opacity": "1",
+          "filter": "none"
+        },
+        {
+          "fill": "rgb(22, 119, 255)",
+          "opacity": "1",
+          "filter": "none"
+        },
+        {
+          "fill": "rgb(22, 119, 255)",
+          "opacity": "1",
+          "filter": "none"
+        },
+        {
+          "fill": "rgb(232, 235, 237)",
+          "opacity": "1",
+          "filter": "none"
+        },
+        {
+          "fill": "rgb(22, 119, 255)",
+          "opacity": "1",
+          "filter": "none"
+        },
+        {
+          "fill": "rgb(232, 235, 237)",
+          "opacity": "1",
+          "filter": "none"
+        },
+        {
+          "fill": "rgb(232, 235, 237)",
+          "opacity": "1",
+          "filter": "none"
+        },
+        {
+          "fill": "rgb(232, 235, 237)",
+          "opacity": "1",
+          "filter": "none"
+        },
+        {
+          "fill": "rgb(232, 235, 237)",
+          "opacity": "1",
+          "filter": "none"
+        },
+        {
+          "fill": "rgb(232, 235, 237)",
+          "opacity": "1",
+          "filter": "none"
+        },
+        {
+          "fill": "rgb(232, 235, 237)",
+          "opacity": "1",
+          "filter": "none"
+        },
+        {
+          "fill": "rgb(232, 235, 237)",
+          "opacity": "1",
+          "filter": "none"
+        },
+        {
+          "fill": "rgb(232, 235, 237)",
+          "opacity": "1",
+          "filter": "none"
+        },
+        {
+          "fill": "rgb(232, 235, 237)",
+          "opacity": "1",
+          "filter": "none"
+        }
+      ],
+      "strokeWidth": "0.8px",
+      "labels": [
+        {
+          "text": "桂林",
+          "rect": {
+            "x": 267,
+            "y": 459.03125,
+            "width": 21,
+            "height": 14,
+            "top": 459.03125,
+            "right": 288,
+            "bottom": 473.03125,
+            "left": 267
+          }
+        },
+        {
+          "text": "南宁",
+          "rect": {
+            "x": 180.0625,
+            "y": 566.640625,
+            "width": 21,
+            "height": 14,
+            "top": 566.640625,
+            "right": 201.0625,
+            "bottom": 580.640625,
+            "left": 180.0625
+          }
+        },
+        {
+          "text": "柳州",
+          "rect": {
+            "x": 228.03125,
+            "y": 501.15625,
+            "width": 21,
+            "height": 14,
+            "top": 501.15625,
+            "right": 249.03125,
+            "bottom": 515.15625,
+            "left": 228.03125
+          }
+        },
+        {
+          "text": "百色",
+          "rect": {
+            "x": 105.21875,
+            "y": 519.46875,
+            "width": 21,
+            "height": 14,
+            "top": 519.46875,
+            "right": 126.21875,
+            "bottom": 533.46875,
+            "left": 105.21875
+          }
+        },
+        {
+          "text": "河池",
+          "rect": {
+            "x": 168.734375,
+            "y": 484.421875,
+            "width": 21,
+            "height": 14,
+            "top": 484.421875,
+            "right": 189.734375,
+            "bottom": 498.421875,
+            "left": 168.734375
+          }
+        },
+        {
+          "text": "崇左",
+          "rect": {
+            "x": 137.640625,
+            "y": 585.078125,
+            "width": 21,
+            "height": 14,
+            "top": 585.078125,
+            "right": 158.640625,
+            "bottom": 599.078125,
+            "left": 137.640625
+          }
+        }
+      ],
+      "overlaps": [],
+      "legendItems": 3,
+      "info": "点地图上的城市查看足迹",
+      "infoHeight": 24,
+      "infoOverflow": false,
+      "listRows": 14,
+      "listRowHeights": [
+        44,
+        44,
+        44,
+        44,
+        44,
+        44,
+        44,
+        44,
+        44,
+        44,
+        44,
+        44,
+        44,
+        44
+      ],
+      "source": "地图数据来源：阿里 DataV / 高德，示意图，非测绘成果",
+      "aria": "广西 14 市足迹地图，已点亮 4 市",
+      "header": {
+        "height": 56,
+        "titleClient": 155,
+        "titleScroll": 155,
+        "titleRight": 169,
+        "chips": [
+          {
+            "text": "ZH",
+            "checked": "true",
+            "width": 44,
+            "height": 44
+          },
+          {
+            "text": "EN",
+            "checked": "false",
+            "width": 44,
+            "height": 44
+          },
+          {
+            "text": "VI",
+            "checked": "false",
+            "width": 44,
+            "height": 44
+          },
+          {
+            "text": "TH",
+            "checked": "false",
+            "width": 44,
+            "height": 44
+          }
+        ],
+        "headerRight": 375,
+        "languageRow": false
+      }
+    },
+    "390": {
+      "viewport": 390,
+      "scrollWidth": 390,
+      "stageRatio": 1.3621024163678053,
+      "viewBoxRatio": 1.3620689655172415,
+      "stageRadius": "16px",
+      "paths": 14,
+      "lit": 4,
+      "badges": [
+        "3",
+        "2"
+      ],
+      "fills": [
+        {
+          "fill": "rgb(22, 119, 255)",
+          "opacity": "1",
+          "filter": "none"
+        },
+        {
+          "fill": "rgb(22, 119, 255)",
+          "opacity": "1",
+          "filter": "none"
+        },
+        {
+          "fill": "rgb(22, 119, 255)",
+          "opacity": "1",
+          "filter": "none"
+        },
+        {
+          "fill": "rgb(232, 235, 237)",
+          "opacity": "1",
+          "filter": "none"
+        },
+        {
+          "fill": "rgb(22, 119, 255)",
+          "opacity": "1",
+          "filter": "none"
+        },
+        {
+          "fill": "rgb(232, 235, 237)",
+          "opacity": "1",
+          "filter": "none"
+        },
+        {
+          "fill": "rgb(232, 235, 237)",
+          "opacity": "1",
+          "filter": "none"
+        },
+        {
+          "fill": "rgb(232, 235, 237)",
+          "opacity": "1",
+          "filter": "none"
+        },
+        {
+          "fill": "rgb(232, 235, 237)",
+          "opacity": "1",
+          "filter": "none"
+        },
+        {
+          "fill": "rgb(232, 235, 237)",
+          "opacity": "1",
+          "filter": "none"
+        },
+        {
+          "fill": "rgb(232, 235, 237)",
+          "opacity": "1",
+          "filter": "none"
+        },
+        {
+          "fill": "rgb(232, 235, 237)",
+          "opacity": "1",
+          "filter": "none"
+        },
+        {
+          "fill": "rgb(232, 235, 237)",
+          "opacity": "1",
+          "filter": "none"
+        },
+        {
+          "fill": "rgb(232, 235, 237)",
+          "opacity": "1",
+          "filter": "none"
+        }
+      ],
+      "strokeWidth": "0.8px",
+      "labels": [
+        {
+          "text": "桂林",
+          "rect": {
+            "x": 278.390625,
+            "y": 461.359375,
+            "width": 21,
+            "height": 14,
+            "top": 461.359375,
+            "right": 299.390625,
+            "bottom": 475.359375,
+            "left": 278.390625
+          }
+        },
+        {
+          "text": "南宁",
+          "rect": {
+            "x": 187.703125,
+            "y": 573.625,
+            "width": 21,
+            "height": 14,
+            "top": 573.625,
+            "right": 208.703125,
+            "bottom": 587.625,
+            "left": 187.703125
+          }
+        },
+        {
+          "text": "柳州",
+          "rect": {
+            "x": 237.734375,
+            "y": 505.296875,
+            "width": 21,
+            "height": 14,
+            "top": 505.296875,
+            "right": 258.734375,
+            "bottom": 519.296875,
+            "left": 237.734375
+          }
+        },
+        {
+          "text": "百色",
+          "rect": {
+            "x": 109.625,
+            "y": 524.40625,
+            "width": 21,
+            "height": 14,
+            "top": 524.40625,
+            "right": 130.625,
+            "bottom": 538.40625,
+            "left": 109.625
+          }
+        },
+        {
+          "text": "河池",
+          "rect": {
+            "x": 175.875,
+            "y": 487.84375,
+            "width": 21,
+            "height": 14,
+            "top": 487.84375,
+            "right": 196.875,
+            "bottom": 501.84375,
+            "left": 175.875
+          }
+        },
+        {
+          "text": "崇左",
+          "rect": {
+            "x": 143.4375,
+            "y": 592.859375,
+            "width": 21,
+            "height": 14,
+            "top": 592.859375,
+            "right": 164.4375,
+            "bottom": 606.859375,
+            "left": 143.4375
+          }
+        }
+      ],
+      "overlaps": [],
+      "legendItems": 3,
+      "info": "点地图上的城市查看足迹",
+      "infoHeight": 24,
+      "infoOverflow": false,
+      "listRows": 14,
+      "listRowHeights": [
+        44,
+        44,
+        44,
+        44,
+        44,
+        44,
+        44,
+        44,
+        44,
+        44,
+        44,
+        44,
+        44,
+        44
+      ],
+      "source": "地图数据来源：阿里 DataV / 高德，示意图，非测绘成果",
+      "aria": "广西 14 市足迹地图，已点亮 4 市",
+      "header": {
+        "height": 56,
+        "titleClient": 170,
+        "titleScroll": 170,
+        "titleRight": 184,
+        "chips": [
+          {
+            "text": "ZH",
+            "checked": "true",
+            "width": 44,
+            "height": 44
+          },
+          {
+            "text": "EN",
+            "checked": "false",
+            "width": 44,
+            "height": 44
+          },
+          {
+            "text": "VI",
+            "checked": "false",
+            "width": 44,
+            "height": 44
+          },
+          {
+            "text": "TH",
+            "checked": "false",
+            "width": 44,
+            "height": 44
+          }
+        ],
+        "headerRight": 390,
+        "languageRow": false
+      }
+    },
+    "414": {
+      "viewport": 414,
+      "scrollWidth": 414,
+      "stageRatio": 1.3620775210894855,
+      "viewBoxRatio": 1.3620689655172415,
+      "stageRadius": "16px",
+      "paths": 14,
+      "lit": 4,
+      "badges": [
+        "3",
+        "2"
+      ],
+      "fills": [
+        {
+          "fill": "rgb(22, 119, 255)",
+          "opacity": "1",
+          "filter": "none"
+        },
+        {
+          "fill": "rgb(22, 119, 255)",
+          "opacity": "1",
+          "filter": "none"
+        },
+        {
+          "fill": "rgb(22, 119, 255)",
+          "opacity": "1",
+          "filter": "none"
+        },
+        {
+          "fill": "rgb(232, 235, 237)",
+          "opacity": "1",
+          "filter": "none"
+        },
+        {
+          "fill": "rgb(22, 119, 255)",
+          "opacity": "1",
+          "filter": "none"
+        },
+        {
+          "fill": "rgb(232, 235, 237)",
+          "opacity": "1",
+          "filter": "none"
+        },
+        {
+          "fill": "rgb(232, 235, 237)",
+          "opacity": "1",
+          "filter": "none"
+        },
+        {
+          "fill": "rgb(232, 235, 237)",
+          "opacity": "1",
+          "filter": "none"
+        },
+        {
+          "fill": "rgb(232, 235, 237)",
+          "opacity": "1",
+          "filter": "none"
+        },
+        {
+          "fill": "rgb(232, 235, 237)",
+          "opacity": "1",
+          "filter": "none"
+        },
+        {
+          "fill": "rgb(232, 235, 237)",
+          "opacity": "1",
+          "filter": "none"
+        },
+        {
+          "fill": "rgb(232, 235, 237)",
+          "opacity": "1",
+          "filter": "none"
+        },
+        {
+          "fill": "rgb(232, 235, 237)",
+          "opacity": "1",
+          "filter": "none"
+        },
+        {
+          "fill": "rgb(232, 235, 237)",
+          "opacity": "1",
+          "filter": "none"
+        }
+      ],
+      "strokeWidth": "0.8px",
+      "labels": [
+        {
+          "text": "桂林",
+          "rect": {
+            "x": 296.609375,
+            "y": 465.078125,
+            "width": 21,
+            "height": 14,
+            "top": 465.078125,
+            "right": 317.609375,
+            "bottom": 479.078125,
+            "left": 296.609375
+          }
+        },
+        {
+          "text": "南宁",
+          "rect": {
+            "x": 199.90625,
+            "y": 584.796875,
+            "width": 21,
+            "height": 14,
+            "top": 584.796875,
+            "right": 220.90625,
+            "bottom": 598.796875,
+            "left": 199.90625
+          }
+        },
+        {
+          "text": "柳州",
+          "rect": {
+            "x": 253.265625,
+            "y": 511.9375,
+            "width": 21,
+            "height": 14,
+            "top": 511.9375,
+            "right": 274.265625,
+            "bottom": 525.9375,
+            "left": 253.265625
+          }
+        },
+        {
+          "text": "百色",
+          "rect": {
+            "x": 116.65625,
+            "y": 532.3125,
+            "width": 21,
+            "height": 14,
+            "top": 532.3125,
+            "right": 137.65625,
+            "bottom": 546.3125,
+            "left": 116.65625
+          }
+        },
+        {
+          "text": "河池",
+          "rect": {
+            "x": 187.3125,
+            "y": 493.328125,
+            "width": 21,
+            "height": 14,
+            "top": 493.328125,
+            "right": 208.3125,
+            "bottom": 507.328125,
+            "left": 187.3125
+          }
+        },
+        {
+          "text": "崇左",
+          "rect": {
+            "x": 152.71875,
+            "y": 605.3125,
+            "width": 21,
+            "height": 14,
+            "top": 605.3125,
+            "right": 173.71875,
+            "bottom": 619.3125,
+            "left": 152.71875
+          }
+        }
+      ],
+      "overlaps": [],
+      "legendItems": 3,
+      "info": "点地图上的城市查看足迹",
+      "infoHeight": 24,
+      "infoOverflow": false,
+      "listRows": 14,
+      "listRowHeights": [
+        44,
+        44,
+        44,
+        44,
+        44,
+        44,
+        44,
+        44,
+        44,
+        44,
+        44,
+        44,
+        44,
+        44
+      ],
+      "source": "地图数据来源：阿里 DataV / 高德，示意图，非测绘成果",
+      "aria": "广西 14 市足迹地图，已点亮 4 市",
+      "header": {
+        "height": 56,
+        "titleClient": 194,
+        "titleScroll": 194,
+        "titleRight": 208,
+        "chips": [
+          {
+            "text": "ZH",
+            "checked": "true",
+            "width": 44,
+            "height": 44
+          },
+          {
+            "text": "EN",
+            "checked": "false",
+            "width": 44,
+            "height": 44
+          },
+          {
+            "text": "VI",
+            "checked": "false",
+            "width": 44,
+            "height": 44
+          },
+          {
+            "text": "TH",
+            "checked": "false",
+            "width": 44,
+            "height": 44
+          }
+        ],
+        "headerRight": 414,
+        "languageRow": false
+      }
+    },
+    "520": {
+      "viewport": 520,
+      "scrollWidth": 520,
+      "stageRatio": 1.3621144612190164,
+      "viewBoxRatio": 1.3620689655172415,
+      "stageRadius": "16px",
+      "paths": 14,
+      "lit": 4,
+      "badges": [
+        "3",
+        "2"
+      ],
+      "fills": [
+        {
+          "fill": "rgb(22, 119, 255)",
+          "opacity": "1",
+          "filter": "none"
+        },
+        {
+          "fill": "rgb(22, 119, 255)",
+          "opacity": "1",
+          "filter": "none"
+        },
+        {
+          "fill": "rgb(22, 119, 255)",
+          "opacity": "1",
+          "filter": "none"
+        },
+        {
+          "fill": "rgb(232, 235, 237)",
+          "opacity": "1",
+          "filter": "none"
+        },
+        {
+          "fill": "rgb(22, 119, 255)",
+          "opacity": "1",
+          "filter": "none"
+        },
+        {
+          "fill": "rgb(232, 235, 237)",
+          "opacity": "1",
+          "filter": "none"
+        },
+        {
+          "fill": "rgb(232, 235, 237)",
+          "opacity": "1",
+          "filter": "none"
+        },
+        {
+          "fill": "rgb(232, 235, 237)",
+          "opacity": "1",
+          "filter": "none"
+        },
+        {
+          "fill": "rgb(232, 235, 237)",
+          "opacity": "1",
+          "filter": "none"
+        },
+        {
+          "fill": "rgb(232, 235, 237)",
+          "opacity": "1",
+          "filter": "none"
+        },
+        {
+          "fill": "rgb(232, 235, 237)",
+          "opacity": "1",
+          "filter": "none"
+        },
+        {
+          "fill": "rgb(232, 235, 237)",
+          "opacity": "1",
+          "filter": "none"
+        },
+        {
+          "fill": "rgb(232, 235, 237)",
+          "opacity": "1",
+          "filter": "none"
+        },
+        {
+          "fill": "rgb(232, 235, 237)",
+          "opacity": "1",
+          "filter": "none"
+        }
+      ],
+      "strokeWidth": "0.8px",
+      "labels": [
+        {
+          "text": "桂林",
+          "rect": {
+            "x": 377.09375,
+            "y": 481.53125,
+            "width": 21,
+            "height": 14,
+            "top": 481.53125,
+            "right": 398.09375,
+            "bottom": 495.53125,
+            "left": 377.09375
+          }
+        },
+        {
+          "text": "南宁",
+          "rect": {
+            "x": 253.859375,
+            "y": 634.109375,
+            "width": 21,
+            "height": 14,
+            "top": 634.109375,
+            "right": 274.859375,
+            "bottom": 648.109375,
+            "left": 253.859375
+          }
+        },
+        {
+          "text": "柳州",
+          "rect": {
+            "x": 321.859375,
+            "y": 541.25,
+            "width": 21,
+            "height": 14,
+            "top": 541.25,
+            "right": 342.859375,
+            "bottom": 555.25,
+            "left": 321.859375
+          }
+        },
+        {
+          "text": "百色",
+          "rect": {
+            "x": 147.734375,
+            "y": 567.21875,
+            "width": 21,
+            "height": 14,
+            "top": 567.21875,
+            "right": 168.734375,
+            "bottom": 581.21875,
+            "left": 147.734375
+          }
+        },
+        {
+          "text": "河池",
+          "rect": {
+            "x": 237.78125,
+            "y": 517.53125,
+            "width": 21,
+            "height": 14,
+            "top": 517.53125,
+            "right": 258.78125,
+            "bottom": 531.53125,
+            "left": 237.78125
+          }
+        },
+        {
+          "text": "崇左",
+          "rect": {
+            "x": 193.6875,
+            "y": 660.265625,
+            "width": 21,
+            "height": 14,
+            "top": 660.265625,
+            "right": 214.6875,
+            "bottom": 674.265625,
+            "left": 193.6875
+          }
+        }
+      ],
+      "overlaps": [],
+      "legendItems": 3,
+      "info": "点地图上的城市查看足迹",
+      "infoHeight": 24,
+      "infoOverflow": false,
+      "listRows": 14,
+      "listRowHeights": [
+        44,
+        44,
+        44,
+        44,
+        44,
+        44,
+        44,
+        44,
+        44,
+        44,
+        44,
+        44,
+        44,
+        44
+      ],
+      "source": "地图数据来源：阿里 DataV / 高德，示意图，非测绘成果",
+      "aria": "广西 14 市足迹地图，已点亮 4 市",
+      "header": {
+        "height": 56,
+        "titleClient": 300,
+        "titleScroll": 300,
+        "titleRight": 314,
+        "chips": [
+          {
+            "text": "ZH",
+            "checked": "true",
+            "width": 44,
+            "height": 44
+          },
+          {
+            "text": "EN",
+            "checked": "false",
+            "width": 44,
+            "height": 44
+          },
+          {
+            "text": "VI",
+            "checked": "false",
+            "width": 44,
+            "height": 44
+          },
+          {
+            "text": "TH",
+            "checked": "false",
+            "width": 44,
+            "height": 44
+          }
+        ],
+        "headerRight": 520,
+        "languageRow": false
+      }
+    }
+  },
+  "locales": {
+    "zh-CN-375": {
+      "viewport": 375,
+      "scrollWidth": 375,
+      "stageRatio": 1.3621197252208046,
+      "viewBoxRatio": 1.3620689655172415,
+      "stageRadius": "16px",
+      "paths": 14,
+      "lit": 4,
+      "badges": [
+        "3",
+        "2"
+      ],
+      "fills": [
+        {
+          "fill": "rgb(22, 119, 255)",
+          "opacity": "1",
+          "filter": "none"
+        },
+        {
+          "fill": "rgb(22, 119, 255)",
+          "opacity": "1",
+          "filter": "none"
+        },
+        {
+          "fill": "rgb(22, 119, 255)",
+          "opacity": "1",
+          "filter": "none"
+        },
+        {
+          "fill": "rgb(232, 235, 237)",
+          "opacity": "1",
+          "filter": "none"
+        },
+        {
+          "fill": "rgb(22, 119, 255)",
+          "opacity": "1",
+          "filter": "none"
+        },
+        {
+          "fill": "rgb(232, 235, 237)",
+          "opacity": "1",
+          "filter": "none"
+        },
+        {
+          "fill": "rgb(232, 235, 237)",
+          "opacity": "1",
+          "filter": "none"
+        },
+        {
+          "fill": "rgb(232, 235, 237)",
+          "opacity": "1",
+          "filter": "none"
+        },
+        {
+          "fill": "rgb(232, 235, 237)",
+          "opacity": "1",
+          "filter": "none"
+        },
+        {
+          "fill": "rgb(232, 235, 237)",
+          "opacity": "1",
+          "filter": "none"
+        },
+        {
+          "fill": "rgb(232, 235, 237)",
+          "opacity": "1",
+          "filter": "none"
+        },
+        {
+          "fill": "rgb(232, 235, 237)",
+          "opacity": "1",
+          "filter": "none"
+        },
+        {
+          "fill": "rgb(232, 235, 237)",
+          "opacity": "1",
+          "filter": "none"
+        },
+        {
+          "fill": "rgb(232, 235, 237)",
+          "opacity": "1",
+          "filter": "none"
+        }
+      ],
+      "strokeWidth": "0.8px",
+      "labels": [
+        {
+          "text": "桂林",
+          "rect": {
+            "x": 267,
+            "y": 459.03125,
+            "width": 21,
+            "height": 14,
+            "top": 459.03125,
+            "right": 288,
+            "bottom": 473.03125,
+            "left": 267
+          }
+        },
+        {
+          "text": "南宁",
+          "rect": {
+            "x": 180.0625,
+            "y": 566.640625,
+            "width": 21,
+            "height": 14,
+            "top": 566.640625,
+            "right": 201.0625,
+            "bottom": 580.640625,
+            "left": 180.0625
+          }
+        },
+        {
+          "text": "柳州",
+          "rect": {
+            "x": 228.03125,
+            "y": 501.15625,
+            "width": 21,
+            "height": 14,
+            "top": 501.15625,
+            "right": 249.03125,
+            "bottom": 515.15625,
+            "left": 228.03125
+          }
+        },
+        {
+          "text": "百色",
+          "rect": {
+            "x": 105.21875,
+            "y": 519.46875,
+            "width": 21,
+            "height": 14,
+            "top": 519.46875,
+            "right": 126.21875,
+            "bottom": 533.46875,
+            "left": 105.21875
+          }
+        },
+        {
+          "text": "河池",
+          "rect": {
+            "x": 168.734375,
+            "y": 484.421875,
+            "width": 21,
+            "height": 14,
+            "top": 484.421875,
+            "right": 189.734375,
+            "bottom": 498.421875,
+            "left": 168.734375
+          }
+        },
+        {
+          "text": "崇左",
+          "rect": {
+            "x": 137.640625,
+            "y": 585.078125,
+            "width": 21,
+            "height": 14,
+            "top": 585.078125,
+            "right": 158.640625,
+            "bottom": 599.078125,
+            "left": 137.640625
+          }
+        }
+      ],
+      "overlaps": [],
+      "legendItems": 3,
+      "info": "点地图上的城市查看足迹",
+      "infoHeight": 24,
+      "infoOverflow": false,
+      "listRows": 14,
+      "listRowHeights": [
+        44,
+        44,
+        44,
+        44,
+        44,
+        44,
+        44,
+        44,
+        44,
+        44,
+        44,
+        44,
+        44,
+        44
+      ],
+      "source": "地图数据来源：阿里 DataV / 高德，示意图，非测绘成果",
+      "aria": "广西 14 市足迹地图，已点亮 4 市",
+      "header": {
+        "height": 56,
+        "titleClient": 155,
+        "titleScroll": 155,
+        "titleRight": 169,
+        "chips": [
+          {
+            "text": "ZH",
+            "checked": "true",
+            "width": 44,
+            "height": 44
+          },
+          {
+            "text": "EN",
+            "checked": "false",
+            "width": 44,
+            "height": 44
+          },
+          {
+            "text": "VI",
+            "checked": "false",
+            "width": 44,
+            "height": 44
+          },
+          {
+            "text": "TH",
+            "checked": "false",
+            "width": 44,
+            "height": 44
+          }
+        ],
+        "headerRight": 375,
+        "languageRow": false
+      }
+    },
+    "zh-CN-390": {
+      "viewport": 390,
+      "scrollWidth": 390,
+      "stageRatio": 1.3621024163678053,
+      "viewBoxRatio": 1.3620689655172415,
+      "stageRadius": "16px",
+      "paths": 14,
+      "lit": 4,
+      "badges": [
+        "3",
+        "2"
+      ],
+      "fills": [
+        {
+          "fill": "rgb(22, 119, 255)",
+          "opacity": "1",
+          "filter": "none"
+        },
+        {
+          "fill": "rgb(22, 119, 255)",
+          "opacity": "1",
+          "filter": "none"
+        },
+        {
+          "fill": "rgb(22, 119, 255)",
+          "opacity": "1",
+          "filter": "none"
+        },
+        {
+          "fill": "rgb(232, 235, 237)",
+          "opacity": "1",
+          "filter": "none"
+        },
+        {
+          "fill": "rgb(22, 119, 255)",
+          "opacity": "1",
+          "filter": "none"
+        },
+        {
+          "fill": "rgb(232, 235, 237)",
+          "opacity": "1",
+          "filter": "none"
+        },
+        {
+          "fill": "rgb(232, 235, 237)",
+          "opacity": "1",
+          "filter": "none"
+        },
+        {
+          "fill": "rgb(232, 235, 237)",
+          "opacity": "1",
+          "filter": "none"
+        },
+        {
+          "fill": "rgb(232, 235, 237)",
+          "opacity": "1",
+          "filter": "none"
+        },
+        {
+          "fill": "rgb(232, 235, 237)",
+          "opacity": "1",
+          "filter": "none"
+        },
+        {
+          "fill": "rgb(232, 235, 237)",
+          "opacity": "1",
+          "filter": "none"
+        },
+        {
+          "fill": "rgb(232, 235, 237)",
+          "opacity": "1",
+          "filter": "none"
+        },
+        {
+          "fill": "rgb(232, 235, 237)",
+          "opacity": "1",
+          "filter": "none"
+        },
+        {
+          "fill": "rgb(232, 235, 237)",
+          "opacity": "1",
+          "filter": "none"
+        }
+      ],
+      "strokeWidth": "0.8px",
+      "labels": [
+        {
+          "text": "桂林",
+          "rect": {
+            "x": 278.390625,
+            "y": 461.359375,
+            "width": 21,
+            "height": 14,
+            "top": 461.359375,
+            "right": 299.390625,
+            "bottom": 475.359375,
+            "left": 278.390625
+          }
+        },
+        {
+          "text": "南宁",
+          "rect": {
+            "x": 187.703125,
+            "y": 573.625,
+            "width": 21,
+            "height": 14,
+            "top": 573.625,
+            "right": 208.703125,
+            "bottom": 587.625,
+            "left": 187.703125
+          }
+        },
+        {
+          "text": "柳州",
+          "rect": {
+            "x": 237.734375,
+            "y": 505.296875,
+            "width": 21,
+            "height": 14,
+            "top": 505.296875,
+            "right": 258.734375,
+            "bottom": 519.296875,
+            "left": 237.734375
+          }
+        },
+        {
+          "text": "百色",
+          "rect": {
+            "x": 109.625,
+            "y": 524.40625,
+            "width": 21,
+            "height": 14,
+            "top": 524.40625,
+            "right": 130.625,
+            "bottom": 538.40625,
+            "left": 109.625
+          }
+        },
+        {
+          "text": "河池",
+          "rect": {
+            "x": 175.875,
+            "y": 487.84375,
+            "width": 21,
+            "height": 14,
+            "top": 487.84375,
+            "right": 196.875,
+            "bottom": 501.84375,
+            "left": 175.875
+          }
+        },
+        {
+          "text": "崇左",
+          "rect": {
+            "x": 143.4375,
+            "y": 592.859375,
+            "width": 21,
+            "height": 14,
+            "top": 592.859375,
+            "right": 164.4375,
+            "bottom": 606.859375,
+            "left": 143.4375
+          }
+        }
+      ],
+      "overlaps": [],
+      "legendItems": 3,
+      "info": "点地图上的城市查看足迹",
+      "infoHeight": 24,
+      "infoOverflow": false,
+      "listRows": 14,
+      "listRowHeights": [
+        44,
+        44,
+        44,
+        44,
+        44,
+        44,
+        44,
+        44,
+        44,
+        44,
+        44,
+        44,
+        44,
+        44
+      ],
+      "source": "地图数据来源：阿里 DataV / 高德，示意图，非测绘成果",
+      "aria": "广西 14 市足迹地图，已点亮 4 市",
+      "header": {
+        "height": 56,
+        "titleClient": 170,
+        "titleScroll": 170,
+        "titleRight": 184,
+        "chips": [
+          {
+            "text": "ZH",
+            "checked": "true",
+            "width": 44,
+            "height": 44
+          },
+          {
+            "text": "EN",
+            "checked": "false",
+            "width": 44,
+            "height": 44
+          },
+          {
+            "text": "VI",
+            "checked": "false",
+            "width": 44,
+            "height": 44
+          },
+          {
+            "text": "TH",
+            "checked": "false",
+            "width": 44,
+            "height": 44
+          }
+        ],
+        "headerRight": 390,
+        "languageRow": false
+      }
+    },
+    "zh-CN-414": {
+      "viewport": 414,
+      "scrollWidth": 414,
+      "stageRatio": 1.3620775210894855,
+      "viewBoxRatio": 1.3620689655172415,
+      "stageRadius": "16px",
+      "paths": 14,
+      "lit": 4,
+      "badges": [
+        "3",
+        "2"
+      ],
+      "fills": [
+        {
+          "fill": "rgb(22, 119, 255)",
+          "opacity": "1",
+          "filter": "none"
+        },
+        {
+          "fill": "rgb(22, 119, 255)",
+          "opacity": "1",
+          "filter": "none"
+        },
+        {
+          "fill": "rgb(22, 119, 255)",
+          "opacity": "1",
+          "filter": "none"
+        },
+        {
+          "fill": "rgb(232, 235, 237)",
+          "opacity": "1",
+          "filter": "none"
+        },
+        {
+          "fill": "rgb(22, 119, 255)",
+          "opacity": "1",
+          "filter": "none"
+        },
+        {
+          "fill": "rgb(232, 235, 237)",
+          "opacity": "1",
+          "filter": "none"
+        },
+        {
+          "fill": "rgb(232, 235, 237)",
+          "opacity": "1",
+          "filter": "none"
+        },
+        {
+          "fill": "rgb(232, 235, 237)",
+          "opacity": "1",
+          "filter": "none"
+        },
+        {
+          "fill": "rgb(232, 235, 237)",
+          "opacity": "1",
+          "filter": "none"
+        },
+        {
+          "fill": "rgb(232, 235, 237)",
+          "opacity": "1",
+          "filter": "none"
+        },
+        {
+          "fill": "rgb(232, 235, 237)",
+          "opacity": "1",
+          "filter": "none"
+        },
+        {
+          "fill": "rgb(232, 235, 237)",
+          "opacity": "1",
+          "filter": "none"
+        },
+        {
+          "fill": "rgb(232, 235, 237)",
+          "opacity": "1",
+          "filter": "none"
+        },
+        {
+          "fill": "rgb(232, 235, 237)",
+          "opacity": "1",
+          "filter": "none"
+        }
+      ],
+      "strokeWidth": "0.8px",
+      "labels": [
+        {
+          "text": "桂林",
+          "rect": {
+            "x": 296.609375,
+            "y": 465.078125,
+            "width": 21,
+            "height": 14,
+            "top": 465.078125,
+            "right": 317.609375,
+            "bottom": 479.078125,
+            "left": 296.609375
+          }
+        },
+        {
+          "text": "南宁",
+          "rect": {
+            "x": 199.90625,
+            "y": 584.796875,
+            "width": 21,
+            "height": 14,
+            "top": 584.796875,
+            "right": 220.90625,
+            "bottom": 598.796875,
+            "left": 199.90625
+          }
+        },
+        {
+          "text": "柳州",
+          "rect": {
+            "x": 253.265625,
+            "y": 511.9375,
+            "width": 21,
+            "height": 14,
+            "top": 511.9375,
+            "right": 274.265625,
+            "bottom": 525.9375,
+            "left": 253.265625
+          }
+        },
+        {
+          "text": "百色",
+          "rect": {
+            "x": 116.65625,
+            "y": 532.3125,
+            "width": 21,
+            "height": 14,
+            "top": 532.3125,
+            "right": 137.65625,
+            "bottom": 546.3125,
+            "left": 116.65625
+          }
+        },
+        {
+          "text": "河池",
+          "rect": {
+            "x": 187.3125,
+            "y": 493.328125,
+            "width": 21,
+            "height": 14,
+            "top": 493.328125,
+            "right": 208.3125,
+            "bottom": 507.328125,
+            "left": 187.3125
+          }
+        },
+        {
+          "text": "崇左",
+          "rect": {
+            "x": 152.71875,
+            "y": 605.3125,
+            "width": 21,
+            "height": 14,
+            "top": 605.3125,
+            "right": 173.71875,
+            "bottom": 619.3125,
+            "left": 152.71875
+          }
+        }
+      ],
+      "overlaps": [],
+      "legendItems": 3,
+      "info": "点地图上的城市查看足迹",
+      "infoHeight": 24,
+      "infoOverflow": false,
+      "listRows": 14,
+      "listRowHeights": [
+        44,
+        44,
+        44,
+        44,
+        44,
+        44,
+        44,
+        44,
+        44,
+        44,
+        44,
+        44,
+        44,
+        44
+      ],
+      "source": "地图数据来源：阿里 DataV / 高德，示意图，非测绘成果",
+      "aria": "广西 14 市足迹地图，已点亮 4 市",
+      "header": {
+        "height": 56,
+        "titleClient": 194,
+        "titleScroll": 194,
+        "titleRight": 208,
+        "chips": [
+          {
+            "text": "ZH",
+            "checked": "true",
+            "width": 44,
+            "height": 44
+          },
+          {
+            "text": "EN",
+            "checked": "false",
+            "width": 44,
+            "height": 44
+          },
+          {
+            "text": "VI",
+            "checked": "false",
+            "width": 44,
+            "height": 44
+          },
+          {
+            "text": "TH",
+            "checked": "false",
+            "width": 44,
+            "height": 44
+          }
+        ],
+        "headerRight": 414,
+        "languageRow": false
+      }
+    },
+    "zh-CN-520": {
+      "viewport": 520,
+      "scrollWidth": 520,
+      "stageRatio": 1.3621144612190164,
+      "viewBoxRatio": 1.3620689655172415,
+      "stageRadius": "16px",
+      "paths": 14,
+      "lit": 4,
+      "badges": [
+        "3",
+        "2"
+      ],
+      "fills": [
+        {
+          "fill": "rgb(22, 119, 255)",
+          "opacity": "1",
+          "filter": "none"
+        },
+        {
+          "fill": "rgb(22, 119, 255)",
+          "opacity": "1",
+          "filter": "none"
+        },
+        {
+          "fill": "rgb(22, 119, 255)",
+          "opacity": "1",
+          "filter": "none"
+        },
+        {
+          "fill": "rgb(232, 235, 237)",
+          "opacity": "1",
+          "filter": "none"
+        },
+        {
+          "fill": "rgb(22, 119, 255)",
+          "opacity": "1",
+          "filter": "none"
+        },
+        {
+          "fill": "rgb(232, 235, 237)",
+          "opacity": "1",
+          "filter": "none"
+        },
+        {
+          "fill": "rgb(232, 235, 237)",
+          "opacity": "1",
+          "filter": "none"
+        },
+        {
+          "fill": "rgb(232, 235, 237)",
+          "opacity": "1",
+          "filter": "none"
+        },
+        {
+          "fill": "rgb(232, 235, 237)",
+          "opacity": "1",
+          "filter": "none"
+        },
+        {
+          "fill": "rgb(232, 235, 237)",
+          "opacity": "1",
+          "filter": "none"
+        },
+        {
+          "fill": "rgb(232, 235, 237)",
+          "opacity": "1",
+          "filter": "none"
+        },
+        {
+          "fill": "rgb(232, 235, 237)",
+          "opacity": "1",
+          "filter": "none"
+        },
+        {
+          "fill": "rgb(232, 235, 237)",
+          "opacity": "1",
+          "filter": "none"
+        },
+        {
+          "fill": "rgb(232, 235, 237)",
+          "opacity": "1",
+          "filter": "none"
+        }
+      ],
+      "strokeWidth": "0.8px",
+      "labels": [
+        {
+          "text": "桂林",
+          "rect": {
+            "x": 377.09375,
+            "y": 481.53125,
+            "width": 21,
+            "height": 14,
+            "top": 481.53125,
+            "right": 398.09375,
+            "bottom": 495.53125,
+            "left": 377.09375
+          }
+        },
+        {
+          "text": "南宁",
+          "rect": {
+            "x": 253.859375,
+            "y": 634.109375,
+            "width": 21,
+            "height": 14,
+            "top": 634.109375,
+            "right": 274.859375,
+            "bottom": 648.109375,
+            "left": 253.859375
+          }
+        },
+        {
+          "text": "柳州",
+          "rect": {
+            "x": 321.859375,
+            "y": 541.25,
+            "width": 21,
+            "height": 14,
+            "top": 541.25,
+            "right": 342.859375,
+            "bottom": 555.25,
+            "left": 321.859375
+          }
+        },
+        {
+          "text": "百色",
+          "rect": {
+            "x": 147.734375,
+            "y": 567.21875,
+            "width": 21,
+            "height": 14,
+            "top": 567.21875,
+            "right": 168.734375,
+            "bottom": 581.21875,
+            "left": 147.734375
+          }
+        },
+        {
+          "text": "河池",
+          "rect": {
+            "x": 237.78125,
+            "y": 517.53125,
+            "width": 21,
+            "height": 14,
+            "top": 517.53125,
+            "right": 258.78125,
+            "bottom": 531.53125,
+            "left": 237.78125
+          }
+        },
+        {
+          "text": "崇左",
+          "rect": {
+            "x": 193.6875,
+            "y": 660.265625,
+            "width": 21,
+            "height": 14,
+            "top": 660.265625,
+            "right": 214.6875,
+            "bottom": 674.265625,
+            "left": 193.6875
+          }
+        }
+      ],
+      "overlaps": [],
+      "legendItems": 3,
+      "info": "点地图上的城市查看足迹",
+      "infoHeight": 24,
+      "infoOverflow": false,
+      "listRows": 14,
+      "listRowHeights": [
+        44,
+        44,
+        44,
+        44,
+        44,
+        44,
+        44,
+        44,
+        44,
+        44,
+        44,
+        44,
+        44,
+        44
+      ],
+      "source": "地图数据来源：阿里 DataV / 高德，示意图，非测绘成果",
+      "aria": "广西 14 市足迹地图，已点亮 4 市",
+      "header": {
+        "height": 56,
+        "titleClient": 300,
+        "titleScroll": 300,
+        "titleRight": 314,
+        "chips": [
+          {
+            "text": "ZH",
+            "checked": "true",
+            "width": 44,
+            "height": 44
+          },
+          {
+            "text": "EN",
+            "checked": "false",
+            "width": 44,
+            "height": 44
+          },
+          {
+            "text": "VI",
+            "checked": "false",
+            "width": 44,
+            "height": 44
+          },
+          {
+            "text": "TH",
+            "checked": "false",
+            "width": 44,
+            "height": 44
+          }
+        ],
+        "headerRight": 520,
+        "languageRow": false
+      }
+    },
+    "en-375": {
+      "viewport": 375,
+      "scrollWidth": 375,
+      "stageRatio": 1.3621197252208046,
+      "viewBoxRatio": 1.3620689655172415,
+      "stageRadius": "16px",
+      "paths": 14,
+      "lit": 4,
+      "badges": [
+        "3",
+        "2"
+      ],
+      "fills": [
+        {
+          "fill": "rgb(22, 119, 255)",
+          "opacity": "1",
+          "filter": "none"
+        },
+        {
+          "fill": "rgb(22, 119, 255)",
+          "opacity": "1",
+          "filter": "none"
+        },
+        {
+          "fill": "rgb(22, 119, 255)",
+          "opacity": "1",
+          "filter": "none"
+        },
+        {
+          "fill": "rgb(232, 235, 237)",
+          "opacity": "1",
+          "filter": "none"
+        },
+        {
+          "fill": "rgb(22, 119, 255)",
+          "opacity": "1",
+          "filter": "none"
+        },
+        {
+          "fill": "rgb(232, 235, 237)",
+          "opacity": "1",
+          "filter": "none"
+        },
+        {
+          "fill": "rgb(232, 235, 237)",
+          "opacity": "1",
+          "filter": "none"
+        },
+        {
+          "fill": "rgb(232, 235, 237)",
+          "opacity": "1",
+          "filter": "none"
+        },
+        {
+          "fill": "rgb(232, 235, 237)",
+          "opacity": "1",
+          "filter": "none"
+        },
+        {
+          "fill": "rgb(232, 235, 237)",
+          "opacity": "1",
+          "filter": "none"
+        },
+        {
+          "fill": "rgb(232, 235, 237)",
+          "opacity": "1",
+          "filter": "none"
+        },
+        {
+          "fill": "rgb(232, 235, 237)",
+          "opacity": "1",
+          "filter": "none"
+        },
+        {
+          "fill": "rgb(232, 235, 237)",
+          "opacity": "1",
+          "filter": "none"
+        },
+        {
+          "fill": "rgb(232, 235, 237)",
+          "opacity": "1",
+          "filter": "none"
+        }
+      ],
+      "strokeWidth": "0.8px",
+      "labels": [
+        {
+          "text": "桂林",
+          "rect": {
+            "x": 267,
+            "y": 459.03125,
+            "width": 21,
+            "height": 14,
+            "top": 459.03125,
+            "right": 288,
+            "bottom": 473.03125,
+            "left": 267
+          }
+        },
+        {
+          "text": "南宁",
+          "rect": {
+            "x": 180.0625,
+            "y": 566.640625,
+            "width": 21,
+            "height": 14,
+            "top": 566.640625,
+            "right": 201.0625,
+            "bottom": 580.640625,
+            "left": 180.0625
+          }
+        },
+        {
+          "text": "柳州",
+          "rect": {
+            "x": 228.03125,
+            "y": 501.15625,
+            "width": 21,
+            "height": 14,
+            "top": 501.15625,
+            "right": 249.03125,
+            "bottom": 515.15625,
+            "left": 228.03125
+          }
+        },
+        {
+          "text": "百色",
+          "rect": {
+            "x": 105.21875,
+            "y": 519.46875,
+            "width": 21,
+            "height": 14,
+            "top": 519.46875,
+            "right": 126.21875,
+            "bottom": 533.46875,
+            "left": 105.21875
+          }
+        },
+        {
+          "text": "河池",
+          "rect": {
+            "x": 168.734375,
+            "y": 484.421875,
+            "width": 21,
+            "height": 14,
+            "top": 484.421875,
+            "right": 189.734375,
+            "bottom": 498.421875,
+            "left": 168.734375
+          }
+        },
+        {
+          "text": "崇左",
+          "rect": {
+            "x": 137.640625,
+            "y": 585.078125,
+            "width": 21,
+            "height": 14,
+            "top": 585.078125,
+            "right": 158.640625,
+            "bottom": 599.078125,
+            "left": 137.640625
+          }
+        }
+      ],
+      "overlaps": [],
+      "legendItems": 3,
+      "info": "Tap a city to view its footprint",
+      "infoHeight": 24,
+      "infoOverflow": false,
+      "listRows": 14,
+      "listRowHeights": [
+        44,
+        44,
+        44,
+        44,
+        44,
+        44,
+        44,
+        44,
+        44,
+        44,
+        44,
+        44,
+        44,
+        44
+      ],
+      "source": "Map data: Alibaba DataV / Amap. Schematic only, not a survey product.",
+      "aria": "Guangxi 14-city footprint map, 4 cities lit",
+      "header": {
+        "height": 56,
+        "titleClient": 155,
+        "titleScroll": 155,
+        "titleRight": 169,
+        "chips": [
+          {
+            "text": "ZH",
+            "checked": "false",
+            "width": 44,
+            "height": 44
+          },
+          {
+            "text": "EN",
+            "checked": "true",
+            "width": 44,
+            "height": 44
+          },
+          {
+            "text": "VI",
+            "checked": "false",
+            "width": 44,
+            "height": 44
+          },
+          {
+            "text": "TH",
+            "checked": "false",
+            "width": 44,
+            "height": 44
+          }
+        ],
+        "headerRight": 375,
+        "languageRow": false
+      }
+    },
+    "en-390": {
+      "viewport": 390,
+      "scrollWidth": 390,
+      "stageRatio": 1.3621024163678053,
+      "viewBoxRatio": 1.3620689655172415,
+      "stageRadius": "16px",
+      "paths": 14,
+      "lit": 4,
+      "badges": [
+        "3",
+        "2"
+      ],
+      "fills": [
+        {
+          "fill": "rgb(22, 119, 255)",
+          "opacity": "1",
+          "filter": "none"
+        },
+        {
+          "fill": "rgb(22, 119, 255)",
+          "opacity": "1",
+          "filter": "none"
+        },
+        {
+          "fill": "rgb(22, 119, 255)",
+          "opacity": "1",
+          "filter": "none"
+        },
+        {
+          "fill": "rgb(232, 235, 237)",
+          "opacity": "1",
+          "filter": "none"
+        },
+        {
+          "fill": "rgb(22, 119, 255)",
+          "opacity": "1",
+          "filter": "none"
+        },
+        {
+          "fill": "rgb(232, 235, 237)",
+          "opacity": "1",
+          "filter": "none"
+        },
+        {
+          "fill": "rgb(232, 235, 237)",
+          "opacity": "1",
+          "filter": "none"
+        },
+        {
+          "fill": "rgb(232, 235, 237)",
+          "opacity": "1",
+          "filter": "none"
+        },
+        {
+          "fill": "rgb(232, 235, 237)",
+          "opacity": "1",
+          "filter": "none"
+        },
+        {
+          "fill": "rgb(232, 235, 237)",
+          "opacity": "1",
+          "filter": "none"
+        },
+        {
+          "fill": "rgb(232, 235, 237)",
+          "opacity": "1",
+          "filter": "none"
+        },
+        {
+          "fill": "rgb(232, 235, 237)",
+          "opacity": "1",
+          "filter": "none"
+        },
+        {
+          "fill": "rgb(232, 235, 237)",
+          "opacity": "1",
+          "filter": "none"
+        },
+        {
+          "fill": "rgb(232, 235, 237)",
+          "opacity": "1",
+          "filter": "none"
+        }
+      ],
+      "strokeWidth": "0.8px",
+      "labels": [
+        {
+          "text": "桂林",
+          "rect": {
+            "x": 278.390625,
+            "y": 461.359375,
+            "width": 21,
+            "height": 14,
+            "top": 461.359375,
+            "right": 299.390625,
+            "bottom": 475.359375,
+            "left": 278.390625
+          }
+        },
+        {
+          "text": "南宁",
+          "rect": {
+            "x": 187.703125,
+            "y": 573.625,
+            "width": 21,
+            "height": 14,
+            "top": 573.625,
+            "right": 208.703125,
+            "bottom": 587.625,
+            "left": 187.703125
+          }
+        },
+        {
+          "text": "柳州",
+          "rect": {
+            "x": 237.734375,
+            "y": 505.296875,
+            "width": 21,
+            "height": 14,
+            "top": 505.296875,
+            "right": 258.734375,
+            "bottom": 519.296875,
+            "left": 237.734375
+          }
+        },
+        {
+          "text": "百色",
+          "rect": {
+            "x": 109.625,
+            "y": 524.40625,
+            "width": 21,
+            "height": 14,
+            "top": 524.40625,
+            "right": 130.625,
+            "bottom": 538.40625,
+            "left": 109.625
+          }
+        },
+        {
+          "text": "河池",
+          "rect": {
+            "x": 175.875,
+            "y": 487.84375,
+            "width": 21,
+            "height": 14,
+            "top": 487.84375,
+            "right": 196.875,
+            "bottom": 501.84375,
+            "left": 175.875
+          }
+        },
+        {
+          "text": "崇左",
+          "rect": {
+            "x": 143.4375,
+            "y": 592.859375,
+            "width": 21,
+            "height": 14,
+            "top": 592.859375,
+            "right": 164.4375,
+            "bottom": 606.859375,
+            "left": 143.4375
+          }
+        }
+      ],
+      "overlaps": [],
+      "legendItems": 3,
+      "info": "Tap a city to view its footprint",
+      "infoHeight": 24,
+      "infoOverflow": false,
+      "listRows": 14,
+      "listRowHeights": [
+        44,
+        44,
+        44,
+        44,
+        44,
+        44,
+        44,
+        44,
+        44,
+        44,
+        44,
+        44,
+        44,
+        44
+      ],
+      "source": "Map data: Alibaba DataV / Amap. Schematic only, not a survey product.",
+      "aria": "Guangxi 14-city footprint map, 4 cities lit",
+      "header": {
+        "height": 56,
+        "titleClient": 170,
+        "titleScroll": 170,
+        "titleRight": 184,
+        "chips": [
+          {
+            "text": "ZH",
+            "checked": "false",
+            "width": 44,
+            "height": 44
+          },
+          {
+            "text": "EN",
+            "checked": "true",
+            "width": 44,
+            "height": 44
+          },
+          {
+            "text": "VI",
+            "checked": "false",
+            "width": 44,
+            "height": 44
+          },
+          {
+            "text": "TH",
+            "checked": "false",
+            "width": 44,
+            "height": 44
+          }
+        ],
+        "headerRight": 390,
+        "languageRow": false
+      }
+    },
+    "en-414": {
+      "viewport": 414,
+      "scrollWidth": 414,
+      "stageRatio": 1.3620775210894855,
+      "viewBoxRatio": 1.3620689655172415,
+      "stageRadius": "16px",
+      "paths": 14,
+      "lit": 4,
+      "badges": [
+        "3",
+        "2"
+      ],
+      "fills": [
+        {
+          "fill": "rgb(22, 119, 255)",
+          "opacity": "1",
+          "filter": "none"
+        },
+        {
+          "fill": "rgb(22, 119, 255)",
+          "opacity": "1",
+          "filter": "none"
+        },
+        {
+          "fill": "rgb(22, 119, 255)",
+          "opacity": "1",
+          "filter": "none"
+        },
+        {
+          "fill": "rgb(232, 235, 237)",
+          "opacity": "1",
+          "filter": "none"
+        },
+        {
+          "fill": "rgb(22, 119, 255)",
+          "opacity": "1",
+          "filter": "none"
+        },
+        {
+          "fill": "rgb(232, 235, 237)",
+          "opacity": "1",
+          "filter": "none"
+        },
+        {
+          "fill": "rgb(232, 235, 237)",
+          "opacity": "1",
+          "filter": "none"
+        },
+        {
+          "fill": "rgb(232, 235, 237)",
+          "opacity": "1",
+          "filter": "none"
+        },
+        {
+          "fill": "rgb(232, 235, 237)",
+          "opacity": "1",
+          "filter": "none"
+        },
+        {
+          "fill": "rgb(232, 235, 237)",
+          "opacity": "1",
+          "filter": "none"
+        },
+        {
+          "fill": "rgb(232, 235, 237)",
+          "opacity": "1",
+          "filter": "none"
+        },
+        {
+          "fill": "rgb(232, 235, 237)",
+          "opacity": "1",
+          "filter": "none"
+        },
+        {
+          "fill": "rgb(232, 235, 237)",
+          "opacity": "1",
+          "filter": "none"
+        },
+        {
+          "fill": "rgb(232, 235, 237)",
+          "opacity": "1",
+          "filter": "none"
+        }
+      ],
+      "strokeWidth": "0.8px",
+      "labels": [
+        {
+          "text": "桂林",
+          "rect": {
+            "x": 296.609375,
+            "y": 465.078125,
+            "width": 21,
+            "height": 14,
+            "top": 465.078125,
+            "right": 317.609375,
+            "bottom": 479.078125,
+            "left": 296.609375
+          }
+        },
+        {
+          "text": "南宁",
+          "rect": {
+            "x": 199.90625,
+            "y": 584.796875,
+            "width": 21,
+            "height": 14,
+            "top": 584.796875,
+            "right": 220.90625,
+            "bottom": 598.796875,
+            "left": 199.90625
+          }
+        },
+        {
+          "text": "柳州",
+          "rect": {
+            "x": 253.265625,
+            "y": 511.9375,
+            "width": 21,
+            "height": 14,
+            "top": 511.9375,
+            "right": 274.265625,
+            "bottom": 525.9375,
+            "left": 253.265625
+          }
+        },
+        {
+          "text": "百色",
+          "rect": {
+            "x": 116.65625,
+            "y": 532.3125,
+            "width": 21,
+            "height": 14,
+            "top": 532.3125,
+            "right": 137.65625,
+            "bottom": 546.3125,
+            "left": 116.65625
+          }
+        },
+        {
+          "text": "河池",
+          "rect": {
+            "x": 187.3125,
+            "y": 493.328125,
+            "width": 21,
+            "height": 14,
+            "top": 493.328125,
+            "right": 208.3125,
+            "bottom": 507.328125,
+            "left": 187.3125
+          }
+        },
+        {
+          "text": "崇左",
+          "rect": {
+            "x": 152.71875,
+            "y": 605.3125,
+            "width": 21,
+            "height": 14,
+            "top": 605.3125,
+            "right": 173.71875,
+            "bottom": 619.3125,
+            "left": 152.71875
+          }
+        }
+      ],
+      "overlaps": [],
+      "legendItems": 3,
+      "info": "Tap a city to view its footprint",
+      "infoHeight": 24,
+      "infoOverflow": false,
+      "listRows": 14,
+      "listRowHeights": [
+        44,
+        44,
+        44,
+        44,
+        44,
+        44,
+        44,
+        44,
+        44,
+        44,
+        44,
+        44,
+        44,
+        44
+      ],
+      "source": "Map data: Alibaba DataV / Amap. Schematic only, not a survey product.",
+      "aria": "Guangxi 14-city footprint map, 4 cities lit",
+      "header": {
+        "height": 56,
+        "titleClient": 194,
+        "titleScroll": 194,
+        "titleRight": 208,
+        "chips": [
+          {
+            "text": "ZH",
+            "checked": "false",
+            "width": 44,
+            "height": 44
+          },
+          {
+            "text": "EN",
+            "checked": "true",
+            "width": 44,
+            "height": 44
+          },
+          {
+            "text": "VI",
+            "checked": "false",
+            "width": 44,
+            "height": 44
+          },
+          {
+            "text": "TH",
+            "checked": "false",
+            "width": 44,
+            "height": 44
+          }
+        ],
+        "headerRight": 414,
+        "languageRow": false
+      }
+    },
+    "en-520": {
+      "viewport": 520,
+      "scrollWidth": 520,
+      "stageRatio": 1.3621144612190164,
+      "viewBoxRatio": 1.3620689655172415,
+      "stageRadius": "16px",
+      "paths": 14,
+      "lit": 4,
+      "badges": [
+        "3",
+        "2"
+      ],
+      "fills": [
+        {
+          "fill": "rgb(22, 119, 255)",
+          "opacity": "1",
+          "filter": "none"
+        },
+        {
+          "fill": "rgb(22, 119, 255)",
+          "opacity": "1",
+          "filter": "none"
+        },
+        {
+          "fill": "rgb(22, 119, 255)",
+          "opacity": "1",
+          "filter": "none"
+        },
+        {
+          "fill": "rgb(232, 235, 237)",
+          "opacity": "1",
+          "filter": "none"
+        },
+        {
+          "fill": "rgb(22, 119, 255)",
+          "opacity": "1",
+          "filter": "none"
+        },
+        {
+          "fill": "rgb(232, 235, 237)",
+          "opacity": "1",
+          "filter": "none"
+        },
+        {
+          "fill": "rgb(232, 235, 237)",
+          "opacity": "1",
+          "filter": "none"
+        },
+        {
+          "fill": "rgb(232, 235, 237)",
+          "opacity": "1",
+          "filter": "none"
+        },
+        {
+          "fill": "rgb(232, 235, 237)",
+          "opacity": "1",
+          "filter": "none"
+        },
+        {
+          "fill": "rgb(232, 235, 237)",
+          "opacity": "1",
+          "filter": "none"
+        },
+        {
+          "fill": "rgb(232, 235, 237)",
+          "opacity": "1",
+          "filter": "none"
+        },
+        {
+          "fill": "rgb(232, 235, 237)",
+          "opacity": "1",
+          "filter": "none"
+        },
+        {
+          "fill": "rgb(232, 235, 237)",
+          "opacity": "1",
+          "filter": "none"
+        },
+        {
+          "fill": "rgb(232, 235, 237)",
+          "opacity": "1",
+          "filter": "none"
+        }
+      ],
+      "strokeWidth": "0.8px",
+      "labels": [
+        {
+          "text": "桂林",
+          "rect": {
+            "x": 377.09375,
+            "y": 481.53125,
+            "width": 21,
+            "height": 14,
+            "top": 481.53125,
+            "right": 398.09375,
+            "bottom": 495.53125,
+            "left": 377.09375
+          }
+        },
+        {
+          "text": "南宁",
+          "rect": {
+            "x": 253.859375,
+            "y": 634.109375,
+            "width": 21,
+            "height": 14,
+            "top": 634.109375,
+            "right": 274.859375,
+            "bottom": 648.109375,
+            "left": 253.859375
+          }
+        },
+        {
+          "text": "柳州",
+          "rect": {
+            "x": 321.859375,
+            "y": 541.25,
+            "width": 21,
+            "height": 14,
+            "top": 541.25,
+            "right": 342.859375,
+            "bottom": 555.25,
+            "left": 321.859375
+          }
+        },
+        {
+          "text": "百色",
+          "rect": {
+            "x": 147.734375,
+            "y": 567.21875,
+            "width": 21,
+            "height": 14,
+            "top": 567.21875,
+            "right": 168.734375,
+            "bottom": 581.21875,
+            "left": 147.734375
+          }
+        },
+        {
+          "text": "河池",
+          "rect": {
+            "x": 237.78125,
+            "y": 517.53125,
+            "width": 21,
+            "height": 14,
+            "top": 517.53125,
+            "right": 258.78125,
+            "bottom": 531.53125,
+            "left": 237.78125
+          }
+        },
+        {
+          "text": "崇左",
+          "rect": {
+            "x": 193.6875,
+            "y": 660.265625,
+            "width": 21,
+            "height": 14,
+            "top": 660.265625,
+            "right": 214.6875,
+            "bottom": 674.265625,
+            "left": 193.6875
+          }
+        }
+      ],
+      "overlaps": [],
+      "legendItems": 3,
+      "info": "Tap a city to view its footprint",
+      "infoHeight": 24,
+      "infoOverflow": false,
+      "listRows": 14,
+      "listRowHeights": [
+        44,
+        44,
+        44,
+        44,
+        44,
+        44,
+        44,
+        44,
+        44,
+        44,
+        44,
+        44,
+        44,
+        44
+      ],
+      "source": "Map data: Alibaba DataV / Amap. Schematic only, not a survey product.",
+      "aria": "Guangxi 14-city footprint map, 4 cities lit",
+      "header": {
+        "height": 56,
+        "titleClient": 300,
+        "titleScroll": 300,
+        "titleRight": 314,
+        "chips": [
+          {
+            "text": "ZH",
+            "checked": "false",
+            "width": 44,
+            "height": 44
+          },
+          {
+            "text": "EN",
+            "checked": "true",
+            "width": 44,
+            "height": 44
+          },
+          {
+            "text": "VI",
+            "checked": "false",
+            "width": 44,
+            "height": 44
+          },
+          {
+            "text": "TH",
+            "checked": "false",
+            "width": 44,
+            "height": 44
+          }
+        ],
+        "headerRight": 520,
+        "languageRow": false
+      }
+    },
+    "vi-VN-375": {
+      "viewport": 375,
+      "scrollWidth": 375,
+      "stageRatio": 1.3621197252208046,
+      "viewBoxRatio": 1.3620689655172415,
+      "stageRadius": "16px",
+      "paths": 14,
+      "lit": 4,
+      "badges": [
+        "3",
+        "2"
+      ],
+      "fills": [
+        {
+          "fill": "rgb(22, 119, 255)",
+          "opacity": "1",
+          "filter": "none"
+        },
+        {
+          "fill": "rgb(22, 119, 255)",
+          "opacity": "1",
+          "filter": "none"
+        },
+        {
+          "fill": "rgb(22, 119, 255)",
+          "opacity": "1",
+          "filter": "none"
+        },
+        {
+          "fill": "rgb(232, 235, 237)",
+          "opacity": "1",
+          "filter": "none"
+        },
+        {
+          "fill": "rgb(22, 119, 255)",
+          "opacity": "1",
+          "filter": "none"
+        },
+        {
+          "fill": "rgb(232, 235, 237)",
+          "opacity": "1",
+          "filter": "none"
+        },
+        {
+          "fill": "rgb(232, 235, 237)",
+          "opacity": "1",
+          "filter": "none"
+        },
+        {
+          "fill": "rgb(232, 235, 237)",
+          "opacity": "1",
+          "filter": "none"
+        },
+        {
+          "fill": "rgb(232, 235, 237)",
+          "opacity": "1",
+          "filter": "none"
+        },
+        {
+          "fill": "rgb(232, 235, 237)",
+          "opacity": "1",
+          "filter": "none"
+        },
+        {
+          "fill": "rgb(232, 235, 237)",
+          "opacity": "1",
+          "filter": "none"
+        },
+        {
+          "fill": "rgb(232, 235, 237)",
+          "opacity": "1",
+          "filter": "none"
+        },
+        {
+          "fill": "rgb(232, 235, 237)",
+          "opacity": "1",
+          "filter": "none"
+        },
+        {
+          "fill": "rgb(232, 235, 237)",
+          "opacity": "1",
+          "filter": "none"
+        }
+      ],
+      "strokeWidth": "0.8px",
+      "labels": [
+        {
+          "text": "桂林",
+          "rect": {
+            "x": 267,
+            "y": 459.03125,
+            "width": 21,
+            "height": 14,
+            "top": 459.03125,
+            "right": 288,
+            "bottom": 473.03125,
+            "left": 267
+          }
+        },
+        {
+          "text": "南宁",
+          "rect": {
+            "x": 180.0625,
+            "y": 566.640625,
+            "width": 21,
+            "height": 14,
+            "top": 566.640625,
+            "right": 201.0625,
+            "bottom": 580.640625,
+            "left": 180.0625
+          }
+        },
+        {
+          "text": "柳州",
+          "rect": {
+            "x": 228.03125,
+            "y": 501.15625,
+            "width": 21,
+            "height": 14,
+            "top": 501.15625,
+            "right": 249.03125,
+            "bottom": 515.15625,
+            "left": 228.03125
+          }
+        },
+        {
+          "text": "百色",
+          "rect": {
+            "x": 105.21875,
+            "y": 519.46875,
+            "width": 21,
+            "height": 14,
+            "top": 519.46875,
+            "right": 126.21875,
+            "bottom": 533.46875,
+            "left": 105.21875
+          }
+        },
+        {
+          "text": "河池",
+          "rect": {
+            "x": 168.734375,
+            "y": 484.421875,
+            "width": 21,
+            "height": 14,
+            "top": 484.421875,
+            "right": 189.734375,
+            "bottom": 498.421875,
+            "left": 168.734375
+          }
+        },
+        {
+          "text": "崇左",
+          "rect": {
+            "x": 137.640625,
+            "y": 585.078125,
+            "width": 21,
+            "height": 14,
+            "top": 585.078125,
+            "right": 158.640625,
+            "bottom": 599.078125,
+            "left": 137.640625
+          }
+        }
+      ],
+      "overlaps": [],
+      "legendItems": 3,
+      "info": "Chạm vào một thành phố để xem hành trình",
+      "infoHeight": 24,
+      "infoOverflow": false,
+      "listRows": 14,
+      "listRowHeights": [
+        44,
+        44,
+        44,
+        44,
+        44,
+        44,
+        44,
+        44,
+        44,
+        44,
+        44,
+        44,
+        44,
+        44
+      ],
+      "source": "Dữ liệu bản đồ: Alibaba DataV / Amap. Chỉ mang tính minh họa, không phải sản phẩm đo đạc.",
+      "aria": "Bản đồ hành trình 14 thành phố Quảng Tây, đã thắp 4 thành phố",
+      "header": {
+        "height": 56,
+        "titleClient": 155,
+        "titleScroll": 155,
+        "titleRight": 169,
+        "chips": [
+          {
+            "text": "ZH",
+            "checked": "false",
+            "width": 44,
+            "height": 44
+          },
+          {
+            "text": "EN",
+            "checked": "false",
+            "width": 44,
+            "height": 44
+          },
+          {
+            "text": "VI",
+            "checked": "true",
+            "width": 44,
+            "height": 44
+          },
+          {
+            "text": "TH",
+            "checked": "false",
+            "width": 44,
+            "height": 44
+          }
+        ],
+        "headerRight": 375,
+        "languageRow": false
+      }
+    },
+    "vi-VN-390": {
+      "viewport": 390,
+      "scrollWidth": 390,
+      "stageRatio": 1.3621024163678053,
+      "viewBoxRatio": 1.3620689655172415,
+      "stageRadius": "16px",
+      "paths": 14,
+      "lit": 4,
+      "badges": [
+        "3",
+        "2"
+      ],
+      "fills": [
+        {
+          "fill": "rgb(22, 119, 255)",
+          "opacity": "1",
+          "filter": "none"
+        },
+        {
+          "fill": "rgb(22, 119, 255)",
+          "opacity": "1",
+          "filter": "none"
+        },
+        {
+          "fill": "rgb(22, 119, 255)",
+          "opacity": "1",
+          "filter": "none"
+        },
+        {
+          "fill": "rgb(232, 235, 237)",
+          "opacity": "1",
+          "filter": "none"
+        },
+        {
+          "fill": "rgb(22, 119, 255)",
+          "opacity": "1",
+          "filter": "none"
+        },
+        {
+          "fill": "rgb(232, 235, 237)",
+          "opacity": "1",
+          "filter": "none"
+        },
+        {
+          "fill": "rgb(232, 235, 237)",
+          "opacity": "1",
+          "filter": "none"
+        },
+        {
+          "fill": "rgb(232, 235, 237)",
+          "opacity": "1",
+          "filter": "none"
+        },
+        {
+          "fill": "rgb(232, 235, 237)",
+          "opacity": "1",
+          "filter": "none"
+        },
+        {
+          "fill": "rgb(232, 235, 237)",
+          "opacity": "1",
+          "filter": "none"
+        },
+        {
+          "fill": "rgb(232, 235, 237)",
+          "opacity": "1",
+          "filter": "none"
+        },
+        {
+          "fill": "rgb(232, 235, 237)",
+          "opacity": "1",
+          "filter": "none"
+        },
+        {
+          "fill": "rgb(232, 235, 237)",
+          "opacity": "1",
+          "filter": "none"
+        },
+        {
+          "fill": "rgb(232, 235, 237)",
+          "opacity": "1",
+          "filter": "none"
+        }
+      ],
+      "strokeWidth": "0.8px",
+      "labels": [
+        {
+          "text": "桂林",
+          "rect": {
+            "x": 278.390625,
+            "y": 461.359375,
+            "width": 21,
+            "height": 14,
+            "top": 461.359375,
+            "right": 299.390625,
+            "bottom": 475.359375,
+            "left": 278.390625
+          }
+        },
+        {
+          "text": "南宁",
+          "rect": {
+            "x": 187.703125,
+            "y": 573.625,
+            "width": 21,
+            "height": 14,
+            "top": 573.625,
+            "right": 208.703125,
+            "bottom": 587.625,
+            "left": 187.703125
+          }
+        },
+        {
+          "text": "柳州",
+          "rect": {
+            "x": 237.734375,
+            "y": 505.296875,
+            "width": 21,
+            "height": 14,
+            "top": 505.296875,
+            "right": 258.734375,
+            "bottom": 519.296875,
+            "left": 237.734375
+          }
+        },
+        {
+          "text": "百色",
+          "rect": {
+            "x": 109.625,
+            "y": 524.40625,
+            "width": 21,
+            "height": 14,
+            "top": 524.40625,
+            "right": 130.625,
+            "bottom": 538.40625,
+            "left": 109.625
+          }
+        },
+        {
+          "text": "河池",
+          "rect": {
+            "x": 175.875,
+            "y": 487.84375,
+            "width": 21,
+            "height": 14,
+            "top": 487.84375,
+            "right": 196.875,
+            "bottom": 501.84375,
+            "left": 175.875
+          }
+        },
+        {
+          "text": "崇左",
+          "rect": {
+            "x": 143.4375,
+            "y": 592.859375,
+            "width": 21,
+            "height": 14,
+            "top": 592.859375,
+            "right": 164.4375,
+            "bottom": 606.859375,
+            "left": 143.4375
+          }
+        }
+      ],
+      "overlaps": [],
+      "legendItems": 3,
+      "info": "Chạm vào một thành phố để xem hành trình",
+      "infoHeight": 24,
+      "infoOverflow": false,
+      "listRows": 14,
+      "listRowHeights": [
+        44,
+        44,
+        44,
+        44,
+        44,
+        44,
+        44,
+        44,
+        44,
+        44,
+        44,
+        44,
+        44,
+        44
+      ],
+      "source": "Dữ liệu bản đồ: Alibaba DataV / Amap. Chỉ mang tính minh họa, không phải sản phẩm đo đạc.",
+      "aria": "Bản đồ hành trình 14 thành phố Quảng Tây, đã thắp 4 thành phố",
+      "header": {
+        "height": 56,
+        "titleClient": 170,
+        "titleScroll": 170,
+        "titleRight": 184,
+        "chips": [
+          {
+            "text": "ZH",
+            "checked": "false",
+            "width": 44,
+            "height": 44
+          },
+          {
+            "text": "EN",
+            "checked": "false",
+            "width": 44,
+            "height": 44
+          },
+          {
+            "text": "VI",
+            "checked": "true",
+            "width": 44,
+            "height": 44
+          },
+          {
+            "text": "TH",
+            "checked": "false",
+            "width": 44,
+            "height": 44
+          }
+        ],
+        "headerRight": 390,
+        "languageRow": false
+      }
+    },
+    "vi-VN-414": {
+      "viewport": 414,
+      "scrollWidth": 414,
+      "stageRatio": 1.3620775210894855,
+      "viewBoxRatio": 1.3620689655172415,
+      "stageRadius": "16px",
+      "paths": 14,
+      "lit": 4,
+      "badges": [
+        "3",
+        "2"
+      ],
+      "fills": [
+        {
+          "fill": "rgb(22, 119, 255)",
+          "opacity": "1",
+          "filter": "none"
+        },
+        {
+          "fill": "rgb(22, 119, 255)",
+          "opacity": "1",
+          "filter": "none"
+        },
+        {
+          "fill": "rgb(22, 119, 255)",
+          "opacity": "1",
+          "filter": "none"
+        },
+        {
+          "fill": "rgb(232, 235, 237)",
+          "opacity": "1",
+          "filter": "none"
+        },
+        {
+          "fill": "rgb(22, 119, 255)",
+          "opacity": "1",
+          "filter": "none"
+        },
+        {
+          "fill": "rgb(232, 235, 237)",
+          "opacity": "1",
+          "filter": "none"
+        },
+        {
+          "fill": "rgb(232, 235, 237)",
+          "opacity": "1",
+          "filter": "none"
+        },
+        {
+          "fill": "rgb(232, 235, 237)",
+          "opacity": "1",
+          "filter": "none"
+        },
+        {
+          "fill": "rgb(232, 235, 237)",
+          "opacity": "1",
+          "filter": "none"
+        },
+        {
+          "fill": "rgb(232, 235, 237)",
+          "opacity": "1",
+          "filter": "none"
+        },
+        {
+          "fill": "rgb(232, 235, 237)",
+          "opacity": "1",
+          "filter": "none"
+        },
+        {
+          "fill": "rgb(232, 235, 237)",
+          "opacity": "1",
+          "filter": "none"
+        },
+        {
+          "fill": "rgb(232, 235, 237)",
+          "opacity": "1",
+          "filter": "none"
+        },
+        {
+          "fill": "rgb(232, 235, 237)",
+          "opacity": "1",
+          "filter": "none"
+        }
+      ],
+      "strokeWidth": "0.8px",
+      "labels": [
+        {
+          "text": "桂林",
+          "rect": {
+            "x": 296.609375,
+            "y": 465.078125,
+            "width": 21,
+            "height": 14,
+            "top": 465.078125,
+            "right": 317.609375,
+            "bottom": 479.078125,
+            "left": 296.609375
+          }
+        },
+        {
+          "text": "南宁",
+          "rect": {
+            "x": 199.90625,
+            "y": 584.796875,
+            "width": 21,
+            "height": 14,
+            "top": 584.796875,
+            "right": 220.90625,
+            "bottom": 598.796875,
+            "left": 199.90625
+          }
+        },
+        {
+          "text": "柳州",
+          "rect": {
+            "x": 253.265625,
+            "y": 511.9375,
+            "width": 21,
+            "height": 14,
+            "top": 511.9375,
+            "right": 274.265625,
+            "bottom": 525.9375,
+            "left": 253.265625
+          }
+        },
+        {
+          "text": "百色",
+          "rect": {
+            "x": 116.65625,
+            "y": 532.3125,
+            "width": 21,
+            "height": 14,
+            "top": 532.3125,
+            "right": 137.65625,
+            "bottom": 546.3125,
+            "left": 116.65625
+          }
+        },
+        {
+          "text": "河池",
+          "rect": {
+            "x": 187.3125,
+            "y": 493.328125,
+            "width": 21,
+            "height": 14,
+            "top": 493.328125,
+            "right": 208.3125,
+            "bottom": 507.328125,
+            "left": 187.3125
+          }
+        },
+        {
+          "text": "崇左",
+          "rect": {
+            "x": 152.71875,
+            "y": 605.3125,
+            "width": 21,
+            "height": 14,
+            "top": 605.3125,
+            "right": 173.71875,
+            "bottom": 619.3125,
+            "left": 152.71875
+          }
+        }
+      ],
+      "overlaps": [],
+      "legendItems": 3,
+      "info": "Chạm vào một thành phố để xem hành trình",
+      "infoHeight": 24,
+      "infoOverflow": false,
+      "listRows": 14,
+      "listRowHeights": [
+        44,
+        44,
+        44,
+        44,
+        44,
+        44,
+        44,
+        44,
+        44,
+        44,
+        44,
+        44,
+        44,
+        44
+      ],
+      "source": "Dữ liệu bản đồ: Alibaba DataV / Amap. Chỉ mang tính minh họa, không phải sản phẩm đo đạc.",
+      "aria": "Bản đồ hành trình 14 thành phố Quảng Tây, đã thắp 4 thành phố",
+      "header": {
+        "height": 56,
+        "titleClient": 194,
+        "titleScroll": 194,
+        "titleRight": 208,
+        "chips": [
+          {
+            "text": "ZH",
+            "checked": "false",
+            "width": 44,
+            "height": 44
+          },
+          {
+            "text": "EN",
+            "checked": "false",
+            "width": 44,
+            "height": 44
+          },
+          {
+            "text": "VI",
+            "checked": "true",
+            "width": 44,
+            "height": 44
+          },
+          {
+            "text": "TH",
+            "checked": "false",
+            "width": 44,
+            "height": 44
+          }
+        ],
+        "headerRight": 414,
+        "languageRow": false
+      }
+    },
+    "vi-VN-520": {
+      "viewport": 520,
+      "scrollWidth": 520,
+      "stageRatio": 1.3621144612190164,
+      "viewBoxRatio": 1.3620689655172415,
+      "stageRadius": "16px",
+      "paths": 14,
+      "lit": 4,
+      "badges": [
+        "3",
+        "2"
+      ],
+      "fills": [
+        {
+          "fill": "rgb(22, 119, 255)",
+          "opacity": "1",
+          "filter": "none"
+        },
+        {
+          "fill": "rgb(22, 119, 255)",
+          "opacity": "1",
+          "filter": "none"
+        },
+        {
+          "fill": "rgb(22, 119, 255)",
+          "opacity": "1",
+          "filter": "none"
+        },
+        {
+          "fill": "rgb(232, 235, 237)",
+          "opacity": "1",
+          "filter": "none"
+        },
+        {
+          "fill": "rgb(22, 119, 255)",
+          "opacity": "1",
+          "filter": "none"
+        },
+        {
+          "fill": "rgb(232, 235, 237)",
+          "opacity": "1",
+          "filter": "none"
+        },
+        {
+          "fill": "rgb(232, 235, 237)",
+          "opacity": "1",
+          "filter": "none"
+        },
+        {
+          "fill": "rgb(232, 235, 237)",
+          "opacity": "1",
+          "filter": "none"
+        },
+        {
+          "fill": "rgb(232, 235, 237)",
+          "opacity": "1",
+          "filter": "none"
+        },
+        {
+          "fill": "rgb(232, 235, 237)",
+          "opacity": "1",
+          "filter": "none"
+        },
+        {
+          "fill": "rgb(232, 235, 237)",
+          "opacity": "1",
+          "filter": "none"
+        },
+        {
+          "fill": "rgb(232, 235, 237)",
+          "opacity": "1",
+          "filter": "none"
+        },
+        {
+          "fill": "rgb(232, 235, 237)",
+          "opacity": "1",
+          "filter": "none"
+        },
+        {
+          "fill": "rgb(232, 235, 237)",
+          "opacity": "1",
+          "filter": "none"
+        }
+      ],
+      "strokeWidth": "0.8px",
+      "labels": [
+        {
+          "text": "桂林",
+          "rect": {
+            "x": 377.09375,
+            "y": 481.53125,
+            "width": 21,
+            "height": 14,
+            "top": 481.53125,
+            "right": 398.09375,
+            "bottom": 495.53125,
+            "left": 377.09375
+          }
+        },
+        {
+          "text": "南宁",
+          "rect": {
+            "x": 253.859375,
+            "y": 634.109375,
+            "width": 21,
+            "height": 14,
+            "top": 634.109375,
+            "right": 274.859375,
+            "bottom": 648.109375,
+            "left": 253.859375
+          }
+        },
+        {
+          "text": "柳州",
+          "rect": {
+            "x": 321.859375,
+            "y": 541.25,
+            "width": 21,
+            "height": 14,
+            "top": 541.25,
+            "right": 342.859375,
+            "bottom": 555.25,
+            "left": 321.859375
+          }
+        },
+        {
+          "text": "百色",
+          "rect": {
+            "x": 147.734375,
+            "y": 567.21875,
+            "width": 21,
+            "height": 14,
+            "top": 567.21875,
+            "right": 168.734375,
+            "bottom": 581.21875,
+            "left": 147.734375
+          }
+        },
+        {
+          "text": "河池",
+          "rect": {
+            "x": 237.78125,
+            "y": 517.53125,
+            "width": 21,
+            "height": 14,
+            "top": 517.53125,
+            "right": 258.78125,
+            "bottom": 531.53125,
+            "left": 237.78125
+          }
+        },
+        {
+          "text": "崇左",
+          "rect": {
+            "x": 193.6875,
+            "y": 660.265625,
+            "width": 21,
+            "height": 14,
+            "top": 660.265625,
+            "right": 214.6875,
+            "bottom": 674.265625,
+            "left": 193.6875
+          }
+        }
+      ],
+      "overlaps": [],
+      "legendItems": 3,
+      "info": "Chạm vào một thành phố để xem hành trình",
+      "infoHeight": 24,
+      "infoOverflow": false,
+      "listRows": 14,
+      "listRowHeights": [
+        44,
+        44,
+        44,
+        44,
+        44,
+        44,
+        44,
+        44,
+        44,
+        44,
+        44,
+        44,
+        44,
+        44
+      ],
+      "source": "Dữ liệu bản đồ: Alibaba DataV / Amap. Chỉ mang tính minh họa, không phải sản phẩm đo đạc.",
+      "aria": "Bản đồ hành trình 14 thành phố Quảng Tây, đã thắp 4 thành phố",
+      "header": {
+        "height": 56,
+        "titleClient": 300,
+        "titleScroll": 300,
+        "titleRight": 314,
+        "chips": [
+          {
+            "text": "ZH",
+            "checked": "false",
+            "width": 44,
+            "height": 44
+          },
+          {
+            "text": "EN",
+            "checked": "false",
+            "width": 44,
+            "height": 44
+          },
+          {
+            "text": "VI",
+            "checked": "true",
+            "width": 44,
+            "height": 44
+          },
+          {
+            "text": "TH",
+            "checked": "false",
+            "width": 44,
+            "height": 44
+          }
+        ],
+        "headerRight": 520,
+        "languageRow": false
+      }
+    },
+    "th-TH-375": {
+      "viewport": 375,
+      "scrollWidth": 375,
+      "stageRatio": 1.3621197252208046,
+      "viewBoxRatio": 1.3620689655172415,
+      "stageRadius": "16px",
+      "paths": 14,
+      "lit": 4,
+      "badges": [
+        "3",
+        "2"
+      ],
+      "fills": [
+        {
+          "fill": "rgb(22, 119, 255)",
+          "opacity": "1",
+          "filter": "none"
+        },
+        {
+          "fill": "rgb(22, 119, 255)",
+          "opacity": "1",
+          "filter": "none"
+        },
+        {
+          "fill": "rgb(22, 119, 255)",
+          "opacity": "1",
+          "filter": "none"
+        },
+        {
+          "fill": "rgb(232, 235, 237)",
+          "opacity": "1",
+          "filter": "none"
+        },
+        {
+          "fill": "rgb(22, 119, 255)",
+          "opacity": "1",
+          "filter": "none"
+        },
+        {
+          "fill": "rgb(232, 235, 237)",
+          "opacity": "1",
+          "filter": "none"
+        },
+        {
+          "fill": "rgb(232, 235, 237)",
+          "opacity": "1",
+          "filter": "none"
+        },
+        {
+          "fill": "rgb(232, 235, 237)",
+          "opacity": "1",
+          "filter": "none"
+        },
+        {
+          "fill": "rgb(232, 235, 237)",
+          "opacity": "1",
+          "filter": "none"
+        },
+        {
+          "fill": "rgb(232, 235, 237)",
+          "opacity": "1",
+          "filter": "none"
+        },
+        {
+          "fill": "rgb(232, 235, 237)",
+          "opacity": "1",
+          "filter": "none"
+        },
+        {
+          "fill": "rgb(232, 235, 237)",
+          "opacity": "1",
+          "filter": "none"
+        },
+        {
+          "fill": "rgb(232, 235, 237)",
+          "opacity": "1",
+          "filter": "none"
+        },
+        {
+          "fill": "rgb(232, 235, 237)",
+          "opacity": "1",
+          "filter": "none"
+        }
+      ],
+      "strokeWidth": "0.8px",
+      "labels": [
+        {
+          "text": "桂林",
+          "rect": {
+            "x": 267,
+            "y": 459.03125,
+            "width": 21,
+            "height": 14,
+            "top": 459.03125,
+            "right": 288,
+            "bottom": 473.03125,
+            "left": 267
+          }
+        },
+        {
+          "text": "南宁",
+          "rect": {
+            "x": 180.0625,
+            "y": 566.640625,
+            "width": 21,
+            "height": 14,
+            "top": 566.640625,
+            "right": 201.0625,
+            "bottom": 580.640625,
+            "left": 180.0625
+          }
+        },
+        {
+          "text": "柳州",
+          "rect": {
+            "x": 228.03125,
+            "y": 501.15625,
+            "width": 21,
+            "height": 14,
+            "top": 501.15625,
+            "right": 249.03125,
+            "bottom": 515.15625,
+            "left": 228.03125
+          }
+        },
+        {
+          "text": "百色",
+          "rect": {
+            "x": 105.21875,
+            "y": 519.46875,
+            "width": 21,
+            "height": 14,
+            "top": 519.46875,
+            "right": 126.21875,
+            "bottom": 533.46875,
+            "left": 105.21875
+          }
+        },
+        {
+          "text": "河池",
+          "rect": {
+            "x": 168.734375,
+            "y": 484.421875,
+            "width": 21,
+            "height": 14,
+            "top": 484.421875,
+            "right": 189.734375,
+            "bottom": 498.421875,
+            "left": 168.734375
+          }
+        },
+        {
+          "text": "崇左",
+          "rect": {
+            "x": 137.640625,
+            "y": 585.078125,
+            "width": 21,
+            "height": 14,
+            "top": 585.078125,
+            "right": 158.640625,
+            "bottom": 599.078125,
+            "left": 137.640625
+          }
+        }
+      ],
+      "overlaps": [],
+      "legendItems": 3,
+      "info": "แตะเมืองบนแผนที่เพื่อดูการเดินทาง",
+      "infoHeight": 24,
+      "infoOverflow": false,
+      "listRows": 14,
+      "listRowHeights": [
+        44,
+        44,
+        44,
+        44,
+        44,
+        44,
+        44,
+        44,
+        44,
+        44,
+        44,
+        44,
+        44,
+        44
+      ],
+      "source": "ข้อมูลแผนที่: Alibaba DataV / Amap เป็นภาพประกอบ ไม่ใช่ผลงานสำรวจ",
+      "aria": "แผนที่การเดินทาง 14 เมืองกว่างซี เปิดไฟแล้ว 4 เมือง",
+      "header": {
+        "height": 56,
+        "titleClient": 155,
+        "titleScroll": 155,
+        "titleRight": 169,
+        "chips": [
+          {
+            "text": "ZH",
+            "checked": "false",
+            "width": 44,
+            "height": 44
+          },
+          {
+            "text": "EN",
+            "checked": "false",
+            "width": 44,
+            "height": 44
+          },
+          {
+            "text": "VI",
+            "checked": "false",
+            "width": 44,
+            "height": 44
+          },
+          {
+            "text": "TH",
+            "checked": "true",
+            "width": 44,
+            "height": 44
+          }
+        ],
+        "headerRight": 375,
+        "languageRow": false
+      }
+    },
+    "th-TH-390": {
+      "viewport": 390,
+      "scrollWidth": 390,
+      "stageRatio": 1.3621024163678053,
+      "viewBoxRatio": 1.3620689655172415,
+      "stageRadius": "16px",
+      "paths": 14,
+      "lit": 4,
+      "badges": [
+        "3",
+        "2"
+      ],
+      "fills": [
+        {
+          "fill": "rgb(22, 119, 255)",
+          "opacity": "1",
+          "filter": "none"
+        },
+        {
+          "fill": "rgb(22, 119, 255)",
+          "opacity": "1",
+          "filter": "none"
+        },
+        {
+          "fill": "rgb(22, 119, 255)",
+          "opacity": "1",
+          "filter": "none"
+        },
+        {
+          "fill": "rgb(232, 235, 237)",
+          "opacity": "1",
+          "filter": "none"
+        },
+        {
+          "fill": "rgb(22, 119, 255)",
+          "opacity": "1",
+          "filter": "none"
+        },
+        {
+          "fill": "rgb(232, 235, 237)",
+          "opacity": "1",
+          "filter": "none"
+        },
+        {
+          "fill": "rgb(232, 235, 237)",
+          "opacity": "1",
+          "filter": "none"
+        },
+        {
+          "fill": "rgb(232, 235, 237)",
+          "opacity": "1",
+          "filter": "none"
+        },
+        {
+          "fill": "rgb(232, 235, 237)",
+          "opacity": "1",
+          "filter": "none"
+        },
+        {
+          "fill": "rgb(232, 235, 237)",
+          "opacity": "1",
+          "filter": "none"
+        },
+        {
+          "fill": "rgb(232, 235, 237)",
+          "opacity": "1",
+          "filter": "none"
+        },
+        {
+          "fill": "rgb(232, 235, 237)",
+          "opacity": "1",
+          "filter": "none"
+        },
+        {
+          "fill": "rgb(232, 235, 237)",
+          "opacity": "1",
+          "filter": "none"
+        },
+        {
+          "fill": "rgb(232, 235, 237)",
+          "opacity": "1",
+          "filter": "none"
+        }
+      ],
+      "strokeWidth": "0.8px",
+      "labels": [
+        {
+          "text": "桂林",
+          "rect": {
+            "x": 278.390625,
+            "y": 461.359375,
+            "width": 21,
+            "height": 14,
+            "top": 461.359375,
+            "right": 299.390625,
+            "bottom": 475.359375,
+            "left": 278.390625
+          }
+        },
+        {
+          "text": "南宁",
+          "rect": {
+            "x": 187.703125,
+            "y": 573.625,
+            "width": 21,
+            "height": 14,
+            "top": 573.625,
+            "right": 208.703125,
+            "bottom": 587.625,
+            "left": 187.703125
+          }
+        },
+        {
+          "text": "柳州",
+          "rect": {
+            "x": 237.734375,
+            "y": 505.296875,
+            "width": 21,
+            "height": 14,
+            "top": 505.296875,
+            "right": 258.734375,
+            "bottom": 519.296875,
+            "left": 237.734375
+          }
+        },
+        {
+          "text": "百色",
+          "rect": {
+            "x": 109.625,
+            "y": 524.40625,
+            "width": 21,
+            "height": 14,
+            "top": 524.40625,
+            "right": 130.625,
+            "bottom": 538.40625,
+            "left": 109.625
+          }
+        },
+        {
+          "text": "河池",
+          "rect": {
+            "x": 175.875,
+            "y": 487.84375,
+            "width": 21,
+            "height": 14,
+            "top": 487.84375,
+            "right": 196.875,
+            "bottom": 501.84375,
+            "left": 175.875
+          }
+        },
+        {
+          "text": "崇左",
+          "rect": {
+            "x": 143.4375,
+            "y": 592.859375,
+            "width": 21,
+            "height": 14,
+            "top": 592.859375,
+            "right": 164.4375,
+            "bottom": 606.859375,
+            "left": 143.4375
+          }
+        }
+      ],
+      "overlaps": [],
+      "legendItems": 3,
+      "info": "แตะเมืองบนแผนที่เพื่อดูการเดินทาง",
+      "infoHeight": 24,
+      "infoOverflow": false,
+      "listRows": 14,
+      "listRowHeights": [
+        44,
+        44,
+        44,
+        44,
+        44,
+        44,
+        44,
+        44,
+        44,
+        44,
+        44,
+        44,
+        44,
+        44
+      ],
+      "source": "ข้อมูลแผนที่: Alibaba DataV / Amap เป็นภาพประกอบ ไม่ใช่ผลงานสำรวจ",
+      "aria": "แผนที่การเดินทาง 14 เมืองกว่างซี เปิดไฟแล้ว 4 เมือง",
+      "header": {
+        "height": 56,
+        "titleClient": 170,
+        "titleScroll": 170,
+        "titleRight": 184,
+        "chips": [
+          {
+            "text": "ZH",
+            "checked": "false",
+            "width": 44,
+            "height": 44
+          },
+          {
+            "text": "EN",
+            "checked": "false",
+            "width": 44,
+            "height": 44
+          },
+          {
+            "text": "VI",
+            "checked": "false",
+            "width": 44,
+            "height": 44
+          },
+          {
+            "text": "TH",
+            "checked": "true",
+            "width": 44,
+            "height": 44
+          }
+        ],
+        "headerRight": 390,
+        "languageRow": false
+      }
+    },
+    "th-TH-414": {
+      "viewport": 414,
+      "scrollWidth": 414,
+      "stageRatio": 1.3620775210894855,
+      "viewBoxRatio": 1.3620689655172415,
+      "stageRadius": "16px",
+      "paths": 14,
+      "lit": 4,
+      "badges": [
+        "3",
+        "2"
+      ],
+      "fills": [
+        {
+          "fill": "rgb(22, 119, 255)",
+          "opacity": "1",
+          "filter": "none"
+        },
+        {
+          "fill": "rgb(22, 119, 255)",
+          "opacity": "1",
+          "filter": "none"
+        },
+        {
+          "fill": "rgb(22, 119, 255)",
+          "opacity": "1",
+          "filter": "none"
+        },
+        {
+          "fill": "rgb(232, 235, 237)",
+          "opacity": "1",
+          "filter": "none"
+        },
+        {
+          "fill": "rgb(22, 119, 255)",
+          "opacity": "1",
+          "filter": "none"
+        },
+        {
+          "fill": "rgb(232, 235, 237)",
+          "opacity": "1",
+          "filter": "none"
+        },
+        {
+          "fill": "rgb(232, 235, 237)",
+          "opacity": "1",
+          "filter": "none"
+        },
+        {
+          "fill": "rgb(232, 235, 237)",
+          "opacity": "1",
+          "filter": "none"
+        },
+        {
+          "fill": "rgb(232, 235, 237)",
+          "opacity": "1",
+          "filter": "none"
+        },
+        {
+          "fill": "rgb(232, 235, 237)",
+          "opacity": "1",
+          "filter": "none"
+        },
+        {
+          "fill": "rgb(232, 235, 237)",
+          "opacity": "1",
+          "filter": "none"
+        },
+        {
+          "fill": "rgb(232, 235, 237)",
+          "opacity": "1",
+          "filter": "none"
+        },
+        {
+          "fill": "rgb(232, 235, 237)",
+          "opacity": "1",
+          "filter": "none"
+        },
+        {
+          "fill": "rgb(232, 235, 237)",
+          "opacity": "1",
+          "filter": "none"
+        }
+      ],
+      "strokeWidth": "0.8px",
+      "labels": [
+        {
+          "text": "桂林",
+          "rect": {
+            "x": 296.609375,
+            "y": 465.078125,
+            "width": 21,
+            "height": 14,
+            "top": 465.078125,
+            "right": 317.609375,
+            "bottom": 479.078125,
+            "left": 296.609375
+          }
+        },
+        {
+          "text": "南宁",
+          "rect": {
+            "x": 199.90625,
+            "y": 584.796875,
+            "width": 21,
+            "height": 14,
+            "top": 584.796875,
+            "right": 220.90625,
+            "bottom": 598.796875,
+            "left": 199.90625
+          }
+        },
+        {
+          "text": "柳州",
+          "rect": {
+            "x": 253.265625,
+            "y": 511.9375,
+            "width": 21,
+            "height": 14,
+            "top": 511.9375,
+            "right": 274.265625,
+            "bottom": 525.9375,
+            "left": 253.265625
+          }
+        },
+        {
+          "text": "百色",
+          "rect": {
+            "x": 116.65625,
+            "y": 532.3125,
+            "width": 21,
+            "height": 14,
+            "top": 532.3125,
+            "right": 137.65625,
+            "bottom": 546.3125,
+            "left": 116.65625
+          }
+        },
+        {
+          "text": "河池",
+          "rect": {
+            "x": 187.3125,
+            "y": 493.328125,
+            "width": 21,
+            "height": 14,
+            "top": 493.328125,
+            "right": 208.3125,
+            "bottom": 507.328125,
+            "left": 187.3125
+          }
+        },
+        {
+          "text": "崇左",
+          "rect": {
+            "x": 152.71875,
+            "y": 605.3125,
+            "width": 21,
+            "height": 14,
+            "top": 605.3125,
+            "right": 173.71875,
+            "bottom": 619.3125,
+            "left": 152.71875
+          }
+        }
+      ],
+      "overlaps": [],
+      "legendItems": 3,
+      "info": "แตะเมืองบนแผนที่เพื่อดูการเดินทาง",
+      "infoHeight": 24,
+      "infoOverflow": false,
+      "listRows": 14,
+      "listRowHeights": [
+        44,
+        44,
+        44,
+        44,
+        44,
+        44,
+        44,
+        44,
+        44,
+        44,
+        44,
+        44,
+        44,
+        44
+      ],
+      "source": "ข้อมูลแผนที่: Alibaba DataV / Amap เป็นภาพประกอบ ไม่ใช่ผลงานสำรวจ",
+      "aria": "แผนที่การเดินทาง 14 เมืองกว่างซี เปิดไฟแล้ว 4 เมือง",
+      "header": {
+        "height": 56,
+        "titleClient": 194,
+        "titleScroll": 194,
+        "titleRight": 208,
+        "chips": [
+          {
+            "text": "ZH",
+            "checked": "false",
+            "width": 44,
+            "height": 44
+          },
+          {
+            "text": "EN",
+            "checked": "false",
+            "width": 44,
+            "height": 44
+          },
+          {
+            "text": "VI",
+            "checked": "false",
+            "width": 44,
+            "height": 44
+          },
+          {
+            "text": "TH",
+            "checked": "true",
+            "width": 44,
+            "height": 44
+          }
+        ],
+        "headerRight": 414,
+        "languageRow": false
+      }
+    },
+    "th-TH-520": {
+      "viewport": 520,
+      "scrollWidth": 520,
+      "stageRatio": 1.3621144612190164,
+      "viewBoxRatio": 1.3620689655172415,
+      "stageRadius": "16px",
+      "paths": 14,
+      "lit": 4,
+      "badges": [
+        "3",
+        "2"
+      ],
+      "fills": [
+        {
+          "fill": "rgb(22, 119, 255)",
+          "opacity": "1",
+          "filter": "none"
+        },
+        {
+          "fill": "rgb(22, 119, 255)",
+          "opacity": "1",
+          "filter": "none"
+        },
+        {
+          "fill": "rgb(22, 119, 255)",
+          "opacity": "1",
+          "filter": "none"
+        },
+        {
+          "fill": "rgb(232, 235, 237)",
+          "opacity": "1",
+          "filter": "none"
+        },
+        {
+          "fill": "rgb(22, 119, 255)",
+          "opacity": "1",
+          "filter": "none"
+        },
+        {
+          "fill": "rgb(232, 235, 237)",
+          "opacity": "1",
+          "filter": "none"
+        },
+        {
+          "fill": "rgb(232, 235, 237)",
+          "opacity": "1",
+          "filter": "none"
+        },
+        {
+          "fill": "rgb(232, 235, 237)",
+          "opacity": "1",
+          "filter": "none"
+        },
+        {
+          "fill": "rgb(232, 235, 237)",
+          "opacity": "1",
+          "filter": "none"
+        },
+        {
+          "fill": "rgb(232, 235, 237)",
+          "opacity": "1",
+          "filter": "none"
+        },
+        {
+          "fill": "rgb(232, 235, 237)",
+          "opacity": "1",
+          "filter": "none"
+        },
+        {
+          "fill": "rgb(232, 235, 237)",
+          "opacity": "1",
+          "filter": "none"
+        },
+        {
+          "fill": "rgb(232, 235, 237)",
+          "opacity": "1",
+          "filter": "none"
+        },
+        {
+          "fill": "rgb(232, 235, 237)",
+          "opacity": "1",
+          "filter": "none"
+        }
+      ],
+      "strokeWidth": "0.8px",
+      "labels": [
+        {
+          "text": "桂林",
+          "rect": {
+            "x": 377.09375,
+            "y": 481.53125,
+            "width": 21,
+            "height": 14,
+            "top": 481.53125,
+            "right": 398.09375,
+            "bottom": 495.53125,
+            "left": 377.09375
+          }
+        },
+        {
+          "text": "南宁",
+          "rect": {
+            "x": 253.859375,
+            "y": 634.109375,
+            "width": 21,
+            "height": 14,
+            "top": 634.109375,
+            "right": 274.859375,
+            "bottom": 648.109375,
+            "left": 253.859375
+          }
+        },
+        {
+          "text": "柳州",
+          "rect": {
+            "x": 321.859375,
+            "y": 541.25,
+            "width": 21,
+            "height": 14,
+            "top": 541.25,
+            "right": 342.859375,
+            "bottom": 555.25,
+            "left": 321.859375
+          }
+        },
+        {
+          "text": "百色",
+          "rect": {
+            "x": 147.734375,
+            "y": 567.21875,
+            "width": 21,
+            "height": 14,
+            "top": 567.21875,
+            "right": 168.734375,
+            "bottom": 581.21875,
+            "left": 147.734375
+          }
+        },
+        {
+          "text": "河池",
+          "rect": {
+            "x": 237.78125,
+            "y": 517.53125,
+            "width": 21,
+            "height": 14,
+            "top": 517.53125,
+            "right": 258.78125,
+            "bottom": 531.53125,
+            "left": 237.78125
+          }
+        },
+        {
+          "text": "崇左",
+          "rect": {
+            "x": 193.6875,
+            "y": 660.265625,
+            "width": 21,
+            "height": 14,
+            "top": 660.265625,
+            "right": 214.6875,
+            "bottom": 674.265625,
+            "left": 193.6875
+          }
+        }
+      ],
+      "overlaps": [],
+      "legendItems": 3,
+      "info": "แตะเมืองบนแผนที่เพื่อดูการเดินทาง",
+      "infoHeight": 24,
+      "infoOverflow": false,
+      "listRows": 14,
+      "listRowHeights": [
+        44,
+        44,
+        44,
+        44,
+        44,
+        44,
+        44,
+        44,
+        44,
+        44,
+        44,
+        44,
+        44,
+        44
+      ],
+      "source": "ข้อมูลแผนที่: Alibaba DataV / Amap เป็นภาพประกอบ ไม่ใช่ผลงานสำรวจ",
+      "aria": "แผนที่การเดินทาง 14 เมืองกว่างซี เปิดไฟแล้ว 4 เมือง",
+      "header": {
+        "height": 56,
+        "titleClient": 300,
+        "titleScroll": 300,
+        "titleRight": 314,
+        "chips": [
+          {
+            "text": "ZH",
+            "checked": "false",
+            "width": 44,
+            "height": 44
+          },
+          {
+            "text": "EN",
+            "checked": "false",
+            "width": 44,
+            "height": 44
+          },
+          {
+            "text": "VI",
+            "checked": "false",
+            "width": 44,
+            "height": 44
+          },
+          {
+            "text": "TH",
+            "checked": "true",
+            "width": 44,
+            "height": 44
+          }
+        ],
+        "headerRight": 520,
+        "languageRow": false
+      }
+    }
+  },
+  "states": {
+    "partial": {
+      "lit": 4,
+      "badges": [
+        "3",
+        "2"
+      ],
+      "fills": [
+        "rgb(22, 119, 255)",
+        "rgb(232, 235, 237)"
+      ]
+    },
+    "gray": {
+      "lit": 0,
+      "badges": [],
+      "fills": [
+        "rgb(232, 235, 237)"
+      ]
+    },
+    "allLit": {
+      "lit": 14,
+      "badges": [
+        "2",
+        "3",
+        "2",
+        "3",
+        "2",
+        "3",
+        "2",
+        "3",
+        "2"
+      ],
+      "fills": [
+        "rgb(22, 119, 255)"
+      ]
+    }
+  },
+  "interactions": {
+    "hoverInfo": "防城港 · 未去过",
+    "selected": {
+      "label": "防城港 去过 0 次",
+      "dimOpacity": "0.598025",
+      "outline": "1.5px"
+    },
+    "cityDetail": "桂林",
+    "reducedMotion": "none",
+    "guest": {
+      "info": "请先登录后再查看城市足迹",
+      "toast": false,
+      "dialog": false,
+      "path": "/me",
+      "summary": [
+        "0",
+        "0"
+      ]
+    },
+    "clearFootprints": {
+      "summary": [
+        "0",
+        "0"
+      ],
+      "lit": 0,
+      "cleared": "1"
+    },
+    "language": {
+      "meToHome": {
+        "locale": "vi-VN",
+        "userLocale": "vi-VN",
+        "footprints": "{\"cityVisits\":[{\"cityId\":\"nanning\",\"cityName\":\"南宁\",\"visits\":2,\"lastVisitAt\":\"2026-10-12\"},{\"cityId\":\"guilin\",\"cityName\":\"桂林\",\"visits\":3,\"lastVisitAt\":\"2026-11-18\"},{\"cityId\":\"liuzhou\",\"cityName\":\"柳州\",\"visits\":1,\"lastVisitAt\":\"2026-09-03\"},{\"cityId\":\"beihai\",\"cityName\":\"北海\",\"visits\":1,\"lastVisitAt\":\"2026-08-16\"}],\"spotVisits\":[{\"spotId\":\"spot:nanning:青秀区:广西壮族自治区南宁市青秀区南宁青秀山风景旅游区\",\"cityId\":\"nanning\",\"district\":\"青秀区\",\"name\":\"广西壮族自治区南宁市青秀区南宁青秀山风景旅游区\",\"visits\":2,\"lastVisitAt\":\"2026-10-12\"},{\"spotId\":\"spot:nanning:宾阳县:广西壮族自治区南宁市宾阳县古辣稻花香里旅游区\",\"cityId\":\"nanning\",\"district\":\"宾阳县\",\"name\":\"广西壮族自治区南宁市宾阳县古辣稻花香里旅游区\",\"visits\":1,\"lastVisitAt\":\"2026-10-12\"},{\"spotId\":\"spot:nanning:横州市:九龙瀑布群景区\",\"cityId\":\"nanning\",\"district\":\"横州市\",\"name\":\"九龙瀑布群景区\",\"visits\":1,\"lastVisitAt\":\"2026-09-20\"},{\"spotId\":\"spot:nanning:江南区:南宁市江南公园\",\"cityId\":\"nanning\",\"district\":\"江南区\",\"name\":\"南宁市江南公园\",\"visits\":1,\"lastVisitAt\":\"2026-09-20\"},{\"spotId\":\"spot:guilin:阳朔县:桂林漓江景区\",\"cityId\":\"guilin\",\"district\":\"阳朔县\",\"name\":\"桂林漓江景区\",\"visits\":2,\"lastVisitAt\":\"2026-11-18\"},{\"spotId\":\"spot:guilin:阳朔县:诗画遇龙景区\",\"cityId\":\"guilin\",\"district\":\"阳朔县\",\"name\":\"诗画遇龙景区\",\"visits\":2,\"lastVisitAt\":\"2026-11-18\"},{\"spotId\":\"spot:guilin:阳朔县:广西壮族自治区桂林市阳朔县世外桃源旅游区\",\"cityId\":\"guilin\",\"district\":\"阳朔县\",\"name\":\"广西壮族自治区桂林市阳朔县世外桃源旅游区\",\"visits\":1,\"lastVisitAt\":\"2026-11-18\"},{\"spotId\":\"spot:guilin:阳朔县:广西壮族自治区桂林市阳朔县蝴蝶泉旅游景区\",\"cityId\":\"guilin\",\"district\":\"阳朔县\",\"name\":\"广西壮族自治区桂林市阳朔县蝴蝶泉旅游景区\",\"visits\":1,\"lastVisitAt\":\"2026-11-18\"},{\"spotId\":\"spot:guilin:阳朔县:阳朔三千漓中国山水人文度假区\",\"cityId\":\"guilin\",\"district\":\"阳朔县\",\"name\":\"阳朔三千漓中国山水人文度假区\",\"visits\":1,\"lastVisitAt\":\"2026-11-18\"},{\"spotId\":\"spot:guilin:阳朔县:山水遇农园景区\",\"cityId\":\"guilin\",\"district\":\"阳朔县\",\"name\":\"山水遇农园景区\",\"visits\":1,\"lastVisitAt\":\"2026-11-18\"},{\"spotId\":\"spot:liuzhou:城中区:广西壮族自治区柳州市城中区百里柳江旅游景区\",\"cityId\":\"liuzhou\",\"district\":\"城中区\",\"name\":\"广西壮族自治区柳州市城中区百里柳江旅游景区\",\"visits\":1,\"lastVisitAt\":\"2026-09-03\"},{\"spotId\":\"spot:liuzhou:鱼峰区:白莲洞洞穴科学博物馆\",\"cityId\":\"liuzhou\",\"district\":\"鱼峰区\",\"name\":\"白莲洞洞穴科学博物馆\",\"visits\":1,\"lastVisitAt\":\"2026-09-03\"},{\"spotId\":\"spot:beihai:海城区:北海老城景区\",\"cityId\":\"beihai\",\"district\":\"海城区\",\"name\":\"北海老城景区\",\"visits\":1,\"lastVisitAt\":\"2026-08-16\"}]}"
+      },
+      "homeShort": "VI",
+      "homeToMe": {
+        "locale": "en",
+        "userLocale": "en",
+        "checked": "EN"
+      },
+      "keyboardTab": "EN",
+      "keyboard": "zh-CN"
+    }
+  },
+  "animation": {
+    "frames": [
+      0,
+      240,
+      480
+    ]
+  },
+  "errors": [],
+  "failures": [],
+  "mapRequests": [],
+  "bundle": {
+    "chunk": "MeView-DBzizVEl.js",
+    "raw": 67325,
+    "gzip": 20333
+  }
+}

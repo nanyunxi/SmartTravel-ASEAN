@@ -1,0 +1,14 @@
+{
+  "viewport": 375,
+  "method": "在原图实际裁切与 120px 局部羽化渐变生效后，隐藏文字并采样标题/副标题区域的最亮与最暗背景；白色标题按 1.0，副标题按 0.92 白计算。",
+  "results": {
+    "zh-CN": { "titleBright": 9.0, "titleDark": 18.96, "subtitleBright": 6.82, "subtitleDark": 15.86 },
+    "en": { "titleBright": 8.16, "titleDark": 18.98, "subtitleBright": 6.99, "subtitleDark": 16.46 },
+    "vi-VN": { "titleBright": 8.16, "titleDark": 18.96, "subtitleBright": 7.33, "subtitleDark": 16.06 },
+    "th-TH": { "titleBright": 9.28, "titleDark": 18.96, "subtitleBright": 7.59, "subtitleDark": 15.44 }
+  },
+  "minimums": {
+    "titleBright": 8.16,
+    "subtitleBright": 6.82
+  }
+}

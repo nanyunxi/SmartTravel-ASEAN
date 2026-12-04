@@ -8,13 +8,12 @@
     "dev": "vite",
     "build": "vite build",
     "preview": "vite preview",
-    "typecheck": "vue-tsc --noEmit"
+    "typecheck": "vue-tsc --noEmit",
+    "i18n:scan": "node tools/i18n/scan.mjs",
+    "i18n:apply": "node tools/i18n/apply.mjs",
+    "i18n:sync": "node tools/i18n/translate.mjs"
   },
   "dependencies": {
-    "@fontsource/noto-sans": "^5.2.5",
-    "@fontsource/noto-sans-thai": "^5.2.5",
-    "@fontsource/noto-serif": "^5.2.5",
-    "@fontsource/noto-serif-sc": "^5.2.5",
     "html2canvas": "^1.4.1",
     "pinia": "^2.3.0",
     "vant": "^4.9.15",
@@ -25,6 +24,7 @@
   "devDependencies": {
     "@types/node": "^26.6.7",
     "@vitejs/plugin-vue": "^5.2.3",
+    "pinyin-pro": "^3.29.5",
     "typescript": "~5.7.3",
     "vite": "^6.3.5",
     "vue-tsc": "^2.2.8"

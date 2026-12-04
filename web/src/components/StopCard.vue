@@ -1,20 +1,22 @@
 <script setup lang="ts">
-import { computed } from 'vue'
+import { computed, ref } from 'vue'
 import { useI18n } from 'vue-i18n'
 import type { Stop } from '@/api/types'
-import { useLocaleStore } from '@/stores/locale'
+import { useAuthStore } from '@/stores/auth'
 import Icon from './Icon.vue'
 import CitationChip from './CitationChip.vue'
 
 const props = withDefaults(defineProps<{ stop: Stop; editable?: boolean }>(), { editable: false })
 const emit = defineEmits<{ lock: []; remove: []; feedback: [] }>()
-const localeStore = useLocaleStore()
+const localeStore = useAuthStore()
 const { t } = useI18n()
+const showZhOriginal = ref(false)
 
 const name = computed(() => {
   const l = localeStore.locale
   if (l === 'zh-CN') return props.stop.name_zh
   if (l === 'vi-VN') return props.stop.name_vi || props.stop.name_en
+  if (l === 'th-TH') return props.stop.name_th || props.stop.name_en
   return props.stop.name_en || props.stop.name_zh
 })
 const showZhSub = computed(() => localeStore.locale !== 'zh-CN')
@@ -45,14 +47,14 @@ const ticketNote = computed(() => {
 
 <template>
   <div class="stop" :class="{ 'stop--locked': stop.locked }">
-    <!-- 交通腿 -->
-    <div v-if="stop.travel" class="stop__leg">
+    <!-- 交通腿：estimated/unverified 标灰条 + 「估算」，照常渲染不视为失败 -->
+    <div v-if="stop.travel" class="stop__leg" :class="{ 'stop__leg--est': stop.travel.estimated }">
       <span class="stop__legicon" :class="`stop__legicon--${stop.travel.mode}`"><Icon :name="modeIcon" :size="14" /></span>
       <span class="stop__legtext">
         {{ $t('itinerary.from') }}「{{ stop.travel.from_zh }}」
         {{ $t(modeKey) }} <b class="num">{{ stop.travel.minutes }}</b> {{ $t('common.minutes') }}
       </span>
-      <span v-if="stop.travel.estimated" class="tag tag--warn" :title="$t('itinerary.estimatedNote')">{{ $t('itinerary.estimated') }}</span>
+      <span v-if="stop.travel.estimated" class="tag tag--ghost" :title="$t('itinerary.estimatedNote')">{{ $t('itinerary.estimated') }}</span>
     </div>
 
     <div class="stop__main">
@@ -82,6 +84,17 @@ const ticketNote = computed(() => {
         <div v-if="ticketNote" class="stop__ticketnote">{{ ticketNote }}</div>
         <div v-if="stop.citations.length" class="stop__cites">
           <CitationChip v-for="c in stop.citations" :key="c.fact_id" :citation="c" />
+        </div>
+        <!-- 中文原文：折叠在卡片里，一键展开 -->
+        <div v-if="stop.citations.length" class="stop__zhwrap">
+          <button class="stop__zhtoggle" @click="showZhOriginal = !showZhOriginal">
+            <Icon name="eye" :size="13" />
+            {{ showZhOriginal ? $t('itinerary.hideOriginal') : $t('itinerary.showOriginal') }}
+            <Icon name="chevron" :size="11" :style="{ transform: showZhOriginal ? 'rotate(90deg)' : 'none' }" />
+          </button>
+          <div v-if="showZhOriginal" class="stop__zhoriginal" lang="zh-CN">
+            <blockquote v-for="c in stop.citations" :key="c.fact_id">{{ c.original_text }}</blockquote>
+          </div>
         </div>
         <div v-if="warnTags.length" class="stop__warns">
           <span v-for="w in warnTags" :key="w.code" class="tag" :class="w.cls">{{ $t(w.key) }}</span>
@@ -113,9 +126,17 @@ const ticketNote = computed(() => {
 }
 .stop__leg::before {
   content: ''; position: absolute; left: 15px; top: -6px; bottom: -6px;
-  width: 2px;
-  background: repeating-linear-gradient(180deg, var(--jade-300) 0 5px, transparent 5px 10px);
+  width: 1px;
+  background: var(--jade-300);
 }
+.stop__leg--est {
+  background: var(--paper-2);
+  border-radius: 10px;
+  margin: 2px 0;
+  padding-top: 7px; padding-bottom: 7px;
+}
+.stop__leg--est::before { background: var(--text-3); opacity: 0.5; }
+.stop__leg--est .stop__legtext { color: var(--text-3); }
 .stop__legicon {
   display: grid; place-items: center; width: 24px; height: 24px;
   border-radius: 8px; flex: none;
@@ -126,17 +147,24 @@ const ticketNote = computed(() => {
 .stop__legtext { flex: 1; min-width: 0; }
 .stop__main {
   display: flex; gap: 12px;
-  background: var(--surface);
-  border: 1px solid var(--line-soft);
-  border-radius: var(--r-md);
-  padding: 12px 14px;
-  box-shadow: var(--shadow-1);
-  transition: border-color var(--dur-fast), box-shadow var(--dur-fast);
+  background: transparent;
+  border: none;
+  border-top: 1px solid var(--line-soft);
+  border-radius: 0;
+  padding: 12px 0 0;
+  transition: background var(--dur-fast), box-shadow var(--dur-fast);
 }
-.stop--locked .stop__main { border-color: var(--jade-400); box-shadow: 0 0 0 1px var(--jade-200), var(--shadow-1); }
+.stop--locked .stop__main {
+  background: var(--jade-050);
+  border-radius: 16px;
+  padding: 10px 12px;
+  box-shadow: inset 0 0 0 1px var(--jade-300);
+}
 .stop__times { display: flex; flex-direction: column; align-items: center; gap: 2px; flex: none; width: 44px; }
-.stop__arrive { font-weight: 800; font-size: 15px; color: var(--ink-900); }
-.stop__timeline { flex: 1; width: 2px; min-height: 14px; background: linear-gradient(180deg, var(--jade-400), var(--jade-200)); border-radius: 2px; }
+.stop__arrive { display: flex; flex-direction: column; align-items: center; gap: 3px; font-weight: 800; font-size: 15px; color: var(--ink-900); }
+/* 时间轴节点：6px 圆点落在 1px 竖线上 */
+.stop__arrive::after { content: ''; width: 6px; height: 6px; border-radius: 50%; background: var(--jade-400); }
+.stop__timeline { flex: 1; width: 1px; min-height: 14px; background: var(--jade-300); border-radius: 1px; }
 .stop__leave { font-size: 12px; color: var(--text-3); }
 .stop__info { flex: 1; min-width: 0; }
 .stop__namerow { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
@@ -146,21 +174,35 @@ const ticketNote = computed(() => {
   border-radius: 6px; font-size: 11px; font-weight: 800; flex: none;
 }
 .stop__name { font-size: 16px; font-weight: 900; color: var(--ink-900); }
-.stop__zhsub { font-size: 11.5px; color: var(--text-3); margin-top: 2px; }
+.stop__zhsub { font-size: 12px; color: var(--text-3); margin-top: 2px; }
 .stop__metarow { display: flex; align-items: center; gap: 12px; margin-top: 7px; flex-wrap: wrap; }
 .stop__stay { display: inline-flex; align-items: center; gap: 4px; font-size: 12px; color: var(--text-2); }
-.stop__ticket { display: inline-flex; align-items: center; gap: 4px; font-size: 13px; color: var(--gold); font-weight: 700; }
-.stop__ticket--free { color: var(--ok); }
+.stop__ticket { display: inline-flex; align-items: center; gap: 4px; font-size: 13px; color: var(--ink-900); font-weight: 700; }
+.stop__ticket--free { color: #146c50; }
 .stop__ticket--unknown { color: var(--amber-deep); font-weight: 600; font-size: 12px; }
-.stop__ticketnote { font-size: 11.5px; color: var(--text-3); margin-top: 4px; }
-.stop__cites { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 9px; }
+.stop__ticketnote { font-size: 12px; color: var(--text-3); margin-top: 4px; }
+.stop__cites { display: flex; flex-wrap: wrap; gap: 12px 6px; margin-top: 10px; }
+.stop__zhwrap { margin-top: 4px; }
+.stop__zhtoggle {
+  display: inline-flex; align-items: center; gap: 5px;
+  border: none; background: none; padding: 8px 0; min-height: 44px;
+  color: var(--river-blue-deep); font-size: 12.5px; font-weight: 600; cursor: pointer;
+}
+.stop__zhoriginal {
+  margin-top: 4px; padding: 10px 12px;
+  background: var(--paper);
+  box-shadow: inset 0 0 0 1px var(--line);
+  border-radius: 10px;
+}
+.stop__zhoriginal blockquote { margin: 0 0 6px; font-size: 13px; line-height: 1.7; color: var(--text); }
+.stop__zhoriginal blockquote:last-child { margin-bottom: 0; }
 .stop__warns { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 8px; }
 .stop__actions { display: flex; gap: 6px; margin-top: 10px; flex-wrap: wrap; }
 .stop__act {
-  display: inline-flex; align-items: center; gap: 4px;
-  border: 1px solid var(--line); background: var(--paper);
-  border-radius: 8px; padding: 4px 9px;
-  font-size: 11.5px; font-weight: 600; color: var(--text-2);
+  display: inline-flex; align-items: center; gap: 5px;
+  border: 1px solid var(--line-strong); background: var(--surface);
+  border-radius: 9px; padding: 0 12px; min-height: 44px;
+  font-size: 12px; font-weight: 600; color: var(--text-2);
   cursor: pointer; transition: all var(--dur-fast);
 }
 .stop__act:hover { border-color: var(--jade-400); color: var(--jade-700); background: var(--jade-050); }

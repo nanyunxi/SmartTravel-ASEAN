@@ -3,13 +3,13 @@ import { ref, computed } from 'vue'
 import { Popup as VanPopup } from 'vant'
 import type { Citation } from '@/api/types'
 import { citationFor } from '@/api/mock/engine'
-import { useLocaleStore } from '@/stores/locale'
+import { useAuthStore } from '@/stores/auth'
 import Icon from './Icon.vue'
 import FeedbackSheet from './FeedbackSheet.vue'
 
 const props = defineProps<{ citation: Citation; show: boolean }>()
 const emit = defineEmits<{ 'update:show': [boolean] }>()
-const localeStore = useLocaleStore()
+const localeStore = useAuthStore()
 const showOriginal = ref(false)
 const feedbackOpen = ref(false)
 
@@ -94,13 +94,14 @@ const statusTag = computed(() => {
 .cs__headtext { flex: 1; min-width: 0; }
 .cs__title { font-family: var(--font-display); font-weight: 900; font-size: 18px; color: var(--ink-900); }
 .cs__publisher { font-size: 12px; color: var(--text-3); }
-.cs__close { border: 1px solid var(--line); background: var(--surface); width: 30px; height: 30px; border-radius: 9px; display: grid; place-items: center; cursor: pointer; color: var(--text-2); }
+.cs__close { border: 1px solid var(--line-strong); background: var(--surface); width: 44px; height: 44px; border-radius: 11px; display: grid; place-items: center; cursor: pointer; color: var(--text-2); flex: none; }
+.cs__close:hover { background: var(--jade-050); color: var(--jade-700); }
 .cs__answer { font-size: 15.5px; font-weight: 700; color: var(--ink-800); margin-bottom: 12px; }
-.cs__quote { background: var(--paper); border: 1px solid var(--line-soft); border-left: 3px solid var(--cinnabar); border-radius: 10px; padding: 12px 14px; margin-bottom: 14px; }
-.cs__quotelabel { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; font-size: 11.5px; font-weight: 700; color: var(--text-3); letter-spacing: 0.04em; margin-bottom: 6px; }
+.cs__quote { background: var(--paper); border: 1px solid var(--line); border-radius: 10px; padding: 12px 14px; margin-bottom: 14px; }
+.cs__quotelabel { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; font-size: 12px; font-weight: 700; color: var(--ink-800); letter-spacing: 0.04em; margin-bottom: 6px; }
 .cs__quotetext { margin: 0; font-size: 14.5px; line-height: 1.75; color: var(--text); }
-.cs__quotetext--zh { margin-top: 10px; padding-top: 10px; border-top: 1px dashed var(--line); font-family: var(--font-display); }
-.cs__toggle { display: inline-flex; align-items: center; gap: 5px; margin-top: 8px; border: none; background: none; color: var(--river-blue); font-size: 12.5px; font-weight: 600; cursor: pointer; padding: 0; }
+.cs__quotetext--zh { margin-top: 10px; padding-top: 10px; border-top: 1px solid var(--line); font-family: var(--font-display); }
+.cs__toggle { display: inline-flex; align-items: center; gap: 5px; margin-top: 2px; border: none; background: none; color: var(--river-blue-deep); font-size: 12.5px; font-weight: 600; cursor: pointer; padding: 0 4px; min-height: 44px; }
 .cs__meta { display: flex; flex-direction: column; gap: 7px; margin-bottom: 14px; }
 .cs__metarow { display: flex; justify-content: space-between; gap: 12px; font-size: 12.5px; }
 .cs__metarow span { color: var(--text-3); flex: none; }

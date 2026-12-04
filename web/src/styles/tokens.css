@@ -1,93 +1,98 @@
-/* 智游东盟 · 漓江黛绿 + 朱砂印 设计令牌 */
+/* 智游东盟 · 单一主蓝 + 单一中性（2026-11 收敛版） */
 :root {
-  /* 喀斯特黛青 —— 主色族 */
-  --ink-950: #06201d;
-  --ink-900: #0a2e2a;
-  --ink-800: #0e3b35;
-  --ink-700: #14524a;
-  --ink-600: #1c6459;
+  /* 深墨蓝 —— 深色面与重音（与主色同色相，去掉了原来的墨绿） */
+  --ink-950: #0a1722;
+  --ink-900: #0f2433;
+  --ink-800: #163246;
+  --ink-700: #1d4159;
+  --ink-600: #27536e;
 
-  /* 江碧 —— 品牌绿 */
-  --jade-700: #176353;
-  --jade-600: #1e6f5c;
-  --jade-500: #2a8a70;
-  --jade-400: #4fa98c;
-  --jade-300: #7fc8a9;
-  --jade-200: #a8d8c5;
-  --jade-100: #dceee4;
-  --jade-050: #eef7f1;
+  /* 主蓝族 —— 品牌、交互、状态全部从这里派生（原电光青 #00E0FF 已并入） */
+  --jade-700: #0c4ba8;
+  --jade-600: #1467e6;
+  --jade-500: #3c85f0;
+  --jade-400: #74a9f5;
+  --jade-300: #a8c9f9;
+  --jade-200: #d3e3fd;
+  --jade-100: rgba(20, 103, 230, 0.12);
+  --jade-050: rgba(20, 103, 230, 0.06);
 
-  /* 宣纸暖中性 */
-  --paper: #f6f2e9;
-  --paper-2: #efe9dc;
-  --mist: #e3dccb;
-  --line: #d9d1bd;
-  --line-soft: #e7e0cf;
-  --surface: #fffdf7;
+  /* 中性 —— 统一到冷白（与 tokens.mini.css 同源，去掉暖纸/冷纸并存） */
+  --paper: #f5f7fb;
+  --paper-2: #eef2f8;
+  --mist: #e6ebf2;
+  --line: #e8edf3;
+  --line-strong: #8b98a8;
+  --line-soft: #eef2f7;
+  --surface: #ffffff;
 
-  /* 墨字 */
-  --text: #1d2a26;
-  --text-2: #4a5a54;
-  --text-3: #7d8a82;
-  --text-inverse: #f3efe4;
+  /* 正文 */
+  --text: #16212e;
+  --text-2: #46586b;
+  --text-3: #5b6b7d;
+  --text-inverse: #ffffff;
 
-  /* 朱砂印 —— 出处/警示强调 */
-  --cinnabar: #c8371f;
-  --cinnabar-deep: #a52a15;
-  --cinnabar-soft: #f8e4dd;
-  --cinnabar-glow: rgba(200, 55, 31, 0.16);
+  /* 危险（语义，全站只此一处红） */
+  --cinnabar: #c0453c;
+  --cinnabar-deep: #9e332c;
+  --cinnabar-soft: #fbecea;
+  --cinnabar-glow: rgba(192, 69, 60, 0.14);
 
-  /* 琥珀 —— 估算/待确认 */
-  --amber: #d98e1f;
-  --amber-deep: #a86a10;
-  --amber-soft: #f9edd6;
+  /* 警告（语义暖，与印章珊瑚分开） */
+  --amber: #a4620f;
+  --amber-deep: #7c4708;
+  --amber-soft: #fbf0e1;
 
-  /* 电蓝 —— 交通/信息 */
-  --river-blue: #2e6fd8;
-  --river-blue-deep: #1f54ab;
-  --blue-soft: #e3ecfa;
+  /* 信息 = 主色深阶，不再单独维护第四个蓝 */
+  --river-blue: #0c4ba8;
+  --river-blue-deep: #0a3d8a;
+  --blue-soft: #e9f1fe;
 
   /* 语义 */
-  --ok: #2e7d4f;
-  --ok-soft: #e0f0e5;
-  --warn: #b97a16;
-  --danger: #c8371f;
-  --info: #2e6fd8;
+  --ok: #15795f;
+  --ok-soft: #e6f4ee;
+  --warn: #a4620f;
+  --danger: #c0453c;
+  --info: #0c4ba8;
 
-  /* 票价金 */
-  --gold: #a8741a;
-  --gold-soft: #f6ecd8;
+  /* 品牌暖色：只服务 logo 印章与小面积引证，不做状态色 */
+  --gold: #b4402c;
+  --gold-bright: #ff7a59;
+  --gold-soft: rgba(255, 122, 89, 0.1);
 
-  /* 字体 */
-  --font-display: 'Noto Serif SC', 'Noto Serif', 'STZhongsong', 'SimSun', serif;
-  --font-body: 'Noto Sans', 'Microsoft YaHei', 'PingFang SC', 'Noto Sans Thai', sans-serif;
-  --font-thai: 'Noto Sans Thai', 'Noto Sans', 'Microsoft YaHei', sans-serif;
-  --font-mono: 'Cascadia Code', 'JetBrains Mono', Consolas, monospace;
+  /* 字体：系统栈 + 越南语/泰语字形回退 */
+  --font-display: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif;
+  --font-body: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif;
+  --font-thai: 'Leelawadee UI', 'Thonburi', 'Noto Sans Thai', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Microsoft YaHei', sans-serif;
+  --font-mono: 'Cascadia Code', 'JetBrains Mono', Consolas, 'Courier New', monospace;
 
-  /* 形状与阴影 */
-  --r-sm: 8px;
-  --r-md: 14px;
+  /* 形状与轻阴影（圆角 16 / 卡片间距 12） */
+  --r-sm: 10px;
+  --r-md: 16px;
   --r-lg: 20px;
-  --r-xl: 28px;
-  --shadow-1: 0 1px 2px rgba(10, 46, 42, 0.06), 0 2px 8px rgba(10, 46, 42, 0.05);
-  --shadow-2: 0 2px 6px rgba(10, 46, 42, 0.08), 0 10px 28px rgba(10, 46, 42, 0.1);
-  --shadow-3: 0 6px 16px rgba(10, 46, 42, 0.14), 0 22px 48px rgba(10, 46, 42, 0.16);
-  --shadow-seal: 0 2px 6px rgba(165, 42, 21, 0.35);
+  --r-xl: 26px;
+  --gap-card: 12px;
+  --shadow-1: 0 1px 2px rgba(12, 26, 38, 0.05), 0 2px 10px rgba(12, 26, 38, 0.05);
+  --shadow-2: 0 2px 6px rgba(12, 26, 38, 0.07), 0 12px 28px rgba(12, 26, 38, 0.09);
+  --shadow-3: 0 6px 16px rgba(12, 26, 38, 0.1), 0 22px 48px rgba(12, 26, 38, 0.12);
+  --shadow-seal: 0 2px 8px rgba(12, 26, 38, 0.12);
 
   /* 布局 */
   --app-max: 520px;
   --rail-w: 300px;
   --header-h: 56px;
-  --tabbar-h: 58px;
+  /* 底部悬浮胶囊导航 64px + 下方留白 20px，内容区按此留 padding */
+  --tabbar-h: 84px;
 
-  /* 动效 */
+  /* 动效：页面转场 fade+slide 200ms / 流式逐块淡入 / 列表 stagger 40ms */
   --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
-  --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
   --dur-fast: 140ms;
-  --dur-med: 280ms;
-  --dur-slow: 520ms;
+  --dur-overlay: 160ms;
+  --dur-med: 200ms;
+  --dur-page: 200ms;
 }
 
 html[lang='th-TH'] {
   --font-body: var(--font-thai);
+  --font-display: var(--font-thai);
 }

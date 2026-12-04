@@ -1,0 +1,309 @@
+"""全部 ORM 表（§6.2）。主键统一 bigserial；缓存表用文本主键。
+
+命名与约束严格按设计文档；索引随表定义一并给出。
+"""
+from __future__ import annotations
+
+from datetime import date, datetime
+from typing import Any
+
+from sqlalchemy import (
+    BigInteger, Boolean, CheckConstraint, Date, DateTime, ForeignKey, Index,
+    Integer, Numeric, SmallInteger, String, Text, text,
+)
+from sqlalchemy.dialects.postgresql import ARRAY, JSONB, TIMESTAMP
+from sqlalchemy.orm import DeclarativeBase, Mapped, mapped_column
+
+UTC_NOW = text("now()")
+
+
+class Base(DeclarativeBase):
+    pass
+
+
+def _ts() -> DateTime:
+    return TIMESTAMP(timezone=True)
+
+
+# ---------- users ----------
+class User(Base):
+    __tablename__ = "users"
+    id: Mapped[int] = mapped_column(BigInteger, primary_key=True, autoincrement=True)
+    email: Mapped[str] = mapped_column(String(255), unique=True, nullable=False)
+    password_hash: Mapped[str] = mapped_column(Text, nullable=False)
+    role: Mapped[str] = mapped_column(String(10), nullable=False, default="user")
+    display_name: Mapped[str | None] = mapped_column(Text)
+    locale: Mapped[str] = mapped_column(String(10), nullable=False, default="vi-VN")
+    memory_enabled: Mapped[bool] = mapped_column(Boolean, nullable=False, default=True)
+    last_login_at: Mapped[datetime | None] = mapped_column(_ts())
+    created_at: Mapped[datetime] = mapped_column(_ts(), nullable=False, server_default=UTC_NOW)
+    __table_args__ = (CheckConstraint("role IN ('admin','user')", name="ck_users_role"),
+                      CheckConstraint("locale IN ('zh-CN','vi-VN','en','th-TH')", name="ck_users_locale"))
+
+
+# ---------- conversations / messages / segments / user_memory ----------
+class Conversation(Base):
+    __tablename__ = "conversations"
+    id: Mapped[int] = mapped_column(BigInteger, primary_key=True, autoincrement=True)
+    user_id: Mapped[int] = mapped_column(ForeignKey("users.id", ondelete="CASCADE"), nullable=False)
+    title: Mapped[str | None] = mapped_column(Text)
+    status: Mapped[str] = mapped_column(String(10), nullable=False, default="active")
+    last_active_at: Mapped[datetime] = mapped_column(_ts(), nullable=False, server_default=UTC_NOW)
+    summary_md: Mapped[str | None] = mapped_column(Text)
+    created_at: Mapped[datetime] = mapped_column(_ts(), nullable=False, server_default=UTC_NOW)
+    __table_args__ = (Index("ix_conv_user_active", "user_id", "last_active_at"),
+                      CheckConstraint("status IN ('active','archived')", name="ck_conv_status"))
+
+
+class Message(Base):
+    __tablename__ = "messages"
+    id: Mapped[int] = mapped_column(BigInteger, primary_key=True, autoincrement=True)
+    conversation_id: Mapped[int] = mapped_column(ForeignKey("conversations.id", ondelete="CASCADE"), nullable=False)
+    role: Mapped[str] = mapped_column(String(10), nullable=False)
+    content_json: Mapped[dict[str, Any]] = mapped_column(JSONB, nullable=False)
+    locale: Mapped[str | None] = mapped_column(String(10))
+    detected_locale: Mapped[str | None] = mapped_column(String(10))
+    segment_id: Mapped[int | None] = mapped_column(ForeignKey("segments.id"))
+    created_at: Mapped[datetime] = mapped_column(_ts(), nullable=False, server_default=UTC_NOW)
+    __table_args__ = (Index("ix_msg_conv_created", "conversation_id", "created_at"),
+                      Index("ix_msg_content_gin", "content_json", postgresql_using="gin", postgresql_ops={"content_json": "jsonb_path_ops"}))
+
+
+class Segment(Base):
+    __tablename__ = "segments"
+    id: Mapped[int] = mapped_column(BigInteger, primary_key=True, autoincrement=True)
+    conversation_id: Mapped[int] = mapped_column(ForeignKey("conversations.id", ondelete="CASCADE"), nullable=False)
+    marker: Mapped[str | None] = mapped_column(Text)
+    start_message_id: Mapped[int] = mapped_column(BigInteger, nullable=False)
+    end_message_id: Mapped[int] = mapped_column(BigInteger, nullable=False)
+    collapsed: Mapped[bool] = mapped_column(Boolean, nullable=False, default=False)
+    __table_args__ = (Index("ix_seg_conv", "conversation_id", "id"),)
+
+
+class UserMemory(Base):
+    __tablename__ = "user_memory"
+    id: Mapped[int] = mapped_column(BigInteger, primary_key=True, autoincrement=True)
+    user_id: Mapped[int] = mapped_column(BigInteger, nullable=False)
+    kind: Mapped[str | None] = mapped_column(String(15))
+    content_md: Mapped[str] = mapped_column(Text, nullable=False)
+    tags: Mapped[list[str] | None] = mapped_column(ARRAY(Text))
+    evidence_message_ids: Mapped[list[int] | None] = mapped_column(ARRAY(BigInteger))
+    confidence: Mapped[float | None] = mapped_column(Numeric(3, 2))
+    expires_at: Mapped[datetime] = mapped_column(_ts(), nullable=False)
+    created_at: Mapped[datetime] = mapped_column(_ts(), nullable=False, server_default=UTC_NOW)
+    __table_args__ = (Index("ix_mem_user_tags", "tags", postgresql_using="gin"),)
+
+
+# ---------- pois ----------
+class Poi(Base):
+    __tablename__ = "pois"
+    id: Mapped[int] = mapped_column(BigInteger, primary_key=True, autoincrement=True)
+    amap_id: Mapped[str | None] = mapped_column(String(64), unique=True)
+    name_zh: Mapped[str] = mapped_column(Text, nullable=False)
+    name_vi: Mapped[str | None] = mapped_column(Text)
+    name_en: Mapped[str | None] = mapped_column(Text)
+    category: Mapped[str] = mapped_column(String(12), nullable=False)
+    lat: Mapped[float] = mapped_column(Numeric(9, 6), nullable=False)
+    lng: Mapped[float] = mapped_column(Numeric(9, 6), nullable=False)
+    address_zh: Mapped[str | None] = mapped_column(Text)
+    open_windows: Mapped[dict[str, Any] | None] = mapped_column(JSONB)
+    ticket: Mapped[dict[str, Any] | None] = mapped_column(JSONB)
+    stay_minutes: Mapped[int] = mapped_column(Integer, nullable=False, default=60)
+    walk_intensity: Mapped[int] = mapped_column(SmallInteger, nullable=False, default=2)
+    lang_service: Mapped[bool] = mapped_column(Boolean, nullable=False, default=False)
+    status: Mapped[str] = mapped_column(String(10), nullable=False, default="active")
+    review_due_at: Mapped[date | None] = mapped_column(Date)
+    created_at: Mapped[datetime] = mapped_column(_ts(), nullable=False, server_default=UTC_NOW)
+    __table_args__ = (Index("ix_poi_cat_status", "category", "status"),
+                      Index("ix_poi_name_trgm", "name_zh", postgresql_using="gin", postgresql_ops={"name_zh": "gin_trgm_ops"}))
+
+
+# ---------- 事实台账 ----------
+class FactSource(Base):
+    __tablename__ = "fact_sources"
+    id: Mapped[int] = mapped_column(BigInteger, primary_key=True, autoincrement=True)
+    title: Mapped[str] = mapped_column(Text, nullable=False)
+    publisher: Mapped[str | None] = mapped_column(Text)
+    url: Mapped[str | None] = mapped_column(Text)
+    source_type: Mapped[str] = mapped_column(String(10), nullable=False, default="official")
+    fetched_at: Mapped[datetime] = mapped_column(_ts(), nullable=False)
+
+
+class FactRecord(Base):
+    __tablename__ = "fact_records"
+    id: Mapped[int] = mapped_column(BigInteger, primary_key=True, autoincrement=True)
+    fact_key: Mapped[str] = mapped_column(String(128), nullable=False)
+    category: Mapped[str] = mapped_column(String(10), nullable=False)
+    poi_id: Mapped[int | None] = mapped_column(ForeignKey("pois.id"))
+    question: Mapped[str] = mapped_column(Text, nullable=False)
+    answer_value: Mapped[dict[str, Any] | None] = mapped_column(JSONB)
+    answer_text: Mapped[str | None] = mapped_column(Text)
+    source_id: Mapped[int] = mapped_column(ForeignKey("fact_sources.id"), nullable=False)
+    source_quote: Mapped[str] = mapped_column(Text, nullable=False)
+    locator: Mapped[str | None] = mapped_column(Text)
+    fetched_at: Mapped[datetime] = mapped_column(_ts(), nullable=False)
+    valid_until: Mapped[date | None] = mapped_column(Date)
+    review_due_at: Mapped[date | None] = mapped_column(Date)
+    status: Mapped[str] = mapped_column(String(10), nullable=False, default="active")
+    conflict_group: Mapped[str | None] = mapped_column(String(128))
+    verified_level: Mapped[str] = mapped_column(String(1), nullable=False, default="A")
+    constraint_grade: Mapped[str] = mapped_column(String(10), nullable=False, default="reference")
+    search_tokens: Mapped[str | None] = mapped_column(Text)
+    translations: Mapped[dict[str, Any]] = mapped_column(JSONB, nullable=False, default=dict)
+    created_at: Mapped[datetime] = mapped_column(_ts(), nullable=False, server_default=UTC_NOW)
+    __table_args__ = (
+        CheckConstraint("category IN ('ticket','hours','taboo','transfer','market')", name="ck_fact_cat"),
+        CheckConstraint("status IN ('active','review','expired','conflict','offline')", name="ck_fact_status"),
+        CheckConstraint("verified_level IN ('A','B','C')", name="ck_fact_level"),
+        CheckConstraint("constraint_grade IN ('hard','reference','blocked')", name="ck_fact_grade"),
+        Index("ix_fact_key_status", "fact_key", "status"),
+        Index("ix_fact_cat_status", "category", "status"),
+        Index("ix_fact_review_due", "review_due_at", postgresql_where=text("status = 'active'")),
+        Index("ix_fact_conflict", "conflict_group", postgresql_where=text("conflict_group IS NOT NULL")),
+    )
+
+
+# ---------- 行程 ----------
+class Itinerary(Base):
+    __tablename__ = "itineraries"
+    id: Mapped[int] = mapped_column(BigInteger, primary_key=True, autoincrement=True)
+    user_id: Mapped[int | None] = mapped_column(BigInteger)
+    guest_id: Mapped[str | None] = mapped_column(String(64))
+    conversation_id: Mapped[int | None] = mapped_column(ForeignKey("conversations.id", ondelete="SET NULL"))
+    locale: Mapped[str] = mapped_column(String(10), nullable=False)
+    title: Mapped[str | None] = mapped_column(Text)
+    request_json: Mapped[dict[str, Any]] = mapped_column(JSONB, nullable=False)
+    plan_json: Mapped[dict[str, Any]] = mapped_column(JSONB, nullable=False)
+    status: Mapped[str] = mapped_column(String(15), nullable=False, default="draft")
+    solver_stats: Mapped[dict[str, Any] | None] = mapped_column(JSONB)
+    validator_report: Mapped[dict[str, Any] | None] = mapped_column(JSONB)
+    facts_snapshot: Mapped[dict[str, Any] | None] = mapped_column(JSONB)
+    share_token: Mapped[str | None] = mapped_column(String(32), unique=True)
+    version: Mapped[int] = mapped_column(Integer, nullable=False, default=1)
+    created_at: Mapped[datetime] = mapped_column(_ts(), nullable=False, server_default=UTC_NOW)
+    __table_args__ = (
+        CheckConstraint("user_id IS NOT NULL OR guest_id IS NOT NULL", name="ck_itin_owner"),
+        CheckConstraint("status IN ('draft','validated','unverified','reference_based','failed','offline_saved')", name="ck_itin_status"),
+        Index("ix_itin_user_created", "user_id", "created_at"),
+        Index("ix_itin_guest_created", "guest_id", "created_at"),
+    )
+
+
+class ItineraryDay(Base):
+    __tablename__ = "itinerary_days"
+    id: Mapped[int] = mapped_column(BigInteger, primary_key=True, autoincrement=True)
+    itinerary_id: Mapped[int] = mapped_column(ForeignKey("itineraries.id", ondelete="CASCADE"), nullable=False)
+    day_index: Mapped[int] = mapped_column(SmallInteger, nullable=False)
+    date: Mapped[date] = mapped_column(Date, nullable=False)
+    start_time: Mapped[str | None] = mapped_column(String(5))
+    end_time: Mapped[str | None] = mapped_column(String(5))
+    walk_minutes: Mapped[int | None] = mapped_column(Integer)
+    cost_cny: Mapped[float | None] = mapped_column(Numeric(8, 2))
+    stops: Mapped[dict[str, Any] | None] = mapped_column(JSONB)
+    __table_args__ = (Index("ix_itinday", "itinerary_id", "day_index"),)
+
+
+class ItineraryLock(Base):
+    __tablename__ = "itinerary_locks"
+    itinerary_id: Mapped[int] = mapped_column(ForeignKey("itineraries.id", ondelete="CASCADE"), primary_key=True)
+    poi_id: Mapped[int] = mapped_column(ForeignKey("pois.id"), primary_key=True)
+    day_index: Mapped[int | None] = mapped_column(SmallInteger)
+    pinned_order: Mapped[int | None] = mapped_column(Integer)
+
+
+# ---------- 缓存 ----------
+class RouteCache(Base):
+    __tablename__ = "route_cache"
+    cache_key: Mapped[str] = mapped_column(String(64), primary_key=True)
+    mode: Mapped[str] = mapped_column(String(10), nullable=False)
+    duration_s: Mapped[int | None] = mapped_column(Integer)
+    distance_m: Mapped[int | None] = mapped_column(Integer)
+    polyline: Mapped[str | None] = mapped_column(Text)
+    provider: Mapped[str] = mapped_column(String(10), nullable=False, default="amap")
+    fetched_at: Mapped[datetime] = mapped_column(_ts(), nullable=False, server_default=UTC_NOW)
+    expires_at: Mapped[datetime] = mapped_column(_ts(), nullable=False)
+    __table_args__ = (Index("ix_route_expire", "expires_at"),)
+
+
+class PoiCache(Base):
+    __tablename__ = "poi_cache"
+    amap_id: Mapped[str] = mapped_column(String(64), primary_key=True)
+    raw_json: Mapped[dict[str, Any]] = mapped_column(JSONB, nullable=False)
+    fetched_at: Mapped[datetime] = mapped_column(_ts(), nullable=False, server_default=UTC_NOW)
+    expires_at: Mapped[datetime] = mapped_column(_ts(), nullable=False)
+
+
+# ---------- 后台 / 反馈 / 评测 / 审计 ----------
+class ImportBatch(Base):
+    __tablename__ = "import_batches"
+    id: Mapped[int] = mapped_column(BigInteger, primary_key=True, autoincrement=True)
+    operator_id: Mapped[int | None] = mapped_column(BigInteger)
+    filename: Mapped[str] = mapped_column(Text, nullable=False)
+    kind: Mapped[str] = mapped_column(String(4), nullable=False)
+    row_count: Mapped[int] = mapped_column(Integer, nullable=False, default=0)
+    ok_count: Mapped[int] = mapped_column(Integer, nullable=False, default=0)
+    error_count: Mapped[int] = mapped_column(Integer, nullable=False, default=0)
+    errors: Mapped[dict[str, Any] | None] = mapped_column(JSONB)
+    created_at: Mapped[datetime] = mapped_column(_ts(), nullable=False, server_default=UTC_NOW)
+    __table_args__ = (CheckConstraint("kind IN ('csv','md')", name="ck_import_kind"),)
+
+
+class FactFeedback(Base):
+    __tablename__ = "fact_feedback"
+    id: Mapped[int] = mapped_column(BigInteger, primary_key=True, autoincrement=True)
+    fact_id: Mapped[int | None] = mapped_column(ForeignKey("fact_records.id"))
+    itinerary_id: Mapped[int | None] = mapped_column(BigInteger)
+    user_id: Mapped[int] = mapped_column(BigInteger, nullable=False)
+    kind: Mapped[str] = mapped_column(String(15), nullable=False)
+    user_value: Mapped[dict[str, Any] | None] = mapped_column(JSONB)
+    note: Mapped[str | None] = mapped_column(Text)
+    status: Mapped[str] = mapped_column(String(10), nullable=False, default="pending")
+    reviewed_by: Mapped[int | None] = mapped_column(BigInteger)
+    reviewed_at: Mapped[datetime | None] = mapped_column(_ts())
+    created_at: Mapped[datetime] = mapped_column(_ts(), nullable=False, server_default=UTC_NOW)
+    __table_args__ = (Index("ix_feedback_status", "status", "created_at"), Index("ix_feedback_fact", "fact_id"))
+
+
+class EvalCase(Base):
+    __tablename__ = "eval_cases"
+    id: Mapped[int] = mapped_column(BigInteger, primary_key=True, autoincrement=True)
+    case_no: Mapped[int] = mapped_column(Integer, nullable=False)
+    category: Mapped[str] = mapped_column(String(10), nullable=False)
+    kind: Mapped[str] = mapped_column(String(15), nullable=False)
+    prompt_zh: Mapped[str] = mapped_column(Text, nullable=False)
+    required_fact_ids: Mapped[list[int] | None] = mapped_column(ARRAY(BigInteger))
+    notes: Mapped[str | None] = mapped_column(Text)
+    dataset_version: Mapped[str] = mapped_column(String(10), nullable=False, default="v1")
+
+
+class EvalRun(Base):
+    __tablename__ = "eval_runs"
+    id: Mapped[int] = mapped_column(BigInteger, primary_key=True, autoincrement=True)
+    tier: Mapped[str] = mapped_column(String(10), nullable=False)
+    dataset_version: Mapped[str] = mapped_column(String(10), nullable=False)
+    started_at: Mapped[datetime] = mapped_column(_ts(), nullable=False, server_default=UTC_NOW)
+    finished_at: Mapped[datetime | None] = mapped_column(_ts())
+    metrics: Mapped[dict[str, Any] | None] = mapped_column(JSONB)
+    operator_id: Mapped[int | None] = mapped_column(BigInteger)
+
+
+class EvalItem(Base):
+    __tablename__ = "eval_items"
+    id: Mapped[int] = mapped_column(BigInteger, primary_key=True, autoincrement=True)
+    run_id: Mapped[int] = mapped_column(ForeignKey("eval_runs.id", ondelete="CASCADE"), nullable=False)
+    case_id: Mapped[int] = mapped_column(ForeignKey("eval_cases.id"), nullable=False)
+    output_json: Mapped[dict[str, Any] | None] = mapped_column(JSONB)
+    verdict: Mapped[str] = mapped_column(String(12), nullable=False, default="unjudged")
+    judged_by: Mapped[str | None] = mapped_column(Text)
+    judged_at: Mapped[datetime | None] = mapped_column(_ts())
+
+
+class AuditLog(Base):
+    __tablename__ = "audit_log"
+    id: Mapped[int] = mapped_column(BigInteger, primary_key=True, autoincrement=True)
+    actor_id: Mapped[int | None] = mapped_column(BigInteger)
+    action: Mapped[str] = mapped_column(String(64), nullable=False)
+    target_type: Mapped[str | None] = mapped_column(String(32))
+    target_id: Mapped[str | None] = mapped_column(String(64))
+    payload: Mapped[dict[str, Any] | None] = mapped_column(JSONB)
+    created_at: Mapped[datetime] = mapped_column(_ts(), nullable=False, server_default=UTC_NOW)

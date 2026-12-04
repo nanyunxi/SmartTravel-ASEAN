@@ -1,5 +1,5 @@
-/* 智游东盟离线壳：预缓存 + stale-while-revalidate（§11.4） */
-const CACHE = 'zhiyou-shell-v1'
+/* 智游东盟离线壳：预缓存应用壳 + 语言包（语言包随 JS chunk 一并缓存）+ stale-while-revalidate */
+const CACHE = 'zhiyou-shell-v2'
 const SHELL = ['/', '/index.html', '/favicon.svg']
 
 self.addEventListener('install', (e) => {
@@ -29,6 +29,7 @@ self.addEventListener('fetch', (e) => {
     return
   }
 
+  /* 静态资源（含承载四语语言包的 JS chunk）：缓存优先 + 后台更新 */
   e.respondWith(
     caches.match(req).then((cached) => {
       const fetching = fetch(req).then((res) => {

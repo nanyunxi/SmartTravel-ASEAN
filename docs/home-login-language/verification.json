@@ -1,0 +1,493 @@
+{
+  "layouts": {
+    "zh-CN-375": {
+      "viewport": 375,
+      "scrollWidth": 375,
+      "horizontalOverflow": false,
+      "hero": {
+        "x": 0,
+        "y": 0,
+        "width": 375,
+        "height": 220.578125,
+        "right": 375
+      },
+      "actions": {
+        "x": 101,
+        "y": 12,
+        "width": 262,
+        "height": 44,
+        "right": 363
+      },
+      "actionsInsideHero": true,
+      "languageButton": {
+        "x": 101,
+        "y": 12,
+        "width": 74,
+        "height": 44,
+        "right": 175
+      },
+      "loginButton": {
+        "x": 183,
+        "y": 12,
+        "width": 76,
+        "height": 44,
+        "right": 259
+      },
+      "overflow": [],
+      "small": []
+    },
+    "zh-CN-390": {
+      "viewport": 390,
+      "scrollWidth": 390,
+      "horizontalOverflow": false,
+      "hero": {
+        "x": 0,
+        "y": 0,
+        "width": 390,
+        "height": 229.40625,
+        "right": 390
+      },
+      "actions": {
+        "x": 116,
+        "y": 12,
+        "width": 262,
+        "height": 44,
+        "right": 378
+      },
+      "actionsInsideHero": true,
+      "languageButton": {
+        "x": 116,
+        "y": 12,
+        "width": 74,
+        "height": 44,
+        "right": 190
+      },
+      "loginButton": {
+        "x": 198,
+        "y": 12,
+        "width": 76,
+        "height": 44,
+        "right": 274
+      },
+      "overflow": [],
+      "small": []
+    },
+    "zh-CN-414": {
+      "viewport": 414,
+      "scrollWidth": 414,
+      "horizontalOverflow": false,
+      "hero": {
+        "x": 0,
+        "y": 0,
+        "width": 414,
+        "height": 243.515625,
+        "right": 414
+      },
+      "actions": {
+        "x": 140,
+        "y": 12,
+        "width": 262,
+        "height": 44,
+        "right": 402
+      },
+      "actionsInsideHero": true,
+      "languageButton": {
+        "x": 140,
+        "y": 12,
+        "width": 74,
+        "height": 44,
+        "right": 214
+      },
+      "loginButton": {
+        "x": 222,
+        "y": 12,
+        "width": 76,
+        "height": 44,
+        "right": 298
+      },
+      "overflow": [],
+      "small": []
+    },
+    "zh-CN-520": {
+      "viewport": 520,
+      "scrollWidth": 520,
+      "horizontalOverflow": false,
+      "hero": {
+        "x": 0,
+        "y": 0,
+        "width": 520,
+        "height": 305.875,
+        "right": 520
+      },
+      "actions": {
+        "x": 246,
+        "y": 12,
+        "width": 262,
+        "height": 44,
+        "right": 508
+      },
+      "actionsInsideHero": true,
+      "languageButton": {
+        "x": 246,
+        "y": 12,
+        "width": 74,
+        "height": 44,
+        "right": 320
+      },
+      "loginButton": {
+        "x": 328,
+        "y": 12,
+        "width": 76,
+        "height": 44,
+        "right": 404
+      },
+      "overflow": [],
+      "small": []
+    },
+    "vi-VN-375": {
+      "viewport": 375,
+      "scrollWidth": 375,
+      "horizontalOverflow": false,
+      "hero": {
+        "x": 0,
+        "y": 0,
+        "width": 375,
+        "height": 220.578125,
+        "right": 375
+      },
+      "actions": {
+        "x": 75.5,
+        "y": 12,
+        "width": 287.5,
+        "height": 44,
+        "right": 363
+      },
+      "actionsInsideHero": true,
+      "languageButton": {
+        "x": 75.5,
+        "y": 12,
+        "width": 61.8125,
+        "height": 44,
+        "right": 137.3125
+      },
+      "loginButton": {
+        "x": 145.3125,
+        "y": 12,
+        "width": 113.6875,
+        "height": 44,
+        "right": 259
+      },
+      "overflow": [],
+      "small": []
+    },
+    "vi-VN-390": {
+      "viewport": 390,
+      "scrollWidth": 390,
+      "horizontalOverflow": false,
+      "hero": {
+        "x": 0,
+        "y": 0,
+        "width": 390,
+        "height": 229.40625,
+        "right": 390
+      },
+      "actions": {
+        "x": 90.5,
+        "y": 12,
+        "width": 287.5,
+        "height": 44,
+        "right": 378
+      },
+      "actionsInsideHero": true,
+      "languageButton": {
+        "x": 90.5,
+        "y": 12,
+        "width": 61.8125,
+        "height": 44,
+        "right": 152.3125
+      },
+      "loginButton": {
+        "x": 160.3125,
+        "y": 12,
+        "width": 113.6875,
+        "height": 44,
+        "right": 274
+      },
+      "overflow": [],
+      "small": []
+    },
+    "vi-VN-414": {
+      "viewport": 414,
+      "scrollWidth": 414,
+      "horizontalOverflow": false,
+      "hero": {
+        "x": 0,
+        "y": 0,
+        "width": 414,
+        "height": 243.515625,
+        "right": 414
+      },
+      "actions": {
+        "x": 114.5,
+        "y": 12,
+        "width": 287.5,
+        "height": 44,
+        "right": 402
+      },
+      "actionsInsideHero": true,
+      "languageButton": {
+        "x": 114.5,
+        "y": 12,
+        "width": 61.8125,
+        "height": 44,
+        "right": 176.3125
+      },
+      "loginButton": {
+        "x": 184.3125,
+        "y": 12,
+        "width": 113.6875,
+        "height": 44,
+        "right": 298
+      },
+      "overflow": [],
+      "small": []
+    },
+    "vi-VN-520": {
+      "viewport": 520,
+      "scrollWidth": 520,
+      "horizontalOverflow": false,
+      "hero": {
+        "x": 0,
+        "y": 0,
+        "width": 520,
+        "height": 305.875,
+        "right": 520
+      },
+      "actions": {
+        "x": 220.5,
+        "y": 12,
+        "width": 287.5,
+        "height": 44,
+        "right": 508
+      },
+      "actionsInsideHero": true,
+      "languageButton": {
+        "x": 220.5,
+        "y": 12,
+        "width": 61.8125,
+        "height": 44,
+        "right": 282.3125
+      },
+      "loginButton": {
+        "x": 290.3125,
+        "y": 12,
+        "width": 113.6875,
+        "height": 44,
+        "right": 404
+      },
+      "overflow": [],
+      "small": []
+    },
+    "th-TH-375": {
+      "viewport": 375,
+      "scrollWidth": 375,
+      "horizontalOverflow": false,
+      "hero": {
+        "x": 0,
+        "y": 32.1875,
+        "width": 375,
+        "height": 220.578125,
+        "right": 375
+      },
+      "actions": {
+        "x": 81.15625,
+        "y": 44.1875,
+        "width": 281.84375,
+        "height": 44,
+        "right": 363
+      },
+      "actionsInsideHero": true,
+      "languageButton": {
+        "x": 81.15625,
+        "y": 44.1875,
+        "width": 66.234375,
+        "height": 44,
+        "right": 147.390625
+      },
+      "loginButton": {
+        "x": 155.390625,
+        "y": 44.1875,
+        "width": 103.609375,
+        "height": 44,
+        "right": 259
+      },
+      "overflow": [],
+      "small": []
+    },
+    "th-TH-390": {
+      "viewport": 390,
+      "scrollWidth": 390,
+      "horizontalOverflow": false,
+      "hero": {
+        "x": 0,
+        "y": 32.1875,
+        "width": 390,
+        "height": 229.40625,
+        "right": 390
+      },
+      "actions": {
+        "x": 96.15625,
+        "y": 44.1875,
+        "width": 281.84375,
+        "height": 44,
+        "right": 378
+      },
+      "actionsInsideHero": true,
+      "languageButton": {
+        "x": 96.15625,
+        "y": 44.1875,
+        "width": 66.234375,
+        "height": 44,
+        "right": 162.390625
+      },
+      "loginButton": {
+        "x": 170.390625,
+        "y": 44.1875,
+        "width": 103.609375,
+        "height": 44,
+        "right": 274
+      },
+      "overflow": [],
+      "small": []
+    },
+    "th-TH-414": {
+      "viewport": 414,
+      "scrollWidth": 414,
+      "horizontalOverflow": false,
+      "hero": {
+        "x": 0,
+        "y": 32.1875,
+        "width": 414,
+        "height": 243.515625,
+        "right": 414
+      },
+      "actions": {
+        "x": 120.15625,
+        "y": 44.1875,
+        "width": 281.84375,
+        "height": 44,
+        "right": 402
+      },
+      "actionsInsideHero": true,
+      "languageButton": {
+        "x": 120.15625,
+        "y": 44.1875,
+        "width": 66.234375,
+        "height": 44,
+        "right": 186.390625
+      },
+      "loginButton": {
+        "x": 194.390625,
+        "y": 44.1875,
+        "width": 103.609375,
+        "height": 44,
+        "right": 298
+      },
+      "overflow": [],
+      "small": []
+    },
+    "th-TH-520": {
+      "viewport": 520,
+      "scrollWidth": 520,
+      "horizontalOverflow": false,
+      "hero": {
+        "x": 0,
+        "y": 32.1875,
+        "width": 520,
+        "height": 305.875,
+        "right": 520
+      },
+      "actions": {
+        "x": 226.15625,
+        "y": 44.1875,
+        "width": 281.84375,
+        "height": 44,
+        "right": 508
+      },
+      "actionsInsideHero": true,
+      "languageButton": {
+        "x": 226.15625,
+        "y": 44.1875,
+        "width": 66.234375,
+        "height": 44,
+        "right": 292.390625
+      },
+      "loginButton": {
+        "x": 300.390625,
+        "y": 44.1875,
+        "width": 103.609375,
+        "height": 44,
+        "right": 404
+      },
+      "overflow": [],
+      "small": []
+    }
+  },
+  "errors": [],
+  "interactions": {
+    "languageOptions": [
+      "中文 · 中文",
+      "English · 英语",
+      "Tiếng Việt · 越南语",
+      "ภาษาไทย · 泰语"
+    ],
+    "localeSwitchRequests": [],
+    "localeAfterSwitch": {
+      "locale": "vi-VN",
+      "htmlLang": "vi-VN",
+      "pill": "VI"
+    },
+    "localeAfterReload": "vi-VN",
+    "defaultLocale": {
+      "locale": "vi-VN",
+      "pill": "VI"
+    },
+    "loginQuery": "/",
+    "avatar": "N",
+    "guideButtons": [
+      "登录",
+      "继续以游客方式体验"
+    ],
+    "guestPath": {
+      "path": "/chat/51",
+      "pending": {
+        "text": "两天一晚，想看山水，度假节奏",
+        "rhythm": "relaxed"
+      }
+    },
+    "loginRedirect": "http://127.0.0.1:5173/itinerary/1001",
+    "meGuest": {
+      "loginText": "立即登录",
+      "languageChoices": 4
+    },
+    "meLocaleSwitchRequests": []
+  },
+  "screenshots": [
+    "C:\\Users\\Nanxi_New\\Documents\\Qoder\\2026-11-25\\c900c43c\\SmartTravel-ASEAN\\docs\\home-login-language\\home-guest-375.png",
+    "C:\\Users\\Nanxi_New\\Documents\\Qoder\\2026-11-25\\c900c43c\\SmartTravel-ASEAN\\docs\\home-login-language\\language-sheet-375.png",
+    "C:\\Users\\Nanxi_New\\Documents\\Qoder\\2026-11-25\\c900c43c\\SmartTravel-ASEAN\\docs\\home-login-language\\login-375.png",
+    "C:\\Users\\Nanxi_New\\Documents\\Qoder\\2026-11-25\\c900c43c\\SmartTravel-ASEAN\\docs\\home-login-language\\home-member-375.png",
+    "C:\\Users\\Nanxi_New\\Documents\\Qoder\\2026-11-25\\c900c43c\\SmartTravel-ASEAN\\docs\\home-login-language\\home-vi-VN-375.png",
+    "C:\\Users\\Nanxi_New\\Documents\\Qoder\\2026-11-25\\c900c43c\\SmartTravel-ASEAN\\docs\\home-login-language\\home-th-TH-375.png"
+  ],
+  "summary": {
+    "layouts": 12,
+    "horizontalOverflow": 0,
+    "actionOverflow": 0,
+    "textOverflow": 0,
+    "smallTargets": 0,
+    "errors": 0,
+    "localeSwitchRequests": 0,
+    "meLocaleSwitchRequests": 0
+  }
+}

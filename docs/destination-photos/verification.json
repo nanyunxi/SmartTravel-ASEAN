@@ -1,0 +1,884 @@
+{
+  "layouts": {
+    "zh-CN-375": {
+      "viewport": 375,
+      "scrollWidth": 375,
+      "horizontalOverflow": false,
+      "cardCount": 3,
+      "cardRects": [
+        {
+          "x": 16,
+          "y": 666.578125,
+          "width": 109,
+          "height": 145.328125,
+          "right": 125,
+          "bottom": 811.90625
+        },
+        {
+          "x": 133,
+          "y": 666.578125,
+          "width": 109,
+          "height": 145.328125,
+          "right": 242,
+          "bottom": 811.90625
+        },
+        {
+          "x": 250,
+          "y": 666.578125,
+          "width": 109,
+          "height": 145.328125,
+          "right": 359,
+          "bottom": 811.90625
+        }
+      ],
+      "equalCards": true,
+      "gap": 8,
+      "radius": "16px",
+      "ratio": 0.7500268788302333,
+      "overlay": "linear-gradient(to top, rgba(0, 0, 0, 0.62), rgba(0, 0, 0, 0))",
+      "scrim": "rgba(0, 0, 0, 0.5)",
+      "subtitleContrast": 6.14,
+      "names": [],
+      "picture": [
+        {
+          "webp": "image/webp",
+          "src": "/src/assets/images/destinations/guilin-lijiang-card-800.webp",
+          "fallback": "/src/assets/images/destinations/guilin-lijiang-card-800.jpg",
+          "width": "800",
+          "height": "1067",
+          "naturalWidth": 800,
+          "naturalHeight": 1067
+        },
+        {
+          "webp": "image/webp",
+          "src": "/src/assets/images/destinations/nanning-skyline-card-800.webp",
+          "fallback": "/src/assets/images/destinations/nanning-skyline-card-800.jpg",
+          "width": "800",
+          "height": "1067",
+          "naturalWidth": 800,
+          "naturalHeight": 1067
+        },
+        {
+          "webp": "image/webp",
+          "src": "/src/assets/images/destinations/liuzhou-liujiang-card-800.webp",
+          "fallback": "/src/assets/images/destinations/liuzhou-liujiang-card-800.jpg",
+          "width": "800",
+          "height": "1067",
+          "naturalWidth": 800,
+          "naturalHeight": 1067
+        }
+      ],
+      "smallTargets": 0
+    },
+    "zh-CN-390": {
+      "viewport": 390,
+      "scrollWidth": 390,
+      "horizontalOverflow": false,
+      "cardCount": 3,
+      "cardRects": [
+        {
+          "x": 16,
+          "y": 675.40625,
+          "width": 114,
+          "height": 152,
+          "right": 130,
+          "bottom": 827.40625
+        },
+        {
+          "x": 138,
+          "y": 675.40625,
+          "width": 114,
+          "height": 152,
+          "right": 252,
+          "bottom": 827.40625
+        },
+        {
+          "x": 260,
+          "y": 675.40625,
+          "width": 114,
+          "height": 152,
+          "right": 374,
+          "bottom": 827.40625
+        }
+      ],
+      "equalCards": true,
+      "gap": 8,
+      "radius": "16px",
+      "ratio": 0.75,
+      "overlay": "linear-gradient(to top, rgba(0, 0, 0, 0.62), rgba(0, 0, 0, 0))",
+      "scrim": "rgba(0, 0, 0, 0.5)",
+      "subtitleContrast": 6.25,
+      "names": [],
+      "picture": [
+        {
+          "webp": "image/webp",
+          "src": "/src/assets/images/destinations/guilin-lijiang-card-800.webp",
+          "fallback": "/src/assets/images/destinations/guilin-lijiang-card-800.jpg",
+          "width": "800",
+          "height": "1067",
+          "naturalWidth": 800,
+          "naturalHeight": 1067
+        },
+        {
+          "webp": "image/webp",
+          "src": "/src/assets/images/destinations/nanning-skyline-card-800.webp",
+          "fallback": "/src/assets/images/destinations/nanning-skyline-card-800.jpg",
+          "width": "800",
+          "height": "1067",
+          "naturalWidth": 800,
+          "naturalHeight": 1067
+        },
+        {
+          "webp": "image/webp",
+          "src": "/src/assets/images/destinations/liuzhou-liujiang-card-800.webp",
+          "fallback": "/src/assets/images/destinations/liuzhou-liujiang-card-800.jpg",
+          "width": "800",
+          "height": "1067",
+          "naturalWidth": 800,
+          "naturalHeight": 1067
+        }
+      ],
+      "smallTargets": 0
+    },
+    "zh-CN-414": {
+      "viewport": 414,
+      "scrollWidth": 414,
+      "horizontalOverflow": false,
+      "cardCount": 3,
+      "cardRects": [
+        {
+          "x": 16,
+          "y": 689.515625,
+          "width": 122,
+          "height": 162.65625,
+          "right": 138,
+          "bottom": 852.171875
+        },
+        {
+          "x": 146,
+          "y": 689.515625,
+          "width": 122,
+          "height": 162.65625,
+          "right": 268,
+          "bottom": 852.171875
+        },
+        {
+          "x": 276,
+          "y": 689.515625,
+          "width": 122,
+          "height": 162.65625,
+          "right": 398,
+          "bottom": 852.171875
+        }
+      ],
+      "equalCards": true,
+      "gap": 8,
+      "radius": "16px",
+      "ratio": 0.7500480307396734,
+      "overlay": "linear-gradient(to top, rgba(0, 0, 0, 0.62), rgba(0, 0, 0, 0))",
+      "scrim": "rgba(0, 0, 0, 0.5)",
+      "subtitleContrast": 6.4,
+      "names": [],
+      "picture": [
+        {
+          "webp": "image/webp",
+          "src": "/src/assets/images/destinations/guilin-lijiang-card-800.webp",
+          "fallback": "/src/assets/images/destinations/guilin-lijiang-card-800.jpg",
+          "width": "800",
+          "height": "1067",
+          "naturalWidth": 800,
+          "naturalHeight": 1067
+        },
+        {
+          "webp": "image/webp",
+          "src": "/src/assets/images/destinations/nanning-skyline-card-800.webp",
+          "fallback": "/src/assets/images/destinations/nanning-skyline-card-800.jpg",
+          "width": "800",
+          "height": "1067",
+          "naturalWidth": 800,
+          "naturalHeight": 1067
+        },
+        {
+          "webp": "image/webp",
+          "src": "/src/assets/images/destinations/liuzhou-liujiang-card-800.webp",
+          "fallback": "/src/assets/images/destinations/liuzhou-liujiang-card-800.jpg",
+          "width": "800",
+          "height": "1067",
+          "naturalWidth": 800,
+          "naturalHeight": 1067
+        }
+      ],
+      "smallTargets": 0
+    },
+    "zh-CN-520": {
+      "viewport": 520,
+      "scrollWidth": 520,
+      "horizontalOverflow": false,
+      "cardCount": 3,
+      "cardRects": [
+        {
+          "x": 16,
+          "y": 751.875,
+          "width": 157.328125,
+          "height": 209.765625,
+          "right": 173.328125,
+          "bottom": 961.640625
+        },
+        {
+          "x": 181.328125,
+          "y": 751.875,
+          "width": 157.328125,
+          "height": 209.765625,
+          "right": 338.65625,
+          "bottom": 961.640625
+        },
+        {
+          "x": 346.65625,
+          "y": 751.875,
+          "width": 157.328125,
+          "height": 209.765625,
+          "right": 503.984375,
+          "bottom": 961.640625
+        }
+      ],
+      "equalCards": true,
+      "gap": 8,
+      "radius": "16px",
+      "ratio": 0.7500186219739292,
+      "overlay": "linear-gradient(to top, rgba(0, 0, 0, 0.62), rgba(0, 0, 0, 0))",
+      "scrim": "rgba(0, 0, 0, 0.5)",
+      "subtitleContrast": 6.93,
+      "names": [],
+      "picture": [
+        {
+          "webp": "image/webp",
+          "src": "/src/assets/images/destinations/guilin-lijiang-card-800.webp",
+          "fallback": "/src/assets/images/destinations/guilin-lijiang-card-800.jpg",
+          "width": "800",
+          "height": "1067",
+          "naturalWidth": 800,
+          "naturalHeight": 1067
+        },
+        {
+          "webp": "image/webp",
+          "src": "/src/assets/images/destinations/nanning-skyline-card-800.webp",
+          "fallback": "/src/assets/images/destinations/nanning-skyline-card-800.jpg",
+          "width": "800",
+          "height": "1067",
+          "naturalWidth": 800,
+          "naturalHeight": 1067
+        },
+        {
+          "webp": "image/webp",
+          "src": "/src/assets/images/destinations/liuzhou-liujiang-card-800.webp",
+          "fallback": "/src/assets/images/destinations/liuzhou-liujiang-card-800.jpg",
+          "width": "800",
+          "height": "1067",
+          "naturalWidth": 800,
+          "naturalHeight": 1067
+        }
+      ],
+      "smallTargets": 0
+    },
+    "vi-VN-375": {
+      "viewport": 375,
+      "scrollWidth": 375,
+      "horizontalOverflow": false,
+      "cardCount": 3,
+      "cardRects": [
+        {
+          "x": 16,
+          "y": 666.578125,
+          "width": 109,
+          "height": 145.328125,
+          "right": 125,
+          "bottom": 811.90625
+        },
+        {
+          "x": 133,
+          "y": 666.578125,
+          "width": 109,
+          "height": 145.328125,
+          "right": 242,
+          "bottom": 811.90625
+        },
+        {
+          "x": 250,
+          "y": 666.578125,
+          "width": 109,
+          "height": 145.328125,
+          "right": 359,
+          "bottom": 811.90625
+        }
+      ],
+      "equalCards": true,
+      "gap": 8,
+      "radius": "16px",
+      "ratio": 0.7500268788302333,
+      "overlay": "linear-gradient(to top, rgba(0, 0, 0, 0.62), rgba(0, 0, 0, 0))",
+      "scrim": "rgba(0, 0, 0, 0.5)",
+      "subtitleContrast": 6.14,
+      "names": [],
+      "picture": [
+        {
+          "webp": "image/webp",
+          "src": "/src/assets/images/destinations/guilin-lijiang-card-800.webp",
+          "fallback": "/src/assets/images/destinations/guilin-lijiang-card-800.jpg",
+          "width": "800",
+          "height": "1067",
+          "naturalWidth": 800,
+          "naturalHeight": 1067
+        },
+        {
+          "webp": "image/webp",
+          "src": "/src/assets/images/destinations/nanning-skyline-card-800.webp",
+          "fallback": "/src/assets/images/destinations/nanning-skyline-card-800.jpg",
+          "width": "800",
+          "height": "1067",
+          "naturalWidth": 800,
+          "naturalHeight": 1067
+        },
+        {
+          "webp": "image/webp",
+          "src": "/src/assets/images/destinations/liuzhou-liujiang-card-800.webp",
+          "fallback": "/src/assets/images/destinations/liuzhou-liujiang-card-800.jpg",
+          "width": "800",
+          "height": "1067",
+          "naturalWidth": 800,
+          "naturalHeight": 1067
+        }
+      ],
+      "smallTargets": 0
+    },
+    "vi-VN-390": {
+      "viewport": 390,
+      "scrollWidth": 390,
+      "horizontalOverflow": false,
+      "cardCount": 3,
+      "cardRects": [
+        {
+          "x": 16,
+          "y": 675.40625,
+          "width": 114,
+          "height": 152,
+          "right": 130,
+          "bottom": 827.40625
+        },
+        {
+          "x": 138,
+          "y": 675.40625,
+          "width": 114,
+          "height": 152,
+          "right": 252,
+          "bottom": 827.40625
+        },
+        {
+          "x": 260,
+          "y": 675.40625,
+          "width": 114,
+          "height": 152,
+          "right": 374,
+          "bottom": 827.40625
+        }
+      ],
+      "equalCards": true,
+      "gap": 8,
+      "radius": "16px",
+      "ratio": 0.75,
+      "overlay": "linear-gradient(to top, rgba(0, 0, 0, 0.62), rgba(0, 0, 0, 0))",
+      "scrim": "rgba(0, 0, 0, 0.5)",
+      "subtitleContrast": 6.25,
+      "names": [],
+      "picture": [
+        {
+          "webp": "image/webp",
+          "src": "/src/assets/images/destinations/guilin-lijiang-card-800.webp",
+          "fallback": "/src/assets/images/destinations/guilin-lijiang-card-800.jpg",
+          "width": "800",
+          "height": "1067",
+          "naturalWidth": 800,
+          "naturalHeight": 1067
+        },
+        {
+          "webp": "image/webp",
+          "src": "/src/assets/images/destinations/nanning-skyline-card-800.webp",
+          "fallback": "/src/assets/images/destinations/nanning-skyline-card-800.jpg",
+          "width": "800",
+          "height": "1067",
+          "naturalWidth": 800,
+          "naturalHeight": 1067
+        },
+        {
+          "webp": "image/webp",
+          "src": "/src/assets/images/destinations/liuzhou-liujiang-card-800.webp",
+          "fallback": "/src/assets/images/destinations/liuzhou-liujiang-card-800.jpg",
+          "width": "800",
+          "height": "1067",
+          "naturalWidth": 800,
+          "naturalHeight": 1067
+        }
+      ],
+      "smallTargets": 0
+    },
+    "vi-VN-414": {
+      "viewport": 414,
+      "scrollWidth": 414,
+      "horizontalOverflow": false,
+      "cardCount": 3,
+      "cardRects": [
+        {
+          "x": 16,
+          "y": 689.515625,
+          "width": 122,
+          "height": 162.65625,
+          "right": 138,
+          "bottom": 852.171875
+        },
+        {
+          "x": 146,
+          "y": 689.515625,
+          "width": 122,
+          "height": 162.65625,
+          "right": 268,
+          "bottom": 852.171875
+        },
+        {
+          "x": 276,
+          "y": 689.515625,
+          "width": 122,
+          "height": 162.65625,
+          "right": 398,
+          "bottom": 852.171875
+        }
+      ],
+      "equalCards": true,
+      "gap": 8,
+      "radius": "16px",
+      "ratio": 0.7500480307396734,
+      "overlay": "linear-gradient(to top, rgba(0, 0, 0, 0.62), rgba(0, 0, 0, 0))",
+      "scrim": "rgba(0, 0, 0, 0.5)",
+      "subtitleContrast": 6.4,
+      "names": [],
+      "picture": [
+        {
+          "webp": "image/webp",
+          "src": "/src/assets/images/destinations/guilin-lijiang-card-800.webp",
+          "fallback": "/src/assets/images/destinations/guilin-lijiang-card-800.jpg",
+          "width": "800",
+          "height": "1067",
+          "naturalWidth": 800,
+          "naturalHeight": 1067
+        },
+        {
+          "webp": "image/webp",
+          "src": "/src/assets/images/destinations/nanning-skyline-card-800.webp",
+          "fallback": "/src/assets/images/destinations/nanning-skyline-card-800.jpg",
+          "width": "800",
+          "height": "1067",
+          "naturalWidth": 800,
+          "naturalHeight": 1067
+        },
+        {
+          "webp": "image/webp",
+          "src": "/src/assets/images/destinations/liuzhou-liujiang-card-800.webp",
+          "fallback": "/src/assets/images/destinations/liuzhou-liujiang-card-800.jpg",
+          "width": "800",
+          "height": "1067",
+          "naturalWidth": 800,
+          "naturalHeight": 1067
+        }
+      ],
+      "smallTargets": 0
+    },
+    "vi-VN-520": {
+      "viewport": 520,
+      "scrollWidth": 520,
+      "horizontalOverflow": false,
+      "cardCount": 3,
+      "cardRects": [
+        {
+          "x": 16,
+          "y": 751.875,
+          "width": 157.328125,
+          "height": 209.765625,
+          "right": 173.328125,
+          "bottom": 961.640625
+        },
+        {
+          "x": 181.328125,
+          "y": 751.875,
+          "width": 157.328125,
+          "height": 209.765625,
+          "right": 338.65625,
+          "bottom": 961.640625
+        },
+        {
+          "x": 346.65625,
+          "y": 751.875,
+          "width": 157.328125,
+          "height": 209.765625,
+          "right": 503.984375,
+          "bottom": 961.640625
+        }
+      ],
+      "equalCards": true,
+      "gap": 8,
+      "radius": "16px",
+      "ratio": 0.7500186219739292,
+      "overlay": "linear-gradient(to top, rgba(0, 0, 0, 0.62), rgba(0, 0, 0, 0))",
+      "scrim": "rgba(0, 0, 0, 0.5)",
+      "subtitleContrast": 6.93,
+      "names": [],
+      "picture": [
+        {
+          "webp": "image/webp",
+          "src": "/src/assets/images/destinations/guilin-lijiang-card-800.webp",
+          "fallback": "/src/assets/images/destinations/guilin-lijiang-card-800.jpg",
+          "width": "800",
+          "height": "1067",
+          "naturalWidth": 800,
+          "naturalHeight": 1067
+        },
+        {
+          "webp": "image/webp",
+          "src": "/src/assets/images/destinations/nanning-skyline-card-800.webp",
+          "fallback": "/src/assets/images/destinations/nanning-skyline-card-800.jpg",
+          "width": "800",
+          "height": "1067",
+          "naturalWidth": 800,
+          "naturalHeight": 1067
+        },
+        {
+          "webp": "image/webp",
+          "src": "/src/assets/images/destinations/liuzhou-liujiang-card-800.webp",
+          "fallback": "/src/assets/images/destinations/liuzhou-liujiang-card-800.jpg",
+          "width": "800",
+          "height": "1067",
+          "naturalWidth": 800,
+          "naturalHeight": 1067
+        }
+      ],
+      "smallTargets": 0
+    },
+    "th-TH-375": {
+      "viewport": 375,
+      "scrollWidth": 375,
+      "horizontalOverflow": false,
+      "cardCount": 3,
+      "cardRects": [
+        {
+          "x": 16,
+          "y": 698.765625,
+          "width": 109,
+          "height": 145.328125,
+          "right": 125,
+          "bottom": 844.09375
+        },
+        {
+          "x": 133,
+          "y": 698.765625,
+          "width": 109,
+          "height": 145.328125,
+          "right": 242,
+          "bottom": 844.09375
+        },
+        {
+          "x": 250,
+          "y": 698.765625,
+          "width": 109,
+          "height": 145.328125,
+          "right": 359,
+          "bottom": 844.09375
+        }
+      ],
+      "equalCards": true,
+      "gap": 8,
+      "radius": "16px",
+      "ratio": 0.7500268788302333,
+      "overlay": "linear-gradient(to top, rgba(0, 0, 0, 0.62), rgba(0, 0, 0, 0))",
+      "scrim": "rgba(0, 0, 0, 0.5)",
+      "subtitleContrast": 6.14,
+      "names": [],
+      "picture": [
+        {
+          "webp": "image/webp",
+          "src": "/src/assets/images/destinations/guilin-lijiang-card-800.webp",
+          "fallback": "/src/assets/images/destinations/guilin-lijiang-card-800.jpg",
+          "width": "800",
+          "height": "1067",
+          "naturalWidth": 800,
+          "naturalHeight": 1067
+        },
+        {
+          "webp": "image/webp",
+          "src": "/src/assets/images/destinations/nanning-skyline-card-800.webp",
+          "fallback": "/src/assets/images/destinations/nanning-skyline-card-800.jpg",
+          "width": "800",
+          "height": "1067",
+          "naturalWidth": 800,
+          "naturalHeight": 1067
+        },
+        {
+          "webp": "image/webp",
+          "src": "/src/assets/images/destinations/liuzhou-liujiang-card-800.webp",
+          "fallback": "/src/assets/images/destinations/liuzhou-liujiang-card-800.jpg",
+          "width": "800",
+          "height": "1067",
+          "naturalWidth": 800,
+          "naturalHeight": 1067
+        }
+      ],
+      "smallTargets": 0
+    },
+    "th-TH-390": {
+      "viewport": 390,
+      "scrollWidth": 390,
+      "horizontalOverflow": false,
+      "cardCount": 3,
+      "cardRects": [
+        {
+          "x": 16,
+          "y": 707.59375,
+          "width": 114,
+          "height": 152,
+          "right": 130,
+          "bottom": 859.59375
+        },
+        {
+          "x": 138,
+          "y": 707.59375,
+          "width": 114,
+          "height": 152,
+          "right": 252,
+          "bottom": 859.59375
+        },
+        {
+          "x": 260,
+          "y": 707.59375,
+          "width": 114,
+          "height": 152,
+          "right": 374,
+          "bottom": 859.59375
+        }
+      ],
+      "equalCards": true,
+      "gap": 8,
+      "radius": "16px",
+      "ratio": 0.75,
+      "overlay": "linear-gradient(to top, rgba(0, 0, 0, 0.62), rgba(0, 0, 0, 0))",
+      "scrim": "rgba(0, 0, 0, 0.5)",
+      "subtitleContrast": 6.25,
+      "names": [],
+      "picture": [
+        {
+          "webp": "image/webp",
+          "src": "/src/assets/images/destinations/guilin-lijiang-card-800.webp",
+          "fallback": "/src/assets/images/destinations/guilin-lijiang-card-800.jpg",
+          "width": "800",
+          "height": "1067",
+          "naturalWidth": 800,
+          "naturalHeight": 1067
+        },
+        {
+          "webp": "image/webp",
+          "src": "/src/assets/images/destinations/nanning-skyline-card-800.webp",
+          "fallback": "/src/assets/images/destinations/nanning-skyline-card-800.jpg",
+          "width": "800",
+          "height": "1067",
+          "naturalWidth": 800,
+          "naturalHeight": 1067
+        },
+        {
+          "webp": "image/webp",
+          "src": "/src/assets/images/destinations/liuzhou-liujiang-card-800.webp",
+          "fallback": "/src/assets/images/destinations/liuzhou-liujiang-card-800.jpg",
+          "width": "800",
+          "height": "1067",
+          "naturalWidth": 800,
+          "naturalHeight": 1067
+        }
+      ],
+      "smallTargets": 0
+    },
+    "th-TH-414": {
+      "viewport": 414,
+      "scrollWidth": 414,
+      "horizontalOverflow": false,
+      "cardCount": 3,
+      "cardRects": [
+        {
+          "x": 16,
+          "y": 721.703125,
+          "width": 122,
+          "height": 162.65625,
+          "right": 138,
+          "bottom": 884.359375
+        },
+        {
+          "x": 146,
+          "y": 721.703125,
+          "width": 122,
+          "height": 162.65625,
+          "right": 268,
+          "bottom": 884.359375
+        },
+        {
+          "x": 276,
+          "y": 721.703125,
+          "width": 122,
+          "height": 162.65625,
+          "right": 398,
+          "bottom": 884.359375
+        }
+      ],
+      "equalCards": true,
+      "gap": 8,
+      "radius": "16px",
+      "ratio": 0.7500480307396734,
+      "overlay": "linear-gradient(to top, rgba(0, 0, 0, 0.62), rgba(0, 0, 0, 0))",
+      "scrim": "rgba(0, 0, 0, 0.5)",
+      "subtitleContrast": 6.4,
+      "names": [],
+      "picture": [
+        {
+          "webp": "image/webp",
+          "src": "/src/assets/images/destinations/guilin-lijiang-card-800.webp",
+          "fallback": "/src/assets/images/destinations/guilin-lijiang-card-800.jpg",
+          "width": "800",
+          "height": "1067",
+          "naturalWidth": 800,
+          "naturalHeight": 1067
+        },
+        {
+          "webp": "image/webp",
+          "src": "/src/assets/images/destinations/nanning-skyline-card-800.webp",
+          "fallback": "/src/assets/images/destinations/nanning-skyline-card-800.jpg",
+          "width": "800",
+          "height": "1067",
+          "naturalWidth": 800,
+          "naturalHeight": 1067
+        },
+        {
+          "webp": "image/webp",
+          "src": "/src/assets/images/destinations/liuzhou-liujiang-card-800.webp",
+          "fallback": "/src/assets/images/destinations/liuzhou-liujiang-card-800.jpg",
+          "width": "800",
+          "height": "1067",
+          "naturalWidth": 800,
+          "naturalHeight": 1067
+        }
+      ],
+      "smallTargets": 0
+    },
+    "th-TH-520": {
+      "viewport": 520,
+      "scrollWidth": 520,
+      "horizontalOverflow": false,
+      "cardCount": 3,
+      "cardRects": [
+        {
+          "x": 16,
+          "y": 784.0625,
+          "width": 157.328125,
+          "height": 209.765625,
+          "right": 173.328125,
+          "bottom": 993.828125
+        },
+        {
+          "x": 181.328125,
+          "y": 784.0625,
+          "width": 157.328125,
+          "height": 209.765625,
+          "right": 338.65625,
+          "bottom": 993.828125
+        },
+        {
+          "x": 346.65625,
+          "y": 784.0625,
+          "width": 157.328125,
+          "height": 209.765625,
+          "right": 503.984375,
+          "bottom": 993.828125
+        }
+      ],
+      "equalCards": true,
+      "gap": 8,
+      "radius": "16px",
+      "ratio": 0.7500186219739292,
+      "overlay": "linear-gradient(to top, rgba(0, 0, 0, 0.62), rgba(0, 0, 0, 0))",
+      "scrim": "rgba(0, 0, 0, 0.5)",
+      "subtitleContrast": 6.93,
+      "names": [],
+      "picture": [
+        {
+          "webp": "image/webp",
+          "src": "/src/assets/images/destinations/guilin-lijiang-card-800.webp",
+          "fallback": "/src/assets/images/destinations/guilin-lijiang-card-800.jpg",
+          "width": "800",
+          "height": "1067",
+          "naturalWidth": 800,
+          "naturalHeight": 1067
+        },
+        {
+          "webp": "image/webp",
+          "src": "/src/assets/images/destinations/nanning-skyline-card-800.webp",
+          "fallback": "/src/assets/images/destinations/nanning-skyline-card-800.jpg",
+          "width": "800",
+          "height": "1067",
+          "naturalWidth": 800,
+          "naturalHeight": 1067
+        },
+        {
+          "webp": "image/webp",
+          "src": "/src/assets/images/destinations/liuzhou-liujiang-card-800.webp",
+          "fallback": "/src/assets/images/destinations/liuzhou-liujiang-card-800.jpg",
+          "width": "800",
+          "height": "1067",
+          "naturalWidth": 800,
+          "naturalHeight": 1067
+        }
+      ],
+      "smallTargets": 0
+    }
+  },
+  "errors": [],
+  "interactions": {
+    "localeSwitch": {
+      "requests": [],
+      "sameImages": true,
+      "names": [
+        "กุ้ยหลิน",
+        "หนานหนิง",
+        "หลิ่วโจว"
+      ]
+    }
+  },
+  "screenshots": [
+    "C:\\Users\\Nanxi_New\\Documents\\Qoder\\2026-11-25\\c900c43c\\SmartTravel-ASEAN\\docs\\destination-photos\\home-zh-CN-375.png",
+    "C:\\Users\\Nanxi_New\\Documents\\Qoder\\2026-11-25\\c900c43c\\SmartTravel-ASEAN\\docs\\destination-photos\\home-zh-CN-390.png",
+    "C:\\Users\\Nanxi_New\\Documents\\Qoder\\2026-11-25\\c900c43c\\SmartTravel-ASEAN\\docs\\destination-photos\\home-zh-CN-414.png",
+    "C:\\Users\\Nanxi_New\\Documents\\Qoder\\2026-11-25\\c900c43c\\SmartTravel-ASEAN\\docs\\destination-photos\\home-zh-CN-520.png",
+    "C:\\Users\\Nanxi_New\\Documents\\Qoder\\2026-11-25\\c900c43c\\SmartTravel-ASEAN\\docs\\destination-photos\\home-vi-VN-375.png",
+    "C:\\Users\\Nanxi_New\\Documents\\Qoder\\2026-11-25\\c900c43c\\SmartTravel-ASEAN\\docs\\destination-photos\\home-vi-VN-390.png",
+    "C:\\Users\\Nanxi_New\\Documents\\Qoder\\2026-11-25\\c900c43c\\SmartTravel-ASEAN\\docs\\destination-photos\\home-vi-VN-414.png",
+    "C:\\Users\\Nanxi_New\\Documents\\Qoder\\2026-11-25\\c900c43c\\SmartTravel-ASEAN\\docs\\destination-photos\\home-vi-VN-520.png",
+    "C:\\Users\\Nanxi_New\\Documents\\Qoder\\2026-11-25\\c900c43c\\SmartTravel-ASEAN\\docs\\destination-photos\\home-th-TH-375.png",
+    "C:\\Users\\Nanxi_New\\Documents\\Qoder\\2026-11-25\\c900c43c\\SmartTravel-ASEAN\\docs\\destination-photos\\home-th-TH-390.png",
+    "C:\\Users\\Nanxi_New\\Documents\\Qoder\\2026-11-25\\c900c43c\\SmartTravel-ASEAN\\docs\\destination-photos\\home-th-TH-414.png",
+    "C:\\Users\\Nanxi_New\\Documents\\Qoder\\2026-11-25\\c900c43c\\SmartTravel-ASEAN\\docs\\destination-photos\\home-th-TH-520.png"
+  ],
+  "summary": {
+    "layouts": 12,
+    "horizontalOverflow": 0,
+    "unequalCards": 0,
+    "wrongGap": 0,
+    "wrongRatio": 0,
+    "nameOverflow": 0,
+    "smallTargets": 0,
+    "imageMismatch": 0,
+    "minSubtitleContrast": 6.14,
+    "errors": 0,
+    "localeRequests": 0,
+    "imagesChangedOnLocaleSwitch": false
+  }
+}

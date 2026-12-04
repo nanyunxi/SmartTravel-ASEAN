@@ -1,0 +1,3222 @@
+{
+  "machineTranslated": true,
+  "generatedAt": "2026-12-01",
+  "source": "src/data/scenic-details/*.json · openHours/ticket",
+  "items": {
+    "baise-youjiang-0is0pb6": {
+      "openHours": {
+        "en": "09:00-17:00",
+        "vi": "09:00-17:00",
+        "th": "09:00-17:00"
+      },
+      "ticket": {
+        "en": "Free admission",
+        "vi": "Miễn phí vào cửa",
+        "th": "เข้าชมฟรี"
+      }
+    },
+    "baise-debao-0mbtzbf": {
+      "openHours": {
+        "en": "09:00-17:30 (last entry 17:30)",
+        "vi": "09:00-17:30 (ngừng nhận khách 17:30)",
+        "th": "09:00-17:30 (ปิดรับเข้าชม 17:30)"
+      },
+      "ticket": {
+        "en": "65 CNY/person",
+        "vi": "65 nhân dân tệ/người",
+        "th": "65 หยวน/คน"
+      }
+    },
+    "baise-debao-1rncyqd": {
+      "openHours": {
+        "en": "Open all day",
+        "vi": "Mở cửa cả ngày",
+        "th": "เปิดทำการตลอดวัน"
+      },
+      "ticket": {
+        "en": "Free admission",
+        "vi": "Miễn phí vé vào cửa",
+        "th": "เข้าชมฟรี"
+      }
+    },
+    "baise-debao-11y402g": {
+      "openHours": {
+        "en": "09:00-17:30 (last entry 17:00)",
+        "vi": "09:00-17:30 (ngừng nhận khách 17:00)",
+        "th": "09:00-17:30 (ปิดรับเข้าชม 17:00)"
+      },
+      "ticket": {
+        "en": "30 CNY/person",
+        "vi": "30 nhân dân tệ/người",
+        "th": "30 หยวน/คน"
+      }
+    },
+    "baise-debao-0a68dq5": {
+      "openHours": {
+        "en": "09:00-17:00 (last entry 16:00)",
+        "vi": "09:00-17:00 (ngừng nhận khách 16:00)",
+        "th": "09:00-17:00 (ปิดรับเข้าชม 16:00)"
+      },
+      "ticket": {
+        "en": "70 CNY/person",
+        "vi": "70 nhân dân tệ/người",
+        "th": "70 หยวน/คน"
+      }
+    },
+    "baise-jingxi-0n2j2kj": {
+      "openHours": {
+        "en": "07:00-19:30 (last entry 19:00)",
+        "vi": "07:00-19:30 (ngừng nhận khách 19:00)",
+        "th": "07:00-19:30 (ปิดรับเข้าชม 19:00)"
+      }
+    },
+    "baise-jingxi-1rkpzys": {
+      "openHours": {
+        "en": "Open all day",
+        "vi": "Mở cửa cả ngày",
+        "th": "เปิดทำการตลอดวัน"
+      },
+      "ticket": {
+        "en": "Free admission",
+        "vi": "Miễn phí vé vào cửa",
+        "th": "เข้าชมฟรี"
+      }
+    },
+    "baise-jingxi-1525pa6": {
+      "openHours": {
+        "en": "07:00-19:30 (last entry 19:00)",
+        "vi": "07:00-19:30 (ngừng nhận khách 19:00)",
+        "th": "07:00-19:30 (ปิดรับเข้าชม 19:00)"
+      }
+    },
+    "baise-jingxi-0tjuhqx": {
+      "openHours": {
+        "en": "08:00-17:00 (last entry 17:00)",
+        "vi": "08:00-17:00 (ngừng nhận khách 17:00)",
+        "th": "08:00-17:00 (ปิดรับเข้าชม 17:00)"
+      }
+    },
+    "baise-jingxi-1ho8b0a": {
+      "ticket": {
+        "en": "Free admission",
+        "vi": "Miễn phí vé vào cửa",
+        "th": "เข้าชมฟรี"
+      }
+    },
+    "baise-pingguo-10ebzyh": {
+      "openHours": {
+        "en": "09:00-17:00",
+        "vi": "09:00-17:00",
+        "th": "09:00-17:00"
+      }
+    },
+    "baise-tiandong-1grppbr": {
+      "openHours": {
+        "en": "Open all day",
+        "vi": "Mở cửa cả ngày",
+        "th": "เปิดทำการตลอดวัน"
+      }
+    },
+    "baise-tianyang-0zn175g": {
+      "ticket": {
+        "en": "Free main gate ticket",
+        "vi": "Miễn phí vé cổng đầu tiên",
+        "th": "ฟรีตั๋วประตูแรก"
+      }
+    },
+    "baise-tianyang-1b6i9b4": {
+      "openHours": {
+        "en": "Open all day",
+        "vi": "Mở cửa cả ngày",
+        "th": "เปิดทำการตลอดวัน"
+      },
+      "ticket": {
+        "en": "Free admission",
+        "vi": "Miễn phí vé vào cửa",
+        "th": "เข้าชมฟรี"
+      }
+    },
+    "baise-youjiang-1nc1kj4": {
+      "openHours": {
+        "en": "10:00-22:00 (Xinghewan Hot Spring)",
+        "vi": "10:00-22:00 (Suối nước nóng Xinghewan)",
+        "th": "10:00-22:00 (บ่อน้ำร้อน Xinghewan)"
+      },
+      "ticket": {
+        "en": "Xinghewan Hot Spring list price 98 CNY/ticket",
+        "vi": "Suối nước nóng Xinghewan giá niêm yết 98 nhân dân tệ/vé",
+        "th": "บ่อน้ำร้อน Xinghewan ราคาหน้าร้าน 98 หยวน/ใบ"
+      }
+    },
+    "baise-jingxi-1ypvfwc": {
+      "ticket": {
+        "en": "Free admission",
+        "vi": "Miễn phí vào cửa",
+        "th": "เข้าชมฟรี"
+      }
+    },
+    "baise-jingxi-193v375": {
+      "ticket": {
+        "en": "Free garden sightseeing",
+        "vi": "Tham quan vườn miễn phí",
+        "th": "เข้าชมสวนฟรี"
+      }
+    },
+    "baise-tiandong-0zi23x2": {
+      "ticket": {
+        "en": "Free admission",
+        "vi": "Miễn phí vào cửa",
+        "th": "เข้าชมฟรี"
+      }
+    },
+    "baise-tiandong-1kuamd6": {
+      "openHours": {
+        "en": "08:00-18:00",
+        "vi": "08:00-18:00",
+        "th": "08:00-18:00"
+      },
+      "ticket": {
+        "en": "Free admission",
+        "vi": "Miễn phí vào cửa",
+        "th": "เข้าชมฟรี"
+      }
+    },
+    "baise-tianyang-1ot2rx3": {
+      "ticket": {
+        "en": "Free admission",
+        "vi": "Miễn phí vé vào cửa",
+        "th": "เข้าชมฟรี"
+      }
+    },
+    "baise-tianyang-0nkwro1": {
+      "ticket": {
+        "en": "Free admission",
+        "vi": "Miễn phí vé vào cửa",
+        "th": "เข้าชมฟรี"
+      }
+    },
+    "beihai-haicheng-0ca9x0h": {
+      "openHours": {
+        "en": "8:00-18:00",
+        "vi": "8:00-18:00",
+        "th": "8:00-18:00"
+      },
+      "ticket": {
+        "en": "Adult ticket 98 CNY/ticket (concession tickets for seniors, minors, students, etc. 49 CNY/ticket)",
+        "vi": "Vé người lớn 98 nhân dân tệ/vé (vé ưu đãi cho người cao tuổi, người chưa thành niên, học sinh, v.v. 49 nhân dân tệ/vé)",
+        "th": "ตั๋วผู้ใหญ่ 98 หยวน/ใบ (ตั๋วส่วนลดสำหรับผู้สูงอายุ ผู้เยาว์ นักเรียน ฯลฯ 49 หยวน/ใบ)"
+      }
+    },
+    "beihai-haicheng-1ppieai": {
+      "openHours": {
+        "en": "9:00-12:00, 14:30-16:30 (no admission after 16:00; open as usual on holidays, closed on Mondays)",
+        "vi": "9:00-12:00, 14:30-16:30 (không được vào sau 16:00; mở cửa bình thường vào ngày lễ, đóng cửa vào thứ Hai)",
+        "th": "9:00-12:00, 14:30-16:30 (ห้ามเข้าหลัง 16:00 เปิดทำการตามปกติในวันหยุด ปิดทำการวันจันทร์)"
+      },
+      "ticket": {
+        "en": "Free admission",
+        "vi": "Miễn phí vào cửa",
+        "th": "เข้าชมฟรี"
+      }
+    },
+    "beihai-haicheng-1md7bj5": {
+      "ticket": {
+        "en": "Adult 168 CNY/person; student 148 CNY/person; child 1.1 m to 1.5 m 118 CNY/person",
+        "vi": "Người lớn 168 nhân dân tệ/người; học sinh 148 nhân dân tệ/người; trẻ em từ 1.1 m đến 1.5 m 118 nhân dân tệ/người",
+        "th": "ผู้ใหญ่ 168 หยวน/คน นักเรียน 148 หยวน/คน เด็ก 1.1 ม. ถึง 1.5 ม. 118 หยวน/คน"
+      }
+    },
+    "beihai-haicheng-0pvlvhp": {
+      "ticket": {
+        "en": "Ticket 20 CNY/person",
+        "vi": "Vé 20 nhân dân tệ/người",
+        "th": "ตั๋ว 20 หยวน/คน"
+      }
+    },
+    "beihai-haicheng-15dtfpo": {
+      "openHours": {
+        "en": "8:00-18:00",
+        "vi": "8:00-18:00",
+        "th": "8:00-18:00"
+      },
+      "ticket": {
+        "en": "Adult ticket 98 CNY/ticket (with a Weizhou Island Volcano National Geopark ticket you can visit Shengtang Scenic Area)",
+        "vi": "Vé người lớn 98 nhân dân tệ/vé (với vé Vườn địa chất quốc gia Núi lửa Đảo Weizhou có thể tham quan Khu danh thắng Shengtang)",
+        "th": "ตั๋วผู้ใหญ่ 98 หยวน/ใบ (ด้วยตั๋วอุทยานธรณีแห่งชาติภูเขาไฟเกาะ Weizhou สามารถเข้าชมพื้นที่ท่องเที่ยว Shengtang ได้)"
+      }
+    },
+    "beihai-hepu-0dy8pqm": {
+      "ticket": {
+        "en": "Ticket 260 CNY/person",
+        "vi": "Vé 260 nhân dân tệ/người",
+        "th": "ตั๋ว 260 หยวน/คน"
+      }
+    },
+    "beihai-yinhai-1diwvhj": {
+      "ticket": {
+        "en": "Ticket 138 CNY",
+        "vi": "Vé 138 nhân dân tệ",
+        "th": "ตั๋ว 138 หยวน"
+      }
+    },
+    "beihai-yinhai-0nnboo4": {
+      "ticket": {
+        "en": "Maximum ticket price 65 CNY/person (reductions or exemptions for servicemen, minors, seniors, students, persons with disabilities, etc. as stipulated)",
+        "vi": "Giá vé tối đa 65 nhân dân tệ/người (giảm hoặc miễn cho quân nhân, người chưa thành niên, người cao tuổi, học sinh, người khuyết tật, v.v. theo quy định)",
+        "th": "ราคาตั๋วสูงสุด 65 หยวน/คน (ลดหรือยกเว้นสำหรับทหาร ผู้เยาว์ ผู้สูงอายุ นักเรียน ผู้พิการ ฯลฯ ตามที่กำหนด)"
+      }
+    },
+    "beihai-yinhai-0gicefr": {
+      "ticket": {
+        "en": "Free",
+        "vi": "Miễn phí",
+        "th": "ฟรี"
+      }
+    },
+    "beihai-yinhai-0mjp0qf": {
+      "ticket": {
+        "en": "Ticket 60 CNY",
+        "vi": "Vé 60 nhân dân tệ",
+        "th": "ตั๋ว 60 หยวน"
+      }
+    },
+    "beihai-haicheng-04wsv4t": {
+      "openHours": {
+        "en": "9:00-17:00",
+        "vi": "9:00-17:00",
+        "th": "9:00-17:00"
+      }
+    },
+    "beihai-haicheng-0soxs7j": {
+      "openHours": {
+        "en": "8:00-17:00",
+        "vi": "8:00-17:00",
+        "th": "8:00-17:00"
+      }
+    },
+    "chongzuo-daxin-0kv6zqv": {
+      "openHours": {
+        "en": "8:00-18:30 (ticket checking 7:30-17:00, last entry 17:00)",
+        "vi": "8:00-18:30 (kiểm soát vé 7:30-17:00, vào muộn nhất 17:00)",
+        "th": "8:00-18:30 (ตรวจตั๋ว 7:30-17:00 เข้าชมครั้งสุดท้าย 17:00)"
+      },
+      "ticket": {
+        "en": "Daytime adult ticket 115 CNY/person (includes admission ticket + round-trip sightseeing bus ticket); child, student and senior tickets 75 CNY/person",
+        "vi": "Vé người lớn ban ngày 115 nhân dân tệ/người (bao gồm vé vào cửa + vé xe buýt tham quan khứ hồi); vé trẻ em, vé sinh viên, vé người cao tuổi 75 nhân dân tệ/người",
+        "th": "ตั๋วผู้ใหญ่ช่วงกลางวัน 115 หยวน/คน (รวมตั๋วเข้าชม + ตั๋วรถโดยสารท่องเที่ยวไป-กลับ) ตั๋วเด็ก ตั๋วนักเรียน ตั๋วผู้สูงอายุ 75 หยวน/คน"
+      }
+    },
+    "chongzuo-ningming-0olmllx": {
+      "openHours": {
+        "en": "Daily 8:30-16:00; boat departures 8:30-16:00 (1 departure every hour)",
+        "vi": "Hàng ngày 8:30-16:00; chuyến thuyền 8:30-16:00 (1 chuyến mỗi giờ)",
+        "th": "ทุกวัน 8:30-16:00; รอบเรือ 8:30-16:00 (1 รอบต่อชั่วโมง)"
+      },
+      "ticket": {
+        "en": "90 CNY/person",
+        "vi": "90 nhân dân tệ/người",
+        "th": "90 หยวน/คน"
+      }
+    },
+    "chongzuo-daxin-0rljb35": {
+      "openHours": {
+        "en": "8:30-17:30 (year-round)",
+        "vi": "8:30-17:30 (quanh năm)",
+        "th": "8:30-17:30 (ตลอดปี)"
+      },
+      "ticket": {
+        "en": "198 CNY/person",
+        "vi": "198 nhân dân tệ/người",
+        "th": "198 หยวน/คน"
+      }
+    },
+    "chongzuo-daxin-0mteria": {
+      "ticket": {
+        "en": "Main gate ticket 80 CNY/person",
+        "vi": "Vé cổng đầu tiên 80 nhân dân tệ/người",
+        "th": "ตั๋วประตูแรก 80 หยวน/คน"
+      }
+    },
+    "chongzuo-daxin-0xpykt9": {
+      "ticket": {
+        "en": "Longgong Cave + Ice Cave 150 CNY/person; Longgong Cave 60 CNY/person",
+        "vi": "Hang Longgong + Hang Băng 150 nhân dân tệ/người; Hang Longgong 60 nhân dân tệ/người",
+        "th": "ถ้ำ Longgong + ถ้ำน้ำแข็ง 150 หยวน/คน; ถ้ำ Longgong 60 หยวน/คน"
+      }
+    },
+    "chongzuo-daxin-13grrw4": {
+      "openHours": {
+        "en": "08:00-18:00",
+        "vi": "08:00-18:00",
+        "th": "08:00-18:00"
+      },
+      "ticket": {
+        "en": "Bamboo raft trip (includes a tour of Museum Park scenic area) 120 CNY/person; half-price ticket 60 CNY/person",
+        "vi": "Chuyến bè tre (bao gồm tham quan Khu danh thắng Museum Park) 120 nhân dân tệ/người; vé bán phần 60 nhân dân tệ/người",
+        "th": "การล่องแพไม้ไผ่ (รวมเข้าชมพื้นที่ท่องเที่ยว Museum Park) 120 หยวน/คน; ตั๋วครึ่งราคา 60 หยวน/คน"
+      }
+    },
+    "chongzuo-jiangzhou-0jyhin4": {
+      "openHours": {
+        "en": "08:00-18:00 (last entry 17:00)",
+        "vi": "08:00-18:00 (ngừng nhận khách 17:00)",
+        "th": "08:00-18:00 (ปิดรับเข้าชม 17:00)"
+      },
+      "ticket": {
+        "en": "80 CNY/person (free for those aged 65 and above with relevant documents)",
+        "vi": "80 nhân dân tệ/người (miễn phí vé cho người từ 65 tuổi trở lên khi xuất trình giấy tờ liên quan)",
+        "th": "80 หยวน/คน (ฟรีตั๋วสำหรับผู้ที่มีอายุ 65 ปีขึ้นไปด้วยเอกสารที่เกี่ยวข้อง)"
+      }
+    },
+    "chongzuo-jiangzhou-12h3jp1": {
+      "openHours": {
+        "en": "Open all day",
+        "vi": "Mở cửa cả ngày",
+        "th": "เปิดทำการตลอดวัน"
+      },
+      "ticket": {
+        "en": "Free admission to the scenic area",
+        "vi": "Khu danh thắng miễn phí vào cửa",
+        "th": "พื้นที่ท่องเที่ยวเข้าชมฟรี"
+      }
+    },
+    "chongzuo-jiangzhou-1scshyr": {
+      "openHours": {
+        "en": "08:00-18:00",
+        "vi": "08:00-18:00",
+        "th": "08:00-18:00"
+      }
+    },
+    "chongzuo-jiangzhou-1fr4zv2": {
+      "openHours": {
+        "en": "09:00-17:00 (last entry 16:30)",
+        "vi": "09:00-17:00 (ngừng nhận khách 16:30)",
+        "th": "09:00-17:00 (ปิดรับเข้าชม 16:30)"
+      },
+      "ticket": {
+        "en": "5 CNY/person",
+        "vi": "5 nhân dân tệ/người",
+        "th": "5 หยวน/คน"
+      }
+    },
+    "chongzuo-longzhou-1blc5nh": {
+      "openHours": {
+        "en": "10:00-19:30",
+        "vi": "10:00-19:30",
+        "th": "10:00-19:30"
+      },
+      "ticket": {
+        "en": "No fee for now",
+        "vi": "Tạm thời không thu phí",
+        "th": "ชั่วคราวไม่เก็บค่าธรรมเนียม"
+      }
+    },
+    "chongzuo-longzhou-0a93fbz": {
+      "ticket": {
+        "en": "Free admission",
+        "vi": "Tham quan miễn phí",
+        "th": "เข้าชมฟรี"
+      }
+    },
+    "chongzuo-longzhou-1peh3lh": {
+      "ticket": {
+        "en": "30 CNY/person",
+        "vi": "30 nhân dân tệ/người",
+        "th": "30 หยวน/คน"
+      }
+    },
+    "chongzuo-ningming-1s8eone": {
+      "ticket": {
+        "en": "Main gate ticket 30 CNY/person",
+        "vi": "Vé cổng đầu tiên 30 nhân dân tệ/người",
+        "th": "ตั๋วประตูแรก 30 หยวน/คน"
+      }
+    },
+    "chongzuo-jiangzhou-1j8jmj2": {
+      "openHours": {
+        "en": "Tue-Sun 9:00-16:30 (except public holidays)",
+        "vi": "Từ thứ Ba đến Chủ nhật 9:00-16:30 (trừ ngày lễ)",
+        "th": "วันอังคารถึงวันอาทิตย์ 9:00-16:30 (ยกเว้นวันหยุดนักขัตฤกษ์)"
+      },
+      "ticket": {
+        "en": "Free admission",
+        "vi": "Miễn phí vào cửa",
+        "th": "เข้าชมฟรี"
+      }
+    },
+    "chongzuo-jiangzhou-1ikyzzi": {
+      "openHours": {
+        "en": "09:00-21:30",
+        "vi": "09:00-21:30",
+        "th": "09:00-21:30"
+      },
+      "ticket": {
+        "en": "Ticket 15 CNY/person (Yunjing Glass Walkway, Fun Maze); small package ticket 98 CNY/person, full package ticket 168 CNY/person",
+        "vi": "Vé 15 nhân dân tệ/người (Lối đi kính Yunjing, Mê cung thú vị); vé trọn gói nhỏ 98 nhân dân tệ/người, vé trọn gói đầy đủ 168 nhân dân tệ/người",
+        "th": "ตั๋ว 15 หยวน/คน (ทางเดินกระจก Yunjing เขาวงกตสนุก) ตั๋วแพ็กเกจเล็ก 98 หยวน/คน ตั๋วแพ็กเกจเต็มรูปแบบ 168 หยวน/คน"
+      }
+    },
+    "chongzuo-longzhou-0ztfmv5": {
+      "ticket": {
+        "en": "Adult ticket 25 CNY/person (posted list price)",
+        "vi": "Vé người lớn 25 nhân dân tệ/người (giá niêm yết tại quầy)",
+        "th": "ตั๋วผู้ใหญ่ 25 หยวน/คน (ราคาหน้าร้านที่ประกาศ)"
+      }
+    },
+    "chongzuo-longzhou-1qv8z5c": {
+      "ticket": {
+        "en": "Ticket 20 CNY/person",
+        "vi": "Vé 20 nhân dân tệ/người",
+        "th": "ตั๋ว 20 หยวน/คน"
+      }
+    },
+    "chongzuo-tiandeng-13agewx": {
+      "openHours": {
+        "en": "Mon-Fri 8:30-12:00, 15:00-18:00; Sat-Sun 9:30-12:00, 15:00-18:00 (except public holidays)",
+        "vi": "Từ thứ Hai đến thứ Sáu 8:30-12:00, 15:00-18:00; từ thứ Bảy đến Chủ nhật 9:30-12:00, 15:00-18:00 (trừ ngày lễ)",
+        "th": "วันจันทร์ถึงวันศุกร์ 8:30-12:00, 15:00-18:00; วันเสาร์ถึงวันอาทิตย์ 9:30-12:00, 15:00-18:00 (ยกเว้นวันหยุดนักขัตฤกษ์)"
+      },
+      "ticket": {
+        "en": "Free admission",
+        "vi": "Miễn phí vào cửa",
+        "th": "เข้าชมฟรี"
+      }
+    },
+    "fangchenggang-gangkou-118tf7v": {
+      "openHours": {
+        "en": "Public bathing area open 4/1-10/31, 9:00-19:00; closed 11/1-3/31 of the following year",
+        "vi": "Khu tắm công cộng mở cửa từ 4/1 đến 10/31, 9:00-19:00; đóng cửa từ 11/1 đến 3/31 năm sau",
+        "th": "พื้นที่อาบน้ำสาธารณะเปิด 4/1-10/31 9:00-19:00 ปิด 11/1-3/31 ของปีถัดไป"
+      }
+    },
+    "fangchenggang-shangsi-0fd0eqk": {
+      "ticket": {
+        "en": "78 CNY/person",
+        "vi": "78 nhân dân tệ/người",
+        "th": "78 หยวน/คน"
+      }
+    },
+    "guigang-gangbei-020ovm1": {
+      "openHours": {
+        "en": "00:00-24:00 (open year-round)",
+        "vi": "00:00-24:00 (mở cửa quanh năm)",
+        "th": "00:00-24:00 (เปิดทำการตลอดปี)"
+      },
+      "ticket": {
+        "en": "Free admission",
+        "vi": "Miễn phí vào cửa",
+        "th": "เข้าชมฟรี"
+      }
+    },
+    "guigang-gangnan-0y2kl5v": {
+      "openHours": {
+        "en": "Open all day",
+        "vi": "Mở cửa cả ngày",
+        "th": "เปิดทำการตลอดวัน"
+      }
+    },
+    "guigang-gangnan-0sqzcpg": {
+      "openHours": {
+        "en": "Open all day",
+        "vi": "Mở cửa cả ngày",
+        "th": "เปิดทำการตลอดวัน"
+      },
+      "ticket": {
+        "en": "Open with free admission",
+        "vi": "Mở cửa miễn phí vé vào cửa",
+        "th": "เปิดให้เข้าชมฟรี"
+      }
+    },
+    "guigang-gangnan-12dpzcz": {
+      "openHours": {
+        "en": "7:00-18:30",
+        "vi": "7:00-18:30",
+        "th": "7:00-18:30"
+      },
+      "ticket": {
+        "en": "Open with free admission",
+        "vi": "Mở cửa miễn phí vé vào cửa",
+        "th": "เปิดให้เข้าชมฟรี"
+      }
+    },
+    "guigang-guiping-14cdloi": {
+      "openHours": {
+        "en": "08:00-17:30 (admission hours)",
+        "vi": "08:00-17:30 (giờ vào cửa)",
+        "th": "08:00-17:30 (เวลาเข้าชม)"
+      },
+      "ticket": {
+        "en": "Adult ticket 60 CNY/person (half-price ticket 30 CNY/person)",
+        "vi": "Vé người lớn 60 nhân dân tệ/người (vé bán phần 30 nhân dân tệ/người)",
+        "th": "ตั๋วผู้ใหญ่ 60 หยวน/คน (ตั๋วครึ่งราคา 30 หยวน/คน)"
+      }
+    },
+    "guigang-guiping-1ewj3xz": {
+      "ticket": {
+        "en": "Ticket 20 CNY/person",
+        "vi": "Vé 20 nhân dân tệ/người",
+        "th": "ตั๋ว 20 หยวน/คน"
+      }
+    },
+    "guigang-guiping-0zksn8g": {
+      "openHours": {
+        "en": "Closed daily from 22:30 to 05:00 the next day; open at all other times",
+        "vi": "Đóng cửa hàng ngày từ 22:30 đến 05:00 ngày hôm sau; mở cửa vào các thời gian khác",
+        "th": "ปิดสวนทุกวันตั้งแต่ 22:30 ถึง 05:00 ของวันถัดไป เปิดทำการในช่วงเวลาอื่น"
+      },
+      "ticket": {
+        "en": "80 CNY/person",
+        "vi": "80 nhân dân tệ/người",
+        "th": "80 หยวน/คน"
+      }
+    },
+    "guigang-pingnan-16gfsbx": {
+      "openHours": {
+        "en": "08:00-18:00 (ticket sales end 16:30)",
+        "vi": "08:00-18:00 (ngừng bán vé 16:30)",
+        "th": "08:00-18:00 (หยุดจำหน่ายตั๋ว 16:30)"
+      },
+      "ticket": {
+        "en": "List price 130 CNY/person",
+        "vi": "Giá niêm yết 130 nhân dân tệ/người",
+        "th": "ราคาหน้าร้าน 130 หยวน/คน"
+      }
+    },
+    "guigang-pingnan-0y0xdr8": {
+      "openHours": {
+        "en": "09:00-17:30 (admission hours)",
+        "vi": "09:00-17:30 (giờ vào cửa)",
+        "th": "09:00-17:30 (เวลาเข้าชม)"
+      },
+      "ticket": {
+        "en": "Adult ticket 130 CNY/person, child ticket 100 CNY/person (original price)",
+        "vi": "Vé người lớn 130 nhân dân tệ/người, vé trẻ em 100 nhân dân tệ/người (giá gốc)",
+        "th": "ตั๋วผู้ใหญ่ 130 หยวน/คน ตั๋วเด็ก 100 หยวน/คน (ราคาเดิม)"
+      }
+    },
+    "guigang-tantang-0kjbcr6": {
+      "openHours": {
+        "en": "08:30-16:30 (admission hours)",
+        "vi": "08:30-16:30 (giờ vào cửa)",
+        "th": "08:30-16:30 (เวลาเข้าชม)"
+      },
+      "ticket": {
+        "en": "25 CNY/person",
+        "vi": "25 nhân dân tệ/người",
+        "th": "25 หยวน/คน"
+      }
+    },
+    "guigang-tantang-1wbkli0": {
+      "openHours": {
+        "en": "00:00-24:00 (open year-round)",
+        "vi": "00:00-24:00 (mở cửa quanh năm)",
+        "th": "00:00-24:00 (เปิดทำการตลอดปี)"
+      }
+    },
+    "guigang-tantang-16fevi2": {
+      "openHours": {
+        "en": "08:00-20:00 (open year-round)",
+        "vi": "08:00-20:00 (mở cửa quanh năm)",
+        "th": "08:00-20:00 (เปิดทำการตลอดปี)"
+      }
+    },
+    "guigang-gangbei-16cf5s6": {
+      "openHours": {
+        "en": "9:00-17:00 (closed on Mondays)",
+        "vi": "9:00-17:00 (đóng cửa vào thứ Hai)",
+        "th": "9:00-17:00 (ปิดทำการวันจันทร์)"
+      },
+      "ticket": {
+        "en": "Free admission",
+        "vi": "Miễn phí vào cửa",
+        "th": "เข้าชมฟรี"
+      }
+    },
+    "guigang-gangbei-14ijsx8": {
+      "openHours": {
+        "en": "Open all day",
+        "vi": "Mở cửa cả ngày",
+        "th": "เปิดทำการตลอดวัน"
+      }
+    },
+    "guigang-gangbei-1yn6h4c": {
+      "openHours": {
+        "en": "Open all day",
+        "vi": "Mở cửa cả ngày",
+        "th": "เปิดทำการตลอดวัน"
+      },
+      "ticket": {
+        "en": "Free admission",
+        "vi": "Miễn phí vào cửa",
+        "th": "เข้าชมฟรี"
+      }
+    },
+    "guigang-gangbei-1jvz24n": {
+      "openHours": {
+        "en": "Open all day",
+        "vi": "Mở cửa cả ngày",
+        "th": "เปิดทำการตลอดวัน"
+      },
+      "ticket": {
+        "en": "Free admission",
+        "vi": "Miễn phí vào cửa",
+        "th": "เข้าชมฟรี"
+      }
+    },
+    "guigang-gangbei-05dtabi": {
+      "openHours": {
+        "en": "Under construction and not yet open",
+        "vi": "Đang xây dựng, chưa mở cửa",
+        "th": "กำลังก่อสร้าง ยังไม่เปิดทำการ"
+      }
+    },
+    "guigang-gangbei-0wdn8c4": {
+      "openHours": {
+        "en": "Daily 9:00-12:00, 14:00-22:30",
+        "vi": "Hàng ngày 9:00-12:00, 14:00-22:30",
+        "th": "ทุกวัน 9:00-12:00, 14:00-22:30"
+      }
+    },
+    "guigang-gangnan-1w4mngg": {
+      "openHours": {
+        "en": "Open all day",
+        "vi": "Mở cửa cả ngày",
+        "th": "เปิดทำการตลอดวัน"
+      },
+      "ticket": {
+        "en": "Free admission",
+        "vi": "Miễn phí vào cửa",
+        "th": "เข้าชมฟรี"
+      }
+    },
+    "guigang-gangnan-04m2bdh": {
+      "openHours": {
+        "en": "9:00-12:00 15:00-18:00 (visit by appointment)",
+        "vi": "9:00-12:00 15:00-18:00 (tham quan theo đặt trước)",
+        "th": "9:00-12:00 15:00-18:00 (เข้าชมโดยนัดหมายล่วงหน้า)"
+      },
+      "ticket": {
+        "en": "Free admission",
+        "vi": "Miễn phí vào cửa",
+        "th": "เข้าชมฟรี"
+      }
+    },
+    "guigang-gangnan-10br691": {
+      "openHours": {
+        "en": "Open all day",
+        "vi": "Mở cửa cả ngày",
+        "th": "เปิดทำการตลอดวัน"
+      },
+      "ticket": {
+        "en": "Free admission",
+        "vi": "Miễn phí vào cửa",
+        "th": "เข้าชมฟรี"
+      }
+    },
+    "guigang-guiping-1bg8wq9": {
+      "openHours": {
+        "en": "8:00-17:30",
+        "vi": "8:00-17:30",
+        "th": "8:00-17:30"
+      },
+      "ticket": {
+        "en": "Adult ticket 10 CNY/person",
+        "vi": "Vé người lớn 10 nhân dân tệ/người",
+        "th": "ตั๋วผู้ใหญ่ 10 หยวน/คน"
+      }
+    },
+    "guigang-pingnan-0y4q83h": {
+      "ticket": {
+        "en": "Free admission",
+        "vi": "Miễn phí vào cửa",
+        "th": "เข้าชมฟรี"
+      }
+    },
+    "guigang-pingnan-03go0gd": {
+      "ticket": {
+        "en": "Free admission",
+        "vi": "Miễn phí vào cửa",
+        "th": "เข้าชมฟรี"
+      }
+    },
+    "guigang-pingnan-17z7m0q": {
+      "ticket": {
+        "en": "Free admission",
+        "vi": "Miễn phí vào cửa",
+        "th": "เข้าชมฟรี"
+      }
+    },
+    "guigang-pingnan-1ymdq8l": {
+      "ticket": {
+        "en": "Free admission",
+        "vi": "Miễn phí vào cửa",
+        "th": "เข้าชมฟรี"
+      }
+    },
+    "guigang-pingnan-0kgzsll": {
+      "ticket": {
+        "en": "Free admission",
+        "vi": "Miễn phí vào cửa",
+        "th": "เข้าชมฟรี"
+      }
+    },
+    "guigang-pingnan-1cb0x6e": {
+      "ticket": {
+        "en": "Free admission",
+        "vi": "Miễn phí vào cửa",
+        "th": "เข้าชมฟรี"
+      }
+    },
+    "guigang-pingnan-0jn4fcn": {
+      "ticket": {
+        "en": "Free admission",
+        "vi": "Miễn phí vào cửa",
+        "th": "เข้าชมฟรี"
+      }
+    },
+    "guigang-tantang-0iaw9fi": {
+      "openHours": {
+        "en": "8:00-18:00",
+        "vi": "8:00-18:00",
+        "th": "8:00-18:00"
+      },
+      "ticket": {
+        "en": "Adult ticket 30 CNY/person",
+        "vi": "Vé người lớn 30 nhân dân tệ/người",
+        "th": "ตั๋วผู้ใหญ่ 30 หยวน/คน"
+      }
+    },
+    "guilin-xiufeng-0tcgky3": {
+      "openHours": {
+        "en": "Admission opens at 08:00, last admission at 18:00, closed at 22:00",
+        "vi": "Mở cửa nhận khách lúc 08:00, ngừng nhận khách lúc 18:00, đóng cửa lúc 22:00",
+        "th": "เปิดรับเข้าชม 08:00 ปิดรับเข้าชม 18:00 ปิดทำการ 22:00"
+      },
+      "ticket": {
+        "en": "Government-guided price 100 CNY/person",
+        "vi": "Giá hướng dẫn của nhà nước 100 nhân dân tệ/người",
+        "th": "ราคาแนะนำของรัฐ 100 หยวน/คน"
+      }
+    },
+    "guilin-xiufeng-1rtr3mo": {
+      "openHours": {
+        "en": "7:00-21:00 (Xiangshan Scenic Area)",
+        "vi": "7:00-21:00 (Khu danh thắng Xiangshan)",
+        "th": "7:00-21:00 (พื้นที่ท่องเที่ยว Xiangshan)"
+      },
+      "ticket": {
+        "en": "Night cruise on Two Rivers and Four Lakes: standard boat 185 CNY/person, deluxe boat 210 CNY/person; daytime Four Lakes cruise: standard boat 80 CNY/person (government-guided price, effective 10/1/2018); free admission to Xiangshan Scenic Area",
+        "vi": "Chuyến tham quan đêm Hai Sông Bốn Hồ: thuyền thường 185 nhân dân tệ/người, thuyền cao cấp 210 nhân dân tệ/người; tham quan Bốn Hồ ban ngày: thuyền thường 80 nhân dân tệ/người (giá hướng dẫn của nhà nước, có hiệu lực từ 1/10/2018); Khu danh thắng Xiangshan miễn phí vào cửa",
+        "th": "ล่องเรือยามค่ำคืน Two Rivers and Four Lakes: เรือธรรมดา 185 หยวน/คน เรือหรู 210 หยวน/คน; ล่อง Four Lakes ช่วงกลางวัน: เรือธรรมดา 80 หยวน/คน (ราคาแนะนำของรัฐ มีผลตั้งแต่ 1/10/2018); พื้นที่ท่องเที่ยว Xiangshan เข้าชมฟรี"
+      }
+    },
+    "guilin-yangshuo-0uj59vp": {
+      "openHours": {
+        "en": "8:00-18:00 (business hours of the piers in the Yangshuo section of Li River Scenic Area, adjusted by season)",
+        "vi": "8:00-18:00 (giờ làm việc của các bến trong đoạn Yangshuo của Khu danh thắng Li River, điều chỉnh theo mùa)",
+        "th": "8:00-18:00 (เวลาทำการของท่าเรือในช่วงหยางซั่วของพื้นที่ท่องเที่ยว Li River ปรับตามฤดูกาล)"
+      },
+      "ticket": {
+        "en": "Three-star cruise boat 215 CNY/person, four-star cruise boat 360 CNY/person (government-guided price, effective 10/1/2018)",
+        "vi": "Thuyền du lịch ba sao 215 nhân dân tệ/người, thuyền du lịch bốn sao 360 nhân dân tệ/người (giá hướng dẫn của nhà nước, có hiệu lực từ 1/10/2018)",
+        "th": "เรือสำราญสามดาว 215 หยวน/คน เรือสำราญสี่ดาว 360 หยวน/คน (ราคาแนะนำของรัฐ มีผลตั้งแต่ 1/10/2018)"
+      }
+    },
+    "guilin-gongcheng-199lejn": {
+      "ticket": {
+        "en": "Wen Temple 20 CNY, Wu Temple 13 CNY",
+        "vi": "Chùa Wen 20 nhân dân tệ, chùa Wu 13 nhân dân tệ",
+        "th": "วัด Wen 20 หยวน วัด Wu 13 หยวน"
+      }
+    },
+    "guilin-guanyang-0u8myhq": {
+      "openHours": {
+        "en": "Tue-Sun 9:00-17:00 (last admission 16:40), closed on Mondays (except national public holidays)",
+        "vi": "Từ thứ Ba đến Chủ nhật 9:00-17:00 (ngừng nhận khách 16:40), đóng cửa thứ Hai (trừ ngày lễ quốc gia)",
+        "th": "วันอังคารถึงวันอาทิตย์ 9:00-17:00 (ปิดรับเข้าชม 16:40) ปิดทำการวันจันทร์ (ยกเว้นวันหยุดนักขัตฤกษ์แห่งชาติ)"
+      },
+      "ticket": {
+        "en": "Free admission",
+        "vi": "Miễn phí vào cửa",
+        "th": "เข้าชมฟรี"
+      }
+    },
+    "guilin-lipu-1k3khx1": {
+      "ticket": {
+        "en": "Government-guided price 65 CNY/person",
+        "vi": "Giá hướng dẫn của nhà nước 65 nhân dân tệ/người",
+        "th": "ราคาแนะนำของรัฐ 65 หยวน/คน"
+      }
+    },
+    "guilin-lipu-1frqcg0": {
+      "ticket": {
+        "en": "Government-guided price 50 CNY/person",
+        "vi": "Giá hướng dẫn của nhà nước 50 nhân dân tệ/người",
+        "th": "ราคาแนะนำของรัฐ 50 หยวน/คน"
+      }
+    },
+    "guilin-lipu-0gg6otl": {
+      "ticket": {
+        "en": "45 CNY/person (government-guided price, effective 10/1/2018)",
+        "vi": "45 nhân dân tệ/người (giá hướng dẫn của nhà nước, có hiệu lực từ 1/10/2018)",
+        "th": "45 หยวน/คน (ราคาแนะนำของรัฐ มีผลตั้งแต่ 1/10/2018)"
+      }
+    },
+    "guilin-lingui-0aooqmv": {
+      "ticket": {
+        "en": "60 CNY/person (government-guided price, effective 10/1/2018)",
+        "vi": "60 nhân dân tệ/người (giá hướng dẫn của nhà nước, có hiệu lực từ 1/10/2018)",
+        "th": "60 หยวน/คน (ราคาแนะนำของรัฐ มีผลตั้งแต่ 1/10/2018)"
+      }
+    },
+    "guilin-lingchuan-1sv6b4w": {
+      "openHours": {
+        "en": "8:30-17:00",
+        "vi": "8:30-17:00",
+        "th": "8:30-17:00"
+      },
+      "ticket": {
+        "en": "Ticket 55 CNY/person (scenic area's unified online price)",
+        "vi": "Vé 55 nhân dân tệ/người (giá bán trực tuyến thống nhất của khu danh thắng)",
+        "th": "ตั๋ว 55 หยวน/คน (ราคาขายออนไลน์ที่กำหนดรวมของพื้นที่ท่องเที่ยว)"
+      }
+    },
+    "guilin-lingchuan-13cij2j": {
+      "ticket": {
+        "en": "Adult ticket 40 CNY/person (official website booking price of the scenic area)",
+        "vi": "Vé người lớn 40 nhân dân tệ/người (giá đặt trước trên trang web chính thức của khu danh thắng)",
+        "th": "ตั๋วผู้ใหญ่ 40 หยวน/คน (ราคาจองผ่านเว็บไซต์ทางการของพื้นที่ท่องเที่ยว)"
+      }
+    },
+    "guilin-longsheng-1kbfm9e": {
+      "ticket": {
+        "en": "Adult ticket 80 CNY/person (through ticket covering three viewing areas: Ping'an, Jingkeng Dazhai and Guzhuangzhai, valid for 3 days)",
+        "vi": "Vé người lớn 80 nhân dân tệ/người (vé thông hành bao gồm ba khu vực ngắm cảnh: Ping'an, Jingkeng Dazhai và Guzhuangzhai, có giá trị trong 3 ngày)",
+        "th": "ตั๋วผู้ใหญ่ 80 หยวน/คน (ตั๋วรวมครอบคลุมสามพื้นที่ชมวิว: Ping'an, Jingkeng Dazhai และ Guzhuangzhai ใช้ได้ 3 วัน)"
+      }
+    },
+    "guilin-qixing-0cz3bxh": {
+      "openHours": {
+        "en": "Summer (months 3-11) 6:00-19:30, winter (months 12-2) 6:30-19:00",
+        "vi": "Mùa hè (tháng 3-11) 6:00-19:30, mùa đông (tháng 12-2) 6:30-19:00",
+        "th": "ฤดูร้อน (เดือน 3-11) 6:00-19:30 ฤดูหนาว (เดือน 12-2) 6:30-19:00"
+      },
+      "ticket": {
+        "en": "Government-guided price 55 CNY/person",
+        "vi": "Giá hướng dẫn của nhà nước 55 nhân dân tệ/người",
+        "th": "ราคาแนะนำของรัฐ 55 หยวน/คน"
+      }
+    },
+    "guilin-quanzhou-1oueph0": {
+      "openHours": {
+        "en": "Tue-Sun 9:00-17:00, closed on Mondays (open as usual on public holidays)",
+        "vi": "Từ thứ Ba đến Chủ nhật 9:00-17:00, đóng cửa thứ Hai (mở cửa bình thường vào ngày lễ)",
+        "th": "วันอังคารถึงวันอาทิตย์ 9:00-17:00 ปิดทำการวันจันทร์ (เปิดทำการตามปกติในวันหยุดนักขัตฤกษ์)"
+      },
+      "ticket": {
+        "en": "Free admission (entry with a valid ID card)",
+        "vi": "Miễn phí vào cửa (vào bằng thẻ căn cước hợp lệ)",
+        "th": "เข้าชมฟรี (เข้าชมด้วยบัตรประจำตัวที่ถูกต้อง)"
+      }
+    },
+    "guilin-xiangshan-0dpw7dq": {
+      "ticket": {
+        "en": "Free admission (Municipal Development and Reform Administrative Approval 〔2022〕 No. 1 revoked the ticket price of Nanxishan Scenic Area)",
+        "vi": "Miễn phí vào cửa (Quyết định hành chính về Phát triển và Cải cách thành phố 〔2022〕 số 1 đã bãi bỏ giá vé Khu danh thắng Nanxishan)",
+        "th": "เข้าชมฟรี (หนังสืออนุมัติด้านบริหารการพัฒนาและปฏิรูปของเทศบาล 〔2022〕 ฉบับที่ 1 ยกเลิกราคาตั๋วพื้นที่ท่องเที่ยว Nanxishan)"
+      }
+    },
+    "guilin-xingan-1ph7gwg": {
+      "ticket": {
+        "en": "Government-guided price 60 CNY/person",
+        "vi": "Giá hướng dẫn của nhà nước 60 nhân dân tệ/người",
+        "th": "ราคาแนะนำของรัฐ 60 หยวน/คน"
+      }
+    },
+    "guilin-xingan-1k5dfca": {
+      "openHours": {
+        "en": "Tue-Sun 9:00-17:00 (last entry 16:15), closed on Mondays (except national public holidays)",
+        "vi": "Từ thứ Ba đến Chủ nhật 9:00-17:00 (ngừng nhận khách 16:15), đóng cửa thứ Hai (trừ ngày lễ quốc gia)",
+        "th": "วันอังคารถึงวันอาทิตย์ 9:00-17:00 (ปิดรับเข้าชม 16:15) ปิดทำการวันจันทร์ (ยกเว้นวันหยุดนักขัตฤกษ์แห่งชาติ)"
+      },
+      "ticket": {
+        "en": "Free admission (free entry with valid documents such as an ID card or passport)",
+        "vi": "Miễn phí vào cửa (vào miễn phí với giấy tờ hợp lệ như thẻ căn cước, hộ chiếu)",
+        "th": "เข้าชมฟรี (เข้าชมฟรีด้วยเอกสารที่ถูกต้องเช่นบัตรประจำตัว หนังสือเดินทาง)"
+      }
+    },
+    "guilin-xingan-14u8emi": {
+      "ticket": {
+        "en": "Government-guided price 45 CNY/person",
+        "vi": "Giá hướng dẫn của nhà nước 45 nhân dân tệ/người",
+        "th": "ราคาแนะนำของรัฐ 45 หยวน/คน"
+      }
+    },
+    "guilin-xingan-15699u6": {
+      "openHours": {
+        "en": "9:30-17:00 (ticket sales end 2 hours before closing, last entry 1.5 hours before closing, closed on New Year's Eve)",
+        "vi": "9:30-17:00 (ngừng bán vé trước 2 giờ khi đóng cửa, ngừng nhận khách trước 1.5 giờ khi đóng cửa, nghỉ vào đêm Giao thừa)",
+        "th": "9:30-17:00 (หยุดจำหน่ายตั๋วก่อนปิด 2 ชั่วโมง ปิดรับเข้าชมก่อนปิด 1.5 ชั่วโมง หยุดทำการในวันส่งท้ายปีเก่า)"
+      },
+      "ticket": {
+        "en": "Adult through ticket 150 CNY, concession through ticket 75 CNY",
+        "vi": "Vé thông hành người lớn 150 nhân dân tệ, vé thông hành ưu đãi 75 nhân dân tệ",
+        "th": "ตั๋วรวมผู้ใหญ่ 150 หยวน ตั๋วรวมส่วนลด 75 หยวน"
+      }
+    },
+    "guilin-xiufeng-0iautck": {
+      "openHours": {
+        "en": "8:30-17:30 (opening hours of Guihua Cultural Center; no restriction for the outdoor area)",
+        "vi": "8:30-17:30 (giờ mở cửa của Trung tâm Văn hóa Guihua; khu vực ngoài trời không giới hạn)",
+        "th": "8:30-17:30 (เวลาทำการของศูนย์วัฒนธรรม Guihua พื้นที่กลางแจ้งไม่จำกัด)"
+      },
+      "ticket": {
+        "en": "Free admission to the park; Guihua Cultural Center 55 CNY/person, children/seniors/local residents 28 CNY/person",
+        "vi": "Miễn phí vé vào công viên; Trung tâm Văn hóa Guihua 55 nhân dân tệ/người, trẻ em/người cao tuổi/người dân địa phương 28 nhân dân tệ/người",
+        "th": "สวนเข้าชมฟรี; ศูนย์วัฒนธรรม Guihua 55 หยวน/คน เด็ก/ผู้สูงอายุ/ประชาชนในพื้นที่ 28 หยวน/คน"
+      }
+    },
+    "guilin-xiufeng-0tm8er7": {
+      "openHours": {
+        "en": "08:00-17:30",
+        "vi": "08:00-17:30",
+        "th": "08:00-17:30"
+      },
+      "ticket": {
+        "en": "List price 85 CNY/person",
+        "vi": "Giá niêm yết 85 nhân dân tệ/người",
+        "th": "ราคาหน้าร้าน 85 หยวน/คน"
+      }
+    },
+    "guilin-xiufeng-1bec9la": {
+      "openHours": {
+        "en": "9:00-17:00",
+        "vi": "9:00-17:00",
+        "th": "9:00-17:00"
+      },
+      "ticket": {
+        "en": "90 CNY/person (government-guided price, effective 10/1/2018)",
+        "vi": "90 nhân dân tệ/người (giá hướng dẫn của nhà nước, có hiệu lực từ 1/10/2018)",
+        "th": "90 หยวน/คน (ราคาแนะนำของรัฐ มีผลตั้งแต่ 1/10/2018)"
+      }
+    },
+    "guilin-xiufeng-1lgk6cr": {
+      "ticket": {
+        "en": "55 CNY/person (government-guided price, effective 10/1/2018)",
+        "vi": "55 nhân dân tệ/người (giá hướng dẫn của nhà nước, có hiệu lực từ 1/10/2018)",
+        "th": "55 หยวน/คน (ราคาแนะนำของรัฐ มีผลตั้งแต่ 1/10/2018)"
+      }
+    },
+    "guilin-yanshan-1fyxd70": {
+      "ticket": {
+        "en": "Government-guided price 60 CNY/person",
+        "vi": "Giá hướng dẫn của nhà nước 60 nhân dân tệ/người",
+        "th": "ราคาแนะนำของรัฐ 60 หยวน/คน"
+      }
+    },
+    "guilin-yangshuo-19uv4lj": {
+      "ticket": {
+        "en": "45 CNY/person (government-guided price, effective 10/1/2018)",
+        "vi": "45 nhân dân tệ/người (giá hướng dẫn của nhà nước, có hiệu lực từ 1/10/2018)",
+        "th": "45 หยวน/คน (ราคาแนะนำของรัฐ มีผลตั้งแต่ 1/10/2018)"
+      }
+    },
+    "guilin-yangshuo-1sx6lra": {
+      "openHours": {
+        "en": "08:00-17:30",
+        "vi": "08:00-17:30",
+        "th": "08:00-17:30"
+      },
+      "ticket": {
+        "en": "Adult ticket 60 CNY/person (includes 1 cruise boat ticket)",
+        "vi": "Vé người lớn 60 nhân dân tệ/người (bao gồm 1 vé thuyền du lịch)",
+        "th": "ตั๋วผู้ใหญ่ 60 หยวน/คน (รวมตั๋วเรือสำราญ 1 ใบ)"
+      }
+    },
+    "guilin-ziyuan-1i64ax8": {
+      "ticket": {
+        "en": "30 CNY/person (government-guided price, effective 10/1/2018)",
+        "vi": "30 nhân dân tệ/người (giá hướng dẫn của nhà nước, có hiệu lực từ 1/10/2018)",
+        "th": "30 หยวน/คน (ราคาแนะนำของรัฐ มีผลตั้งแต่ 1/10/2018)"
+      }
+    },
+    "guilin-ziyuan-0o3xv3l": {
+      "ticket": {
+        "en": "Tianmen Mountain Scenic Area 30 CNY/person (government-guided price, effective 10/1/2018)",
+        "vi": "Khu danh thắng Núi Tianmen 30 nhân dân tệ/người (giá hướng dẫn của nhà nước, có hiệu lực từ 1/10/2018)",
+        "th": "พื้นที่ท่องเที่ยวภูเขา Tianmen 30 หยวน/คน (ราคาแนะนำของรัฐ มีผลตั้งแต่ 1/10/2018)"
+      }
+    },
+    "guilin-gongcheng-113k9pr": {
+      "ticket": {
+        "en": "Free admission",
+        "vi": "Miễn phí vào cửa",
+        "th": "เข้าชมฟรี"
+      }
+    },
+    "guilin-lingui-1z02t2r": {
+      "ticket": {
+        "en": "Free admission",
+        "vi": "Miễn phí vào cửa",
+        "th": "เข้าชมฟรี"
+      }
+    },
+    "guilin-lingui-1hmrjzv": {
+      "openHours": {
+        "en": "Tue-Sun 9:00-17:00 (last entry 16:30), closed on Mondays",
+        "vi": "Từ thứ Ba đến Chủ nhật 9:00-17:00 (ngừng nhận khách 16:30), đóng cửa thứ Hai",
+        "th": "วันอังคารถึงวันอาทิตย์ 9:00-17:00 (ปิดรับเข้าชม 16:30) ปิดทำการวันจันทร์"
+      }
+    },
+    "guilin-lingui-1hhlfob": {
+      "openHours": {
+        "en": "Tue-Sun 9:00-17:00",
+        "vi": "Từ thứ Ba đến Chủ nhật 9:00-17:00",
+        "th": "วันอังคารถึงวันอาทิตย์ 9:00-17:00"
+      },
+      "ticket": {
+        "en": "Free admission",
+        "vi": "Miễn phí vào cửa",
+        "th": "เข้าชมฟรี"
+      }
+    },
+    "guilin-lingui-14uekhl": {
+      "ticket": {
+        "en": "Adult ticket 100 CNY/person (government-guided price)",
+        "vi": "Vé người lớn 100 nhân dân tệ/người (giá hướng dẫn của nhà nước)",
+        "th": "ตั๋วผู้ใหญ่ 100 หยวน/คน (ราคาแนะนำของรัฐ)"
+      }
+    },
+    "guilin-lingchuan-0v7q9dp": {
+      "openHours": {
+        "en": "Tue-Sun 9:00-12:00, 13:00-17:00 (last admission 16:30), closed on Mondays (open as usual on national public holidays)",
+        "vi": "Từ thứ Ba đến Chủ nhật 9:00-12:00, 13:00-17:00 (ngừng nhận khách 16:30), đóng cửa thứ Hai (mở cửa bình thường vào ngày lễ quốc gia)",
+        "th": "วันอังคารถึงวันอาทิตย์ 9:00-12:00, 13:00-17:00 (ปิดรับเข้าชม 16:30) ปิดทำการวันจันทร์ (เปิดทำการตามปกติในวันหยุดนักขัตฤกษ์แห่งชาติ)"
+      },
+      "ticket": {
+        "en": "Free admission",
+        "vi": "Miễn phí vào cửa",
+        "th": "เข้าชมฟรี"
+      }
+    },
+    "guilin-lingchuan-0c5dknw": {
+      "ticket": {
+        "en": "Adult ticket 32 CNY/person (government-guided price)",
+        "vi": "Vé người lớn 32 nhân dân tệ/người (giá hướng dẫn của nhà nước)",
+        "th": "ตั๋วผู้ใหญ่ 32 หยวน/คน (ราคาแนะนำของรัฐ)"
+      }
+    },
+    "guilin-lingchuan-0qkxb9r": {
+      "ticket": {
+        "en": "Adult ticket 20 CNY/person",
+        "vi": "Vé người lớn 20 nhân dân tệ/người",
+        "th": "ตั๋วผู้ใหญ่ 20 หยวน/คน"
+      }
+    },
+    "guilin-yanshan-1tdl0hc": {
+      "ticket": {
+        "en": "Adult ticket 45 CNY/person (government-guided price)",
+        "vi": "Vé người lớn 45 nhân dân tệ/người (giá hướng dẫn của nhà nước)",
+        "th": "ตั๋วผู้ใหญ่ 45 หยวน/คน (ราคาแนะนำของรัฐ)"
+      }
+    },
+    "guilin-yangshuo-08r7a24": {
+      "openHours": {
+        "en": "8:00-17:30",
+        "vi": "8:00-17:30",
+        "th": "8:00-17:30"
+      },
+      "ticket": {
+        "en": "Adult ticket 22 CNY/person (government-guided price)",
+        "vi": "Vé người lớn 22 nhân dân tệ/người (giá hướng dẫn của nhà nước)",
+        "th": "ตั๋วผู้ใหญ่ 22 หยวน/คน (ราคาแนะนำของรัฐ)"
+      }
+    },
+    "guilin-ziyuan-0hunxu5": {
+      "ticket": {
+        "en": "Adult ticket 24 CNY/person (government-guided price)",
+        "vi": "Vé người lớn 24 nhân dân tệ/người (giá hướng dẫn của nhà nước)",
+        "th": "ตั๋วผู้ใหญ่ 24 หยวน/คน (ราคาแนะนำของรัฐ)"
+      }
+    },
+    "guilin-ziyuan-0w587r4": {
+      "openHours": {
+        "en": "Open all day",
+        "vi": "Mở cửa cả ngày",
+        "th": "เปิดทำการตลอดวัน"
+      },
+      "ticket": {
+        "en": "Free",
+        "vi": "Miễn phí",
+        "th": "ฟรี"
+      }
+    },
+    "hechi-donglan-1e70ka4": {
+      "openHours": {
+        "en": "08:00-12:00 (last admission 11:50); 14:30-17:30 (last admission 17:20)",
+        "vi": "08:00-12:00 (ngừng nhận khách 11:50); 14:30-17:30 (ngừng nhận khách 17:20)",
+        "th": "08:00-12:00 (ปิดรับเข้าชม 11:50); 14:30-17:30 (ปิดรับเข้าชม 17:20)"
+      },
+      "ticket": {
+        "en": "Free admission",
+        "vi": "Miễn phí vào cửa",
+        "th": "เข้าชมฟรี"
+      }
+    },
+    "hechi-donglan-0pd455h": {
+      "ticket": {
+        "en": "List price 128 CNY/person (discounted main gate ticket 60 CNY for 5A and 4A rated credit users)",
+        "vi": "Giá niêm yết 128 nhân dân tệ/người (giá ưu đãi vé cổng đầu tiên 60 nhân dân tệ cho người dùng tín dụng hạng 5A và 4A)",
+        "th": "ราคาหน้าร้าน 128 หยวน/คน (ตั๋วประตูแรกราคาส่วนลด 60 หยวนสำหรับผู้ใช้เครดิตระดับ 5A และ 4A)"
+      }
+    },
+    "hechi-fengshan-173rcey": {
+      "openHours": {
+        "en": "8:00-18:00",
+        "vi": "8:00-18:00",
+        "th": "8:00-18:00"
+      },
+      "ticket": {
+        "en": "30 CNY/person",
+        "vi": "30 nhân dân tệ/người",
+        "th": "30 หยวน/คน"
+      }
+    },
+    "hechi-fengshan-06hoocv": {
+      "openHours": {
+        "en": "Months 6-11 8:00-18:00, months 12-5 8:00-17:30",
+        "vi": "tháng 6-tháng 11 8:00-18:00, tháng 12-tháng 5 8:00-17:30",
+        "th": "เดือน 6-11 8:00-18:00 เดือน 12-5 8:00-17:30"
+      },
+      "ticket": {
+        "en": "138 CNY/person",
+        "vi": "138 nhân dân tệ/người",
+        "th": "138 หยวน/คน"
+      }
+    },
+    "hechi-jinchengjiang-0s2fjdb": {
+      "openHours": {
+        "en": "Currently closed; see the scenic area's announcement for the reopening time",
+        "vi": "Hiện đang đóng cửa; thời gian mở cửa xem thông báo của khu danh thắng",
+        "th": "ปิดทำการอยู่ในขณะนี้ ดูเวลาเปิดทำการได้จากประกาศของพื้นที่ท่องเที่ยว"
+      }
+    },
+    "hechi-nandan-0zoyr84": {
+      "ticket": {
+        "en": "Scenic area ticket 80 CNY/person (includes scenic area insurance)",
+        "vi": "Vé khu danh thắng 80 nhân dân tệ/người (bao gồm bảo hiểm khu danh thắng)",
+        "th": "ตั๋วพื้นที่ท่องเที่ยว 80 หยวน/คน (รวมประกันพื้นที่ท่องเที่ยว)"
+      }
+    },
+    "hechi-nandan-0jo20kt": {
+      "ticket": {
+        "en": "Development and Reform approved price 198 CNY/person; sold to the public at 168 CNY/person since opening, minimum 99 CNY/person",
+        "vi": "Giá được Phát triển và Cải cách phê duyệt 198 nhân dân tệ/người; kể từ khi hoạt động bán ra ngoài theo giá 168 nhân dân tệ/người, thấp nhất 99 nhân dân tệ/người",
+        "th": "ราคาที่ได้รับอนุมัติจากการพัฒนาและปฏิรูป 198 หยวน/คน; ตั้งแต่เปิดดำเนินการขายสู่สาธารณะที่ 168 หยวน/คน ต่ำสุด 99 หยวน/คน"
+      }
+    },
+    "hechi-nandan-14n89xs": {
+      "ticket": {
+        "en": "Scenic area ticket 60 CNY/person (includes scenic area insurance)",
+        "vi": "Vé khu danh thắng 60 nhân dân tệ/người (bao gồm bảo hiểm khu danh thắng)",
+        "th": "ตั๋วพื้นที่ท่องเที่ยว 60 หยวน/คน (รวมประกันพื้นที่ท่องเที่ยว)"
+      }
+    },
+    "hechi-donglan-00dypsd": {
+      "openHours": {
+        "en": "Mon-Sun 8:00-18:00",
+        "vi": "Từ thứ Hai đến Chủ nhật 8:00-18:00",
+        "th": "วันจันทร์ถึงวันอาทิตย์ 8:00-18:00"
+      }
+    },
+    "hechi-fengshan-0uk4q3c": {
+      "openHours": {
+        "en": "Summer (months 5-10) 8:30-17:30, winter 8:30-17:30",
+        "vi": "Mùa hè (tháng 5-10) 8:30-17:30, mùa đông 8:30-17:30",
+        "th": "ฤดูร้อน (เดือน 5-10) 8:30-17:30 ฤดูหนาว 8:30-17:30"
+      },
+      "ticket": {
+        "en": "Adult ticket 138 CNY/person (scenic area ticket price)",
+        "vi": "Vé người lớn 138 nhân dân tệ/người (giá vé của khu danh thắng)",
+        "th": "ตั๋วผู้ใหญ่ 138 หยวน/คน (ราคาตั๋วของพื้นที่ท่องเที่ยว)"
+      }
+    },
+    "hechi-jinchengjiang-04m999z": {
+      "openHours": {
+        "en": "Mon-Sat 9:00-16:30, closed on Sundays (opening hours on national public holidays are subject to notices posted outside)",
+        "vi": "Từ thứ Hai đến thứ Bảy 9:00-16:30, đóng cửa Chủ nhật (giờ mở cửa vào ngày lễ quốc gia theo thông báo bên ngoài)",
+        "th": "วันจันทร์ถึงวันเสาร์ 9:00-16:30 ปิดทำการวันอาทิตย์ (เวลาทำการในวันหยุดนักขัตฤกษ์แห่งชาติเป็นไปตามประกาศด้านหน้าพิพิธภัณฑ์)"
+      },
+      "ticket": {
+        "en": "Free admission",
+        "vi": "Miễn phí vào cửa",
+        "th": "เข้าชมฟรี"
+      }
+    },
+    "hechi-nandan-0x0qgbh": {
+      "openHours": {
+        "en": "9:00-17:00 (closed on Fridays, except public holidays)",
+        "vi": "9:00-17:00 (đóng cửa vào thứ Sáu, trừ ngày lễ)",
+        "th": "9:00-17:00 (ปิดทำการวันศุกร์ ยกเว้นวันหยุดนักขัตฤกษ์)"
+      },
+      "ticket": {
+        "en": "Free admission",
+        "vi": "Miễn phí vào cửa",
+        "th": "เข้าชมฟรี"
+      }
+    },
+    "hezhou-zhaoping-17ga0gb": {
+      "openHours": {
+        "en": "07:30-18:00",
+        "vi": "07:30-18:00",
+        "th": "07:30-18:00"
+      },
+      "ticket": {
+        "en": "Base ticket price 77 CNY/person, may be adjusted within ±15% of the base price (current posted price 88 CNY/person)",
+        "vi": "Giá vé cơ sở 77 nhân dân tệ/người, có thể điều chỉnh trong phạm vi ±15% trên cơ sở giá cơ sở (giá niêm yết hiện hành 88 nhân dân tệ/người)",
+        "th": "ราคาตั๋วพื้นฐาน 77 หยวน/คน ปรับเปลี่ยนได้ภายใน ±15% ของราคาพื้นฐาน (ราคาประกาศปัจจุบัน 88 หยวน/คน)"
+      }
+    },
+    "hezhou-babu-195gfwo": {
+      "ticket": {
+        "en": "Free admission to the scenic area, no ticket required; a separate hot spring ticket is required to soak in the health hot spring",
+        "vi": "Khu danh thắng miễn phí vào cửa, không cần vé; muốn tắm suối nước nóng dưỡng sinh thì phải mua riêng vé suối nước nóng",
+        "th": "พื้นที่ท่องเที่ยวเข้าชมฟรี ไม่ต้องใช้ตั๋ว; การแช่บ่อน้ำร้อนเพื่อสุขภาพต้องซื้อตั๋วบ่อน้ำร้อนแยกต่างหาก"
+      }
+    },
+    "hezhou-babu-0ibf7c5": {
+      "ticket": {
+        "en": "Free admission, no ticket required",
+        "vi": "Miễn phí vào cửa, không cần vé",
+        "th": "เข้าชมฟรี ไม่ต้องใช้ตั๋ว"
+      }
+    },
+    "hezhou-fuchuan-03z2h6g": {
+      "ticket": {
+        "en": "Ticket 80 CNY/person",
+        "vi": "Vé 80 nhân dân tệ/người",
+        "th": "ตั๋ว 80 หยวน/คน"
+      }
+    },
+    "hezhou-fuchuan-1wqzy1q": {
+      "ticket": {
+        "en": "Ticket 60 CNY/person (except during events held at the scenic area)",
+        "vi": "Vé 60 nhân dân tệ/người (trừ thời gian khu danh thắng tổ chức sự kiện)",
+        "th": "ตั๋ว 60 หยวน/คน (ยกเว้นช่วงที่พื้นที่ท่องเที่ยวจัดกิจกรรม)"
+      }
+    },
+    "hezhou-fuchuan-0nsbmcg": {
+      "ticket": {
+        "en": "Ticket 50 CNY/person (except during events held at the scenic area)",
+        "vi": "Vé 50 nhân dân tệ/người (trừ thời gian khu danh thắng tổ chức sự kiện)",
+        "th": "ตั๋ว 50 หยวน/คน (ยกเว้นช่วงที่พื้นที่ท่องเที่ยวจัดกิจกรรม)"
+      }
+    },
+    "hezhou-fuchuan-07bpg8u": {
+      "ticket": {
+        "en": "Free admission, no ticket required",
+        "vi": "Miễn phí vào cửa, không cần vé",
+        "th": "เข้าชมฟรี ไม่ต้องใช้ตั๋ว"
+      }
+    },
+    "hezhou-pinggui-0ucbzhy": {
+      "ticket": {
+        "en": "List price: full ticket 35 CNY/person, half-price ticket 17 CNY/person (guide commentary fee 10 CNY/person extra)",
+        "vi": "Giá niêm yết: vé toàn phần 35 nhân dân tệ/người, vé bán phần 17 nhân dân tệ/người (phí thuyết minh của hướng dẫn viên tính riêng 10 nhân dân tệ/người)",
+        "th": "ราคาหน้าร้าน: ตั๋วเต็ม 35 หยวน/คน ตั๋วครึ่งราคา 17 หยวน/คน (ค่าบรรยายของไกด์คิดต่างหาก 10 หยวน/คน)"
+      }
+    },
+    "hezhou-pinggui-01c35qp": {
+      "ticket": {
+        "en": "Full ticket 59 CNY/person, half-price ticket 29 CNY/person",
+        "vi": "Vé toàn phần 59 nhân dân tệ/người, vé bán phần 29 nhân dân tệ/người",
+        "th": "ตั๋วเต็ม 59 หยวน/คน ตั๋วครึ่งราคา 29 หยวน/คน"
+      }
+    },
+    "hezhou-pinggui-1y9t3xj": {
+      "ticket": {
+        "en": "Full ticket 57.5 CNY/person, half-price ticket 28.5 CNY/person",
+        "vi": "Vé toàn phần 57.5 nhân dân tệ/người, vé bán phần 28.5 nhân dân tệ/người",
+        "th": "ตั๋วเต็ม 57.5 หยวน/คน ตั๋วครึ่งราคา 28.5 หยวน/คน"
+      }
+    },
+    "hezhou-pinggui-1cezz76": {
+      "openHours": {
+        "en": "Summer 8:00-17:30; winter 8:00-17:00",
+        "vi": "Mùa hè 8:00-17:30; mùa đông 8:00-17:00",
+        "th": "ฤดูร้อน 8:00-17:30; ฤดูหนาว 8:00-17:00"
+      },
+      "ticket": {
+        "en": "Ticket 66 CNY/person (scenic area sightseeing bus 15 CNY/person extra)",
+        "vi": "Vé 66 nhân dân tệ/người (xe buýt tham quan khu danh thắng 15 nhân dân tệ/người tính riêng)",
+        "th": "ตั๋ว 66 หยวน/คน (รถโดยสารท่องเที่ยวในพื้นที่ท่องเที่ยว 15 หยวน/คน คิดต่างหาก)"
+      }
+    },
+    "hezhou-zhaoping-1b6wn5f": {
+      "ticket": {
+        "en": "Free admission, no ticket required",
+        "vi": "Miễn phí vào cửa, không cần vé",
+        "th": "เข้าชมฟรี ไม่ต้องใช้ตั๋ว"
+      }
+    },
+    "hezhou-zhaoping-0tw4mqy": {
+      "ticket": {
+        "en": "Free admission, no ticket required",
+        "vi": "Miễn phí vào cửa, không cần vé",
+        "th": "เข้าชมฟรี ไม่ต้องใช้ตั๋ว"
+      }
+    },
+    "hezhou-zhaoping-0j531fe": {
+      "ticket": {
+        "en": "Ticket 68 CNY/person",
+        "vi": "Vé 68 nhân dân tệ/người",
+        "th": "ตั๋ว 68 หยวน/คน"
+      }
+    },
+    "hezhou-zhongshan-1myyz4i": {
+      "ticket": {
+        "en": "Free admission, no ticket required",
+        "vi": "Miễn phí vào cửa, không cần vé",
+        "th": "เข้าชมฟรี ไม่ต้องใช้ตั๋ว"
+      }
+    },
+    "hezhou-babu-0pbqsei": {
+      "ticket": {
+        "en": "Free admission",
+        "vi": "Miễn phí vào cửa",
+        "th": "เข้าชมฟรี"
+      }
+    },
+    "hezhou-babu-0sjd89i": {
+      "ticket": {
+        "en": "Adult ticket 29.9 CNY/person",
+        "vi": "Vé người lớn 29.9 nhân dân tệ/người",
+        "th": "ตั๋วผู้ใหญ่ 29.9 หยวน/คน"
+      }
+    },
+    "hezhou-fuchuan-1t6ffbp": {
+      "ticket": {
+        "en": "Free admission",
+        "vi": "Miễn phí vào cửa",
+        "th": "เข้าชมฟรี"
+      }
+    },
+    "hezhou-fuchuan-1ib24kh": {
+      "ticket": {
+        "en": "Free admission",
+        "vi": "Miễn phí vào cửa",
+        "th": "เข้าชมฟรี"
+      }
+    },
+    "hezhou-zhaoping-0sj91yu": {
+      "ticket": {
+        "en": "Free admission",
+        "vi": "Miễn phí vào cửa",
+        "th": "เข้าชมฟรี"
+      }
+    },
+    "hezhou-zhongshan-0gah99o": {
+      "ticket": {
+        "en": "Free admission",
+        "vi": "Miễn phí vào cửa",
+        "th": "เข้าชมฟรี"
+      }
+    },
+    "hezhou-zhongshan-0i7igkw": {
+      "ticket": {
+        "en": "Free admission",
+        "vi": "Miễn phí vào cửa",
+        "th": "เข้าชมฟรี"
+      }
+    },
+    "hezhou-zhongshan-0yv3dsl": {
+      "ticket": {
+        "en": "Free admission",
+        "vi": "Miễn phí vào cửa",
+        "th": "เข้าชมฟรี"
+      }
+    },
+    "hezhou-zhongshan-0evl2fr": {
+      "ticket": {
+        "en": "Adult ticket 40 CNY/person",
+        "vi": "Vé người lớn 40 nhân dân tệ/người",
+        "th": "ตั๋วผู้ใหญ่ 40 หยวน/คน"
+      }
+    },
+    "laibin-heshan-0g54b2w": {
+      "openHours": {
+        "en": "9:00-17:00 (Dongkuang Park Area)",
+        "vi": "9:00-17:00 (Khu công viên Dongkuang)",
+        "th": "9:00-17:00 (พื้นที่สวน Dongkuang)"
+      }
+    },
+    "laibin-jinxiu-0hlwu6b": {
+      "ticket": {
+        "en": "Ticket 160 CNY/person (government-approved trial price)",
+        "vi": "Vé 160 nhân dân tệ/người (giá thử nghiệm được nhà nước phê duyệt)",
+        "th": "ตั๋ว 160 หยวน/คน (ราคาทดลองที่รัฐอนุมัติ)"
+      }
+    },
+    "laibin-jinxiu-0y7kbc0": {
+      "ticket": {
+        "en": "Free admission (the county town itself is the scenic area, an open scenic area)",
+        "vi": "Miễn phí vào cửa (thị trấn huyện chính là khu danh thắng, khu danh thắng mở)",
+        "th": "เข้าชมฟรี (ตัวเมืองอำเภอคือพื้นที่ท่องเที่ยว เป็นพื้นที่ท่องเที่ยวแบบเปิด)"
+      }
+    },
+    "laibin-wuxuan-1qwwb7y": {
+      "ticket": {
+        "en": "Free admission (visitors enter the scenic area free of charge)",
+        "vi": "Miễn phí vào cửa (du khách vào khu danh thắng miễn phí)",
+        "th": "เข้าชมฟรี (นักท่องเที่ยวเข้าพื้นที่ท่องเที่ยวฟรี)"
+      }
+    },
+    "laibin-xincheng-1miye5k": {
+      "openHours": {
+        "en": "9:00-17:00 (last admission 16:40)",
+        "vi": "9:00-17:00 (ngừng nhận khách 16:40)",
+        "th": "9:00-17:00 (ปิดรับเข้าชม 16:40)"
+      },
+      "ticket": {
+        "en": "Adult ticket 30 CNY/person",
+        "vi": "Vé người lớn 30 nhân dân tệ/người",
+        "th": "ตั๋วผู้ใหญ่ 30 หยวน/คน"
+      }
+    },
+    "laibin-xincheng-01r7nna": {
+      "openHours": {
+        "en": "8:30-18:00",
+        "vi": "8:30-18:00",
+        "th": "8:30-18:00"
+      },
+      "ticket": {
+        "en": "Adult ticket 20 CNY/person",
+        "vi": "Vé người lớn 20 nhân dân tệ/người",
+        "th": "ตั๋วผู้ใหญ่ 20 หยวน/คน"
+      }
+    },
+    "laibin-wuxuan-0fc1z27": {
+      "openHours": {
+        "en": "9:00-17:00",
+        "vi": "9:00-17:00",
+        "th": "9:00-17:00"
+      },
+      "ticket": {
+        "en": "Free admission",
+        "vi": "Miễn phí vào cửa",
+        "th": "เข้าชมฟรี"
+      }
+    },
+    "laibin-xincheng-05thrtg": {
+      "openHours": {
+        "en": "Tue-Sat 9:00-12:00, 14:00-17:00 (closed on Sundays and Mondays)",
+        "vi": "Từ thứ Ba đến thứ Bảy 9:00-12:00, 14:00-17:00 (đóng cửa Chủ nhật và thứ Hai)",
+        "th": "วันอังคารถึงวันเสาร์ 9:00-12:00, 14:00-17:00 (ปิดทำการวันอาทิตย์และวันจันทร์)"
+      }
+    },
+    "laibin-xingbin-0eduzbv": {
+      "openHours": {
+        "en": "6:00-22:00",
+        "vi": "6:00-22:00",
+        "th": "6:00-22:00"
+      },
+      "ticket": {
+        "en": "Free admission",
+        "vi": "Miễn phí vào cửa",
+        "th": "เข้าชมฟรี"
+      }
+    },
+    "liuzhou-chengzhong-12qtz94": {
+      "openHours": {
+        "en": "7:00-22:30",
+        "vi": "7:00-22:30",
+        "th": "7:00-22:30"
+      },
+      "ticket": {
+        "en": "Free",
+        "vi": "Miễn phí",
+        "th": "ฟรี"
+      }
+    },
+    "liuzhou-chengzhong-040ktg1": {
+      "openHours": {
+        "en": "Tue-Sun 9:00-17:00 (last admission 16:00), closed on Mondays (except public holidays)",
+        "vi": "Từ thứ Ba đến Chủ nhật 9:00-17:00 (ngừng nhận khách 16:00), đóng cửa thứ Hai (trừ ngày lễ)",
+        "th": "วันอังคารถึงวันอาทิตย์ 9:00-17:00 (ปิดรับเข้าชม 16:00) ปิดทำการวันจันทร์ (ยกเว้นวันหยุดนักขัตฤกษ์)"
+      },
+      "ticket": {
+        "en": "Free admission",
+        "vi": "Miễn phí vào cửa",
+        "th": "เข้าชมฟรี"
+      }
+    },
+    "liuzhou-chengzhong-07tzo4z": {
+      "openHours": {
+        "en": "The park is open all day; Liuzhou Strange Stone Museum inside the park 8:30-17:00 (closed on Mondays, open as usual on national public holidays)",
+        "vi": "Công viên mở cửa cả ngày; Nhà triển lãm Đá lạ Liuzhou trong công viên 8:30-17:00 (đóng cửa thứ Hai, mở cửa bình thường vào ngày lễ quốc gia)",
+        "th": "สวนเปิดทำการตลอดวัน; พิพิธภัณฑ์หินแปลกหลิวโจวในสวน 8:30-17:00 (ปิดทำการวันจันทร์ เปิดตามปกติในวันหยุดนักขัตฤกษ์แห่งชาติ)"
+      },
+      "ticket": {
+        "en": "Free admission to the park; Liuzhou Strange Stone Museum inside the park 50 CNY/person",
+        "vi": "Công viên miễn phí vào cửa; Nhà triển lãm Đá lạ Liuzhou trong công viên 50 nhân dân tệ/người",
+        "th": "สวนเข้าชมฟรี; พิพิธภัณฑ์หินแปลกหลิวโจวในสวน 50 หยวน/คน"
+      }
+    },
+    "liuzhou-chengzhong-0v0flfj": {
+      "openHours": {
+        "en": "9:00-12:00, 13:00-16:00 (closed on Sunday afternoons)",
+        "vi": "9:00-12:00, 13:00-16:00 (đóng cửa chiều Chủ nhật)",
+        "th": "9:00-12:00, 13:00-16:00 (ปิดทำการช่วงบ่ายวันอาทิตย์)"
+      }
+    },
+    "liuzhou-liubei-1w0l4ki": {
+      "openHours": {
+        "en": "7:00-22:00",
+        "vi": "7:00-22:00",
+        "th": "7:00-22:00"
+      },
+      "ticket": {
+        "en": "Free admission",
+        "vi": "Miễn phí vào cửa",
+        "th": "เข้าชมฟรี"
+      }
+    },
+    "liuzhou-liujiang-0ts3v8n": {
+      "openHours": {
+        "en": "Open all day",
+        "vi": "Mở cửa cả ngày",
+        "th": "เปิดทำการตลอดวัน"
+      },
+      "ticket": {
+        "en": "Free admission",
+        "vi": "Miễn phí vào cửa",
+        "th": "เข้าชมฟรี"
+      }
+    },
+    "liuzhou-liunan-0e9w9yu": {
+      "openHours": {
+        "en": "8:00-18:00 (last entry 17:00)",
+        "vi": "8:00-18:00 (ngừng nhận khách 17:00)",
+        "th": "8:00-18:00 (ปิดรับเข้าชม 17:00)"
+      },
+      "ticket": {
+        "en": "Adult ticket 25 CNY/person",
+        "vi": "Vé người lớn 25 nhân dân tệ/người",
+        "th": "ตั๋วผู้ใหญ่ 25 หยวน/คน"
+      }
+    },
+    "liuzhou-liunan-0zbq8yw": {
+      "openHours": {
+        "en": "09:30-00:00",
+        "vi": "09:30-00:00",
+        "th": "09:30-00:00"
+      }
+    },
+    "liuzhou-liunan-0cr5324": {
+      "openHours": {
+        "en": "Open all day",
+        "vi": "Mở cửa cả ngày",
+        "th": "เปิดทำการตลอดวัน"
+      }
+    },
+    "liuzhou-yufeng-06ejib2": {
+      "openHours": {
+        "en": "9:00-16:30",
+        "vi": "9:00-16:30",
+        "th": "9:00-16:30"
+      },
+      "ticket": {
+        "en": "Free admission",
+        "vi": "Miễn phí vào cửa",
+        "th": "เข้าชมฟรี"
+      }
+    },
+    "liuzhou-yufeng-10ddolc": {
+      "openHours": {
+        "en": "08:30-17:30",
+        "vi": "08:30-17:30",
+        "th": "08:30-17:30"
+      },
+      "ticket": {
+        "en": "Free admission",
+        "vi": "Miễn phí vào cửa",
+        "th": "เข้าชมฟรี"
+      }
+    },
+    "liuzhou-yufeng-1shzp9p": {
+      "openHours": {
+        "en": "6:30-22:00",
+        "vi": "6:30-22:00",
+        "th": "6:30-22:00"
+      },
+      "ticket": {
+        "en": "Free admission",
+        "vi": "Miễn phí vào cửa",
+        "th": "เข้าชมฟรี"
+      }
+    },
+    "liuzhou-yufeng-1dltr4t": {
+      "openHours": {
+        "en": "Tue-Sun 9:00-17:00 (last admission 16:00), closed on Mondays (deferred when a national public holiday falls on that day)",
+        "vi": "Từ thứ Ba đến Chủ nhật 9:00-17:00 (ngừng nhận khách 16:00), đóng cửa thứ Hai (dời sang ngày khác nếu trùng ngày lễ quốc gia)",
+        "th": "วันอังคารถึงวันอาทิตย์ 9:00-17:00 (ปิดรับเข้าชม 16:00) ปิดทำการวันจันทร์ (เลื่อนออกไปหากตรงกับวันหยุดนักขัตฤกษ์แห่งชาติ)"
+      },
+      "ticket": {
+        "en": "Free admission",
+        "vi": "Miễn phí vào cửa",
+        "th": "เข้าชมฟรี"
+      }
+    },
+    "liuzhou-yufeng-00sbozv": {
+      "openHours": {
+        "en": "Summer 6:00-22:30, winter 6:30-22:00",
+        "vi": "Mùa hè 6:00-22:30, mùa đông 6:30-22:00",
+        "th": "ฤดูร้อน 6:00-22:30 ฤดูหนาว 6:30-22:00"
+      },
+      "ticket": {
+        "en": "Free admission",
+        "vi": "Miễn phí vào cửa",
+        "th": "เข้าชมฟรี"
+      }
+    },
+    "liuzhou-yufeng-0ja8qov": {
+      "openHours": {
+        "en": "Dule Karst Cave 9:00-16:00 (Dule Park is open year-round)",
+        "vi": "Hang karst Dule 9:00-16:00 (Công viên Dule mở cửa quanh năm)",
+        "th": "ถ้ำคาร์สต์ Dule 9:00-16:00 (สวน Dule เปิดทำการตลอดปี)"
+      },
+      "ticket": {
+        "en": "Free admission to Dule Park; Dule Karst Cave ticket 25 CNY/person",
+        "vi": "Công viên Dule miễn phí vào cửa; vé Hang karst Dule 25 nhân dân tệ/người",
+        "th": "สวน Dule เข้าชมฟรี; ตั๋วถ้ำคาร์สต์ Dule 25 หยวน/คน"
+      }
+    },
+    "liuzhou-yufeng-072wxel": {
+      "openHours": {
+        "en": "Year-round 08:00-22:00",
+        "vi": "Quanh năm 08:00-22:00",
+        "th": "ตลอดปี 08:00-22:00"
+      },
+      "ticket": {
+        "en": "Free admission",
+        "vi": "Miễn phí vào cửa",
+        "th": "เข้าชมฟรี"
+      }
+    },
+    "liuzhou-yufeng-0wkmrg5": {
+      "openHours": {
+        "en": "9:30-16:30, 19:30-22:00",
+        "vi": "9:30-16:30, 19:30-22:00",
+        "th": "9:30-16:30, 19:30-22:00"
+      },
+      "ticket": {
+        "en": "Free admission",
+        "vi": "Miễn phí vào cửa",
+        "th": "เข้าชมฟรี"
+      }
+    },
+    "nanning-qingxiu-1te2rwe": {
+      "openHours": {
+        "en": "East Gate 6:00-23:00; North Gate and West Gate 1 8:00-18:00; North Gate 1 and West Gate 3 6:00-8:00, 17:00-23:00; Songtao Road Gate 8:00-17:00",
+        "vi": "Cổng Đông 6:00-23:00; Cổng Bắc và Cổng Tây 1 8:00-18:00; Cổng Bắc 1 và Cổng Tây 3 6:00-8:00, 17:00-23:00; Cổng đường Songtao 8:00-17:00",
+        "th": "ประตูตะวันออก 6:00-23:00; ประตูเหนือและประตูตะวันตก 1 8:00-18:00; ประตูเหนือ 1 และประตูตะวันตก 3 6:00-8:00, 17:00-23:00; ประตูถนน Songtao 8:00-17:00"
+      },
+      "ticket": {
+        "en": "Adult ticket 20 CNY/person",
+        "vi": "Vé người lớn 20 nhân dân tệ/người",
+        "th": "ตั๋วผู้ใหญ่ 20 หยวน/คน"
+      }
+    },
+    "nanning-jiangnan-12aohzs": {
+      "ticket": {
+        "en": "No admission fee",
+        "vi": "Không thu vé vào cửa",
+        "th": "ไม่เก็บค่าตั๋วเข้าชม"
+      }
+    },
+    "nanning-jiangnan-0fxm1p9": {
+      "ticket": {
+        "en": "Ticket 15 CNY/ticket (includes admission to the three scenic areas Plant Kingdom, Bodhi Grand View Garden and Amusement World, plus attractions such as Myth Palace, circus performance, Strange Stone and Butterfly Hall, and Bodhi Tree)",
+        "vi": "Vé 15 nhân dân tệ/vé (bao gồm vé vào ba khu danh thắng Vương quốc Thực vật, Vườn Đại quan Bồ đề và Thế giới Giải trí, cùng các điểm như Cung Thần thoại, biểu diễn xiếc, Nhà Đá lạ và Bướm, Cây Bồ đề)",
+        "th": "ตั๋ว 15 หยวน/ใบ (รวมตั๋วเข้าชมสามพื้นที่ท่องเที่ยว Plant Kingdom, Bodhi Grand View Garden และ Amusement World รวมถึงสถานที่ต่างๆเช่น Myth Palace การแสดงสัตว์ผาดโผน Strange Stone and Butterfly Hall และ Bodhi Tree)"
+      }
+    },
+    "nanning-liangqing-1hp7c27": {
+      "openHours": {
+        "en": "Tue-Sun 9:00-17:30 (ticket checking for admission ends 16:30), closed every Monday (except major national public holidays)",
+        "vi": "Từ thứ Ba đến Chủ nhật 9:00-17:30 (ngừng kiểm soát vé vào cửa 16:30), đóng cửa mỗi thứ Hai (trừ ngày lễ quốc gia lớn)",
+        "th": "วันอังคารถึงวันอาทิตย์ 9:00-17:30 (หยุดตรวจตั๋วเข้าชม 16:30) ปิดทำการทุกวันจันทร์ (ยกเว้นวันหยุดนักขัตฤกษ์แห่งชาติสำคัญ)"
+      },
+      "ticket": {
+        "en": "Free admission (no admission fee charged)",
+        "vi": "Miễn phí vào cửa (không thu vé vào cửa)",
+        "th": "เข้าชมฟรี (ไม่เก็บค่าตั๋วเข้าชม)"
+      }
+    },
+    "nanning-liangqing-0jd2vu9": {
+      "ticket": {
+        "en": "No admission fee",
+        "vi": "Không thu vé vào cửa",
+        "th": "ไม่เก็บค่าตั๋วเข้าชม"
+      }
+    },
+    "nanning-liangqing-0kfl06z": {
+      "ticket": {
+        "en": "No admission fee",
+        "vi": "Không thu vé vào cửa",
+        "th": "ไม่เก็บค่าตั๋วเข้าชม"
+      }
+    },
+    "nanning-qingxiu-12n14tt": {
+      "ticket": {
+        "en": "Free admission",
+        "vi": "Miễn phí vào cửa",
+        "th": "เข้าชมฟรี"
+      }
+    },
+    "nanning-qingxiu-0p5mwss": {
+      "openHours": {
+        "en": "Tue-Sun 9:30-17:00 (last admission 16:00), closed on Mondays (except public holidays)",
+        "vi": "Từ thứ Ba đến Chủ nhật 9:30-17:00 (ngừng nhận khách 16:00), đóng cửa thứ Hai (trừ ngày lễ)",
+        "th": "วันอังคารถึงวันอาทิตย์ 9:30-17:00 (ปิดรับเข้าชม 16:00) ปิดทำการวันจันทร์ (ยกเว้นวันหยุดนักขัตฤกษ์)"
+      },
+      "ticket": {
+        "en": "Free admission to the permanent science exhibition hall (real-name online reservation required); tickets are required to watch 4D films and dome films",
+        "vi": "Phòng triển lãm khoa học thường trực miễn phí vào cửa (cần đặt trước trực tuyến theo tên thật); muốn xem phim 4D và phim màn hình vòm phải mua vé",
+        "th": "ห้องจัดแสดงวิทยาศาสตร์ถาวรเข้าชมฟรี (ต้องจองล่วงหน้าออนไลน์ด้วยชื่อจริง) การชมภาพยนตร์ 4D และภาพยนตร์จอโค้งต้องซื้อตั๋ว"
+      }
+    },
+    "nanning-qingxiu-0q2xtq0": {
+      "openHours": {
+        "en": "Tue-Sun 9:00-17:00 (last admission 16:15, visitors asked to leave 16:45), closed on Mondays (except public holidays)",
+        "vi": "Từ thứ Ba đến Chủ nhật 9:00-17:00 (ngừng nhận khách 16:15, mời khách ra ngoài 16:45), đóng cửa thứ Hai (trừ ngày lễ)",
+        "th": "วันอังคารถึงวันอาทิตย์ 9:00-17:00 (ปิดรับเข้าชม 16:15 ให้ผู้เข้าชมออกจากพื้นที่ 16:45) ปิดทำการวันจันทร์ (ยกเว้นวันหยุดนักขัตฤกษ์)"
+      },
+      "ticket": {
+        "en": "Free admission",
+        "vi": "Miễn phí vào cửa",
+        "th": "เข้าชมฟรี"
+      }
+    },
+    "nanning-qingxiu-04hzu9w": {
+      "openHours": {
+        "en": "Exhibition Building: Tue-Sun 9:00-17:00 (last admission 16:30), closed on Mondays; outdoor cultural relics garden daily 8:00-23:00",
+        "vi": "Tòa nhà triển lãm: từ thứ Ba đến Chủ nhật 9:00-17:00 (ngừng nhận khách 16:30), đóng cửa thứ Hai; vườn di vật ngoài trời hàng ngày 8:00-23:00",
+        "th": "อาคารจัดแสดง: วันอังคารถึงวันอาทิตย์ 9:00-17:00 (ปิดรับเข้าชม 16:30) ปิดทำการวันจันทร์; สวนโบราณวัตถุกลางแจ้ง ทุกวัน 8:00-23:00"
+      },
+      "ticket": {
+        "en": "Free admission",
+        "vi": "Miễn phí vào cửa",
+        "th": "เข้าชมฟรี"
+      }
+    },
+    "nanning-qingxiu-112rgx7": {
+      "ticket": {
+        "en": "Free admission (no admission fee charged)",
+        "vi": "Miễn phí vào cửa (không thu vé vào cửa)",
+        "th": "เข้าชมฟรี (ไม่เก็บค่าตั๋วเข้าชม)"
+      }
+    },
+    "nanning-qingxiu-1s2u0b0": {
+      "ticket": {
+        "en": "Free admission (open to the public free of charge since 5/1/2008)",
+        "vi": "Miễn phí vào cửa (mở cửa miễn phí cho công chúng từ 1/5/2008)",
+        "th": "เข้าชมฟรี (เปิดให้สาธารณะเข้าชมฟรีตั้งแต่ 1/5/2008)"
+      }
+    },
+    "nanning-qingxiu-1g8qoy3": {
+      "ticket": {
+        "en": "Free admission",
+        "vi": "Vé miễn phí",
+        "th": "ตั๋วฟรี"
+      }
+    },
+    "nanning-wuming-1vg5j26": {
+      "ticket": {
+        "en": "List price 40 CNY/person (one ticket covers all attractions)",
+        "vi": "Giá niêm yết 40 nhân dân tệ/người (một vé tham quan tất cả các điểm)",
+        "th": "ราคาหน้าร้าน 40 หยวน/คน (ตั๋วใบเดียวเข้าชมได้ทุกสถานที่)"
+      }
+    },
+    "nanning-wuming-0nj4udb": {
+      "ticket": {
+        "en": "List price 60 CNY/person",
+        "vi": "Giá niêm yết 60 nhân dân tệ/người",
+        "th": "ราคาหน้าร้าน 60 หยวน/คน"
+      }
+    },
+    "nanning-wuming-0tqmbt9": {
+      "openHours": {
+        "en": "9:00-18:00 (no entry allowed after 15:00)",
+        "vi": "9:00-18:00 (không được vào sau 15:00)",
+        "th": "9:00-18:00 (ห้ามเข้าชมหลัง 15:00)"
+      },
+      "ticket": {
+        "en": "Adult ticket 96 CNY/person, half-price ticket 48 CNY/person",
+        "vi": "Vé người lớn 96 nhân dân tệ/người, vé giảm một nửa 48 nhân dân tệ/người",
+        "th": "ตั๋วผู้ใหญ่ 96 หยวน/คน ตั๋วครึ่งราคา 48 หยวน/คน"
+      }
+    },
+    "nanning-xixiangtang-0zcjtxz": {
+      "openHours": {
+        "en": "9:00-17:00",
+        "vi": "9:00-17:00",
+        "th": "9:00-17:00"
+      },
+      "ticket": {
+        "en": "Full ticket 12 CNY/person (half-price ticket 6 CNY/person; free for children under 1.2 m, journalists, active and retired servicemen, persons with disabilities and seniors aged 65 and above)",
+        "vi": "Vé toàn phần 12 nhân dân tệ/người (vé bán phần 6 nhân dân tệ/người; miễn phí vé cho trẻ dưới 1.2 m, phóng viên, quân nhân đang tại ngũ và đã xuất ngũ, người khuyết tật, người cao tuổi từ 65 tuổi trở lên)",
+        "th": "ตั๋วเต็ม 12 หยวน/คน (ตั๋วครึ่งราคา 6 หยวน/คน ฟรีตั๋วสำหรับเด็กต่ำกว่า 1.2 ม. นักข่าว ทหารประจำการและทหารเกณฑ์ ผู้พิการ และผู้สูงอายุอายุ 65 ปีขึ้นไป)"
+      }
+    },
+    "nanning-xixiangtang-1doljty": {
+      "ticket": {
+        "en": "List price 50 CNY/person",
+        "vi": "Giá niêm yết 50 nhân dân tệ/người",
+        "th": "ราคาหน้าร้าน 50 หยวน/คน"
+      }
+    },
+    "nanning-xixiangtang-12ob7d1": {
+      "openHours": {
+        "en": "8:30-17:30 (ticket checking for entry ends 17:30; on major holidays such as Spring Festival, May Day and National Day, opening time is advanced by half an hour)",
+        "vi": "8:30-17:30 (ngừng kiểm soát vé vào cửa 17:30; vào các ngày lễ lớn như Tết Nguyên đán, ngày Lao động, Quốc khánh, giờ mở cửa được đẩy lên nửa giờ)",
+        "th": "8:30-17:30 (หยุดตรวจตั๋วเข้าชม 17:30; ในวันหยุดสำคัญเช่นตรุษจีน วันแรงงาน และวันชาติ เวลาเปิดทำการจะเลื่อนเร็วขึ้นครึ่งชั่วโมง)"
+      },
+      "ticket": {
+        "en": "Full ticket 50 CNY/person; child ticket 20 CNY/person; concession ticket 25 CNY/person",
+        "vi": "Vé toàn phần 50 nhân dân tệ/người; vé trẻ em 20 nhân dân tệ/người; vé ưu đãi 25 nhân dân tệ/người",
+        "th": "ตั๋วเต็ม 50 หยวน/คน; ตั๋วเด็ก 20 หยวน/คน; ตั๋วส่วนลด 25 หยวน/คน"
+      }
+    },
+    "nanning-xixiangtang-0t051c9": {
+      "ticket": {
+        "en": "No admission fee",
+        "vi": "Không thu vé vào cửa",
+        "th": "ไม่เก็บค่าตั๋วเข้าชม"
+      }
+    },
+    "nanning-xixiangtang-1ribkx8": {
+      "openHours": {
+        "en": "Open 24 hours a day",
+        "vi": "Mở cửa 24 giờ mỗi ngày",
+        "th": "เปิดทำการ 24 ชั่วโมงทุกวัน"
+      },
+      "ticket": {
+        "en": "No admission fee",
+        "vi": "Không thu vé vào cửa",
+        "th": "ไม่เก็บค่าตั๋วเข้าชม"
+      }
+    },
+    "nanning-xingning-1660ve9": {
+      "openHours": {
+        "en": "08:00-18:00",
+        "vi": "08:00-18:00",
+        "th": "08:00-18:00"
+      },
+      "ticket": {
+        "en": "List price 65 CNY/person, concession price 20 CNY/person",
+        "vi": "Giá niêm yết 65 nhân dân tệ/người, giá ưu đãi 20 nhân dân tệ/người",
+        "th": "ราคาหน้าร้าน 65 หยวน/คน ราคาส่วนลด 20 หยวน/คน"
+      }
+    },
+    "nanning-xingning-0ujy2c4": {
+      "openHours": {
+        "en": "9:00-17:30 (ticket sales end 17:00)",
+        "vi": "9:00-17:30 (ngừng bán vé 17:00)",
+        "th": "9:00-17:30 (หยุดจำหน่ายตั๋ว 17:00)"
+      },
+      "ticket": {
+        "en": "Admission ticket 19.90 CNY/person (official website online booking price)",
+        "vi": "Vé vào cửa 19.90 nhân dân tệ/người (giá đặt trước trực tuyến trên trang web chính thức)",
+        "th": "ตั๋วเข้าชม 19.90 หยวน/คน (ราคาจองออนไลน์ผ่านเว็บไซต์ทางการ)"
+      }
+    },
+    "nanning-xingning-1lqiyo3": {
+      "ticket": {
+        "en": "Hot spring ticket list price 168 CNY/person; student ticket 88 CNY/person",
+        "vi": "Vé suối nước nóng giá niêm yết 168 nhân dân tệ/người; vé sinh viên 88 nhân dân tệ/người",
+        "th": "ตั๋วบ่อน้ำร้อนราคาหน้าร้าน 168 หยวน/คน; ตั๋วนักเรียน 88 หยวน/คน"
+      }
+    },
+    "nanning-xingning-1qg8zw3": {
+      "openHours": {
+        "en": "Summer 9:00-17:00, winter 9:00-16:30 (Kunlun Pass Campaign Museum closed on Mondays, except public holidays)",
+        "vi": "Mùa hè 9:00-17:00, mùa đông 9:00-16:30 (Bảo tàng Chiến dịch Ải Kunlun đóng cửa thứ Hai, trừ ngày lễ)",
+        "th": "ฤดูร้อน 9:00-17:00 ฤดูหนาว 9:00-16:30 (พิพิธภัณฑ์สมรภูมิช่องเขาคุนหลุนปิดทำการวันจันทร์ ยกเว้นวันหยุดนักขัตฤกษ์)"
+      },
+      "ticket": {
+        "en": "Free admission (ticket charges abolished; visitors collect a ticket with their own valid ID to enter)",
+        "vi": "Miễn phí vào cửa (bãi bỏ thu phí vé; du khách xuất trình giấy tờ tùy thân hợp lệ của mình để nhận vé vào cửa)",
+        "th": "เข้าชมฟรี (ยกเลิกการเก็บค่าตั๋ว นักท่องเที่ยวแสดงเอกสารประจำตัวที่ถูกต้องของตนเพื่อรับตั๋วเข้าชม)"
+      }
+    },
+    "nanning-xingning-0oql5lb": {
+      "openHours": {
+        "en": "Daily 00:00-24:00 (open as usual on holidays)",
+        "vi": "Hàng ngày 00:00-24:00 (mở cửa bình thường vào ngày lễ)",
+        "th": "ทุกวัน 00:00-24:00 (เปิดทำการตามปกติในวันหยุด)"
+      },
+      "ticket": {
+        "en": "Free entry",
+        "vi": "Vào cửa miễn phí",
+        "th": "เข้าชมฟรี"
+      }
+    },
+    "nanning-xingning-19tz2kp": {
+      "ticket": {
+        "en": "No admission fee",
+        "vi": "Không thu vé vào cửa",
+        "th": "ไม่เก็บค่าตั๋วเข้าชม"
+      }
+    },
+    "nanning-yongning-1qquvps": {
+      "ticket": {
+        "en": "Main gate ticket 45 CNY",
+        "vi": "Vé cổng đầu tiên 45 nhân dân tệ",
+        "th": "ตั๋วประตูแรก 45 หยวน"
+      }
+    },
+    "nanning-yongning-1wvm18b": {
+      "ticket": {
+        "en": "No admission fee",
+        "vi": "Không thu vé vào cửa",
+        "th": "ไม่เก็บค่าตั๋วเข้าชม"
+      }
+    },
+    "nanning-jiangnan-0u92wpk": {
+      "ticket": {
+        "en": "No admission fee at the gate, picking area ticket 20 CNY",
+        "vi": "Cổng không thu vé, vé khu vực hái trái cây 20 nhân dân tệ",
+        "th": "ประตูทางเข้าไม่เก็บค่าตั๋ว ตั๋วพื้นที่เก็บเกี่ยวผลไม้ 20 หยวน"
+      }
+    },
+    "nanning-jiangnan-1fpesew": {
+      "openHours": {
+        "en": "Mon-Sun 9:00-22:30",
+        "vi": "Từ thứ Hai đến Chủ nhật 9:00-22:30",
+        "th": "วันจันทร์ถึงวันอาทิตย์ 9:00-22:30"
+      },
+      "ticket": {
+        "en": "No admission fee",
+        "vi": "Không thu vé vào cửa",
+        "th": "ไม่เก็บค่าตั๋วเข้าชม"
+      }
+    },
+    "nanning-jiangnan-19pyxa9": {
+      "ticket": {
+        "en": "No admission fee",
+        "vi": "Không thu vé vào cửa",
+        "th": "ไม่เก็บค่าตั๋วเข้าชม"
+      }
+    },
+    "nanning-jiangnan-0bhdi83": {
+      "ticket": {
+        "en": "Ticket 10 CNY",
+        "vi": "Vé 10 nhân dân tệ",
+        "th": "ตั๋ว 10 หยวน"
+      }
+    },
+    "nanning-jiangnan-1gl4ywx": {
+      "ticket": {
+        "en": "No admission fee",
+        "vi": "Không thu vé vào cửa",
+        "th": "ไม่เก็บค่าตั๋วเข้าชม"
+      }
+    },
+    "nanning-jiangnan-05b0u35": {
+      "ticket": {
+        "en": "No admission fee",
+        "vi": "Không thu vé vào cửa",
+        "th": "ไม่เก็บค่าตั๋วเข้าชม"
+      }
+    },
+    "nanning-liangqing-0dr8hbx": {
+      "openHours": {
+        "en": "Mon-Sun: no performance 9:00-18:00, with performance 9:00-22:00",
+        "vi": "Từ thứ Hai đến Chủ nhật: không có biểu diễn 9:00-18:00, có biểu diễn 9:00-22:00",
+        "th": "วันจันทร์ถึงวันอาทิตย์ ไม่มีการแสดง 9:00-18:00 มีการแสดง 9:00-22:00"
+      },
+      "ticket": {
+        "en": "No admission fee",
+        "vi": "Không thu vé vào cửa",
+        "th": "ไม่เก็บค่าตั๋วเข้าชม"
+      }
+    },
+    "nanning-liangqing-0pb31u0": {
+      "ticket": {
+        "en": "20 CNY/person",
+        "vi": "20 nhân dân tệ/người",
+        "th": "20 หยวน/คน"
+      }
+    },
+    "nanning-liangqing-0yc03sx": {
+      "openHours": {
+        "en": "Tue-Sun 9:00-17:00 (last admission for visitors 16:30; closed on Mondays; notice will be given for special circumstances)",
+        "vi": "Từ thứ Ba đến Chủ nhật 9:00-17:00 (ngừng nhận khách vào cửa 16:30; đóng cửa thứ Hai; sẽ thông báo riêng trong trường hợp đặc biệt)",
+        "th": "วันอังคารถึงวันอาทิตย์ 9:00-17:00 (ปิดรับผู้เข้าชม 16:30; ปิดทำการวันจันทร์; จะแจ้งให้ทราบในกรณีพิเศษ)"
+      },
+      "ticket": {
+        "en": "No admission fee",
+        "vi": "Không thu vé vào cửa",
+        "th": "ไม่เก็บค่าตั๋วเข้าชม"
+      }
+    },
+    "nanning-qingxiu-1rwsu28": {
+      "ticket": {
+        "en": "No admission fee",
+        "vi": "Không thu vé vào cửa",
+        "th": "ไม่เก็บค่าตั๋วเข้าชม"
+      }
+    },
+    "nanning-qingxiu-0p9jv9r": {
+      "openHours": {
+        "en": "Tue-Sun 9:30-16:30 (last admission 16:00); closed on Mondays (open as usual on public holidays and on the first and fifteenth days of the lunar month)",
+        "vi": "Từ thứ Ba đến Chủ nhật 9:30-16:30 (ngừng nhận khách 16:00); đóng cửa thứ Hai (mở cửa bình thường vào ngày lễ và ngày đầu tháng, ngày rằm âm lịch)",
+        "th": "วันอังคารถึงวันอาทิตย์ 9:30-16:30 (ปิดรับเข้าชม 16:00); ปิดทำการวันจันทร์ (เปิดตามปกติในวันหยุดนักขัตฤกษ์และวันขึ้นค่ำและวันเพ็งตามปฏิทินจันทรคติ)"
+      },
+      "ticket": {
+        "en": "No admission fee",
+        "vi": "Không thu vé vào cửa",
+        "th": "ไม่เก็บค่าตั๋วเข้าชม"
+      }
+    },
+    "nanning-qingxiu-10bzfxx": {
+      "ticket": {
+        "en": "Adult ticket 50 CNY/person",
+        "vi": "Vé người lớn 50 nhân dân tệ/người",
+        "th": "ตั๋วผู้ใหญ่ 50 หยวน/คน"
+      }
+    },
+    "nanning-wuming-0oy89rl": {
+      "ticket": {
+        "en": "No admission fee",
+        "vi": "Không thu vé vào cửa",
+        "th": "ไม่เก็บค่าตั๋วเข้าชม"
+      }
+    },
+    "nanning-wuming-10bbsjf": {
+      "ticket": {
+        "en": "No admission fee",
+        "vi": "Không thu vé vào cửa",
+        "th": "ไม่เก็บค่าตั๋วเข้าชม"
+      }
+    },
+    "nanning-wuming-0vucvil": {
+      "ticket": {
+        "en": "10 CNY/person",
+        "vi": "10 nhân dân tệ/người",
+        "th": "10 หยวน/คน"
+      }
+    },
+    "nanning-xixiangtang-1kp5niu": {
+      "ticket": {
+        "en": "Adult ticket 40 CNY/person (half-price tickets for children 1.2 m-1.4 m, students with ID and seniors aged 60-65 with ID)",
+        "vi": "Vé người lớn 40 nhân dân tệ/người (vé bán phần cho trẻ em từ 1.2 m-1.4 m, học sinh xuất trình giấy tờ, người cao tuổi từ 60-65 tuổi xuất trình giấy tờ)",
+        "th": "ตั๋วผู้ใหญ่ 40 หยวน/คน (ตั๋วครึ่งราคาสำหรับเด็ก 1.2 ม.-1.4 ม. นักเรียนที่แสดงบัตร และผู้สูงอายุอายุ 60-65 ปีที่แสดงบัตร)"
+      }
+    },
+    "nanning-xixiangtang-1fff644": {
+      "openHours": {
+        "en": "Park opening hours 6:00-23:00 (Flower Science Exhibition Center and Youlan Garden 8:00-18:00)",
+        "vi": "Giờ mở cửa của công viên 6:00-23:00 (Trung tâm Triển lãm Khoa học Hoa và Vườn Lan Youlan 8:00-18:00)",
+        "th": "เวลาทำการของสวน 6:00-23:00 (ศูนย์จัดแสดงวิทยาศาสตร์ดอกไม้และสวน Youlan 8:00-18:00)"
+      },
+      "ticket": {
+        "en": "No admission fee",
+        "vi": "Không thu vé vào cửa",
+        "th": "ไม่เก็บค่าตั๋วเข้าชม"
+      }
+    },
+    "nanning-xixiangtang-1atl6vu": {
+      "openHours": {
+        "en": "Open 24 hours a day",
+        "vi": "Mở cửa 24 giờ mỗi ngày",
+        "th": "เปิดทำการ 24 ชั่วโมงทุกวัน"
+      },
+      "ticket": {
+        "en": "No admission fee",
+        "vi": "Không thu vé vào cửa",
+        "th": "ไม่เก็บค่าตั๋วเข้าชม"
+      }
+    },
+    "nanning-xixiangtang-1ut11dc": {
+      "openHours": {
+        "en": "09:00-17:30",
+        "vi": "09:00-17:30",
+        "th": "09:00-17:30"
+      },
+      "ticket": {
+        "en": "No admission fee",
+        "vi": "Không thu vé vào cửa",
+        "th": "ไม่เก็บค่าตั๋วเข้าชม"
+      }
+    },
+    "nanning-xingning-102qd96": {
+      "ticket": {
+        "en": "Adult ticket 40 CNY/person",
+        "vi": "Vé người lớn 40 nhân dân tệ/người",
+        "th": "ตั๋วผู้ใหญ่ 40 หยวน/คน"
+      }
+    },
+    "nanning-xingning-1b0ymdl": {
+      "ticket": {
+        "en": "No admission fee",
+        "vi": "Không thu vé vào cửa",
+        "th": "ไม่เก็บค่าตั๋วเข้าชม"
+      }
+    },
+    "nanning-yongning-173dhdx": {
+      "ticket": {
+        "en": "No admission fee",
+        "vi": "Không thu vé vào cửa",
+        "th": "ไม่เก็บค่าตั๋วเข้าชม"
+      }
+    },
+    "nanning-yongning-1b45t28": {
+      "ticket": {
+        "en": "No admission fee",
+        "vi": "Không thu vé vào cửa",
+        "th": "ไม่เก็บค่าตั๋วเข้าชม"
+      }
+    },
+    "nanning-yongning-0ez9hqv": {
+      "ticket": {
+        "en": "No admission fee",
+        "vi": "Không thu vé vào cửa",
+        "th": "ไม่เก็บค่าตั๋วเข้าชม"
+      }
+    },
+    "nanning-yongning-0rmdd2v": {
+      "ticket": {
+        "en": "No admission fee",
+        "vi": "Không thu vé vào cửa",
+        "th": "ไม่เก็บค่าตั๋วเข้าชม"
+      }
+    },
+    "nanning-yongning-01w4sc0": {
+      "ticket": {
+        "en": "No admission fee",
+        "vi": "Không thu vé vào cửa",
+        "th": "ไม่เก็บค่าตั๋วเข้าชม"
+      }
+    },
+    "qinzhou-lingshan-0p99wbm": {
+      "openHours": {
+        "en": "The scenic area is open year-round, opening hours: 8:00-18:00 (except public holidays)",
+        "vi": "Khu danh thắng mở cửa quanh năm, giờ mở cửa: 8:00-18:00 (trừ ngày lễ)",
+        "th": "พื้นที่ท่องเที่ยวเปิดทำการตลอดปี เวลาทำการ: 8:00-18:00 (ยกเว้นวันหยุดนักขัตฤกษ์)"
+      },
+      "ticket": {
+        "en": "Ticket 20 CNY",
+        "vi": "Vé 20 nhân dân tệ",
+        "th": "ตั๋ว 20 หยวน"
+      }
+    },
+    "qinzhou-lingshan-1y8cp2v": {
+      "openHours": {
+        "en": "8:30-17:30 (open as usual Mon-Sun)",
+        "vi": "8:30-17:30 (mở cửa bình thường từ thứ Hai đến Chủ nhật)",
+        "th": "8:30-17:30 (เปิดทำการตามปกติวันจันทร์ถึงวันอาทิตย์)"
+      },
+      "ticket": {
+        "en": "20 CNY/person",
+        "vi": "20 nhân dân tệ/người",
+        "th": "20 หยวน/คน"
+      }
+    },
+    "qinzhou-pubei-0kragqa": {
+      "ticket": {
+        "en": "Full-price ticket 30 CNY/person",
+        "vi": "Vé giá đầy đủ 30 nhân dân tệ/người",
+        "th": "ตั๋วราคาเต็ม 30 หยวน/คน"
+      }
+    },
+    "qinzhou-qinbei-1bxsgia": {
+      "openHours": {
+        "en": "8:30-17:30 (extended to 18:00 on Saturdays and Sundays)",
+        "vi": "8:30-17:30 (kéo dài đến 18:00 vào thứ Bảy và Chủ nhật)",
+        "th": "8:30-17:30 (ขยายถึง 18:00 ในวันเสาร์และวันอาทิตย์)"
+      },
+      "ticket": {
+        "en": "50 CNY/person",
+        "vi": "50 nhân dân tệ/người",
+        "th": "50 หยวน/คน"
+      }
+    },
+    "qinzhou-qinnan-0nhqkjx": {
+      "ticket": {
+        "en": "Ticket 20 CNY/person",
+        "vi": "Vé 20 nhân dân tệ/người",
+        "th": "ตั๋ว 20 หยวน/คน"
+      }
+    },
+    "qinzhou-qinnan-19rvk7w": {
+      "ticket": {
+        "en": "Free admission",
+        "vi": "Miễn phí vào cửa",
+        "th": "เข้าชมฟรี"
+      }
+    },
+    "qinzhou-qinnan-0t2j5bq": {
+      "ticket": {
+        "en": "Free admission (from 11/1/2020)",
+        "vi": "Miễn phí vào cửa (từ 1/11/2020)",
+        "th": "เข้าชมฟรี (ตั้งแต่ 1/11/2020)"
+      }
+    },
+    "qinzhou-qinnan-19jcvj1": {
+      "openHours": {
+        "en": "Open year-round without a break, daily 9:00-17:00 (last admission 16:45)",
+        "vi": "Mở cửa quanh năm không nghỉ, hàng ngày 9:00-17:00 (ngừng nhận khách 16:45)",
+        "th": "เปิดทำการตลอดปีไม่หยุด ทุกวัน 9:00-17:00 (ปิดรับเข้าชม 16:45)"
+      },
+      "ticket": {
+        "en": "Free admission",
+        "vi": "Miễn phí vào cửa",
+        "th": "เข้าชมฟรี"
+      }
+    },
+    "qinzhou-lingshan-1skkuoq": {
+      "openHours": {
+        "en": "Mon-Sun: morning 9:00-12:00, afternoon 15:00-17:30",
+        "vi": "Từ thứ Hai đến Chủ nhật: buổi sáng 9:00-12:00, buổi chiều 15:00-17:30",
+        "th": "วันจันทร์ถึงวันอาทิตย์ ตอนเช้า 9:00-12:00 ตอนบ่าย 15:00-17:30"
+      },
+      "ticket": {
+        "en": "Free",
+        "vi": "Miễn phí",
+        "th": "ฟรี"
+      }
+    },
+    "qinzhou-lingshan-02txkpp": {
+      "openHours": {
+        "en": "Tue-Sun 8:30-11:30, 15:00-17:30, closed all day on Mondays (except public holidays)",
+        "vi": "Từ thứ Ba đến Chủ nhật 8:30-11:30, 15:00-17:30, đóng cửa cả ngày thứ Hai (trừ ngày lễ)",
+        "th": "วันอังคารถึงวันอาทิตย์ 8:30-11:30, 15:00-17:30 ปิดทำการทั้งวันวันจันทร์ (ยกเว้นวันหยุดนักขัตฤกษ์)"
+      },
+      "ticket": {
+        "en": "Free admission",
+        "vi": "Miễn phí vào cửa",
+        "th": "เข้าชมฟรี"
+      }
+    },
+    "qinzhou-pubei-0eq5uzu": {
+      "openHours": {
+        "en": "Mon-Sat 8:30-11:30, 15:00-17:30, closed on Sundays (except national public holidays)",
+        "vi": "Từ thứ Hai đến thứ Bảy 8:30-11:30, 15:00-17:30, đóng cửa Chủ nhật (trừ ngày lễ quốc gia)",
+        "th": "วันจันทร์ถึงวันเสาร์ 8:30-11:30, 15:00-17:30 ปิดทำการวันอาทิตย์ (ยกเว้นวันหยุดนักขัตฤกษ์แห่งชาติ)"
+      },
+      "ticket": {
+        "en": "Free admission",
+        "vi": "Miễn phí vào cửa",
+        "th": "เข้าชมฟรี"
+      }
+    },
+    "qinzhou-pubei-1rn70ff": {
+      "ticket": {
+        "en": "Free admission",
+        "vi": "Miễn phí vào cửa",
+        "th": "เข้าชมฟรี"
+      }
+    },
+    "qinzhou-pubei-04sl80y": {
+      "openHours": {
+        "en": "Mon-Sun 8:00-17:00",
+        "vi": "Từ thứ Hai đến Chủ nhật 8:00-17:00",
+        "th": "วันจันทร์ถึงวันอาทิตย์ 8:00-17:00"
+      },
+      "ticket": {
+        "en": "Free admission",
+        "vi": "Miễn phí vào cửa",
+        "th": "เข้าชมฟรี"
+      }
+    },
+    "qinzhou-pubei-1i7ov5y": {
+      "ticket": {
+        "en": "Free admission",
+        "vi": "Miễn phí vào cửa",
+        "th": "เข้าชมฟรี"
+      }
+    },
+    "wuzhou-mengshan-0tij1gc": {
+      "ticket": {
+        "en": "Main gate ticket 50 CNY/person",
+        "vi": "Vé cổng đầu tiên 50 nhân dân tệ/người",
+        "th": "ตั๋วประตูแรก 50 หยวน/คน"
+      }
+    },
+    "wuzhou-tengxian-1eb5gvu": {
+      "ticket": {
+        "en": "List price 100 CNY/person (includes Shibiaoshan Village, Beach Park and Shilong Grand Canyon)",
+        "vi": "Giá niêm yết 100 nhân dân tệ/người (bao gồm Làng Shibiaoshan, Công viên Bãi biển và Hẻm núi lớn Shilong)",
+        "th": "ราคาหน้าร้าน 100 หยวน/คน (รวม Shibiaoshan Village, Beach Park และ Shilong Grand Canyon)"
+      }
+    },
+    "wuzhou-wanxiu-1nnv1q3": {
+      "openHours": {
+        "en": "7:00-18:00 (fully closed at night, not open to the public)",
+        "vi": "7:00-18:00 (ban đêm đóng cửa hoàn toàn, không mở cửa cho công chúng)",
+        "th": "7:00-18:00 (ตอนกลางคืนปิดทั้งหมด ไม่เปิดให้บุคคลทั่วไปเข้า)"
+      },
+      "ticket": {
+        "en": "Free admission",
+        "vi": "Miễn phí vào cửa",
+        "th": "เข้าชมฟรี"
+      }
+    },
+    "wuzhou-wanxiu-1o5ij65": {
+      "ticket": {
+        "en": "Free admission",
+        "vi": "Miễn phí vào cửa",
+        "th": "เข้าชมฟรี"
+      }
+    },
+    "wuzhou-wanxiu-003ag73": {
+      "openHours": {
+        "en": "09:00-17:00 (specific opening hours are subject to the scenic area's announcement)",
+        "vi": "09:00-17:00 (giờ mở cửa cụ thể theo thông báo của khu danh thắng)",
+        "th": "09:00-17:00 (เวลาทำการที่แน่นอนเป็นไปตามประกาศของพื้นที่ท่องเที่ยว)"
+      }
+    },
+    "wuzhou-wanxiu-1lw9k8f": {
+      "openHours": {
+        "en": "Qilou Arcade Streets open all day; Longmu Temple 9:00-17:00",
+        "vi": "Qilou Arcade Streets mở cửa cả ngày; Chùa Longmu 9:00-17:00",
+        "th": "Qilou Arcade Streets เปิดทำการตลอดวัน; วัด Longmu 9:00-17:00"
+      }
+    },
+    "wuzhou-longwei-0zzgek7": {
+      "ticket": {
+        "en": "Free admission",
+        "vi": "Miễn phí vào cửa",
+        "th": "เข้าชมฟรี"
+      }
+    },
+    "wuzhou-mengshan-0ijoetx": {
+      "ticket": {
+        "en": "Government-set price ceiling 30 CNY/person",
+        "vi": "Giá trần do nhà nước quy định 30 nhân dân tệ/người",
+        "th": "ราคาสูงสุดที่รัฐกำหนด 30 หยวน/คน"
+      }
+    },
+    "wuzhou-wanxiu-0tzo7q9": {
+      "ticket": {
+        "en": "Government-guided price ceiling 12 CNY/person (all-inclusive ticket system)",
+        "vi": "Giá trần hướng dẫn của nhà nước 12 nhân dân tệ/người (hệ thống một vé)",
+        "th": "ราคาสูงสุดตามที่รัฐแนะนำ 12 หยวน/คน (ระบบตั๋วใบเดียว)"
+      }
+    },
+    "wuzhou-wanxiu-1mnkhvl": {
+      "openHours": {
+        "en": "Mon-Fri 8:30-11:30, 15:00-17:30",
+        "vi": "Từ thứ Hai đến thứ Sáu 8:30-11:30, 15:00-17:30",
+        "th": "วันจันทร์ถึงวันศุกร์ 8:30-11:30, 15:00-17:30"
+      }
+    },
+    "yulin-beiliu-0io8k2n": {
+      "openHours": {
+        "en": "9:00-17:00",
+        "vi": "9:00-17:00",
+        "th": "9:00-17:00"
+      },
+      "ticket": {
+        "en": "Adult ticket 55 CNY/person; free for those under 1.2 m; 27 CNY/person for 1.2-1.5 m, with a student or senior ID; free for active servicemen with ID",
+        "vi": "Vé người lớn 55 nhân dân tệ/người; miễn phí cho người dưới 1.2 m; 27 nhân dân tệ/người cho người từ 1.2-1.5 m, có thẻ học sinh hoặc thẻ người cao tuổi; miễn phí vé cho quân nhân đang tại ngũ khi xuất trình giấy tờ",
+        "th": "ตั๋วผู้ใหญ่ 55 หยวน/คน; ฟรีสำหรับผู้ที่ต่ำกว่า 1.2 ม.; 27 หยวน/คนสำหรับ 1.2-1.5 ม. พร้อมบัตรนักเรียนหรือบัตรผู้สูงอายุ; ฟรีตั๋วสำหรับทหารประจำการที่แสดงบัตร"
+      }
+    },
+    "yulin-beiliu-1bggbkr": {
+      "ticket": {
+        "en": "Ticket 20 CNY/person (implemented after adjustment from 60 CNY/person, continuing during the 2025 National Day holiday); uphill minibus one-way 20 CNY/person, round-trip 40 CNY/person",
+        "vi": "Vé 20 nhân dân tệ/người (thực hiện sau khi điều chỉnh từ 60 nhân dân tệ/người, tiếp tục thực hiện trong kỳ nghỉ Quốc khánh 2025); xe buýt nhỏ lên núi một chiều 20 nhân dân tệ/người, khứ hồi 40 nhân dân tệ/người",
+        "th": "ตั๋ว 20 หยวน/คน (บังคับใช้หลังปรับจาก 60 หยวน/คน และยังคงใช้ต่อในช่วงวันหยุด National Day ปี 2025) รถตู้ขึ้นเขาเที่ยวเดียว 20 หยวน/คน ไป-กลับ 40 หยวน/คน"
+      }
+    },
+    "yulin-beiliu-1796xkr": {
+      "ticket": {
+        "en": "Ticket 60 CNY/person",
+        "vi": "Vé 60 nhân dân tệ/người",
+        "th": "ตั๋ว 60 หยวน/คน"
+      }
+    },
+    "yulin-bobai-1510kbz": {
+      "ticket": {
+        "en": "Free admission",
+        "vi": "Miễn phí vào cửa",
+        "th": "เข้าชมฟรี"
+      }
+    },
+    "yulin-luchuan-16awevd": {
+      "ticket": {
+        "en": "Adult ticket 27 CNY/person; half price for students above 1.2 m and seniors aged 60-69 with valid documents; free for those under 1.2 m; free for active servicemen, persons with disabilities and seniors over 70 with valid documents",
+        "vi": "Vé người lớn 27 nhân dân tệ/người; giá một nửa cho học sinh trên 1.2 m và người cao tuổi từ 60-69 tuổi khi xuất trình giấy tờ hợp lệ; miễn phí vé cho người dưới 1.2 m; miễn phí vé cho quân nhân đang tại ngũ, người khuyết tật và người cao tuổi trên 70 tuổi khi xuất trình giấy tờ hợp lệ",
+        "th": "ตั๋วผู้ใหญ่ 27 หยวน/คน; ครึ่งราคาสำหรับนักเรียนที่สูงกว่า 1.2 ม. และผู้สูงอายุอายุ 60-69 ปีด้วยเอกสารที่ถูกต้อง; ฟรีตั๋วสำหรับผู้ที่ต่ำกว่า 1.2 ม.; ฟรีตั๋วสำหรับทหารประจำการ ผู้พิการ และผู้สูงอายุอายุมากกว่า 70 ปีด้วยเอกสารที่ถูกต้อง"
+      }
+    },
+    "yulin-yuzhou-0o112ba": {
+      "ticket": {
+        "en": "Full ticket 150 CNY/ticket, Yulin local residents with an ID card buy at 100 CNY/ticket",
+        "vi": "Vé toàn phần 150 nhân dân tệ/vé, người dân địa phương Yulin xuất trình thẻ căn cước mua vé 100 nhân dân tệ/vé",
+        "th": "ตั๋วเต็ม 150 หยวน/ใบ ประชาชนในพื้นที่ Yulin ที่แสดงบัตรประจำตัวซื้อตั๋ว 100 หยวน/ใบ"
+      }
+    },
+    "yulin-yuzhou-0f6lkxw": {
+      "ticket": {
+        "en": "Regular adult ticket 98 CNY/person, regular child ticket 68 CNY/person",
+        "vi": "Vé người lớn thông thường 98 nhân dân tệ/người, vé trẻ em thông thường 68 nhân dân tệ/người",
+        "th": "ตั๋วผู้ใหญ่ปกติ 98 หยวน/คน ตั๋วเด็กปกติ 68 หยวน/คน"
+      }
+    },
+    "yulin-luchuan-07upvxg": {
+      "ticket": {
+        "en": "30 CNY/ticket",
+        "vi": "30 nhân dân tệ/vé",
+        "th": "30 หยวน/ใบ"
+      }
+    },
+    "yulin-yuzhou-1ecfd70": {
+      "openHours": {
+        "en": "Tue-Sun 9:00-17:00 (last admission 16:00), closed on Mondays (except national public holidays)",
+        "vi": "Từ thứ Ba đến Chủ nhật 9:00-17:00 (ngừng nhận khách 16:00), đóng cửa thứ Hai (trừ ngày lễ quốc gia)",
+        "th": "วันอังคารถึงวันอาทิตย์ 9:00-17:00 (ปิดรับเข้าชม 16:00) ปิดทำการวันจันทร์ (ยกเว้นวันหยุดนักขัตฤกษ์แห่งชาติ)"
+      },
+      "ticket": {
+        "en": "Free admission",
+        "vi": "Miễn phí vào cửa",
+        "th": "เข้าชมฟรี"
+      }
+    },
+    "yulin-yuzhou-1duqi4k": {
+      "ticket": {
+        "en": "Free admission",
+        "vi": "Miễn phí vào cửa",
+        "th": "เข้าชมฟรี"
+      }
+    },
+    "yulin-yuzhou-02ne3zg": {
+      "ticket": {
+        "en": "Free admission",
+        "vi": "Miễn phí vào cửa",
+        "th": "เข้าชมฟรี"
+      }
+    },
+    "baise-leye-15w43bp": {
+      "openHours": {
+        "en": "08:30-17:00",
+        "vi": "08:30-17:00",
+        "th": "08:30-17:00"
+      },
+      "ticket": {
+        "en": "90 CNY/person",
+        "vi": "90 nhân dân tệ/người",
+        "th": "90 หยวน/คน"
+      }
+    },
+    "baise-leye-1paki6m": {
+      "openHours": {
+        "en": "08:30-17:00",
+        "vi": "08:30-17:00",
+        "th": "08:30-17:00"
+      }
+    },
+    "baise-lingyun-1ggqb83": {
+      "openHours": {
+        "en": "08:30-17:30 (last entry 17:00)",
+        "vi": "08:30-17:30 (ngừng nhận khách 17:00)",
+        "th": "08:30-17:30 (ปิดรับเข้าชม 17:00)"
+      },
+      "ticket": {
+        "en": "Government-set price maximum 99 CNY/person (scenic area cruise boat maximum 98 CNY/person)",
+        "vi": "Giá do nhà nước quy định tối đa 99 nhân dân tệ/người (thuyền du lịch trong khu danh thắng tối đa 98 nhân dân tệ/người)",
+        "th": "ราคาที่รัฐกำหนดสูงสุด 99 หยวน/คน (เรือสำราญในพื้นที่ท่องเที่ยวสูงสุด 98 หยวน/คน)"
+      }
+    },
+    "baise-napo-0gvrfo3": {
+      "openHours": {
+        "en": "08:00-12:00, 15:00-18:00",
+        "vi": "08:00-12:00, 15:00-18:00",
+        "th": "08:00-12:00, 15:00-18:00"
+      },
+      "ticket": {
+        "en": "Free admission",
+        "vi": "Miễn phí vé vào cửa",
+        "th": "เข้าชมฟรี"
+      }
+    },
+    "baise-xilin-0jteede": {
+      "openHours": {
+        "en": "09:00-17:00",
+        "vi": "09:00-17:00",
+        "th": "09:00-17:00"
+      }
+    },
+    "baise-leye-0r787wa": {
+      "openHours": {
+        "en": "08:30-17:00",
+        "vi": "08:30-17:00",
+        "th": "08:30-17:00"
+      },
+      "ticket": {
+        "en": "Adult ticket 98 CNY/person (includes bamboo raft)",
+        "vi": "Vé người lớn 98 nhân dân tệ/người (bao gồm bè tre)",
+        "th": "ตั๋วผู้ใหญ่ 98 หยวน/คน (รวมแพไม้ไผ่)"
+      }
+    },
+    "baise-leye-0hpczjy": {
+      "openHours": {
+        "en": "08:30-17:00",
+        "vi": "08:30-17:00",
+        "th": "08:30-17:00"
+      },
+      "ticket": {
+        "en": "Adult ticket 80 CNY/person",
+        "vi": "Vé người lớn 80 nhân dân tệ/người",
+        "th": "ตั๋วผู้ใหญ่ 80 หยวน/คน"
+      }
+    },
+    "baise-leye-1l2c4xo": {
+      "openHours": {
+        "en": "08:00-18:00",
+        "vi": "08:00-18:00",
+        "th": "08:00-18:00"
+      },
+      "ticket": {
+        "en": "Free admission",
+        "vi": "Miễn phí vào cửa",
+        "th": "เข้าชมฟรี"
+      }
+    },
+    "baise-leye-1modm4n": {
+      "openHours": {
+        "en": "08:00-18:00",
+        "vi": "08:00-18:00",
+        "th": "08:00-18:00"
+      },
+      "ticket": {
+        "en": "Free admission",
+        "vi": "Miễn phí vào cửa",
+        "th": "เข้าชมฟรี"
+      }
+    },
+    "baise-leye-1811vyl": {
+      "openHours": {
+        "en": "09:00-16:30",
+        "vi": "09:00-16:30",
+        "th": "09:00-16:30"
+      }
+    },
+    "baise-leye-0k15iam": {
+      "openHours": {
+        "en": "08:00-18:00",
+        "vi": "08:00-18:00",
+        "th": "08:00-18:00"
+      },
+      "ticket": {
+        "en": "Free admission",
+        "vi": "Miễn phí vào cửa",
+        "th": "เข้าชมฟรี"
+      }
+    },
+    "baise-leye-01i33uy": {
+      "openHours": {
+        "en": "08:00-18:00",
+        "vi": "08:00-18:00",
+        "th": "08:00-18:00"
+      }
+    },
+    "baise-lingyun-1ty2slz": {
+      "openHours": {
+        "en": "08:00-18:00",
+        "vi": "08:00-18:00",
+        "th": "08:00-18:00"
+      },
+      "ticket": {
+        "en": "Free admission",
+        "vi": "Miễn phí vào cửa",
+        "th": "เข้าชมฟรี"
+      }
+    },
+    "baise-lingyun-0ns4tkm": {
+      "openHours": {
+        "en": "08:00-18:00",
+        "vi": "08:00-18:00",
+        "th": "08:00-18:00"
+      },
+      "ticket": {
+        "en": "Free admission",
+        "vi": "Miễn phí vào cửa",
+        "th": "เข้าชมฟรี"
+      }
+    },
+    "baise-lingyun-0re1vxs": {
+      "openHours": {
+        "en": "08:00-18:00",
+        "vi": "08:00-18:00",
+        "th": "08:00-18:00"
+      },
+      "ticket": {
+        "en": "Free admission",
+        "vi": "Miễn phí vào cửa",
+        "th": "เข้าชมฟรี"
+      }
+    },
+    "baise-lingyun-1a283lp": {
+      "openHours": {
+        "en": "08:00-18:00",
+        "vi": "08:00-18:00",
+        "th": "08:00-18:00"
+      },
+      "ticket": {
+        "en": "Free admission",
+        "vi": "Miễn phí vào cửa",
+        "th": "เข้าชมฟรี"
+      }
+    },
+    "baise-lingyun-0r5hwxn": {
+      "openHours": {
+        "en": "Open all day",
+        "vi": "Mở cửa cả ngày",
+        "th": "เปิดทำการตลอดวัน"
+      },
+      "ticket": {
+        "en": "Free admission",
+        "vi": "Miễn phí vào cửa",
+        "th": "เข้าชมฟรี"
+      }
+    },
+    "baise-lingyun-10ilxa0": {
+      "openHours": {
+        "en": "08:00-17:30",
+        "vi": "08:00-17:30",
+        "th": "08:00-17:30"
+      },
+      "ticket": {
+        "en": "Adult ticket 50 CNY/person",
+        "vi": "Vé người lớn 50 nhân dân tệ/người",
+        "th": "ตั๋วผู้ใหญ่ 50 หยวน/คน"
+      }
+    },
+    "baise-lingyun-1clhgo8": {
+      "openHours": {
+        "en": "08:00-18:00",
+        "vi": "08:00-18:00",
+        "th": "08:00-18:00"
+      },
+      "ticket": {
+        "en": "Free admission",
+        "vi": "Miễn phí vào cửa",
+        "th": "เข้าชมฟรี"
+      }
+    },
+    "baise-lingyun-1muh92s": {
+      "openHours": {
+        "en": "08:00-17:30",
+        "vi": "08:00-17:30",
+        "th": "08:00-17:30"
+      },
+      "ticket": {
+        "en": "Free admission",
+        "vi": "Miễn phí vào cửa",
+        "th": "เข้าชมฟรี"
+      }
+    },
+    "baise-longlin-1o9qaxs": {
+      "openHours": {
+        "en": "Open all day",
+        "vi": "Mở cửa cả ngày",
+        "th": "เปิดทำการตลอดวัน"
+      }
+    },
+    "baise-tianlin-1yu4smv": {
+      "openHours": {
+        "en": "Open all day",
+        "vi": "Mở cửa cả ngày",
+        "th": "เปิดทำการตลอดวัน"
+      },
+      "ticket": {
+        "en": "Free admission",
+        "vi": "Miễn phí vào cửa",
+        "th": "เข้าชมฟรี"
+      }
+    },
+    "chongzuo-pingxiang-13ostx4": {
+      "ticket": {
+        "en": "Main gate ticket 60 CNY/person",
+        "vi": "Vé cổng đầu tiên 60 nhân dân tệ/người",
+        "th": "ตั๋วประตูแรก 60 หยวน/คน"
+      }
+    },
+    "chongzuo-pingxiang-103t47y": {
+      "openHours": {
+        "en": "9:00-18:00",
+        "vi": "9:00-18:00",
+        "th": "9:00-18:00"
+      },
+      "ticket": {
+        "en": "Through-ticket system 60 CNY/person (includes China Redwood Culture Museum)",
+        "vi": "Hệ thống vé thông hành 60 nhân dân tệ/người (bao gồm Bảo tàng Văn hóa Gỗ đỏ Trung Quốc)",
+        "th": "ระบบตั๋วรวม 60 หยวน/คน (รวมพิพิธภัณฑ์วัฒนธรรมไม้แดงจีน)"
+      }
+    },
+    "chongzuo-pingxiang-1ckneyn": {
+      "openHours": {
+        "en": "Friendship Pass Gate Tower Exhibition Hall 08:00-18:00; Zuofu Hill Fort 08:00-17:00; Jinji Hill Zhenbei Fort 08:00-16:00; Nanguan Duixun Office 08:00-18:00; History Exhibition Hall 08:00-18:00",
+        "vi": "Triển lãm Tháp cổng Hữu Nghị Quan 08:00-18:00; Pháo đài đồi Zuofu 08:00-17:00; Pháo đài Zhenbei đồi Jinji 08:00-16:00; Văn phòng Duixun Nanguan 08:00-18:00; Nhà triển lãm Lịch sử 08:00-18:00",
+        "th": "ห้องจัดแสดงหอประตูด่านมิตรภาพ 08:00-18:00; ป้อมปืนเขา Zuofu 08:00-17:00; ป้อมปืน Zhenbei เขา Jinji 08:00-16:00; สำนักงาน Duixun Nanguan 08:00-18:00; ห้องจัดแสดงประวัติศาสตร์ 08:00-18:00"
+      },
+      "ticket": {
+        "en": "42 CNY/person (half price for students aged 6-18 and seniors aged 60-64 with valid documents; free for children under 1.2 m, under 6 years old and seniors over 65)",
+        "vi": "42 nhân dân tệ/người (giá một nửa cho học sinh từ 6-18 tuổi và người cao tuổi từ 60-64 tuổi khi xuất trình giấy tờ hợp lệ; miễn phí vé cho trẻ dưới 1.2 m, trẻ dưới 6 tuổi và người cao tuổi trên 65 tuổi)",
+        "th": "42 หยวน/คน (ครึ่งราคาสำหรับนักเรียนอายุ 6-18 ปีและผู้สูงอายุอายุ 60-64 ปีด้วยเอกสารที่ถูกต้อง ฟรีตั๋วสำหรับเด็กต่ำกว่า 1.2 ม. เด็กอายุต่ำกว่า 6 ปี และผู้สูงอายุอายุมากกว่า 65 ปี)"
+      }
+    },
+    "hechi-bama-1p63m03": {
+      "ticket": {
+        "en": "Posted price 150 CNY/person",
+        "vi": "Giá niêm yết 150 nhân dân tệ/người",
+        "th": "ราคาประกาศ 150 หยวน/คน"
+      }
+    },
+    "hechi-bama-12womq3": {
+      "openHours": {
+        "en": "16:30-21:00 (including island visit, bonfire party and Dream Bama performance)",
+        "vi": "16:30-21:00 (bao gồm tham quan đảo, lửa trại và biểu diễn Dream Bama)",
+        "th": "16:30-21:00 (รวมเที่ยวเกาะ งานกองฟอน และการแสดง Dream Bama)"
+      },
+      "ticket": {
+        "en": "Posted price 198 CNY/person (Longevity Island · Dream Bama, excluding meals and boat fare)",
+        "vi": "Giá niêm yết 198 nhân dân tệ/người (Đảo Trường Thọ · Dream Bama, không bao gồm tiền ăn và tiền thuyền)",
+        "th": "ราคาประกาศ 198 หยวน/คน (Longevity Island · Dream Bama ไม่รวมค่าอาหารและค่เรือ)"
+      }
+    },
+    "hechi-dahua-03mxmhx": {
+      "ticket": {
+        "en": "Posted ticket price 220 CNY/person",
+        "vi": "Giá vé niêm yết 220 nhân dân tệ/người",
+        "th": "ราคาตั๋วที่ประกาศ 220 หยวน/คน"
+      }
+    },
+    "hechi-dahua-0d1pn2z": {
+      "ticket": {
+        "en": "Posted ticket price 90 CNY/person",
+        "vi": "Giá vé niêm yết 90 nhân dân tệ/người",
+        "th": "ราคาตั๋วที่ประกาศ 90 หยวน/คน"
+      }
+    },
+    "hechi-duan-04me6vg": {
+      "ticket": {
+        "en": "Ticket 30 CNY/person",
+        "vi": "Vé 30 nhân dân tệ/người",
+        "th": "ตั๋ว 30 หยวน/คน"
+      }
+    },
+    "hechi-huanjiang-11cjbwx": {
+      "ticket": {
+        "en": "List price 28 CNY/person",
+        "vi": "Giá niêm yết 28 nhân dân tệ/người",
+        "th": "ราคาหน้าร้าน 28 หยวน/คน"
+      }
+    },
+    "hechi-huanjiang-0mfvost": {
+      "ticket": {
+        "en": "List price 60 CNY/person",
+        "vi": "Giá niêm yết 60 nhân dân tệ/người",
+        "th": "ราคาหน้าร้าน 60 หยวน/คน"
+      }
+    },
+    "hechi-luocheng-0nrrtw1": {
+      "openHours": {
+        "en": "Mianhua Karst Tiankeng Scenic Area year-round 9:00-21:00; Changsheng Cave year-round 9:30-17:00",
+        "vi": "Khu danh thắng Mianhua Karst Tiankeng quanh năm 9:00-21:00; Hang Changsheng quanh năm 9:30-17:00",
+        "th": "พื้นที่ท่องเที่ยว Mianhua Karst Tiankeng ตลอดปี 9:00-21:00; ถ้ำ Changsheng ตลอดปี 9:30-17:00"
+      },
+      "ticket": {
+        "en": "Government-set ticket price 80 CNY/person (Hechi Development and Reform Price Document 〔2024〕 No. 124); official website package two 98 CNY (includes Mianhua Karst Tiankeng, Changsheng Cave, Cliff Bookstore and Glass Walkway)",
+        "vi": "Giá vé do nhà nước quy định 80 nhân dân tệ/người (Văn bản Giá về Phát triển và Cải cách Hà Trì 〔2024〕 số 124); gói hai trên trang web chính thức 98 nhân dân tệ (bao gồm Mianhua Karst Tiankeng, Hang Changsheng, Hiệu sách Vách đá và Lối đi kính)",
+        "th": "ราคาตั๋วที่รัฐกำหนด 80 หยวน/คน (เอกสารราคาการพัฒนาและปฏิรูปเหอฉือ 〔2024〕 ฉบับที่ 124) แพ็กเกจสองบนเว็บไซต์ทางการ ราคา 98 หยวน (รวม Mianhua Karst Tiankeng ถ้ำ Changsheng ร้านหนังสือผาหิน และทางเดินกระจก)"
+      }
+    },
+    "hechi-luocheng-1y2zv1q": {
+      "ticket": {
+        "en": "Free admission",
+        "vi": "Miễn phí vào cửa",
+        "th": "เข้าชมฟรี"
+      }
+    },
+    "hechi-luocheng-0cjw3el": {
+      "ticket": {
+        "en": "68 CNY/person",
+        "vi": "68 nhân dân tệ/người",
+        "th": "68 หยวน/คน"
+      }
+    },
+    "hechi-dahua-0em83yp": {
+      "openHours": {
+        "en": "Mon-Sun 9:00-16:30",
+        "vi": "Từ thứ Hai đến Chủ nhật 9:00-16:30",
+        "th": "วันจันทร์ถึงวันอาทิตย์ 9:00-16:30"
+      },
+      "ticket": {
+        "en": "Free admission",
+        "vi": "Miễn phí vào cửa",
+        "th": "เข้าชมฟรี"
+      }
+    },
+    "hechi-duan-11iqinu": {
+      "openHours": {
+        "en": "Open as usual Tue-Sun, closed on Mondays",
+        "vi": "Mở cửa bình thường từ thứ Ba đến Chủ nhật, đóng cửa thứ Hai",
+        "th": "เปิดทำการตามปกติวันอังคารถึงวันอาทิตย์ ปิดทำการวันจันทร์"
+      },
+      "ticket": {
+        "en": "Free admission",
+        "vi": "Miễn phí vào cửa",
+        "th": "เข้าชมฟรี"
+      }
+    },
+    "hechi-luocheng-0jfoux6": {
+      "ticket": {
+        "en": "Free admission to the scenic area; amusement items such as Ziyun Palace and Rainbow Slide are charged separately",
+        "vi": "Khu danh thắng miễn phí vào cửa; các trò chơi như Cung Ziyun, Đường trượt Cầu vồng được thu phí riêng",
+        "th": "พื้นที่ท่องเที่ยวเข้าชมฟรี; กิจกรรมบันเทิงเช่นพระราชวัง Ziyun และสไลเดอร์สายรุ้งคิดค่าบริการแยกต่างหาก"
+      }
+    },
+    "liuzhou-sanjiang-1xgtxum": {
+      "openHours": {
+        "en": "07:30-22:00",
+        "vi": "07:30-22:00",
+        "th": "07:30-22:00"
+      },
+      "ticket": {
+        "en": "Adult ticket 95 CNY (includes admission, performance and sightseeing bus)",
+        "vi": "Vé người lớn 95 nhân dân tệ (bao gồm vé vào cửa, biểu diễn và xe buýt tham quan)",
+        "th": "ตั๋วผู้ใหญ่ 95 หยวน (รวมตั๋วเข้าชม การแสดง และรถโดยสารท่องเที่ยว)"
+      }
+    },
+    "liuzhou-luzhai-1v649gl": {
+      "openHours": {
+        "en": "9:00-17:30 (summer time)",
+        "vi": "9:00-17:30 (giờ mùa hè)",
+        "th": "9:00-17:30 (เวลฤดูร้อน)"
+      },
+      "ticket": {
+        "en": "60 CNY/person",
+        "vi": "60 nhân dân tệ/người",
+        "th": "60 หยวน/คน"
+      }
+    },
+    "liuzhou-luzhai-0lztde3": {
+      "ticket": {
+        "en": "Free admission",
+        "vi": "Miễn phí vào cửa",
+        "th": "เข้าชมฟรี"
+      }
+    },
+    "liuzhou-luzhai-1kjwf9e": {
+      "ticket": {
+        "en": "Free admission (the scenic area charges no admission fee)",
+        "vi": "Miễn phí vào cửa (khu danh thắng không thu vé vào cửa)",
+        "th": "เข้าชมฟรี (พื้นที่ท่องเที่ยวไม่เก็บค่าตั๋วเข้าชม)"
+      }
+    },
+    "liuzhou-rongan-005lgj3": {
+      "openHours": {
+        "en": "9:00-16:00",
+        "vi": "9:00-16:00",
+        "th": "9:00-16:00"
+      }
+    },
+    "liuzhou-rongshui-0isrre6": {
+      "openHours": {
+        "en": "Open all day",
+        "vi": "Mở cửa cả ngày",
+        "th": "เปิดทำการตลอดวัน"
+      }
+    },
+    "liuzhou-rongshui-0wkx71s": {
+      "openHours": {
+        "en": "09:00-17:00 (last entry 16:30)",
+        "vi": "09:00-17:00 (ngừng nhận khách 16:30)",
+        "th": "09:00-17:00 (ปิดรับเข้าชม 16:30)"
+      }
+    },
+    "liuzhou-rongshui-01pll9t": {
+      "openHours": {
+        "en": "Year-round 08:30-17:00",
+        "vi": "Quanh năm 08:30-17:00",
+        "th": "ตลอดปี 08:30-17:00"
+      }
+    },
+    "liuzhou-sanjiang-103dq01": {
+      "openHours": {
+        "en": "Year-round 08:00-22:00 (ticket sales end 17:00, last entry 18:00)",
+        "vi": "Quanh năm 08:00-22:00 (ngừng bán vé 17:00, vào muộn nhất 18:00)",
+        "th": "ตลอดปี 08:00-22:00 (หยุดจำหน่ายตั๋ว 17:00 เข้าชมครั้งสุดท้าย 18:00)"
+      },
+      "ticket": {
+        "en": "Free main gate ticket (until 12/31/2026)",
+        "vi": "Miễn phí vé cổng lớn đầu tiên (đến 12/31/2026)",
+        "th": "ฟรีตั๋วประตูใหญ่แห่งแรก (จนถึง 12/31/2026)"
+      }
+    },
+    "liuzhou-sanjiang-19bk8yn": {
+      "ticket": {
+        "en": "Government-set price 25 CNY/person (excluding ferry crossing fee), ferry crossing fee 10 CNY/person (round trip included); free main gate ticket before 12/31/2026",
+        "vi": "Giá do nhà nước quy định 25 nhân dân tệ/người (không gồm phí quá giang), phí quá giang 10 nhân dân tệ/người (bao gồm khứ hồi); miễn phí vé cổng lớn đầu tiên trước 12/31/2026",
+        "th": "ราคาที่รัฐกำหนด 25 หยวน/คน (ไม่รวมค่าข้ามเรือ) ค่าข้ามเรือ 10 หยวน/คน (รวมไป-กลับ) ฟรีตั๋วประตูใหญ่แห่งแรกก่อน 12/31/2026"
+      }
+    },
+    "liuzhou-luzhai-17auv1u": {
+      "ticket": {
+        "en": "Free admission",
+        "vi": "Vé miễn phí",
+        "th": "ตั๋วฟรี"
+      }
+    },
+    "liuzhou-sanjiang-1ol1bkw": {
+      "openHours": {
+        "en": "Tue-Sun 9:00-12:00, 15:00-17:00, closed on Mondays",
+        "vi": "Từ thứ Ba đến Chủ nhật 9:00-12:00, 15:00-17:00, đóng cửa thứ Hai",
+        "th": "วันอังคารถึงวันอาทิตย์ 9:00-12:00, 15:00-17:00 ปิดทำการวันจันทร์"
+      },
+      "ticket": {
+        "en": "Free admission",
+        "vi": "Miễn phí vào cửa",
+        "th": "เข้าชมฟรี"
+      }
+    },
+    "nanning-hengzhou-1b6p91c": {
+      "openHours": {
+        "en": "Year-round, daily 6:00-18:00",
+        "vi": "Quanh năm, hàng ngày 6:00-18:00",
+        "th": "ตลอดปี ทุกวัน 6:00-18:00"
+      },
+      "ticket": {
+        "en": "List price 50 CNY/person",
+        "vi": "Giá niêm yết 50 nhân dân tệ/người",
+        "th": "ราคาหน้าร้าน 50 หยวน/คน"
+      }
+    },
+    "nanning-hengzhou-0byx33y": {
+      "ticket": {
+        "en": "No admission fee",
+        "vi": "Không thu vé vào cửa",
+        "th": "ไม่เก็บค่าตั๋วเข้าชม"
+      }
+    },
+    "nanning-longan-17sw8yt": {
+      "ticket": {
+        "en": "List price 60 CNY/person",
+        "vi": "Giá niêm yết 60 nhân dân tệ/người",
+        "th": "ราคาหน้าร้าน 60 หยวน/คน"
+      }
+    },
+    "nanning-mashan-14bsw6b": {
+      "ticket": {
+        "en": "Free admission (parking fee applies)",
+        "vi": "Vé miễn phí (phí đỗ xe)",
+        "th": "ตั๋วฟรี (คิดค่าจอดรถ)"
+      }
+    },
+    "nanning-mashan-1ditdjb": {
+      "ticket": {
+        "en": "No admission fee",
+        "vi": "Không thu vé vào cửa",
+        "th": "ไม่เก็บค่าตั๋วเข้าชม"
+      }
+    },
+    "nanning-mashan-0z6vedi": {
+      "openHours": {
+        "en": "09:00-17:00",
+        "vi": "09:00-17:00",
+        "th": "09:00-17:00"
+      },
+      "ticket": {
+        "en": "Adult 100 CNY/person (subject to the scenic area's announcement)",
+        "vi": "Người lớn 100 nhân dân tệ/người (theo thông báo của khu danh thắng)",
+        "th": "ผู้ใหญ่ 100 หยวน/คน (เป็นไปตามประกาศของพื้นที่ท่องเที่ยว)"
+      }
+    },
+    "nanning-shanglin-0j004a4": {
+      "openHours": {
+        "en": "09:00-17:30",
+        "vi": "09:00-17:30",
+        "th": "09:00-17:30"
+      }
+    },
+    "nanning-shanglin-00ezsam": {
+      "openHours": {
+        "en": "08:00-21:00",
+        "vi": "08:00-21:00",
+        "th": "08:00-21:00"
+      }
+    },
+    "nanning-shanglin-0xnzzfz": {
+      "openHours": {
+        "en": "08:30-17:30",
+        "vi": "08:30-17:30",
+        "th": "08:30-17:30"
+      },
+      "ticket": {
+        "en": "Adult ticket 30 CNY/person (students with a student ID half price 15 CNY/person)",
+        "vi": "Vé người lớn 30 nhân dân tệ/người (học sinh xuất trình thẻ học sinh được giảm một nửa, 15 nhân dân tệ/người)",
+        "th": "ตั๋วผู้ใหญ่ 30 หยวน/คน (นักเรียนด้วยบัตรนักเรียนครึ่งราคา 15 หยวน/คน)"
+      }
+    },
+    "nanning-binyang-0hxmdn2": {
+      "ticket": {
+        "en": "Ticket 30 CNY",
+        "vi": "Vé 30 nhân dân tệ",
+        "th": "ตั๋ว 30 หยวน"
+      }
+    },
+    "nanning-binyang-0bngjcp": {
+      "ticket": {
+        "en": "No admission fee",
+        "vi": "Không thu vé vào cửa",
+        "th": "ไม่เก็บค่าตั๋วเข้าชม"
+      }
+    },
+    "nanning-binyang-1rbdrk6": {
+      "ticket": {
+        "en": "No admission fee",
+        "vi": "Không thu vé vào cửa",
+        "th": "ไม่เก็บค่าตั๋วเข้าชม"
+      }
+    },
+    "nanning-hengzhou-1iihi3q": {
+      "ticket": {
+        "en": "No admission fee",
+        "vi": "Không thu vé vào cửa",
+        "th": "ไม่เก็บค่าตั๋วเข้าชม"
+      }
+    },
+    "nanning-hengzhou-1pxfyrk": {
+      "ticket": {
+        "en": "No admission fee",
+        "vi": "Không thu vé vào cửa",
+        "th": "ไม่เก็บค่าตั๋วเข้าชม"
+      }
+    },
+    "nanning-hengzhou-06y5n88": {
+      "ticket": {
+        "en": "No admission fee",
+        "vi": "Không thu vé vào cửa",
+        "th": "ไม่เก็บค่าตั๋วเข้าชม"
+      }
+    },
+    "nanning-hengzhou-1bp3l0d": {
+      "ticket": {
+        "en": "No admission fee",
+        "vi": "Không thu vé vào cửa",
+        "th": "ไม่เก็บค่าตั๋วเข้าชม"
+      }
+    },
+    "nanning-hengzhou-1xffbwa": {
+      "ticket": {
+        "en": "No admission fee",
+        "vi": "Không thu vé vào cửa",
+        "th": "ไม่เก็บค่าตั๋วเข้าชม"
+      }
+    },
+    "nanning-mashan-0hjn3ua": {
+      "ticket": {
+        "en": "No admission fee",
+        "vi": "Không thu vé vào cửa",
+        "th": "ไม่เก็บค่าตั๋วเข้าชม"
+      }
+    },
+    "nanning-mashan-1mnby35": {
+      "openHours": {
+        "en": "All day",
+        "vi": "Cả ngày",
+        "th": "ตลอดวัน"
+      },
+      "ticket": {
+        "en": "Free admission, parking fee applies",
+        "vi": "Vé miễn phí, phí đỗ xe",
+        "th": "ตั๋วฟรี คิดค่าจอดรถ"
+      }
+    },
+    "nanning-mashan-0fk6kxh": {
+      "openHours": {
+        "en": "All day",
+        "vi": "Cả ngày",
+        "th": "ตลอดวัน"
+      },
+      "ticket": {
+        "en": "Free admission, parking fee applies",
+        "vi": "Vé miễn phí, phí đỗ xe",
+        "th": "ตั๋วฟรี คิดค่าจอดรถ"
+      }
+    },
+    "nanning-mashan-08lecic": {
+      "openHours": {
+        "en": "09:00-17:00",
+        "vi": "09:00-17:00",
+        "th": "09:00-17:00"
+      },
+      "ticket": {
+        "en": "Main gate ticket 90 CNY/person",
+        "vi": "Vé cổng đầu tiên 90 nhân dân tệ/người",
+        "th": "ตั๋วประตูแรก 90 หยวน/คน"
+      }
+    },
+    "nanning-shanglin-0o1ye7b": {
+      "ticket": {
+        "en": "No admission fee",
+        "vi": "Không thu vé vào cửa",
+        "th": "ไม่เก็บค่าตั๋วเข้าชม"
+      }
+    },
+    "nanning-shanglin-00s6nhh": {
+      "ticket": {
+        "en": "No admission fee",
+        "vi": "Không thu vé vào cửa",
+        "th": "ไม่เก็บค่าตั๋วเข้าชม"
+      }
+    },
+    "nanning-shanglin-1tcr49l": {
+      "ticket": {
+        "en": "Main gate ticket 20 CNY/person",
+        "vi": "Vé cổng đầu tiên 20 nhân dân tệ/người",
+        "th": "ตั๋วประตูแรก 20 หยวน/คน"
+      }
+    },
+    "nanning-shanglin-0wh9a8q": {
+      "ticket": {
+        "en": "No admission fee",
+        "vi": "Không thu vé vào cửa",
+        "th": "ไม่เก็บค่าตั๋วเข้าชม"
+      }
+    },
+    "nanning-shanglin-1af6yfc": {
+      "ticket": {
+        "en": "No admission fee",
+        "vi": "Không thu vé vào cửa",
+        "th": "ไม่เก็บค่าตั๋วเข้าชม"
+      }
+    },
+    "wuzhou-cenxi-0gb62jv": {
+      "ticket": {
+        "en": "Free admission",
+        "vi": "Miễn phí vào cửa",
+        "th": "เข้าชมฟรี"
+      }
+    },
+    "wuzhou-cenxi-0fvcli0": {
+      "ticket": {
+        "en": "Free admission",
+        "vi": "Miễn phí vào cửa",
+        "th": "เข้าชมฟรี"
+      }
+    },
+    "yulin-xingye-1j4wvxl": {
+      "openHours": {
+        "en": "Museum: Mon-Fri 8:00-12:00, 15:00-18:00 (except national public holidays); Cultural Center: Mon-Sat 8:00-12:00, 15:00-18:00; Library: Mon-Sun 8:00-12:00, 14:00-18:00",
+        "vi": "Bảo tàng: từ thứ Hai đến thứ Sáu 8:00-12:00, 15:00-18:00 (trừ ngày lễ quốc gia); Trung tâm Văn hóa: từ thứ Hai đến thứ Bảy 8:00-12:00, 15:00-18:00; Thư viện: từ thứ Hai đến Chủ nhật 8:00-12:00, 14:00-18:00",
+        "th": "พิพิธภัณฑ์: วันจันทร์ถึงวันศุกร์ 8:00-12:00, 15:00-18:00 (ยกเว้นวันหยุดนักขัตฤกษ์แห่งชาติ); ศูนย์วัฒนธรรม: วันจันทร์ถึงวันเสาร์ 8:00-12:00, 15:00-18:00; ห้องสมุด: วันจันทร์ถึงวันอาทิตย์ 8:00-12:00, 14:00-18:00"
+      }
+    }
+  }
+}

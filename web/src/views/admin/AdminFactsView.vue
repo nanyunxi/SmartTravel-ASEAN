@@ -1,216 +1,100 @@
 <script setup lang="ts">
 import { ref, computed } from 'vue'
-import { Popup as VanPopup } from 'vant'
 import { api } from '@/api/client'
-import type { FactRecord } from '@/api/types'
+import type { Feedback } from '@/api/types'
 import { useUiStore } from '@/stores/ui'
 import Icon from '@/components/Icon.vue'
 
+/* /admin/facts —— 第二轮规格：反馈列表 + 单条处理（采纳 / 驳回 / 待定）+ 状态回写 */
 const ui = useUiStore()
-const keyword = ref('')
-const category = ref('')
-const status = ref('')
-const dueSort = ref(true)
 const version = ref(0)
-
-const facts = computed(() => {
+const tab = ref<'pending' | 'held' | 'done'>('pending')
+const list = computed(() => {
   void version.value
-  return api.listFacts({ keyword: keyword.value, category: category.value || undefined, status: status.value || undefined, dueSort: dueSort.value })
+  if (tab.value === 'pending') return api.listFeedback('pending')
+  if (tab.value === 'held') return api.listFeedback('held')
+  return api.listFeedback().filter(f => f.status === 'accepted' || f.status === 'rejected' || f.status === 'duplicate')
 })
-const total = computed(() => { void version.value; return api.listFacts().length })
-
-const editing = ref<FactRecord | null>(null)
-const editForm = ref({ answer_text: '', review_due_at: '', status: 'active', constraint_grade: 'reference' })
-function openEdit(f: FactRecord) {
-  editing.value = f
-  editForm.value = { answer_text: f.answer_text, review_due_at: f.review_due_at ?? '', status: f.status, constraint_grade: f.constraint_grade }
+function factOf(id: number | null) {
+  return id ? api.getFact(id) : null
 }
-function saveEdit() {
-  if (!editing.value) return
-  api.patchFact(editing.value.id, {
-    answer_text: editForm.value.answer_text,
-    review_due_at: editForm.value.review_due_at || null,
-    status: editForm.value.status as FactRecord['status'],
-    constraint_grade: editForm.value.constraint_grade as FactRecord['constraint_grade']
-  })
-  editing.value = null
+function review(id: number, action: 'accept' | 'reject' | 'hold') {
+  api.reviewFeedback(id, action)
   version.value++
-  ui.toastKey('me.saved', 'success')
+  ui.toastKey(action === 'accept' ? 'admin.acceptOk' : action === 'reject' ? 'admin.rejectOk' : 'admin.holdOk', 'success')
 }
-function markReviewed(f: FactRecord) {
-  api.reviewFact(f.id)
-  version.value++
-  ui.toastKey('admin.reviewedOk', 'success')
+const KIND_LABEL: Record<string, string> = { wrong: '纠错', expired: '过期', missing: '缺失', onsite_answer: '现场求证' }
+const STATUS_LABEL: Record<Feedback['status'], { text: string; cls: string }> = {
+  pending: { text: '待复核', cls: 'tag--warn' },
+  held: { text: '待定', cls: 'tag--info' },
+  accepted: { text: '已采纳', cls: 'tag--ok' },
+  rejected: { text: '已驳回', cls: 'tag--ghost' },
+  duplicate: { text: '重复', cls: 'tag--ghost' }
 }
-async function offline(f: FactRecord) {
-  const ok = await ui.confirm('', '下线后用户侧立即不可见，确认？')
-  if (!ok) return
-  api.offlineFact(f.id)
-  version.value++
-  ui.toastKey('admin.offlineOk', 'success')
-}
-function poiName(f: FactRecord): string {
-  if (!f.poi_id) return '—'
-  return api.listPois().find(p => p.id === f.poi_id)?.name_zh ?? String(f.poi_id)
-}
-function sourceTitle(f: FactRecord): string {
-  return api.sourceOf(f)?.title ?? '内部待核'
-}
-function isDue(f: FactRecord): boolean {
-  return !!f.review_due_at && f.review_due_at <= new Date().toISOString().slice(0, 10)
-}
-const CATS = ['ticket', 'hours', 'taboo', 'transfer', 'market']
-const STATUSES = ['active', 'review', 'expired', 'conflict', 'offline']
 </script>
 
 <template>
-  <div class="af">
-    <div class="af__bar">
-      <div class="af__search">
-        <Icon name="search" :size="15" />
-        <input v-model="keyword" :placeholder="$t('admin.search')" />
-      </div>
-      <select v-model="category" class="af__select">
-        <option value="">{{ $t('admin.category') }}：{{ $t('admin.all') }}</option>
-        <option v-for="c in CATS" :key="c" :value="c">{{ $t(`admin.catVals.${c}`) }}</option>
-      </select>
-      <select v-model="status" class="af__select">
-        <option value="">{{ $t('admin.status') }}：{{ $t('admin.all') }}</option>
-        <option v-for="s in STATUSES" :key="s" :value="s">{{ s }}</option>
-      </select>
-      <label class="af__due">
-        <input type="checkbox" v-model="dueSort" /> {{ $t('admin.dueSort') }}
-      </label>
-      <span class="af__total">{{ $t('admin.factsTotal', { n: total }) }}</span>
+  <div class="afb">
+    <div class="afb__tabs">
+      <button :class="{ 'afb__tab--on': tab === 'pending' }" @click="tab = 'pending'">{{ $t('admin.feedbackQueue') }}</button>
+      <button :class="{ 'afb__tab--on': tab === 'held' }" @click="tab = 'held'">{{ $t('admin.held') }}</button>
+      <button :class="{ 'afb__tab--on': tab === 'done' }" @click="tab = 'done'">{{ $t('admin.processed') }}</button>
     </div>
-
-    <div class="af__table card">
-      <table>
-        <thead>
-          <tr>
-            <th>{{ $t('admin.question') }} / key</th>
-            <th>POI</th>
-            <th>{{ $t('admin.category') }}</th>
-            <th>{{ $t('admin.answer') }}</th>
-            <th>{{ $t('admin.grade') }}</th>
-            <th>{{ $t('admin.source') }}</th>
-            <th>{{ $t('admin.fetchedAt') }} / {{ $t('admin.publishedAt') }}</th>
-            <th>{{ $t('admin.reviewDueAt') }}</th>
-            <th>{{ $t('admin.status') }}</th>
-            <th>{{ $t('admin.actions') }}</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr v-for="f in facts" :key="f.id" :class="{ 'af__row--due': isDue(f) && f.status === 'active' }">
-            <td class="af__q">
-              <b>{{ f.question }}</b>
-              <span class="af__key">{{ f.fact_key }}</span>
-              <span v-if="f.conflict_group" class="tag tag--warn af__conflict">{{ f.conflict_group }}</span>
-            </td>
-            <td>{{ poiName(f) }}</td>
-            <td><span class="tag tag--jade">{{ $t(`admin.catVals.${f.category}`) }}</span></td>
-            <td class="af__answer">{{ f.answer_text }}</td>
-            <td>
-              <span class="tag" :class="f.constraint_grade === 'hard' ? 'tag--ok' : f.constraint_grade === 'reference' ? 'tag--info' : 'tag--danger'">{{ f.constraint_grade }}</span>
-              <span v-if="f.grade_exception" class="af__exception" :title="f.grade_exception">{{ $t('admin.exception') }}</span>
-            </td>
-            <td class="af__src">
-              {{ sourceTitle(f) }}
-              <span class="tag tag--ghost af__level">{{ f.verified_level }}</span>
-            </td>
-            <td class="num af__dates">{{ f.fetched_at }}<br><span>{{ api.sourceOf(f)?.published_at ?? '—' }}</span></td>
-            <td class="num" :class="{ 'af__duecell': isDue(f) }">{{ f.review_due_at ?? '—' }}</td>
-            <td><span class="tag" :class="f.status === 'active' ? 'tag--ok' : f.status === 'offline' ? 'tag--ghost' : 'tag--warn'">{{ f.status }}</span></td>
-            <td class="af__acts">
-              <button class="af__act" :title="$t('admin.edit')" @click="openEdit(f)"><Icon name="edit" :size="14" /></button>
-              <button class="af__act af__act--ok" :title="$t('admin.markReviewed')" @click="markReviewed(f)"><Icon name="check" :size="14" /></button>
-              <button class="af__act af__act--danger" :title="$t('admin.offline')" @click="offline(f)"><Icon name="trash" :size="14" /></button>
-            </td>
-          </tr>
-        </tbody>
-      </table>
-      <div v-if="!facts.length" class="af__empty">{{ $t('common.empty') }}</div>
-    </div>
-
-    <!-- 编辑抽屉 -->
-    <van-popup :show="!!editing" position="right" :style="{ width: 'min(420px, 92vw)', height: '100%' }" @update:show="v => { if (!v) editing = null }"><div class="af__drawerhead"><b>{{ $t('admin.edit') }}</b><button class="af__drawerclose" @click="editing = null">✕</button></div>
-      <div class="af__edit" v-if="editing">
-        <div class="af__editkey">{{ editing.fact_key }}</div>
-        <label>{{ $t('admin.answer') }}</label>
-        <textarea v-model="editForm.answer_text" class="field" rows="4" />
-        <label>{{ $t('admin.reviewDueAt') }}</label>
-        <input v-model="editForm.review_due_at" class="field" type="date" />
-        <label>{{ $t('admin.status') }}</label>
-        <select v-model="editForm.status" class="field">
-          <option v-for="s in STATUSES" :key="s" :value="s">{{ s }}</option>
-        </select>
-        <label>{{ $t('admin.grade') }}</label>
-        <select v-model="editForm.constraint_grade" class="field">
-          <option value="hard">hard</option>
-          <option value="reference">reference</option>
-          <option value="blocked">blocked</option>
-        </select>
-        <div class="af__editquote">
-          <b>{{ $t('admin.quote') }}</b>
-          <p lang="zh-CN">{{ editing.source_quote || '（无原文 — 不可入库项）' }}</p>
+    <div v-if="list.length" class="afb__list" :class="{ 'anim-stagger': list.length <= 50 }">
+      <div v-for="f in list" :key="f.id" class="afb__item card">
+        <div class="afb__head">
+          <span class="tag" :class="f.kind === 'onsite_answer' ? 'tag--info' : 'tag--warn'">{{ KIND_LABEL[f.kind] }}</span>
+          <b v-if="factOf(f.fact_id)">{{ factOf(f.fact_id)!.fact_key }}</b>
+          <span class="tag" :class="STATUS_LABEL[f.status].cls">{{ STATUS_LABEL[f.status].text }}</span>
+          <span class="afb__time num">{{ f.created_at.slice(0, 16).replace('T', ' ') }}</span>
         </div>
-        <div class="af__editbtns">
-          <button class="btn btn--ghost" @click="editing = null">{{ $t('admin.cancel') }}</button>
-          <button class="btn btn--primary" @click="saveEdit">{{ $t('admin.save') }}</button>
+        <div class="afb__vals">
+          <div class="afb__val">
+            <span>{{ $t('admin.original') }}</span>
+            <p>{{ factOf(f.fact_id)?.answer_text ?? '—' }}</p>
+          </div>
+          <div class="afb__val afb__val--user">
+            <span>{{ $t('admin.userValue') }}</span>
+            <p>{{ f.user_value }}</p>
+          </div>
+        </div>
+        <p v-if="f.note" class="afb__note">{{ f.note }}</p>
+        <p v-if="f.scenic_id" class="afb__itin">景区 {{ f.scenic_name || '' }}（{{ f.scenic_id }}）</p>
+        <p v-if="f.itinerary_id" class="afb__itin">行程 #{{ f.itinerary_id }}</p>
+        <div class="afb__acts">
+          <template v-if="f.status === 'pending' || f.status === 'held'">
+            <button class="btn btn--primary btn--sm" @click="review(f.id, 'accept')"><Icon name="check" :size="14" /> {{ $t('admin.accept') }}</button>
+            <button class="btn btn--danger-ghost btn--sm" @click="review(f.id, 'reject')"><Icon name="close" :size="14" /> {{ $t('admin.reject') }}</button>
+            <button v-if="f.status === 'pending'" class="btn btn--ghost btn--sm" @click="review(f.id, 'hold')"><Icon name="clock" :size="14" /> {{ $t('admin.hold') }}</button>
+          </template>
+          <span v-else class="afb__reviewed">{{ $t('admin.reviewedBy') }} #{{ f.reviewed_by ?? '—' }}</span>
         </div>
       </div>
-    </van-popup>
+    </div>
+    <p v-else class="afb__none">{{ $t('common.empty') }}</p>
+    <p class="demo-note">防污染规则：用户回填不能直接升 A 级；user 来源事实最高 reference，须管理员二次核实。</p>
   </div>
 </template>
 
 <style scoped>
-.af__bar { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin-bottom: 14px; }
-.af__search { display: flex; align-items: center; gap: 8px; border: 1.5px solid var(--line); background: var(--surface); border-radius: 11px; padding: 8px 12px; flex: 1; min-width: 200px; color: var(--text-3); }
-.af__search input { border: none; outline: none; flex: 1; font-size: 13.5px; background: transparent; color: var(--text); }
-.af__select { border: 1.5px solid var(--line); background: var(--surface); border-radius: 11px; padding: 8px 10px; font-size: 12.5px; color: var(--text); outline: none; cursor: pointer; }
-.af__due { display: inline-flex; align-items: center; gap: 6px; font-size: 12.5px; color: var(--text-2); cursor: pointer; }
-.af__total { font-size: 12px; color: var(--text-3); margin-left: auto; }
-.af__table { overflow-x: auto; padding: 0; }
-.af__table table { width: 100%; border-collapse: collapse; font-size: 12.5px; min-width: 900px; }
-.af__table th {
-  text-align: left; padding: 10px 12px;
-  background: var(--paper-2); color: var(--text-2);
-  font-size: 11.5px; letter-spacing: 0.03em;
-  border-bottom: 1px solid var(--line);
-  position: sticky; top: 0;
-}
-.af__table td { padding: 10px 12px; border-bottom: 1px solid var(--line-soft); vertical-align: top; color: var(--text); }
-.af__row--due { background: #fdf6ec; }
-.af__q b { display: block; font-size: 12.5px; color: var(--ink-900); }
-.af__key { font-family: var(--font-mono); font-size: 10.5px; color: var(--text-3); }
-.af__conflict { margin-top: 3px; }
-.af__answer { max-width: 220px; }
-.af__exception { display: block; font-size: 10px; color: var(--amber-deep); margin-top: 3px; cursor: help; }
-.af__src { max-width: 160px; font-size: 11.5px; }
-.af__level { margin-left: 4px; }
-.af__dates { font-size: 11px; white-space: nowrap; }
-.af__dates span { color: var(--text-3); }
-.af__duecell { color: var(--cinnabar); font-weight: 800; }
-.af__acts { white-space: nowrap; }
-.af__act {
-  width: 28px; height: 28px; border-radius: 8px;
-  border: 1px solid var(--line); background: var(--surface);
-  display: inline-grid; place-items: center; cursor: pointer;
-  color: var(--text-2); margin-right: 4px;
-  transition: all var(--dur-fast);
-}
-.af__act:hover { border-color: var(--jade-400); color: var(--jade-700); background: var(--jade-050); }
-.af__act--ok:hover { border-color: var(--ok); color: var(--ok); background: var(--ok-soft); }
-.af__act--danger:hover { border-color: var(--cinnabar); color: var(--cinnabar); background: var(--cinnabar-soft); }
-.af__empty { padding: 30px; text-align: center; color: var(--text-3); }
-.af__drawerhead { display:flex; justify-content:space-between; align-items:center; padding:14px 16px; border-bottom:1px solid var(--line-soft); font-family:var(--font-display); font-weight:900; color:var(--ink-900); }
-.af__drawerclose { border:none; background:none; font-size:15px; cursor:pointer; color:var(--text-3); }
-.af__edit { padding: 16px; overflow-y:auto; max-height:calc(100% - 52px); display: flex; flex-direction: column; gap: 8px; }
-.af__editkey { font-family: var(--font-mono); font-size: 11.5px; color: var(--text-3); margin-bottom: 4px; }
-.af__edit label { font-size: 12px; font-weight: 700; color: var(--text-2); margin-top: 6px; }
-.af__edit textarea { resize: vertical; }
-.af__editquote { background: var(--paper); border-left: 3px solid var(--cinnabar); border-radius: 8px; padding: 10px 12px; margin-top: 10px; }
-.af__editquote b { font-size: 11.5px; color: var(--text-3); }
-.af__editquote p { font-size: 13px; margin-top: 4px; line-height: 1.7; }
-.af__editbtns { display: flex; gap: 8px; justify-content: flex-end; margin-top: 14px; }
+.afb__tabs { display: flex; gap: 6px; margin-bottom: 14px; flex-wrap: wrap; }
+.afb__tabs button { border: 1.5px solid var(--line); background: var(--surface); border-radius: 999px; padding: 7px 15px; font-size: 12.5px; font-weight: 700; color: var(--text-2); cursor: pointer; }
+.afb__tab--on { background: var(--ink-800); border-color: var(--ink-800); color: var(--text-inverse); }
+.afb__list { display: flex; flex-direction: column; gap: 10px; }
+.afb__item { padding: 13px 15px; }
+.afb__head { display: flex; align-items: center; gap: 9px; flex-wrap: wrap; margin-bottom: 10px; }
+.afb__head b { font-family: var(--font-mono); font-size: 12px; color: var(--ink-800); }
+.afb__time { font-size: 10.5px; color: var(--text-3); margin-left: auto; }
+.afb__vals { display: grid; grid-template-columns: 1fr 1fr; gap: 9px; }
+.afb__val { background: var(--paper); border-radius: 10px; padding: 9px 11px; }
+.afb__val span { font-size: 10.5px; font-weight: 800; color: var(--text-3); letter-spacing: 0.05em; }
+.afb__val p { font-size: 12.5px; margin-top: 3px; line-height: 1.6; }
+.afb__val--user { background: var(--blue-soft); }
+.afb__val--user span { color: var(--river-blue-deep); }
+.afb__note { font-size: 12px; color: var(--text-2); margin-top: 9px; }
+.afb__itin { font-size: 11px; color: var(--text-3); margin-top: 5px; }
+.afb__acts { display: flex; gap: 8px; margin-top: 11px; align-items: center; flex-wrap: wrap; }
+.afb__reviewed { font-size: 11.5px; color: var(--text-3); }
+.afb__none { color: var(--text-3); font-size: 12.5px; }
+@media (max-width: 560px) { .afb__vals { grid-template-columns: 1fr; } }
 </style>

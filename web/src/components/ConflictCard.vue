@@ -51,8 +51,8 @@ function stops(o: ConflictOption): number {
 </template>
 
 <style scoped>
-.conf { padding: 12px 14px; border-left: 3px solid var(--cinnabar); }
-.conf--done { opacity: 0.7; }
+.conf { padding: 12px 14px; border-color: var(--cinnabar-soft); }
+.conf--done { opacity: 0.9; }
 .conf__head { display: flex; gap: 9px; color: var(--cinnabar-deep); margin-bottom: 12px; }
 .conf__head b { font-size: 14px; display: block; }
 .conf__head p { font-size: 12px; color: var(--text-2); margin-top: 2px; }
@@ -63,7 +63,7 @@ function stops(o: ConflictOption): number {
 .conf__opttitle { font-family: var(--font-display); font-weight: 900; font-size: 14px; color: var(--ink-900); }
 .conf__optdesc { font-size: 12px; color: var(--text-2); line-height: 1.55; }
 .conf__stats { display: flex; gap: 6px; flex-wrap: wrap; }
-.conf__dropped { font-size: 11.5px; color: var(--text-3); }
+.conf__dropped { font-size: 12px; color: var(--text-3); }
 .conf__relax { display: flex; flex-wrap: wrap; gap: 4px; }
 .conf__btn { margin-top: auto; }
 @media (max-width: 420px) { .conf__opts { grid-template-columns: 1fr; } }

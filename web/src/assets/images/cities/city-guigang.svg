@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="1024" height="1024" role="img" aria-labelledby="title desc" shape-rendering="geometricPrecision">
+  <title id="title">贵港 · Guigang · Quý Cảng · กุยกาง</title>
+  <desc id="desc">贵港：荷塘大叶与荷花、桂平西山山门和平天山轮廓 | Guigang: broad lotus leaves and blossoms, Guiping Xishan mountain gate and Pingtian Mountain ridge | Quý Cảng: lá sen và hoa sen, cổng núi Tây Quế Bình và sườn núi Bình Thiên | กุยกาง: ใบบัวและดอกบัว ประตูภูเขาซีซานเมืองกุ้ยผิง และภูเขาพิงเทียน</desc>
+  
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#D7F8FB"/>
+      <stop offset="0.58" stop-color="#EEF2F1"/>
+      <stop offset="1" stop-color="#F8FAF9"/>
+    </linearGradient>
+    <linearGradient id="bottomFade" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#F8FAF9" stop-opacity="0"/>
+      <stop offset="1" stop-color="#F8FAF9"/>
+    </linearGradient>
+    <pattern id="grain" width="18" height="18" patternUnits="userSpaceOnUse">
+      <circle cx="3" cy="4" r="0.85" fill="#10313B" opacity="0.07"/>
+      <circle cx="12" cy="10" r="0.7" fill="#FFFFFF" opacity="0.55"/>
+      <circle cx="7" cy="15" r="0.55" fill="#10313B" opacity="0.04"/>
+    </pattern>
+  </defs>
+  <rect width="1024" height="1024" fill="url(#sky)"/>
+  
+      <path d="M0 648C90 588 160 548 238 566C308 582 344 636 414 620C472 606 508 560 568 574L568 704H0Z" fill="#236874" opacity="0.28"/>
+      <path d="M0 682C100 638 174 608 248 626C316 642 362 680 428 666L428 718H0Z" fill="#006C78" opacity="0.26"/>
+      <path d="M0 730C176 688 322 742 474 716C640 688 782 734 1024 690V834H0Z" fill="#B5F4FA"/>
+      <path d="M616 692V526H688V692ZM800 692V526H872V692Z" fill="#164451"/>
+      <path d="M688 692V566H800V692Z" fill="#236874"/>
+      <path d="M584.72 511.36Q652 482.84 719.28 511.36Q700.72 526.24 684.48 522.52L614.88 522.52Q598.64 527.48 584.72 511.36Z" fill="#10313B"/>
+      <path d="M768.72 511.36Q836 482.84 903.28 511.36Q884.72 526.24 868.48 522.52L798.88 522.52Q782.64 527.48 768.72 511.36Z" fill="#10313B"/>
+      <path d="M660.48 549.36Q744 520.84 827.52 549.36Q804.48 564.24 784.32 560.52L697.92 560.52Q677.76 565.48 660.48 549.36Z" fill="#10313B"/>
+      <path d="M714 692V642A30 30 0 0 1 774 642V692Z" fill="#EEF2F1"/>
+      <path d="M572 704H916V728H572Z" fill="#10313B"/>
+      <g fill="#006C78">
+        <path d="M70 792C74 724 126 682 196 690C266 698 292 752 282 806Z"/>
+        <path d="M250 812C260 742 314 704 382 714C450 724 474 778 460 824Z"/>
+        <path d="M430 790C442 728 490 696 552 708C614 720 636 770 620 812Z"/>
+      </g>
+      <g fill="#164451" opacity="0.8">
+        <path d="M122 746C170 718 226 726 260 756C216 770 166 766 122 746Z"/>
+        <path d="M304 766C350 736 408 744 442 774C398 788 348 784 304 766Z"/>
+        <path d="M480 742C524 716 578 724 610 752C568 766 522 762 480 742Z"/>
+      </g>
+      <g fill="#E5A2B7">
+        <g transform="translate(176 674)"><path d="M0-34C-28-34-38-8-22 4C-38 18-24 40 0 30C24 40 38 18 22 4C38-8 28-34 0-34Z"/><circle r="10" fill="#F8FAF9"/></g>
+        <g transform="translate(356 702) scale(.86)"><path d="M0-34C-28-34-38-8-22 4C-38 18-24 40 0 30C24 40 38 18 22 4C38-8 28-34 0-34Z"/><circle r="10" fill="#F8FAF9"/></g>
+        <g transform="translate(516 688) scale(.72)"><path d="M0-34C-28-34-38-8-22 4C-38 18-24 40 0 30C24 40 38 18 22 4C38-8 28-34 0-34Z"/><circle r="10" fill="#F8FAF9"/></g>
+      </g>
+      <path d="M0 850C188 810 338 842 500 858C674 876 844 844 1024 830V900H0Z" fill="#EEF2F1"/>
+  <rect width="1024" height="1024" fill="url(#grain)" opacity="0.42"/>
+  <rect y="838" width="1024" height="186" fill="url(#bottomFade)"/>
+</svg>

@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="1024" height="1024" role="img" aria-labelledby="title desc" shape-rendering="geometricPrecision">
+  <title id="title">南宁 · Nanning · Nam Ninh · นานิง</title>
+  <desc id="desc">南宁：青秀山山脊、邕江弯道与广西文化艺术中心弧形屋顶 | Nanning: Qingxiu Mountain ridge, Yongjiang bend and the curved roofs of Guangxi Cultural and Arts Centre | Nam Ninh: sườn núi Thanh Tú, khúc quanh sông Dung và mái vòm Trung tâm Văn hóa Nghệ thuật Quảng Tây | นานิง: สันภูเขาชิงซิ้ว แม่น้ำหย่งโค้ง และหลังคากลางของศูนย์วัฒนธรรมและศิลปะกว่างซี</desc>
+  
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#D7F8FB"/>
+      <stop offset="0.58" stop-color="#EEF2F1"/>
+      <stop offset="1" stop-color="#F8FAF9"/>
+    </linearGradient>
+    <linearGradient id="bottomFade" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#F8FAF9" stop-opacity="0"/>
+      <stop offset="1" stop-color="#F8FAF9"/>
+    </linearGradient>
+    <pattern id="grain" width="18" height="18" patternUnits="userSpaceOnUse">
+      <circle cx="3" cy="4" r="0.85" fill="#10313B" opacity="0.07"/>
+      <circle cx="12" cy="10" r="0.7" fill="#FFFFFF" opacity="0.55"/>
+      <circle cx="7" cy="15" r="0.55" fill="#10313B" opacity="0.04"/>
+    </pattern>
+  </defs>
+  <rect width="1024" height="1024" fill="url(#sky)"/>
+  
+      <path d="M0 650C86 604 146 548 224 556C302 564 338 626 414 604C476 586 506 534 568 548L568 704H0Z" fill="#236874" opacity="0.28"/>
+      <path d="M0 676C92 646 160 596 236 608C306 619 350 666 424 646L424 710H0Z" fill="#006C78" opacity="0.26"/>
+      <path d="M0 748C170 666 286 766 426 714C566 662 654 742 790 698C902 662 958 684 1024 660V820H0Z" fill="#B5F4FA"/>
+      <path d="M0 790C176 716 294 806 438 758C582 710 672 784 804 744C910 712 966 730 1024 708V776C920 794 862 768 772 796C650 834 564 774 424 816C276 860 164 782 0 844Z" fill="#66E8F5" opacity="0.68"/>
+      <path d="M492 668H892V704H492Z" fill="#164451"/>
+      <path d="M520 658C502 554 532 430 606 356C640 322 672 340 668 384C652 476 626 578 594 658Z" fill="#FFFFFF"/>
+      <path d="M544 642C532 552 552 458 606 398C626 380 644 386 640 410C618 500 598 582 580 642Z" fill="#E3E8E7"/>
+      <path d="M626 658C614 520 650 374 726 318C764 292 796 320 784 364C756 474 724 582 706 658Z" fill="#FFFFFF"/>
+      <path d="M660 642C652 536 674 430 722 376C738 360 754 368 750 390C724 490 704 582 692 642Z" fill="#EEF2F1"/>
+      <path d="M718 658C730 542 770 438 838 396C874 376 904 402 892 438C862 528 824 606 800 658Z" fill="#EEF2F1"/>
+      <path d="M754 642C766 552 794 474 838 438C854 426 868 432 864 450C836 526 810 592 794 642Z" fill="#E3E8E7"/>
+      <path d="M506 668Q558 650 610 668L604 678Q556 662 512 678ZM628 668Q694 646 760 668L754 678Q692 660 634 678ZM748 668Q815 650 882 668L876 678Q812 662 754 678Z" fill="#F27A4A"/>
+      <g fill="#F27A4A">
+        <path d="M176 748C154 716 160 686 184 670C198 694 198 722 176 748Z"/>
+        <path d="M176 748C206 726 222 700 216 674C192 688 176 714 176 748Z"/>
+        <path d="M176 748C148 758 126 776 120 802C150 798 170 780 176 748Z"/>
+        <path d="M176 748C204 756 226 774 236 798C208 798 188 780 176 748Z"/>
+        <circle cx="176" cy="748" r="13"/>
+      </g>
+  <rect width="1024" height="1024" fill="url(#grain)" opacity="0.42"/>
+  <rect y="838" width="1024" height="186" fill="url(#bottomFade)"/>
+</svg>

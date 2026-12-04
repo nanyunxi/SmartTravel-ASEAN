@@ -29,18 +29,16 @@ const idx = computed(() => {
 .prog__river { height: 5px; border-radius: 4px; background: var(--paper-2); overflow: hidden; }
 .prog__flow {
   height: 100%;
-  background: repeating-linear-gradient(90deg, var(--jade-500) 0 14px, var(--jade-300) 14px 28px);
-  background-size: 28px 100%;
-  animation: river-flow 0.9s linear infinite;
+  background: var(--jade-500);
   border-radius: 4px;
-  transition: width 0.4s var(--ease-out);
+  transition: width var(--dur-med) var(--ease-out);
 }
 .prog__steps { display: flex; justify-content: space-between; margin-top: 8px; gap: 2px; }
 .prog__step { display: flex; flex-direction: column; align-items: center; gap: 3px; flex: 1; min-width: 0; }
-.prog__dot { width: 7px; height: 7px; border-radius: 50%; background: var(--line); transition: background 0.3s; }
+.prog__dot { width: 7px; height: 7px; border-radius: 50%; background: var(--line); transition: background var(--dur-med); flex: none; }
 .prog__step--done .prog__dot { background: var(--jade-500); }
-.prog__step--on .prog__dot { background: var(--cinnabar); animation: pulse-dot 1s infinite; }
-.prog__label { font-size: 10.5px; color: var(--text-3); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 100%; }
+.prog__step--on .prog__dot { background: var(--jade-600); box-shadow: 0 0 0 3px var(--jade-100); }
+.prog__label { font-size: 11px; color: var(--text-3); line-height: 1.25; text-align: center; overflow-wrap: anywhere; }
 .prog__step--on .prog__label { color: var(--ink-800); font-weight: 700; }
 .prog__step--done .prog__label { color: var(--jade-700); }
 </style>

@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="1024" height="1024" role="img" aria-labelledby="title desc" shape-rendering="geometricPrecision">
+  <title id="title">桂林 · Guilin · Quilin · กิ่วลิน</title>
+  <desc id="desc">桂林：漓江 S 形水带、喀斯特峰林、象鼻山与日月双塔 | Guilin: S-shaped Li River, karst peaks, Elephant Trunk Hill and Sun–Moon Pagodas | Quilin: sông Lý uốn hình chữ S, núi đá vôi, núi Voi và chùa Nhật–Nguyệt | กิ่วลิน: แม่น้ำลี่โค้งรูปตัว S ภูเขาคาร์สต์ ภูเขาช้างงวง และหอ Nhật–Nguyệt</desc>
+  
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#D7F8FB"/>
+      <stop offset="0.58" stop-color="#EEF2F1"/>
+      <stop offset="1" stop-color="#F8FAF9"/>
+    </linearGradient>
+    <linearGradient id="bottomFade" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#F8FAF9" stop-opacity="0"/>
+      <stop offset="1" stop-color="#F8FAF9"/>
+    </linearGradient>
+    <pattern id="grain" width="18" height="18" patternUnits="userSpaceOnUse">
+      <circle cx="3" cy="4" r="0.85" fill="#10313B" opacity="0.07"/>
+      <circle cx="12" cy="10" r="0.7" fill="#FFFFFF" opacity="0.55"/>
+      <circle cx="7" cy="15" r="0.55" fill="#10313B" opacity="0.04"/>
+    </pattern>
+  </defs>
+  <rect width="1024" height="1024" fill="url(#sky)"/>
+  
+      <path d="M0 646C80 612 122 542 184 548C248 554 274 620 334 600C394 580 404 516 468 526C532 536 548 610 612 596L612 704H0Z" fill="#B5F4FA" opacity="0.72"/>
+      <path d="M74 652C108 570 164 520 218 552C258 575 268 626 306 618C350 608 368 552 414 566C456 579 466 636 514 626L514 690H74Z" fill="#236874" opacity="0.34"/>
+      <path d="M0 694C170 624 284 736 424 682C560 630 626 712 758 666C866 628 934 650 1024 622V790H0Z" fill="#B5F4FA"/>
+      <path d="M0 733C162 672 278 767 428 722C572 679 650 746 774 704C872 670 946 684 1024 658V730C920 750 866 724 776 750C650 786 572 727 430 766C286 806 172 724 0 782Z" fill="#66E8F5" opacity="0.72"/>
+      <g fill="#236874">
+        <path d="M260 602h26v72h-26zM250 596h46v12h-46zM254 570h38v26h-38zM248 564h50v10h-50zM259 540h28v24h-28z"/>
+        <path d="M322 602h26v72h-26zM312 596h46v12h-46zM316 570h38v26h-38zM310 564h50v10h-50zM321 540h28v24h-28z"/>
+      </g>
+      <path d="M584 686C566 610 584 482 638 402C684 337 768 324 832 371C893 416 904 494 866 558C839 606 812 634 808 686Z" fill="#236874"/>
+      <path d="M694 352C760 338 826 374 860 430C891 482 876 538 836 578C805 611 790 650 806 686H752C752 642 766 606 792 578C824 543 838 505 818 466C794 420 746 396 694 400Z" fill="#164451" opacity="0.72"/>
+      <path d="M792 548C758 584 748 638 768 684C783 718 813 734 845 716L824 748C774 762 732 724 726 676C718 626 742 576 772 542Z" fill="#236874"/>
+      <path d="M758 598C742 640 748 683 770 714C786 736 808 742 828 736C794 746 758 724 750 686C739 641 753 607 772 579Z" fill="#164451"/>
+      <path d="M0 822C146 772 272 792 376 824C492 860 608 846 720 802C832 758 926 770 1024 796V870H0Z" fill="#10313B"/>
+      <g fill="#5D9C76">
+        <path d="M118 784C146 736 176 720 210 724C188 748 170 775 158 812Z"/>
+        <path d="M150 812C168 762 200 738 236 742C214 770 198 800 190 834Z"/>
+        <path d="M184 836C204 796 230 778 260 784C244 808 232 832 226 854Z"/>
+      </g>
+  <rect width="1024" height="1024" fill="url(#grain)" opacity="0.42"/>
+  <rect y="838" width="1024" height="186" fill="url(#bottomFade)"/>
+</svg>

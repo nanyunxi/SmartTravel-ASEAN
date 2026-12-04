@@ -1,0 +1,180 @@
+{
+  "widths": {
+    "375-guest": {
+      "viewport": 375,
+      "scrollWidth": 375,
+      "smallTargets": [],
+      "mapRatio": 1.0588726513569937,
+      "mapHeight": 299.375,
+      "legendOverlapsMap": false,
+      "cities": 14,
+      "cityHitbands": true
+    },
+    "375-user": {
+      "viewport": 375,
+      "scrollWidth": 375,
+      "smallTargets": [],
+      "mapRatio": 1.0588726513569937,
+      "mapHeight": 299.375,
+      "legendOverlapsMap": false,
+      "cities": 14,
+      "cityHitbands": true
+    },
+    "390-guest": {
+      "viewport": 390,
+      "scrollWidth": 390,
+      "smallTargets": [],
+      "mapRatio": 1.0588528429760302,
+      "mapHeight": 313.546875,
+      "legendOverlapsMap": false,
+      "cities": 14,
+      "cityHitbands": true
+    },
+    "390-user": {
+      "viewport": 390,
+      "scrollWidth": 390,
+      "smallTargets": [],
+      "mapRatio": 1.0588528429760302,
+      "mapHeight": 313.546875,
+      "legendOverlapsMap": false,
+      "cities": 14,
+      "cityHitbands": true
+    },
+    "414-guest": {
+      "viewport": 414,
+      "scrollWidth": 414,
+      "smallTargets": [],
+      "mapRatio": 1.0588344641695324,
+      "mapHeight": 336.21875,
+      "legendOverlapsMap": false,
+      "cities": 14,
+      "cityHitbands": true
+    },
+    "414-user": {
+      "viewport": 414,
+      "scrollWidth": 414,
+      "smallTargets": [],
+      "mapRatio": 1.0588344641695324,
+      "mapHeight": 336.21875,
+      "legendOverlapsMap": false,
+      "cities": 14,
+      "cityHitbands": true
+    },
+    "520-guest": {
+      "viewport": 520,
+      "scrollWidth": 520,
+      "smallTargets": [],
+      "mapRatio": 1.0588645071403693,
+      "mapHeight": 358.875,
+      "legendOverlapsMap": false,
+      "cities": 14,
+      "cityHitbands": true
+    },
+    "520-user": {
+      "viewport": 520,
+      "scrollWidth": 520,
+      "smallTargets": [],
+      "mapRatio": 1.0588645071403693,
+      "mapHeight": 358.875,
+      "legendOverlapsMap": false,
+      "cities": 14,
+      "cityHitbands": true
+    }
+  },
+  "locales": {
+    "zh-CN": {
+      "lang": "zh-CN",
+      "title": "我的",
+      "map": "广西足迹",
+      "hscroll": 0
+    },
+    "en": {
+      "lang": "en",
+      "title": "Me",
+      "map": "Guangxi footprint",
+      "hscroll": 0
+    },
+    "vi-VN": {
+      "lang": "vi-VN",
+      "title": "Của tôi",
+      "map": "Hành trình Quảng Tây",
+      "hscroll": 0
+    },
+    "th-TH": {
+      "lang": "th-TH",
+      "title": "ของฉัน",
+      "map": "การเดินทางกว่างสี",
+      "hscroll": 0
+    }
+  },
+  "interactions": {
+    "reducedMotion": "none",
+    "drill-zh-CN": {
+      "expanded": [
+        "阳朔县去过 6 个 / 共 7 个"
+      ],
+      "hasNotLit": true
+    },
+    "drill-vi-VN": {
+      "expanded": [
+        "阳朔县Đã đi 6 / tổng 7"
+      ],
+      "hasNotLit": true
+    },
+    "spotDetail": {
+      "url": "http://127.0.0.1:5173/destinations/guilin/yangshuo?spot=%E6%A1%82%E6%9E%97%E6%BC%93%E6%B1%9F%E6%99%AF%E5%8C%BA&district=%E9%98%B3%E6%9C%94%E5%8E%BF",
+      "sheet": "桂林漓江景区"
+    },
+    "preferenceSaved": {
+      "stored": {
+        "locale": "zh-CN",
+        "rhythm": "intensive",
+        "companions": [],
+        "budget": "unlimited",
+        "diet": [
+          "no_spicy"
+        ],
+        "strength": "normal"
+      },
+      "account": {
+        "rhythm": "intensive",
+        "diet": [
+          "no_spicy"
+        ],
+        "at": 1795712314251
+      },
+      "hint": "已保存"
+    },
+    "preferencePersisted": [
+      "紧凑",
+      "不限制",
+      "一般"
+    ],
+    "languageSheet": {
+      "lang": "en",
+      "sessionLocale": "en"
+    },
+    "exportFile": "smarttravel-my-data.json",
+    "clearMemory": {
+      "itineraries": 1
+    },
+    "clearFootprintPersists": true,
+    "feedbackRoute": {
+      "cards": 3,
+      "statuses": [
+        "未采纳",
+        "待核实",
+        "已核实更新"
+      ]
+    },
+    "contributionEmpty": "你还没有提交过纠正。在行程里点“这条不对”即可提交。\n\n去行程看看",
+    "checkin": {
+      "cityBefore": 3,
+      "cityAfter": 4,
+      "spotsBefore": 12,
+      "spotsAfter": 16
+    },
+    "checkinOncePerDay": true
+  },
+  "errors": []
+}

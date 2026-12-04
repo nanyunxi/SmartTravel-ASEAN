@@ -1,0 +1,1560 @@
+{
+  "widths": {
+    "375": {
+      "viewport": 375,
+      "scrollWidth": 375,
+      "thumbs": [
+        {
+          "width": 56,
+          "height": 56,
+          "radius": "8px",
+          "fit": "cover",
+          "loaded": true,
+          "naturalWidth": 800,
+          "loading": "eager",
+          "fetchPriority": "high",
+          "webp": true,
+          "placeholder": false,
+          "alt": "广西壮族自治区桂林市秀峰区独秀峰-王城景区"
+        },
+        {
+          "width": 56,
+          "height": 56,
+          "radius": "8px",
+          "fit": "cover",
+          "loaded": true,
+          "naturalWidth": 800,
+          "loading": "eager",
+          "fetchPriority": "",
+          "webp": true,
+          "placeholder": false,
+          "alt": "桂林两江四湖·象山景区"
+        },
+        {
+          "width": 56,
+          "height": 56,
+          "radius": "8px",
+          "fit": "",
+          "loaded": false,
+          "naturalWidth": 0,
+          "loading": "",
+          "fetchPriority": "",
+          "webp": false,
+          "placeholder": true,
+          "alt": ""
+        },
+        {
+          "width": 56,
+          "height": 56,
+          "radius": "8px",
+          "fit": "",
+          "loaded": false,
+          "naturalWidth": 0,
+          "loading": "",
+          "fetchPriority": "",
+          "webp": false,
+          "placeholder": true,
+          "alt": ""
+        },
+        {
+          "width": 56,
+          "height": 56,
+          "radius": "8px",
+          "fit": "",
+          "loaded": false,
+          "naturalWidth": 0,
+          "loading": "",
+          "fetchPriority": "",
+          "webp": false,
+          "placeholder": true,
+          "alt": ""
+        },
+        {
+          "width": 56,
+          "height": 56,
+          "radius": "8px",
+          "fit": "",
+          "loaded": false,
+          "naturalWidth": 0,
+          "loading": "",
+          "fetchPriority": "",
+          "webp": false,
+          "placeholder": true,
+          "alt": ""
+        },
+        {
+          "width": 56,
+          "height": 56,
+          "radius": "8px",
+          "fit": "",
+          "loaded": false,
+          "naturalWidth": 0,
+          "loading": "",
+          "fetchPriority": "",
+          "webp": false,
+          "placeholder": true,
+          "alt": ""
+        },
+        {
+          "width": 56,
+          "height": 56,
+          "radius": "8px",
+          "fit": "",
+          "loaded": false,
+          "naturalWidth": 0,
+          "loading": "",
+          "fetchPriority": "",
+          "webp": false,
+          "placeholder": true,
+          "alt": ""
+        },
+        {
+          "width": 56,
+          "height": 56,
+          "radius": "8px",
+          "fit": "",
+          "loaded": false,
+          "naturalWidth": 0,
+          "loading": "",
+          "fetchPriority": "",
+          "webp": false,
+          "placeholder": true,
+          "alt": ""
+        },
+        {
+          "width": 56,
+          "height": 56,
+          "radius": "8px",
+          "fit": "",
+          "loaded": false,
+          "naturalWidth": 0,
+          "loading": "",
+          "fetchPriority": "",
+          "webp": false,
+          "placeholder": true,
+          "alt": ""
+        },
+        {
+          "width": 56,
+          "height": 56,
+          "radius": "8px",
+          "fit": "",
+          "loaded": false,
+          "naturalWidth": 0,
+          "loading": "",
+          "fetchPriority": "",
+          "webp": false,
+          "placeholder": true,
+          "alt": ""
+        },
+        {
+          "width": 56,
+          "height": 56,
+          "radius": "8px",
+          "fit": "",
+          "loaded": false,
+          "naturalWidth": 0,
+          "loading": "",
+          "fetchPriority": "",
+          "webp": false,
+          "placeholder": true,
+          "alt": ""
+        },
+        {
+          "width": 56,
+          "height": 56,
+          "radius": "8px",
+          "fit": "",
+          "loaded": false,
+          "naturalWidth": 0,
+          "loading": "",
+          "fetchPriority": "",
+          "webp": false,
+          "placeholder": true,
+          "alt": ""
+        },
+        {
+          "width": 56,
+          "height": 56,
+          "radius": "8px",
+          "fit": "",
+          "loaded": false,
+          "naturalWidth": 0,
+          "loading": "",
+          "fetchPriority": "",
+          "webp": false,
+          "placeholder": true,
+          "alt": ""
+        },
+        {
+          "width": 56,
+          "height": 56,
+          "radius": "8px",
+          "fit": "",
+          "loaded": false,
+          "naturalWidth": 0,
+          "loading": "",
+          "fetchPriority": "",
+          "webp": false,
+          "placeholder": true,
+          "alt": ""
+        },
+        {
+          "width": 56,
+          "height": 56,
+          "radius": "8px",
+          "fit": "cover",
+          "loaded": true,
+          "naturalWidth": 800,
+          "loading": "lazy",
+          "fetchPriority": "",
+          "webp": true,
+          "placeholder": false,
+          "alt": "桂林龙胜龙脊梯田景区"
+        },
+        {
+          "width": 56,
+          "height": 56,
+          "radius": "8px",
+          "fit": "",
+          "loaded": false,
+          "naturalWidth": 0,
+          "loading": "",
+          "fetchPriority": "",
+          "webp": false,
+          "placeholder": true,
+          "alt": ""
+        },
+        {
+          "width": 56,
+          "height": 56,
+          "radius": "8px",
+          "fit": "",
+          "loaded": false,
+          "naturalWidth": 0,
+          "loading": "",
+          "fetchPriority": "",
+          "webp": false,
+          "placeholder": true,
+          "alt": ""
+        },
+        {
+          "width": 56,
+          "height": 56,
+          "radius": "8px",
+          "fit": "",
+          "loaded": false,
+          "naturalWidth": 0,
+          "loading": "",
+          "fetchPriority": "",
+          "webp": false,
+          "placeholder": true,
+          "alt": ""
+        },
+        {
+          "width": 56,
+          "height": 56,
+          "radius": "8px",
+          "fit": "",
+          "loaded": false,
+          "naturalWidth": 0,
+          "loading": "",
+          "fetchPriority": "",
+          "webp": false,
+          "placeholder": true,
+          "alt": ""
+        }
+      ],
+      "rows": [
+        {
+          "height": 92,
+          "paddingLeft": "12px",
+          "minHeight": "92px"
+        },
+        {
+          "height": 92,
+          "paddingLeft": "12px",
+          "minHeight": "92px"
+        },
+        {
+          "height": 92,
+          "paddingLeft": "12px",
+          "minHeight": "92px"
+        },
+        {
+          "height": 92,
+          "paddingLeft": "12px",
+          "minHeight": "92px"
+        },
+        {
+          "height": 92,
+          "paddingLeft": "12px",
+          "minHeight": "92px"
+        },
+        {
+          "height": 92,
+          "paddingLeft": "12px",
+          "minHeight": "92px"
+        },
+        {
+          "height": 92,
+          "paddingLeft": "12px",
+          "minHeight": "92px"
+        },
+        {
+          "height": 92,
+          "paddingLeft": "12px",
+          "minHeight": "92px"
+        },
+        {
+          "height": 92,
+          "paddingLeft": "12px",
+          "minHeight": "92px"
+        },
+        {
+          "height": 92,
+          "paddingLeft": "12px",
+          "minHeight": "92px"
+        },
+        {
+          "height": 92,
+          "paddingLeft": "12px",
+          "minHeight": "92px"
+        },
+        {
+          "height": 92,
+          "paddingLeft": "12px",
+          "minHeight": "92px"
+        },
+        {
+          "height": 92,
+          "paddingLeft": "12px",
+          "minHeight": "92px"
+        },
+        {
+          "height": 92,
+          "paddingLeft": "12px",
+          "minHeight": "92px"
+        },
+        {
+          "height": 92,
+          "paddingLeft": "12px",
+          "minHeight": "92px"
+        },
+        {
+          "height": 92,
+          "paddingLeft": "12px",
+          "minHeight": "92px"
+        },
+        {
+          "height": 92,
+          "paddingLeft": "12px",
+          "minHeight": "92px"
+        },
+        {
+          "height": 92,
+          "paddingLeft": "12px",
+          "minHeight": "92px"
+        },
+        {
+          "height": 92,
+          "paddingLeft": "12px",
+          "minHeight": "92px"
+        },
+        {
+          "height": 92,
+          "paddingLeft": "12px",
+          "minHeight": "92px"
+        }
+      ],
+      "cityHero": {
+        "ratio": 1.7777777777777777,
+        "fit": "cover",
+        "fallback": false
+      }
+    },
+    "390": {
+      "viewport": 390,
+      "scrollWidth": 390,
+      "thumbs": [
+        {
+          "width": 56,
+          "height": 56,
+          "radius": "8px",
+          "fit": "cover",
+          "loaded": true,
+          "naturalWidth": 800,
+          "loading": "eager",
+          "fetchPriority": "high",
+          "webp": true,
+          "placeholder": false,
+          "alt": "广西壮族自治区桂林市秀峰区独秀峰-王城景区"
+        },
+        {
+          "width": 56,
+          "height": 56,
+          "radius": "8px",
+          "fit": "cover",
+          "loaded": true,
+          "naturalWidth": 800,
+          "loading": "eager",
+          "fetchPriority": "",
+          "webp": true,
+          "placeholder": false,
+          "alt": "桂林两江四湖·象山景区"
+        },
+        {
+          "width": 56,
+          "height": 56,
+          "radius": "8px",
+          "fit": "",
+          "loaded": false,
+          "naturalWidth": 0,
+          "loading": "",
+          "fetchPriority": "",
+          "webp": false,
+          "placeholder": true,
+          "alt": ""
+        },
+        {
+          "width": 56,
+          "height": 56,
+          "radius": "8px",
+          "fit": "",
+          "loaded": false,
+          "naturalWidth": 0,
+          "loading": "",
+          "fetchPriority": "",
+          "webp": false,
+          "placeholder": true,
+          "alt": ""
+        },
+        {
+          "width": 56,
+          "height": 56,
+          "radius": "8px",
+          "fit": "",
+          "loaded": false,
+          "naturalWidth": 0,
+          "loading": "",
+          "fetchPriority": "",
+          "webp": false,
+          "placeholder": true,
+          "alt": ""
+        },
+        {
+          "width": 56,
+          "height": 56,
+          "radius": "8px",
+          "fit": "",
+          "loaded": false,
+          "naturalWidth": 0,
+          "loading": "",
+          "fetchPriority": "",
+          "webp": false,
+          "placeholder": true,
+          "alt": ""
+        },
+        {
+          "width": 56,
+          "height": 56,
+          "radius": "8px",
+          "fit": "",
+          "loaded": false,
+          "naturalWidth": 0,
+          "loading": "",
+          "fetchPriority": "",
+          "webp": false,
+          "placeholder": true,
+          "alt": ""
+        },
+        {
+          "width": 56,
+          "height": 56,
+          "radius": "8px",
+          "fit": "",
+          "loaded": false,
+          "naturalWidth": 0,
+          "loading": "",
+          "fetchPriority": "",
+          "webp": false,
+          "placeholder": true,
+          "alt": ""
+        },
+        {
+          "width": 56,
+          "height": 56,
+          "radius": "8px",
+          "fit": "",
+          "loaded": false,
+          "naturalWidth": 0,
+          "loading": "",
+          "fetchPriority": "",
+          "webp": false,
+          "placeholder": true,
+          "alt": ""
+        },
+        {
+          "width": 56,
+          "height": 56,
+          "radius": "8px",
+          "fit": "",
+          "loaded": false,
+          "naturalWidth": 0,
+          "loading": "",
+          "fetchPriority": "",
+          "webp": false,
+          "placeholder": true,
+          "alt": ""
+        },
+        {
+          "width": 56,
+          "height": 56,
+          "radius": "8px",
+          "fit": "",
+          "loaded": false,
+          "naturalWidth": 0,
+          "loading": "",
+          "fetchPriority": "",
+          "webp": false,
+          "placeholder": true,
+          "alt": ""
+        },
+        {
+          "width": 56,
+          "height": 56,
+          "radius": "8px",
+          "fit": "",
+          "loaded": false,
+          "naturalWidth": 0,
+          "loading": "",
+          "fetchPriority": "",
+          "webp": false,
+          "placeholder": true,
+          "alt": ""
+        },
+        {
+          "width": 56,
+          "height": 56,
+          "radius": "8px",
+          "fit": "",
+          "loaded": false,
+          "naturalWidth": 0,
+          "loading": "",
+          "fetchPriority": "",
+          "webp": false,
+          "placeholder": true,
+          "alt": ""
+        },
+        {
+          "width": 56,
+          "height": 56,
+          "radius": "8px",
+          "fit": "",
+          "loaded": false,
+          "naturalWidth": 0,
+          "loading": "",
+          "fetchPriority": "",
+          "webp": false,
+          "placeholder": true,
+          "alt": ""
+        },
+        {
+          "width": 56,
+          "height": 56,
+          "radius": "8px",
+          "fit": "",
+          "loaded": false,
+          "naturalWidth": 0,
+          "loading": "",
+          "fetchPriority": "",
+          "webp": false,
+          "placeholder": true,
+          "alt": ""
+        },
+        {
+          "width": 56,
+          "height": 56,
+          "radius": "8px",
+          "fit": "cover",
+          "loaded": true,
+          "naturalWidth": 800,
+          "loading": "lazy",
+          "fetchPriority": "",
+          "webp": true,
+          "placeholder": false,
+          "alt": "桂林龙胜龙脊梯田景区"
+        },
+        {
+          "width": 56,
+          "height": 56,
+          "radius": "8px",
+          "fit": "",
+          "loaded": false,
+          "naturalWidth": 0,
+          "loading": "",
+          "fetchPriority": "",
+          "webp": false,
+          "placeholder": true,
+          "alt": ""
+        },
+        {
+          "width": 56,
+          "height": 56,
+          "radius": "8px",
+          "fit": "",
+          "loaded": false,
+          "naturalWidth": 0,
+          "loading": "",
+          "fetchPriority": "",
+          "webp": false,
+          "placeholder": true,
+          "alt": ""
+        },
+        {
+          "width": 56,
+          "height": 56,
+          "radius": "8px",
+          "fit": "",
+          "loaded": false,
+          "naturalWidth": 0,
+          "loading": "",
+          "fetchPriority": "",
+          "webp": false,
+          "placeholder": true,
+          "alt": ""
+        },
+        {
+          "width": 56,
+          "height": 56,
+          "radius": "8px",
+          "fit": "",
+          "loaded": false,
+          "naturalWidth": 0,
+          "loading": "",
+          "fetchPriority": "",
+          "webp": false,
+          "placeholder": true,
+          "alt": ""
+        }
+      ],
+      "rows": [
+        {
+          "height": 92,
+          "paddingLeft": "12px",
+          "minHeight": "92px"
+        },
+        {
+          "height": 92,
+          "paddingLeft": "12px",
+          "minHeight": "92px"
+        },
+        {
+          "height": 92,
+          "paddingLeft": "12px",
+          "minHeight": "92px"
+        },
+        {
+          "height": 92,
+          "paddingLeft": "12px",
+          "minHeight": "92px"
+        },
+        {
+          "height": 92,
+          "paddingLeft": "12px",
+          "minHeight": "92px"
+        },
+        {
+          "height": 92,
+          "paddingLeft": "12px",
+          "minHeight": "92px"
+        },
+        {
+          "height": 92,
+          "paddingLeft": "12px",
+          "minHeight": "92px"
+        },
+        {
+          "height": 92,
+          "paddingLeft": "12px",
+          "minHeight": "92px"
+        },
+        {
+          "height": 92,
+          "paddingLeft": "12px",
+          "minHeight": "92px"
+        },
+        {
+          "height": 92,
+          "paddingLeft": "12px",
+          "minHeight": "92px"
+        },
+        {
+          "height": 92,
+          "paddingLeft": "12px",
+          "minHeight": "92px"
+        },
+        {
+          "height": 92,
+          "paddingLeft": "12px",
+          "minHeight": "92px"
+        },
+        {
+          "height": 92,
+          "paddingLeft": "12px",
+          "minHeight": "92px"
+        },
+        {
+          "height": 92,
+          "paddingLeft": "12px",
+          "minHeight": "92px"
+        },
+        {
+          "height": 92,
+          "paddingLeft": "12px",
+          "minHeight": "92px"
+        },
+        {
+          "height": 92,
+          "paddingLeft": "12px",
+          "minHeight": "92px"
+        },
+        {
+          "height": 92,
+          "paddingLeft": "12px",
+          "minHeight": "92px"
+        },
+        {
+          "height": 92,
+          "paddingLeft": "12px",
+          "minHeight": "92px"
+        },
+        {
+          "height": 92,
+          "paddingLeft": "12px",
+          "minHeight": "92px"
+        },
+        {
+          "height": 92,
+          "paddingLeft": "12px",
+          "minHeight": "92px"
+        }
+      ],
+      "cityHero": {
+        "ratio": 1.7777777777777777,
+        "fit": "cover",
+        "fallback": false
+      }
+    },
+    "414": {
+      "viewport": 414,
+      "scrollWidth": 414,
+      "thumbs": [
+        {
+          "width": 56,
+          "height": 56,
+          "radius": "8px",
+          "fit": "cover",
+          "loaded": true,
+          "naturalWidth": 800,
+          "loading": "eager",
+          "fetchPriority": "high",
+          "webp": true,
+          "placeholder": false,
+          "alt": "广西壮族自治区桂林市秀峰区独秀峰-王城景区"
+        },
+        {
+          "width": 56,
+          "height": 56,
+          "radius": "8px",
+          "fit": "cover",
+          "loaded": true,
+          "naturalWidth": 800,
+          "loading": "eager",
+          "fetchPriority": "",
+          "webp": true,
+          "placeholder": false,
+          "alt": "桂林两江四湖·象山景区"
+        },
+        {
+          "width": 56,
+          "height": 56,
+          "radius": "8px",
+          "fit": "",
+          "loaded": false,
+          "naturalWidth": 0,
+          "loading": "",
+          "fetchPriority": "",
+          "webp": false,
+          "placeholder": true,
+          "alt": ""
+        },
+        {
+          "width": 56,
+          "height": 56,
+          "radius": "8px",
+          "fit": "",
+          "loaded": false,
+          "naturalWidth": 0,
+          "loading": "",
+          "fetchPriority": "",
+          "webp": false,
+          "placeholder": true,
+          "alt": ""
+        },
+        {
+          "width": 56,
+          "height": 56,
+          "radius": "8px",
+          "fit": "",
+          "loaded": false,
+          "naturalWidth": 0,
+          "loading": "",
+          "fetchPriority": "",
+          "webp": false,
+          "placeholder": true,
+          "alt": ""
+        },
+        {
+          "width": 56,
+          "height": 56,
+          "radius": "8px",
+          "fit": "",
+          "loaded": false,
+          "naturalWidth": 0,
+          "loading": "",
+          "fetchPriority": "",
+          "webp": false,
+          "placeholder": true,
+          "alt": ""
+        },
+        {
+          "width": 56,
+          "height": 56,
+          "radius": "8px",
+          "fit": "",
+          "loaded": false,
+          "naturalWidth": 0,
+          "loading": "",
+          "fetchPriority": "",
+          "webp": false,
+          "placeholder": true,
+          "alt": ""
+        },
+        {
+          "width": 56,
+          "height": 56,
+          "radius": "8px",
+          "fit": "",
+          "loaded": false,
+          "naturalWidth": 0,
+          "loading": "",
+          "fetchPriority": "",
+          "webp": false,
+          "placeholder": true,
+          "alt": ""
+        },
+        {
+          "width": 56,
+          "height": 56,
+          "radius": "8px",
+          "fit": "",
+          "loaded": false,
+          "naturalWidth": 0,
+          "loading": "",
+          "fetchPriority": "",
+          "webp": false,
+          "placeholder": true,
+          "alt": ""
+        },
+        {
+          "width": 56,
+          "height": 56,
+          "radius": "8px",
+          "fit": "",
+          "loaded": false,
+          "naturalWidth": 0,
+          "loading": "",
+          "fetchPriority": "",
+          "webp": false,
+          "placeholder": true,
+          "alt": ""
+        },
+        {
+          "width": 56,
+          "height": 56,
+          "radius": "8px",
+          "fit": "",
+          "loaded": false,
+          "naturalWidth": 0,
+          "loading": "",
+          "fetchPriority": "",
+          "webp": false,
+          "placeholder": true,
+          "alt": ""
+        },
+        {
+          "width": 56,
+          "height": 56,
+          "radius": "8px",
+          "fit": "",
+          "loaded": false,
+          "naturalWidth": 0,
+          "loading": "",
+          "fetchPriority": "",
+          "webp": false,
+          "placeholder": true,
+          "alt": ""
+        },
+        {
+          "width": 56,
+          "height": 56,
+          "radius": "8px",
+          "fit": "",
+          "loaded": false,
+          "naturalWidth": 0,
+          "loading": "",
+          "fetchPriority": "",
+          "webp": false,
+          "placeholder": true,
+          "alt": ""
+        },
+        {
+          "width": 56,
+          "height": 56,
+          "radius": "8px",
+          "fit": "",
+          "loaded": false,
+          "naturalWidth": 0,
+          "loading": "",
+          "fetchPriority": "",
+          "webp": false,
+          "placeholder": true,
+          "alt": ""
+        },
+        {
+          "width": 56,
+          "height": 56,
+          "radius": "8px",
+          "fit": "",
+          "loaded": false,
+          "naturalWidth": 0,
+          "loading": "",
+          "fetchPriority": "",
+          "webp": false,
+          "placeholder": true,
+          "alt": ""
+        },
+        {
+          "width": 56,
+          "height": 56,
+          "radius": "8px",
+          "fit": "cover",
+          "loaded": true,
+          "naturalWidth": 800,
+          "loading": "lazy",
+          "fetchPriority": "",
+          "webp": true,
+          "placeholder": false,
+          "alt": "桂林龙胜龙脊梯田景区"
+        },
+        {
+          "width": 56,
+          "height": 56,
+          "radius": "8px",
+          "fit": "",
+          "loaded": false,
+          "naturalWidth": 0,
+          "loading": "",
+          "fetchPriority": "",
+          "webp": false,
+          "placeholder": true,
+          "alt": ""
+        },
+        {
+          "width": 56,
+          "height": 56,
+          "radius": "8px",
+          "fit": "",
+          "loaded": false,
+          "naturalWidth": 0,
+          "loading": "",
+          "fetchPriority": "",
+          "webp": false,
+          "placeholder": true,
+          "alt": ""
+        },
+        {
+          "width": 56,
+          "height": 56,
+          "radius": "8px",
+          "fit": "",
+          "loaded": false,
+          "naturalWidth": 0,
+          "loading": "",
+          "fetchPriority": "",
+          "webp": false,
+          "placeholder": true,
+          "alt": ""
+        },
+        {
+          "width": 56,
+          "height": 56,
+          "radius": "8px",
+          "fit": "",
+          "loaded": false,
+          "naturalWidth": 0,
+          "loading": "",
+          "fetchPriority": "",
+          "webp": false,
+          "placeholder": true,
+          "alt": ""
+        }
+      ],
+      "rows": [
+        {
+          "height": 92,
+          "paddingLeft": "12px",
+          "minHeight": "92px"
+        },
+        {
+          "height": 92,
+          "paddingLeft": "12px",
+          "minHeight": "92px"
+        },
+        {
+          "height": 92,
+          "paddingLeft": "12px",
+          "minHeight": "92px"
+        },
+        {
+          "height": 92,
+          "paddingLeft": "12px",
+          "minHeight": "92px"
+        },
+        {
+          "height": 92,
+          "paddingLeft": "12px",
+          "minHeight": "92px"
+        },
+        {
+          "height": 92,
+          "paddingLeft": "12px",
+          "minHeight": "92px"
+        },
+        {
+          "height": 92,
+          "paddingLeft": "12px",
+          "minHeight": "92px"
+        },
+        {
+          "height": 92,
+          "paddingLeft": "12px",
+          "minHeight": "92px"
+        },
+        {
+          "height": 92,
+          "paddingLeft": "12px",
+          "minHeight": "92px"
+        },
+        {
+          "height": 92,
+          "paddingLeft": "12px",
+          "minHeight": "92px"
+        },
+        {
+          "height": 92,
+          "paddingLeft": "12px",
+          "minHeight": "92px"
+        },
+        {
+          "height": 92,
+          "paddingLeft": "12px",
+          "minHeight": "92px"
+        },
+        {
+          "height": 92,
+          "paddingLeft": "12px",
+          "minHeight": "92px"
+        },
+        {
+          "height": 92,
+          "paddingLeft": "12px",
+          "minHeight": "92px"
+        },
+        {
+          "height": 92,
+          "paddingLeft": "12px",
+          "minHeight": "92px"
+        },
+        {
+          "height": 92,
+          "paddingLeft": "12px",
+          "minHeight": "92px"
+        },
+        {
+          "height": 92,
+          "paddingLeft": "12px",
+          "minHeight": "92px"
+        },
+        {
+          "height": 92,
+          "paddingLeft": "12px",
+          "minHeight": "92px"
+        },
+        {
+          "height": 92,
+          "paddingLeft": "12px",
+          "minHeight": "92px"
+        },
+        {
+          "height": 92,
+          "paddingLeft": "12px",
+          "minHeight": "92px"
+        }
+      ],
+      "cityHero": {
+        "ratio": 1.7777777777777777,
+        "fit": "cover",
+        "fallback": false
+      }
+    },
+    "520": {
+      "viewport": 520,
+      "scrollWidth": 520,
+      "thumbs": [
+        {
+          "width": 56,
+          "height": 56,
+          "radius": "8px",
+          "fit": "cover",
+          "loaded": true,
+          "naturalWidth": 800,
+          "loading": "eager",
+          "fetchPriority": "high",
+          "webp": true,
+          "placeholder": false,
+          "alt": "广西壮族自治区桂林市秀峰区独秀峰-王城景区"
+        },
+        {
+          "width": 56,
+          "height": 56,
+          "radius": "8px",
+          "fit": "cover",
+          "loaded": true,
+          "naturalWidth": 800,
+          "loading": "eager",
+          "fetchPriority": "",
+          "webp": true,
+          "placeholder": false,
+          "alt": "桂林两江四湖·象山景区"
+        },
+        {
+          "width": 56,
+          "height": 56,
+          "radius": "8px",
+          "fit": "",
+          "loaded": false,
+          "naturalWidth": 0,
+          "loading": "",
+          "fetchPriority": "",
+          "webp": false,
+          "placeholder": true,
+          "alt": ""
+        },
+        {
+          "width": 56,
+          "height": 56,
+          "radius": "8px",
+          "fit": "",
+          "loaded": false,
+          "naturalWidth": 0,
+          "loading": "",
+          "fetchPriority": "",
+          "webp": false,
+          "placeholder": true,
+          "alt": ""
+        },
+        {
+          "width": 56,
+          "height": 56,
+          "radius": "8px",
+          "fit": "",
+          "loaded": false,
+          "naturalWidth": 0,
+          "loading": "",
+          "fetchPriority": "",
+          "webp": false,
+          "placeholder": true,
+          "alt": ""
+        },
+        {
+          "width": 56,
+          "height": 56,
+          "radius": "8px",
+          "fit": "",
+          "loaded": false,
+          "naturalWidth": 0,
+          "loading": "",
+          "fetchPriority": "",
+          "webp": false,
+          "placeholder": true,
+          "alt": ""
+        },
+        {
+          "width": 56,
+          "height": 56,
+          "radius": "8px",
+          "fit": "",
+          "loaded": false,
+          "naturalWidth": 0,
+          "loading": "",
+          "fetchPriority": "",
+          "webp": false,
+          "placeholder": true,
+          "alt": ""
+        },
+        {
+          "width": 56,
+          "height": 56,
+          "radius": "8px",
+          "fit": "",
+          "loaded": false,
+          "naturalWidth": 0,
+          "loading": "",
+          "fetchPriority": "",
+          "webp": false,
+          "placeholder": true,
+          "alt": ""
+        },
+        {
+          "width": 56,
+          "height": 56,
+          "radius": "8px",
+          "fit": "",
+          "loaded": false,
+          "naturalWidth": 0,
+          "loading": "",
+          "fetchPriority": "",
+          "webp": false,
+          "placeholder": true,
+          "alt": ""
+        },
+        {
+          "width": 56,
+          "height": 56,
+          "radius": "8px",
+          "fit": "",
+          "loaded": false,
+          "naturalWidth": 0,
+          "loading": "",
+          "fetchPriority": "",
+          "webp": false,
+          "placeholder": true,
+          "alt": ""
+        },
+        {
+          "width": 56,
+          "height": 56,
+          "radius": "8px",
+          "fit": "",
+          "loaded": false,
+          "naturalWidth": 0,
+          "loading": "",
+          "fetchPriority": "",
+          "webp": false,
+          "placeholder": true,
+          "alt": ""
+        },
+        {
+          "width": 56,
+          "height": 56,
+          "radius": "8px",
+          "fit": "",
+          "loaded": false,
+          "naturalWidth": 0,
+          "loading": "",
+          "fetchPriority": "",
+          "webp": false,
+          "placeholder": true,
+          "alt": ""
+        },
+        {
+          "width": 56,
+          "height": 56,
+          "radius": "8px",
+          "fit": "",
+          "loaded": false,
+          "naturalWidth": 0,
+          "loading": "",
+          "fetchPriority": "",
+          "webp": false,
+          "placeholder": true,
+          "alt": ""
+        },
+        {
+          "width": 56,
+          "height": 56,
+          "radius": "8px",
+          "fit": "",
+          "loaded": false,
+          "naturalWidth": 0,
+          "loading": "",
+          "fetchPriority": "",
+          "webp": false,
+          "placeholder": true,
+          "alt": ""
+        },
+        {
+          "width": 56,
+          "height": 56,
+          "radius": "8px",
+          "fit": "",
+          "loaded": false,
+          "naturalWidth": 0,
+          "loading": "",
+          "fetchPriority": "",
+          "webp": false,
+          "placeholder": true,
+          "alt": ""
+        },
+        {
+          "width": 56,
+          "height": 56,
+          "radius": "8px",
+          "fit": "cover",
+          "loaded": true,
+          "naturalWidth": 800,
+          "loading": "lazy",
+          "fetchPriority": "",
+          "webp": true,
+          "placeholder": false,
+          "alt": "桂林龙胜龙脊梯田景区"
+        },
+        {
+          "width": 56,
+          "height": 56,
+          "radius": "8px",
+          "fit": "",
+          "loaded": false,
+          "naturalWidth": 0,
+          "loading": "",
+          "fetchPriority": "",
+          "webp": false,
+          "placeholder": true,
+          "alt": ""
+        },
+        {
+          "width": 56,
+          "height": 56,
+          "radius": "8px",
+          "fit": "",
+          "loaded": false,
+          "naturalWidth": 0,
+          "loading": "",
+          "fetchPriority": "",
+          "webp": false,
+          "placeholder": true,
+          "alt": ""
+        },
+        {
+          "width": 56,
+          "height": 56,
+          "radius": "8px",
+          "fit": "",
+          "loaded": false,
+          "naturalWidth": 0,
+          "loading": "",
+          "fetchPriority": "",
+          "webp": false,
+          "placeholder": true,
+          "alt": ""
+        },
+        {
+          "width": 56,
+          "height": 56,
+          "radius": "8px",
+          "fit": "",
+          "loaded": false,
+          "naturalWidth": 0,
+          "loading": "",
+          "fetchPriority": "",
+          "webp": false,
+          "placeholder": true,
+          "alt": ""
+        }
+      ],
+      "rows": [
+        {
+          "height": 92,
+          "paddingLeft": "12px",
+          "minHeight": "92px"
+        },
+        {
+          "height": 92,
+          "paddingLeft": "12px",
+          "minHeight": "92px"
+        },
+        {
+          "height": 92,
+          "paddingLeft": "12px",
+          "minHeight": "92px"
+        },
+        {
+          "height": 92,
+          "paddingLeft": "12px",
+          "minHeight": "92px"
+        },
+        {
+          "height": 92,
+          "paddingLeft": "12px",
+          "minHeight": "92px"
+        },
+        {
+          "height": 92,
+          "paddingLeft": "12px",
+          "minHeight": "92px"
+        },
+        {
+          "height": 92,
+          "paddingLeft": "12px",
+          "minHeight": "92px"
+        },
+        {
+          "height": 92,
+          "paddingLeft": "12px",
+          "minHeight": "92px"
+        },
+        {
+          "height": 92,
+          "paddingLeft": "12px",
+          "minHeight": "92px"
+        },
+        {
+          "height": 92,
+          "paddingLeft": "12px",
+          "minHeight": "92px"
+        },
+        {
+          "height": 92,
+          "paddingLeft": "12px",
+          "minHeight": "92px"
+        },
+        {
+          "height": 92,
+          "paddingLeft": "12px",
+          "minHeight": "92px"
+        },
+        {
+          "height": 92,
+          "paddingLeft": "12px",
+          "minHeight": "92px"
+        },
+        {
+          "height": 92,
+          "paddingLeft": "12px",
+          "minHeight": "92px"
+        },
+        {
+          "height": 92,
+          "paddingLeft": "12px",
+          "minHeight": "92px"
+        },
+        {
+          "height": 92,
+          "paddingLeft": "12px",
+          "minHeight": "92px"
+        },
+        {
+          "height": 92,
+          "paddingLeft": "12px",
+          "minHeight": "92px"
+        },
+        {
+          "height": 92,
+          "paddingLeft": "12px",
+          "minHeight": "92px"
+        },
+        {
+          "height": 92,
+          "paddingLeft": "12px",
+          "minHeight": "92px"
+        },
+        {
+          "height": 92,
+          "paddingLeft": "12px",
+          "minHeight": "92px"
+        }
+      ],
+      "cityHero": {
+        "ratio": 1.7777777777777777,
+        "fit": "cover",
+        "fallback": false
+      }
+    }
+  },
+  "interactions": {
+    "detail": {
+      "naturalWidth": 1200,
+      "fit": "cover",
+      "position": "50% 40%",
+      "heroHeight": 210,
+      "shadeHeight": 84,
+      "gradient": "linear-gradient(to top, rgba(0, 0, 0, 0.28), rgba(0, 0, 0, 0))",
+      "credit": "图片来源：官方发布"
+    },
+    "cityFallback": {
+      "text": "",
+      "hasLogo": true
+    },
+    "homeCards": [
+      "http://127.0.0.1:5173/src/assets/images/destinations/guilin-lijiang-card-800.webp?t=1795669512671",
+      "http://127.0.0.1:5173/src/assets/images/destinations/nanning-skyline-card-800.webp?t=1795669512671",
+      "http://127.0.0.1:5173/src/assets/images/destinations/liuzhou-liujiang-card-800.webp?t=1795669512671"
+    ],
+    "cityLogos": [
+      "http://127.0.0.1:5173/src/assets/images/cities/city-guilin-128.png",
+      "http://127.0.0.1:5173/src/assets/images/cities/city-nanning-128.png",
+      "http://127.0.0.1:5173/src/assets/images/cities/city-liuzhou-128.png",
+      "http://127.0.0.1:5173/src/assets/images/cities/city-wuzhou-128.png",
+      "http://127.0.0.1:5173/src/assets/images/cities/city-beihai-128.png",
+      "http://127.0.0.1:5173/src/assets/images/cities/city-fangchenggang-128.png",
+      "http://127.0.0.1:5173/src/assets/images/cities/city-qinzhou-128.png",
+      "http://127.0.0.1:5173/src/assets/images/cities/city-guigang-128.png",
+      "http://127.0.0.1:5173/src/assets/images/cities/city-yulin-128.png",
+      "http://127.0.0.1:5173/src/assets/images/cities/city-baise-128.png",
+      "http://127.0.0.1:5173/src/assets/images/cities/city-hezhou-128.png",
+      "http://127.0.0.1:5173/src/assets/images/cities/city-hechi-128.png",
+      "http://127.0.0.1:5173/src/assets/images/cities/city-laibin-128.png",
+      "http://127.0.0.1:5173/src/assets/images/cities/city-chongzuo-128.png"
+    ]
+  },
+  "slow3G": {
+    "before": 92,
+    "after": 92,
+    "firstLoading": {
+      "loading": "eager",
+      "priority": "high"
+    },
+    "loaded": 6
+  },
+  "locales": {
+    "vi-VN": {
+      "alt": "DuXiuFengWangCheng Scenic Area, Guilin",
+      "overflow": 0
+    },
+    "th-TH": {
+      "alt": "DuXiuFengWangCheng Scenic Area, Guilin",
+      "overflow": 0
+    }
+  },
+  "build": {
+    "missingDist": [],
+    "manifestImages": 40,
+    "raw": 32354267,
+    "gzip": 32296826
+  },
+  "errors": [],
+  "failures": [],
+  "badImages": []
+}

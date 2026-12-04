@@ -34,11 +34,11 @@ const ICONS: Record<TimelineNode['type'], string> = {
 .rail__title { display: flex; align-items: center; gap: 6px; font-size: 12.5px; font-weight: 800; color: var(--ink-800); letter-spacing: 0.05em; margin-bottom: 10px; }
 .rail__empty { font-size: 12px; color: var(--text-3); }
 .rail__list { display: flex; flex-direction: column; position: relative; padding-left: 4px; }
-.rail__list::before { content: ''; position: absolute; left: 13px; top: 8px; bottom: 8px; width: 2px; background: linear-gradient(180deg, var(--jade-300), var(--jade-100)); border-radius: 2px; }
+.rail__list::before { content: ''; position: absolute; left: 13px; top: 10px; bottom: 10px; width: 2px; background: var(--jade-300); border-radius: 2px; }
 .rail__node {
   display: flex; align-items: center; gap: 9px;
   background: none; border: none; cursor: pointer;
-  padding: 7px 6px; border-radius: 10px; text-align: left;
+  padding: 7px 6px; min-height: 44px; border-radius: 10px; text-align: left;
   position: relative;
   transition: background var(--dur-fast);
 }
@@ -51,5 +51,5 @@ const ICONS: Record<TimelineNode['type'], string> = {
 }
 .rail__node--on .rail__dot { border-color: var(--cinnabar); color: var(--cinnabar); }
 .rail__label { flex: 1; font-size: 12px; font-weight: 600; color: var(--text); min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.rail__time { font-size: 10.5px; color: var(--text-3); }
+.rail__time { font-size: 11.5px; color: var(--text-3); }
 </style>

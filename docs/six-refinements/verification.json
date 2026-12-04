@@ -1,0 +1,1069 @@
+{
+  "layouts": {
+    "zh-CN-375": {
+      "viewport": 375,
+      "scrollWidth": 375,
+      "horizontalOverflow": false,
+      "banner": {
+        "x": 0,
+        "y": 372.578125,
+        "width": 375,
+        "height": 178.5625,
+        "right": 375,
+        "bottom": 551.140625
+      },
+      "bannerStyle": {
+        "background": "rgba(0, 0, 0, 0)",
+        "border": "0px",
+        "shadow": "none",
+        "padding": "0px",
+        "radius": "20px"
+      },
+      "bannerImage": {
+        "width": "1600",
+        "height": "762",
+        "naturalWidth": 1600,
+        "naturalHeight": 762
+      },
+      "bannerTextOverlap": false,
+      "bannerTitleContrast": 5.94,
+      "bannerSubtitleContrast": 6.42,
+      "departNoWrap": true,
+      "arrowSize": 14,
+      "languageTrigger": {
+        "x": 299,
+        "y": 12,
+        "width": 64,
+        "height": 44,
+        "right": 363,
+        "bottom": 56
+      },
+      "languagePill": {
+        "x": 303,
+        "y": 18,
+        "width": 56,
+        "height": 32,
+        "right": 359,
+        "bottom": 50
+      },
+      "tabbar": {
+        "x": 0,
+        "y": 840,
+        "width": 375,
+        "height": 60,
+        "right": 375,
+        "bottom": 900
+      },
+      "assistant": {
+        "x": 151.5,
+        "y": 841,
+        "width": 72,
+        "height": 60,
+        "right": 223.5,
+        "bottom": 901
+      },
+      "logo": {
+        "x": 161.5,
+        "y": 845,
+        "width": 52,
+        "height": 52,
+        "right": 213.5,
+        "bottom": 897
+      },
+      "assistantInside": true,
+      "assistantCenterOffset": 1,
+      "assistantGaps": [
+        10,
+        10
+      ],
+      "secondTabText": "目的地",
+      "tabOverflow": [],
+      "destinationCount": 14,
+      "imageCards": 3,
+      "placeholderCards": 11,
+      "equalCards": true,
+      "cardRatio": 0.7500174910795494,
+      "railScrollable": true,
+      "names": []
+    },
+    "zh-CN-390": {
+      "viewport": 390,
+      "scrollWidth": 390,
+      "horizontalOverflow": false,
+      "banner": {
+        "x": 0,
+        "y": 381.40625,
+        "width": 390,
+        "height": 185.703125,
+        "right": 390,
+        "bottom": 567.109375
+      },
+      "bannerStyle": {
+        "background": "rgba(0, 0, 0, 0)",
+        "border": "0px",
+        "shadow": "none",
+        "padding": "0px",
+        "radius": "20px"
+      },
+      "bannerImage": {
+        "width": "1600",
+        "height": "762",
+        "naturalWidth": 1600,
+        "naturalHeight": 762
+      },
+      "bannerTextOverlap": false,
+      "bannerTitleContrast": 6.09,
+      "bannerSubtitleContrast": 6.5,
+      "departNoWrap": true,
+      "arrowSize": 14,
+      "languageTrigger": {
+        "x": 314,
+        "y": 12,
+        "width": 64,
+        "height": 44,
+        "right": 378,
+        "bottom": 56
+      },
+      "languagePill": {
+        "x": 318,
+        "y": 18,
+        "width": 56,
+        "height": 32,
+        "right": 374,
+        "bottom": 50
+      },
+      "tabbar": {
+        "x": 0,
+        "y": 840,
+        "width": 390,
+        "height": 60,
+        "right": 390,
+        "bottom": 900
+      },
+      "assistant": {
+        "x": 159,
+        "y": 841,
+        "width": 72,
+        "height": 60,
+        "right": 231,
+        "bottom": 901
+      },
+      "logo": {
+        "x": 169,
+        "y": 845,
+        "width": 52,
+        "height": 52,
+        "right": 221,
+        "bottom": 897
+      },
+      "assistantInside": true,
+      "assistantCenterOffset": 1,
+      "assistantGaps": [
+        10,
+        10
+      ],
+      "secondTabText": "目的地",
+      "tabOverflow": [],
+      "destinationCount": 14,
+      "imageCards": 3,
+      "placeholderCards": 11,
+      "equalCards": true,
+      "cardRatio": 0.7500167414451215,
+      "railScrollable": true,
+      "names": []
+    },
+    "zh-CN-414": {
+      "viewport": 414,
+      "scrollWidth": 414,
+      "horizontalOverflow": false,
+      "banner": {
+        "x": 0,
+        "y": 395.515625,
+        "width": 414,
+        "height": 197.140625,
+        "right": 414,
+        "bottom": 592.65625
+      },
+      "bannerStyle": {
+        "background": "rgba(0, 0, 0, 0)",
+        "border": "0px",
+        "shadow": "none",
+        "padding": "0px",
+        "radius": "20px"
+      },
+      "bannerImage": {
+        "width": "1600",
+        "height": "762",
+        "naturalWidth": 1600,
+        "naturalHeight": 762
+      },
+      "bannerTextOverlap": false,
+      "bannerTitleContrast": 6.31,
+      "bannerSubtitleContrast": 6.61,
+      "departNoWrap": true,
+      "arrowSize": 14,
+      "languageTrigger": {
+        "x": 338,
+        "y": 12,
+        "width": 64,
+        "height": 44,
+        "right": 402,
+        "bottom": 56
+      },
+      "languagePill": {
+        "x": 342,
+        "y": 18,
+        "width": 56,
+        "height": 32,
+        "right": 398,
+        "bottom": 50
+      },
+      "tabbar": {
+        "x": 0,
+        "y": 840,
+        "width": 414,
+        "height": 60,
+        "right": 414,
+        "bottom": 900
+      },
+      "assistant": {
+        "x": 171,
+        "y": 841,
+        "width": 72,
+        "height": 60,
+        "right": 243,
+        "bottom": 901
+      },
+      "logo": {
+        "x": 181,
+        "y": 845,
+        "width": 52,
+        "height": 52,
+        "right": 233,
+        "bottom": 897
+      },
+      "assistantInside": true,
+      "assistantCenterOffset": 1,
+      "assistantGaps": [
+        10,
+        10
+      ],
+      "secondTabText": "目的地",
+      "tabOverflow": [],
+      "destinationCount": 14,
+      "imageCards": 3,
+      "placeholderCards": 11,
+      "equalCards": true,
+      "cardRatio": 0.7500156671053456,
+      "railScrollable": true,
+      "names": []
+    },
+    "zh-CN-520": {
+      "viewport": 520,
+      "scrollWidth": 520,
+      "horizontalOverflow": false,
+      "banner": {
+        "x": 0,
+        "y": 457.875,
+        "width": 520,
+        "height": 247.609375,
+        "right": 520,
+        "bottom": 705.484375
+      },
+      "bannerStyle": {
+        "background": "rgba(0, 0, 0, 0)",
+        "border": "0px",
+        "shadow": "none",
+        "padding": "0px",
+        "radius": "20px"
+      },
+      "bannerImage": {
+        "width": "1600",
+        "height": "762",
+        "naturalWidth": 1600,
+        "naturalHeight": 762
+      },
+      "bannerTextOverlap": false,
+      "bannerTitleContrast": 7.12,
+      "bannerSubtitleContrast": 7.01,
+      "departNoWrap": true,
+      "arrowSize": 14,
+      "languageTrigger": {
+        "x": 444,
+        "y": 12,
+        "width": 64,
+        "height": 44,
+        "right": 508,
+        "bottom": 56
+      },
+      "languagePill": {
+        "x": 448,
+        "y": 18,
+        "width": 56,
+        "height": 32,
+        "right": 504,
+        "bottom": 50
+      },
+      "tabbar": {
+        "x": 0,
+        "y": 840,
+        "width": 520,
+        "height": 60,
+        "right": 520,
+        "bottom": 900
+      },
+      "assistant": {
+        "x": 224,
+        "y": 841,
+        "width": 72,
+        "height": 60,
+        "right": 296,
+        "bottom": 901
+      },
+      "logo": {
+        "x": 234,
+        "y": 845,
+        "width": 52,
+        "height": 52,
+        "right": 286,
+        "bottom": 897
+      },
+      "assistantInside": true,
+      "assistantCenterOffset": 1,
+      "assistantGaps": [
+        10,
+        10
+      ],
+      "secondTabText": "目的地",
+      "tabOverflow": [],
+      "destinationCount": 14,
+      "imageCards": 3,
+      "placeholderCards": 11,
+      "equalCards": true,
+      "cardRatio": 0.75,
+      "railScrollable": true,
+      "names": []
+    },
+    "vi-VN-375": {
+      "viewport": 375,
+      "scrollWidth": 375,
+      "horizontalOverflow": false,
+      "banner": {
+        "x": 0,
+        "y": 372.578125,
+        "width": 375,
+        "height": 178.5625,
+        "right": 375,
+        "bottom": 551.140625
+      },
+      "bannerStyle": {
+        "background": "rgba(0, 0, 0, 0)",
+        "border": "0px",
+        "shadow": "none",
+        "padding": "0px",
+        "radius": "20px"
+      },
+      "bannerImage": {
+        "width": "1600",
+        "height": "762",
+        "naturalWidth": 1600,
+        "naturalHeight": 762
+      },
+      "bannerTextOverlap": false,
+      "bannerTitleContrast": 5.09,
+      "bannerSubtitleContrast": 6.42,
+      "departNoWrap": true,
+      "arrowSize": 14,
+      "languageTrigger": {
+        "x": 299,
+        "y": 12,
+        "width": 64,
+        "height": 44,
+        "right": 363,
+        "bottom": 56
+      },
+      "languagePill": {
+        "x": 303,
+        "y": 18,
+        "width": 56,
+        "height": 32,
+        "right": 359,
+        "bottom": 50
+      },
+      "tabbar": {
+        "x": 0,
+        "y": 840,
+        "width": 375,
+        "height": 60,
+        "right": 375,
+        "bottom": 900
+      },
+      "assistant": {
+        "x": 151.5,
+        "y": 841,
+        "width": 72,
+        "height": 60,
+        "right": 223.5,
+        "bottom": 901
+      },
+      "logo": {
+        "x": 161.5,
+        "y": 845,
+        "width": 52,
+        "height": 52,
+        "right": 213.5,
+        "bottom": 897
+      },
+      "assistantInside": true,
+      "assistantCenterOffset": 1,
+      "assistantGaps": [
+        10,
+        10
+      ],
+      "secondTabText": "Điểm đến",
+      "tabOverflow": [],
+      "destinationCount": 14,
+      "imageCards": 3,
+      "placeholderCards": 11,
+      "equalCards": true,
+      "cardRatio": 0.7500174910795494,
+      "railScrollable": true,
+      "names": []
+    },
+    "vi-VN-390": {
+      "viewport": 390,
+      "scrollWidth": 390,
+      "horizontalOverflow": false,
+      "banner": {
+        "x": 0,
+        "y": 381.40625,
+        "width": 390,
+        "height": 185.703125,
+        "right": 390,
+        "bottom": 567.109375
+      },
+      "bannerStyle": {
+        "background": "rgba(0, 0, 0, 0)",
+        "border": "0px",
+        "shadow": "none",
+        "padding": "0px",
+        "radius": "20px"
+      },
+      "bannerImage": {
+        "width": "1600",
+        "height": "762",
+        "naturalWidth": 1600,
+        "naturalHeight": 762
+      },
+      "bannerTextOverlap": false,
+      "bannerTitleContrast": 5.24,
+      "bannerSubtitleContrast": 6.5,
+      "departNoWrap": true,
+      "arrowSize": 14,
+      "languageTrigger": {
+        "x": 314,
+        "y": 12,
+        "width": 64,
+        "height": 44,
+        "right": 378,
+        "bottom": 56
+      },
+      "languagePill": {
+        "x": 318,
+        "y": 18,
+        "width": 56,
+        "height": 32,
+        "right": 374,
+        "bottom": 50
+      },
+      "tabbar": {
+        "x": 0,
+        "y": 840,
+        "width": 390,
+        "height": 60,
+        "right": 390,
+        "bottom": 900
+      },
+      "assistant": {
+        "x": 159,
+        "y": 841,
+        "width": 72,
+        "height": 60,
+        "right": 231,
+        "bottom": 901
+      },
+      "logo": {
+        "x": 169,
+        "y": 845,
+        "width": 52,
+        "height": 52,
+        "right": 221,
+        "bottom": 897
+      },
+      "assistantInside": true,
+      "assistantCenterOffset": 1,
+      "assistantGaps": [
+        10,
+        10
+      ],
+      "secondTabText": "Điểm đến",
+      "tabOverflow": [],
+      "destinationCount": 14,
+      "imageCards": 3,
+      "placeholderCards": 11,
+      "equalCards": true,
+      "cardRatio": 0.7500167414451215,
+      "railScrollable": true,
+      "names": []
+    },
+    "vi-VN-414": {
+      "viewport": 414,
+      "scrollWidth": 414,
+      "horizontalOverflow": false,
+      "banner": {
+        "x": 0,
+        "y": 395.515625,
+        "width": 414,
+        "height": 197.140625,
+        "right": 414,
+        "bottom": 592.65625
+      },
+      "bannerStyle": {
+        "background": "rgba(0, 0, 0, 0)",
+        "border": "0px",
+        "shadow": "none",
+        "padding": "0px",
+        "radius": "20px"
+      },
+      "bannerImage": {
+        "width": "1600",
+        "height": "762",
+        "naturalWidth": 1600,
+        "naturalHeight": 762
+      },
+      "bannerTextOverlap": false,
+      "bannerTitleContrast": 6.31,
+      "bannerSubtitleContrast": 6.61,
+      "departNoWrap": true,
+      "arrowSize": 14,
+      "languageTrigger": {
+        "x": 338,
+        "y": 12,
+        "width": 64,
+        "height": 44,
+        "right": 402,
+        "bottom": 56
+      },
+      "languagePill": {
+        "x": 342,
+        "y": 18,
+        "width": 56,
+        "height": 32,
+        "right": 398,
+        "bottom": 50
+      },
+      "tabbar": {
+        "x": 0,
+        "y": 840,
+        "width": 414,
+        "height": 60,
+        "right": 414,
+        "bottom": 900
+      },
+      "assistant": {
+        "x": 171,
+        "y": 841,
+        "width": 72,
+        "height": 60,
+        "right": 243,
+        "bottom": 901
+      },
+      "logo": {
+        "x": 181,
+        "y": 845,
+        "width": 52,
+        "height": 52,
+        "right": 233,
+        "bottom": 897
+      },
+      "assistantInside": true,
+      "assistantCenterOffset": 1,
+      "assistantGaps": [
+        10,
+        10
+      ],
+      "secondTabText": "Điểm đến",
+      "tabOverflow": [],
+      "destinationCount": 14,
+      "imageCards": 3,
+      "placeholderCards": 11,
+      "equalCards": true,
+      "cardRatio": 0.7500156671053456,
+      "railScrollable": true,
+      "names": []
+    },
+    "vi-VN-520": {
+      "viewport": 520,
+      "scrollWidth": 520,
+      "horizontalOverflow": false,
+      "banner": {
+        "x": 0,
+        "y": 457.875,
+        "width": 520,
+        "height": 247.609375,
+        "right": 520,
+        "bottom": 705.484375
+      },
+      "bannerStyle": {
+        "background": "rgba(0, 0, 0, 0)",
+        "border": "0px",
+        "shadow": "none",
+        "padding": "0px",
+        "radius": "20px"
+      },
+      "bannerImage": {
+        "width": "1600",
+        "height": "762",
+        "naturalWidth": 1600,
+        "naturalHeight": 762
+      },
+      "bannerTextOverlap": false,
+      "bannerTitleContrast": 7.12,
+      "bannerSubtitleContrast": 7.01,
+      "departNoWrap": true,
+      "arrowSize": 14,
+      "languageTrigger": {
+        "x": 444,
+        "y": 12,
+        "width": 64,
+        "height": 44,
+        "right": 508,
+        "bottom": 56
+      },
+      "languagePill": {
+        "x": 448,
+        "y": 18,
+        "width": 56,
+        "height": 32,
+        "right": 504,
+        "bottom": 50
+      },
+      "tabbar": {
+        "x": 0,
+        "y": 840,
+        "width": 520,
+        "height": 60,
+        "right": 520,
+        "bottom": 900
+      },
+      "assistant": {
+        "x": 224,
+        "y": 841,
+        "width": 72,
+        "height": 60,
+        "right": 296,
+        "bottom": 901
+      },
+      "logo": {
+        "x": 234,
+        "y": 845,
+        "width": 52,
+        "height": 52,
+        "right": 286,
+        "bottom": 897
+      },
+      "assistantInside": true,
+      "assistantCenterOffset": 1,
+      "assistantGaps": [
+        10,
+        10
+      ],
+      "secondTabText": "Điểm đến",
+      "tabOverflow": [],
+      "destinationCount": 14,
+      "imageCards": 3,
+      "placeholderCards": 11,
+      "equalCards": true,
+      "cardRatio": 0.75,
+      "railScrollable": true,
+      "names": []
+    },
+    "th-TH-375": {
+      "viewport": 375,
+      "scrollWidth": 375,
+      "horizontalOverflow": false,
+      "banner": {
+        "x": 0,
+        "y": 404.765625,
+        "width": 375,
+        "height": 178.5625,
+        "right": 375,
+        "bottom": 583.328125
+      },
+      "bannerStyle": {
+        "background": "rgba(0, 0, 0, 0)",
+        "border": "0px",
+        "shadow": "none",
+        "padding": "0px",
+        "radius": "20px"
+      },
+      "bannerImage": {
+        "width": "1600",
+        "height": "762",
+        "naturalWidth": 1600,
+        "naturalHeight": 762
+      },
+      "bannerTextOverlap": false,
+      "bannerTitleContrast": 5.94,
+      "bannerSubtitleContrast": 6.42,
+      "departNoWrap": true,
+      "arrowSize": 14,
+      "languageTrigger": {
+        "x": 299,
+        "y": 44.1875,
+        "width": 64,
+        "height": 44,
+        "right": 363,
+        "bottom": 88.1875
+      },
+      "languagePill": {
+        "x": 303,
+        "y": 50.1875,
+        "width": 56,
+        "height": 32,
+        "right": 359,
+        "bottom": 82.1875
+      },
+      "tabbar": {
+        "x": 0,
+        "y": 840,
+        "width": 375,
+        "height": 60,
+        "right": 375,
+        "bottom": 900
+      },
+      "assistant": {
+        "x": 151.5,
+        "y": 841,
+        "width": 72,
+        "height": 60,
+        "right": 223.5,
+        "bottom": 901
+      },
+      "logo": {
+        "x": 161.5,
+        "y": 845,
+        "width": 52,
+        "height": 52,
+        "right": 213.5,
+        "bottom": 897
+      },
+      "assistantInside": true,
+      "assistantCenterOffset": 1,
+      "assistantGaps": [
+        10,
+        10
+      ],
+      "secondTabText": "จุดหมายปลายทาง",
+      "tabOverflow": [],
+      "destinationCount": 14,
+      "imageCards": 3,
+      "placeholderCards": 11,
+      "equalCards": true,
+      "cardRatio": 0.7500174910795494,
+      "railScrollable": true,
+      "names": []
+    },
+    "th-TH-390": {
+      "viewport": 390,
+      "scrollWidth": 390,
+      "horizontalOverflow": false,
+      "banner": {
+        "x": 0,
+        "y": 413.59375,
+        "width": 390,
+        "height": 185.703125,
+        "right": 390,
+        "bottom": 599.296875
+      },
+      "bannerStyle": {
+        "background": "rgba(0, 0, 0, 0)",
+        "border": "0px",
+        "shadow": "none",
+        "padding": "0px",
+        "radius": "20px"
+      },
+      "bannerImage": {
+        "width": "1600",
+        "height": "762",
+        "naturalWidth": 1600,
+        "naturalHeight": 762
+      },
+      "bannerTextOverlap": false,
+      "bannerTitleContrast": 6.09,
+      "bannerSubtitleContrast": 6.5,
+      "departNoWrap": true,
+      "arrowSize": 14,
+      "languageTrigger": {
+        "x": 314,
+        "y": 44.1875,
+        "width": 64,
+        "height": 44,
+        "right": 378,
+        "bottom": 88.1875
+      },
+      "languagePill": {
+        "x": 318,
+        "y": 50.1875,
+        "width": 56,
+        "height": 32,
+        "right": 374,
+        "bottom": 82.1875
+      },
+      "tabbar": {
+        "x": 0,
+        "y": 840,
+        "width": 390,
+        "height": 60,
+        "right": 390,
+        "bottom": 900
+      },
+      "assistant": {
+        "x": 159,
+        "y": 841,
+        "width": 72,
+        "height": 60,
+        "right": 231,
+        "bottom": 901
+      },
+      "logo": {
+        "x": 169,
+        "y": 845,
+        "width": 52,
+        "height": 52,
+        "right": 221,
+        "bottom": 897
+      },
+      "assistantInside": true,
+      "assistantCenterOffset": 1,
+      "assistantGaps": [
+        10,
+        10
+      ],
+      "secondTabText": "จุดหมายปลายทาง",
+      "tabOverflow": [],
+      "destinationCount": 14,
+      "imageCards": 3,
+      "placeholderCards": 11,
+      "equalCards": true,
+      "cardRatio": 0.7500167414451215,
+      "railScrollable": true,
+      "names": []
+    },
+    "th-TH-414": {
+      "viewport": 414,
+      "scrollWidth": 414,
+      "horizontalOverflow": false,
+      "banner": {
+        "x": 0,
+        "y": 427.703125,
+        "width": 414,
+        "height": 197.140625,
+        "right": 414,
+        "bottom": 624.84375
+      },
+      "bannerStyle": {
+        "background": "rgba(0, 0, 0, 0)",
+        "border": "0px",
+        "shadow": "none",
+        "padding": "0px",
+        "radius": "20px"
+      },
+      "bannerImage": {
+        "width": "1600",
+        "height": "762",
+        "naturalWidth": 1600,
+        "naturalHeight": 762
+      },
+      "bannerTextOverlap": false,
+      "bannerTitleContrast": 6.31,
+      "bannerSubtitleContrast": 6.61,
+      "departNoWrap": true,
+      "arrowSize": 14,
+      "languageTrigger": {
+        "x": 338,
+        "y": 44.1875,
+        "width": 64,
+        "height": 44,
+        "right": 402,
+        "bottom": 88.1875
+      },
+      "languagePill": {
+        "x": 342,
+        "y": 50.1875,
+        "width": 56,
+        "height": 32,
+        "right": 398,
+        "bottom": 82.1875
+      },
+      "tabbar": {
+        "x": 0,
+        "y": 840,
+        "width": 414,
+        "height": 60,
+        "right": 414,
+        "bottom": 900
+      },
+      "assistant": {
+        "x": 171,
+        "y": 841,
+        "width": 72,
+        "height": 60,
+        "right": 243,
+        "bottom": 901
+      },
+      "logo": {
+        "x": 181,
+        "y": 845,
+        "width": 52,
+        "height": 52,
+        "right": 233,
+        "bottom": 897
+      },
+      "assistantInside": true,
+      "assistantCenterOffset": 1,
+      "assistantGaps": [
+        10,
+        10
+      ],
+      "secondTabText": "จุดหมายปลายทาง",
+      "tabOverflow": [],
+      "destinationCount": 14,
+      "imageCards": 3,
+      "placeholderCards": 11,
+      "equalCards": true,
+      "cardRatio": 0.7500156671053456,
+      "railScrollable": true,
+      "names": []
+    },
+    "th-TH-520": {
+      "viewport": 520,
+      "scrollWidth": 520,
+      "horizontalOverflow": false,
+      "banner": {
+        "x": 0,
+        "y": 490.0625,
+        "width": 520,
+        "height": 247.609375,
+        "right": 520,
+        "bottom": 737.671875
+      },
+      "bannerStyle": {
+        "background": "rgba(0, 0, 0, 0)",
+        "border": "0px",
+        "shadow": "none",
+        "padding": "0px",
+        "radius": "20px"
+      },
+      "bannerImage": {
+        "width": "1600",
+        "height": "762",
+        "naturalWidth": 1600,
+        "naturalHeight": 762
+      },
+      "bannerTextOverlap": false,
+      "bannerTitleContrast": 7.12,
+      "bannerSubtitleContrast": 7.01,
+      "departNoWrap": true,
+      "arrowSize": 14,
+      "languageTrigger": {
+        "x": 444,
+        "y": 44.1875,
+        "width": 64,
+        "height": 44,
+        "right": 508,
+        "bottom": 88.1875
+      },
+      "languagePill": {
+        "x": 448,
+        "y": 50.1875,
+        "width": 56,
+        "height": 32,
+        "right": 504,
+        "bottom": 82.1875
+      },
+      "tabbar": {
+        "x": 0,
+        "y": 840,
+        "width": 520,
+        "height": 60,
+        "right": 520,
+        "bottom": 900
+      },
+      "assistant": {
+        "x": 224,
+        "y": 841,
+        "width": 72,
+        "height": 60,
+        "right": 296,
+        "bottom": 901
+      },
+      "logo": {
+        "x": 234,
+        "y": 845,
+        "width": 52,
+        "height": 52,
+        "right": 286,
+        "bottom": 897
+      },
+      "assistantInside": true,
+      "assistantCenterOffset": 1,
+      "assistantGaps": [
+        10,
+        10
+      ],
+      "secondTabText": "จุดหมายปลายทาง",
+      "tabOverflow": [],
+      "destinationCount": 14,
+      "imageCards": 3,
+      "placeholderCards": 11,
+      "equalCards": true,
+      "cardRatio": 0.75,
+      "railScrollable": true,
+      "names": []
+    }
+  },
+  "errors": [],
+  "interactions": {
+    "destinationTab": {
+      "path": "/",
+      "scrollY": 580,
+      "targetTop": 63.765625
+    }
+  },
+  "screenshots": [
+    "C:\\Users\\Nanxi_New\\Documents\\Qoder\\2026-11-25\\c900c43c\\SmartTravel-ASEAN\\docs\\six-refinements\\home-375.png",
+    "C:\\Users\\Nanxi_New\\Documents\\Qoder\\2026-11-25\\c900c43c\\SmartTravel-ASEAN\\docs\\six-refinements\\tabbar-375.png",
+    "C:\\Users\\Nanxi_New\\Documents\\Qoder\\2026-11-25\\c900c43c\\SmartTravel-ASEAN\\docs\\six-refinements\\home-520.png",
+    "C:\\Users\\Nanxi_New\\Documents\\Qoder\\2026-11-25\\c900c43c\\SmartTravel-ASEAN\\docs\\six-refinements\\tabbar-520.png",
+    "C:\\Users\\Nanxi_New\\Documents\\Qoder\\2026-11-25\\c900c43c\\SmartTravel-ASEAN\\docs\\six-refinements\\home-vi-VN-375.png",
+    "C:\\Users\\Nanxi_New\\Documents\\Qoder\\2026-11-25\\c900c43c\\SmartTravel-ASEAN\\docs\\six-refinements\\home-th-TH-375.png"
+  ],
+  "summary": {
+    "layouts": 12,
+    "horizontalOverflow": 0,
+    "bannerRatioFailures": 0,
+    "bannerStyleFailures": 0,
+    "bannerImageFailures": 0,
+    "bannerTextOverlap": 0,
+    "minBannerTitleContrast": 5.09,
+    "minBannerSubtitleContrast": 6.42,
+    "languageSizeFailures": 0,
+    "assistantInsideFailures": 0,
+    "destinationCountFailures": 0,
+    "unequalCards": 0,
+    "cityNameOverflow": 0,
+    "tabOverflow": 0,
+    "errors": 0
+  }
+}

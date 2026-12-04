@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="1024" height="1024" role="img" aria-labelledby="title desc" shape-rendering="geometricPrecision">
+  <title id="title">防城港 · Fangchenggang · Phòng Thành Cảng · ฝางเฉิงกาง</title>
+  <desc id="desc">防城港：白浪滩缓浪、东兴口岸国门轮廓与江山半岛林带 | Fangchenggang: gentle White Wave Beach surf, Dongxing border gate silhouette and Jiangshan Peninsula forest belt | Phòng Thành Cảng: sóng nhẹ bãi Bạch Lãng, cửa khẩu Đông Hưng và dải rừng bán đảo Giang Sơn | ฝางเฉิงกาง: คลื่นชายหาดไซน์หลาง ประตูท่าเรือต้งซิง และป่าสมุทรเจียงซาน</desc>
+  
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#D7F8FB"/>
+      <stop offset="0.58" stop-color="#EEF2F1"/>
+      <stop offset="1" stop-color="#F8FAF9"/>
+    </linearGradient>
+    <linearGradient id="bottomFade" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#F8FAF9" stop-opacity="0"/>
+      <stop offset="1" stop-color="#F8FAF9"/>
+    </linearGradient>
+    <pattern id="grain" width="18" height="18" patternUnits="userSpaceOnUse">
+      <circle cx="3" cy="4" r="0.85" fill="#10313B" opacity="0.07"/>
+      <circle cx="12" cy="10" r="0.7" fill="#FFFFFF" opacity="0.55"/>
+      <circle cx="7" cy="15" r="0.55" fill="#10313B" opacity="0.04"/>
+    </pattern>
+  </defs>
+  <rect width="1024" height="1024" fill="url(#sky)"/>
+  
+      <path d="M0 648C76 596 142 568 218 584C292 600 338 648 410 630C470 616 508 574 568 586L568 704H0Z" fill="#236874" opacity="0.34"/>
+      <path d="M0 676C82 636 150 612 222 626C292 640 346 678 414 662L414 716H0Z" fill="#006C78" opacity="0.3"/>
+      <path d="M0 700C188 664 340 718 512 692C704 662 852 700 1024 662V832H0Z" fill="#B5F4FA"/>
+      <path d="M0 748C174 708 326 756 506 732C696 706 850 742 1024 706V764C854 792 704 762 514 786C326 810 170 766 0 808Z" fill="#66E8F5" opacity="0.76"/>
+      <path d="M0 808C176 770 328 814 510 790C704 764 850 798 1024 762V806C850 838 704 808 514 834C326 860 170 816 0 854Z" fill="#EE8068" opacity="0.72"/>
+      <path d="M574 692H902V716H574Z" fill="#164451"/>
+      <path d="M596 692V516H676V692Z" fill="#10313B"/>
+      <path d="M802 692V516H882V692Z" fill="#10313B"/>
+      <path d="M676 692V564H802V692Z" fill="#164451"/>
+      <path d="M564.08 504.48Q636 474.12 707.9200000000001 504.48Q688.08 520.32 670.72 516.36L596.32 516.36Q578.96 521.64 564.08 504.48Z" fill="#10313B"/>
+      <path d="M770.08 504.48Q842 474.12 913.9200000000001 504.48Q894.08 520.32 876.72 516.36L802.32 516.36Q784.96 521.64 770.08 504.48Z" fill="#10313B"/>
+      <path d="M647.36 548.48Q739 518.12 830.64 548.48Q805.36 564.32 783.24 560.36L688.44 560.36Q666.32 565.64 647.36 548.48Z" fill="#164451"/>
+      <path d="M588 526H680V542H588ZM794 526H886V542H794Z" fill="#EE8068"/>
+      <path d="M714 692V631A25 25 0 0 1 764 631V692Z" fill="#EEF2F1"/>
+      <g fill="#EEF2F1" opacity="0.72"><rect x="616" y="558" width="20" height="34"/><rect x="648" y="558" width="16" height="34"/><rect x="822" y="558" width="20" height="34"/><rect x="854" y="558" width="16" height="34"/></g>
+      <path d="M0 854C176 816 328 860 510 836C704 810 850 844 1024 808V900H0Z" fill="#EEF2F1"/>
+  <rect width="1024" height="1024" fill="url(#grain)" opacity="0.42"/>
+  <rect y="838" width="1024" height="186" fill="url(#bottomFade)"/>
+</svg>

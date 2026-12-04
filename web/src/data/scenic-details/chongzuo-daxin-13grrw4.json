@@ -1,0 +1,26 @@
+{
+  "intro": "明仕旅游度假区位于崇左市大新县堪圩乡，面积约50.7平方公里，核心区域是国家4A级旅游景区——明仕田园景区。景区内山明水秀、风光清逸隽美，壮乡民族风情浓郁，属典型的桂西南喀斯特地貌，是“中越边境山水画廊”旅游目的地，被誉为“隐者之居”。开放时间为08:00—18:00，游览项目为竹排游（含博物园景区游览），地址为大新县堪圩乡明仕田园景区。",
+  "openHours": "08:00-18:00",
+  "ticket": "竹排游（含博物园景区游览）120 元/人次；半票 60 元/人次",
+  "address": "广西壮族自治区崇左市大新县",
+  "images": [
+    {
+      "webp": "scenic-details/chongzuo-daxin-13grrw4/chongzuo-daxin-13grrw4-01-1600.webp",
+      "jpg": "scenic-details/chongzuo-daxin-13grrw4/chongzuo-daxin-13grrw4-01-1600.jpg",
+      "alt": "广西壮族自治区崇左市大新县明仕景区",
+      "source": "http://www.daxin.gov.cn/mldx/cydx/fjms/W020210603614588044055.jpg",
+      "copyright": "版权归原发布单位所有；本站仅作行程示意。"
+    }
+  ],
+  "source": {
+    "name": "广西崇左市人民政府门户网站（景区景点）",
+    "url": "http://www.chongzuo.gov.cn/zjcz/ftrq/ftrq_jqjd/jqjd_msgjjlydjq/",
+    "capturedAt": "2026-11-29"
+  },
+  "rawQuote": "明仕田园景区内山明水秀，风光清逸隽美，壮乡民族风情浓郁，是典型的桂西南喀斯特地貌，是著名的“中越边境山水画廊”旅游目的地，被誉为“隐者之居”。",
+  "basicSource": {
+    "name": "崇左市人民政府门户网站·景区景点·明仕旅游度假区",
+    "url": "http://www.chongzuo.gov.cn/zjcz/ftrq/ftrq_jqjd/jqjd_msgjjlydjq/",
+    "capturedAt": "2026-12-01"
+  }
+}

@@ -1,0 +1,1205 @@
+{
+  "generated_at": "2026-11-27T07:48:54Z",
+  "images": [
+    {
+      "slug": "baise-huan-hao-kun-hu-shan-shui-sheng-tai-ti-yan-qu",
+      "filename": "凌云县环浩坤湖山水生态体验区.jpg",
+      "outputs": {
+        "800.jpg": {
+          "bytes": 82605,
+          "quality": 80,
+          "width": 800,
+          "height": 600
+        },
+        "800.webp": {
+          "bytes": 62238,
+          "quality": 80,
+          "width": 800,
+          "height": 600
+        },
+        "1200.jpg": {
+          "bytes": 314186,
+          "quality": 75,
+          "width": 1200,
+          "height": 1801
+        },
+        "1200.webp": {
+          "bytes": 278636,
+          "quality": 80,
+          "width": 1200,
+          "height": 1801
+        }
+      }
+    },
+    {
+      "slug": "beihai-jin-hai-wan-hong-shu-lin-sheng-tai",
+      "filename": "北海金海湾红树林生态旅游区.jpg",
+      "outputs": {
+        "800.jpg": {
+          "bytes": 98965,
+          "quality": 80,
+          "width": 800,
+          "height": 600
+        },
+        "800.webp": {
+          "bytes": 77716,
+          "quality": 80,
+          "width": 800,
+          "height": 600
+        },
+        "1200.jpg": {
+          "bytes": 319978,
+          "quality": 80,
+          "width": 1200,
+          "height": 1799
+        },
+        "1200.webp": {
+          "bytes": 228196,
+          "quality": 80,
+          "width": 1200,
+          "height": 1799
+        }
+      }
+    },
+    {
+      "slug": "beihai-yin-tan",
+      "filename": "北海银滩景区.jpg",
+      "outputs": {
+        "800.jpg": {
+          "bytes": 89402,
+          "quality": 80,
+          "width": 800,
+          "height": 600
+        },
+        "800.webp": {
+          "bytes": 65132,
+          "quality": 80,
+          "width": 800,
+          "height": 600
+        },
+        "1200.jpg": {
+          "bytes": 249795,
+          "quality": 80,
+          "width": 1200,
+          "height": 1799
+        },
+        "1200.webp": {
+          "bytes": 150732,
+          "quality": 80,
+          "width": 1200,
+          "height": 1799
+        }
+      }
+    },
+    {
+      "slug": "nanning-da-ming-shan-feng-jing",
+      "filename": "南宁大明山风景旅游区.jpg",
+      "outputs": {
+        "800.jpg": {
+          "bytes": 172677,
+          "quality": 80,
+          "width": 800,
+          "height": 600
+        },
+        "800.webp": {
+          "bytes": 178378,
+          "quality": 80,
+          "width": 800,
+          "height": 600
+        },
+        "1200.jpg": {
+          "bytes": 317073,
+          "quality": 40,
+          "width": 1200,
+          "height": 1799
+        },
+        "1200.webp": {
+          "bytes": 305666,
+          "quality": 35,
+          "width": 1200,
+          "height": 1799
+        }
+      }
+    },
+    {
+      "slug": "baise-gu-long-shan-da-xia-gu",
+      "filename": "古龙山大峡谷景区.jpg",
+      "outputs": {
+        "800.jpg": {
+          "bytes": 121920,
+          "quality": 80,
+          "width": 800,
+          "height": 600
+        },
+        "800.webp": {
+          "bytes": 108444,
+          "quality": 80,
+          "width": 800,
+          "height": 600
+        },
+        "1200.jpg": {
+          "bytes": 314687,
+          "quality": 55,
+          "width": 1200,
+          "height": 1800
+        },
+        "1200.webp": {
+          "bytes": 323676,
+          "quality": 65,
+          "width": 1200,
+          "height": 1800
+        }
+      }
+    },
+    {
+      "slug": "chongzuo-hua-shan-yan-hua",
+      "filename": "崇左市宁明县花山岩画景区.jpg",
+      "outputs": {
+        "800.jpg": {
+          "bytes": 108676,
+          "quality": 80,
+          "width": 800,
+          "height": 600
+        },
+        "800.webp": {
+          "bytes": 88768,
+          "quality": 80,
+          "width": 800,
+          "height": 600
+        },
+        "1200.jpg": {
+          "bytes": 312308,
+          "quality": 65,
+          "width": 1200,
+          "height": 1801
+        },
+        "1200.webp": {
+          "bytes": 315378,
+          "quality": 80,
+          "width": 1200,
+          "height": 1801
+        }
+      }
+    },
+    {
+      "slug": "nanning-da-long-hu",
+      "filename": "广西壮族自治区南宁市上林县大龙湖景区.jpg",
+      "outputs": {
+        "800.jpg": {
+          "bytes": 60435,
+          "quality": 80,
+          "width": 800,
+          "height": 600
+        },
+        "800.webp": {
+          "bytes": 42622,
+          "quality": 80,
+          "width": 800,
+          "height": 600
+        },
+        "1200.jpg": {
+          "bytes": 263721,
+          "quality": 80,
+          "width": 1200,
+          "height": 1799
+        },
+        "1200.webp": {
+          "bytes": 185890,
+          "quality": 80,
+          "width": 1200,
+          "height": 1799
+        }
+      }
+    },
+    {
+      "slug": "nanning-qing-xiu-shan-feng-jing",
+      "filename": "广西壮族自治区南宁市青秀区南宁青秀山风景旅游区.jpg",
+      "outputs": {
+        "800.jpg": {
+          "bytes": 117070,
+          "quality": 80,
+          "width": 800,
+          "height": 600
+        },
+        "800.webp": {
+          "bytes": 103064,
+          "quality": 80,
+          "width": 800,
+          "height": 600
+        },
+        "1200.jpg": {
+          "bytes": 304443,
+          "quality": 70,
+          "width": 1200,
+          "height": 1801
+        },
+        "1200.webp": {
+          "bytes": 306072,
+          "quality": 80,
+          "width": 1200,
+          "height": 1801
+        }
+      }
+    },
+    {
+      "slug": "chongzuo-ming-shi",
+      "filename": "广西壮族自治区崇左市大新县明仕景区.jpg",
+      "outputs": {
+        "800.jpg": {
+          "bytes": 143745,
+          "quality": 80,
+          "width": 800,
+          "height": 600
+        },
+        "800.webp": {
+          "bytes": 135984,
+          "quality": 80,
+          "width": 800,
+          "height": 600
+        },
+        "1200.jpg": {
+          "bytes": 326003,
+          "quality": 65,
+          "width": 1200,
+          "height": 1800
+        },
+        "1200.webp": {
+          "bytes": 309578,
+          "quality": 75,
+          "width": 1200,
+          "height": 1800
+        }
+      }
+    },
+    {
+      "slug": "laibin-bai-ya-da-xia-gu",
+      "filename": "广西壮族自治区来宾市武宣县百崖大峡谷景区.jpg",
+      "outputs": {
+        "800.jpg": {
+          "bytes": 136044,
+          "quality": 80,
+          "width": 800,
+          "height": 600
+        },
+        "800.webp": {
+          "bytes": 126140,
+          "quality": 80,
+          "width": 800,
+          "height": 600
+        },
+        "1200.jpg": {
+          "bytes": 326475,
+          "quality": 60,
+          "width": 1200,
+          "height": 1800
+        },
+        "1200.webp": {
+          "bytes": 319446,
+          "quality": 75,
+          "width": 1200,
+          "height": 1800
+        }
+      }
+    },
+    {
+      "slug": "liuzhou-cheng-yang-ba-zhai",
+      "filename": "广西壮族自治区柳州市三江侗族自治县程阳八寨景区.jpg",
+      "outputs": {
+        "800.jpg": {
+          "bytes": 134946,
+          "quality": 80,
+          "width": 800,
+          "height": 600
+        },
+        "800.webp": {
+          "bytes": 123996,
+          "quality": 80,
+          "width": 800,
+          "height": 600
+        },
+        "1200.jpg": {
+          "bytes": 315495,
+          "quality": 55,
+          "width": 1200,
+          "height": 1801
+        },
+        "1200.webp": {
+          "bytes": 312342,
+          "quality": 65,
+          "width": 1200,
+          "height": 1801
+        }
+      }
+    },
+    {
+      "slug": "liuzhou-rong-shui-shuang-long-gou-yuan-shi-sen-lin-du-jia-qu",
+      "filename": "广西壮族自治区柳州市融水苗族自治县融水双龙沟原始森林度假区.jpg",
+      "outputs": {
+        "800.jpg": {
+          "bytes": 163108,
+          "quality": 80,
+          "width": 800,
+          "height": 600
+        },
+        "800.webp": {
+          "bytes": 160804,
+          "quality": 80,
+          "width": 800,
+          "height": 600
+        },
+        "1200.jpg": {
+          "bytes": 319079,
+          "quality": 35,
+          "width": 1200,
+          "height": 1800
+        },
+        "1200.webp": {
+          "bytes": 319552,
+          "quality": 35,
+          "width": 1200,
+          "height": 1800
+        }
+      }
+    },
+    {
+      "slug": "guilin-ling-qu",
+      "filename": "广西壮族自治区桂林市兴安县灵渠景区.jpg",
+      "outputs": {
+        "800.jpg": {
+          "bytes": 150003,
+          "quality": 80,
+          "width": 800,
+          "height": 600
+        },
+        "800.webp": {
+          "bytes": 145296,
+          "quality": 80,
+          "width": 800,
+          "height": 600
+        },
+        "1200.jpg": {
+          "bytes": 306784,
+          "quality": 40,
+          "width": 1200,
+          "height": 1800
+        },
+        "1200.webp": {
+          "bytes": 325530,
+          "quality": 50,
+          "width": 1200,
+          "height": 1800
+        }
+      }
+    },
+    {
+      "slug": "guilin-du-xiu-feng-wang-cheng",
+      "filename": "广西壮族自治区桂林市秀峰区独秀峰-王城景区.jpg",
+      "outputs": {
+        "800.jpg": {
+          "bytes": 134322,
+          "quality": 80,
+          "width": 800,
+          "height": 600
+        },
+        "800.webp": {
+          "bytes": 115374,
+          "quality": 80,
+          "width": 800,
+          "height": 600
+        },
+        "1200.jpg": {
+          "bytes": 316907,
+          "quality": 65,
+          "width": 1200,
+          "height": 1800
+        },
+        "1200.webp": {
+          "bytes": 294360,
+          "quality": 75,
+          "width": 1200,
+          "height": 1800
+        }
+      }
+    },
+    {
+      "slug": "hechi-shui-jing-gong",
+      "filename": "广西壮族自治区河池市巴马瑶族自治县水晶宫景区.jpg",
+      "outputs": {
+        "800.jpg": {
+          "bytes": 144140,
+          "quality": 80,
+          "width": 800,
+          "height": 600
+        },
+        "800.webp": {
+          "bytes": 141214,
+          "quality": 80,
+          "width": 800,
+          "height": 600
+        },
+        "1200.jpg": {
+          "bytes": 316810,
+          "quality": 50,
+          "width": 1200,
+          "height": 1800
+        },
+        "1200.webp": {
+          "bytes": 326738,
+          "quality": 65,
+          "width": 1200,
+          "height": 1800
+        }
+      }
+    },
+    {
+      "slug": "hechi-pan-yang-he",
+      "filename": "广西壮族自治区河池市巴马瑶族自治县盘阳河景区.jpg",
+      "outputs": {
+        "800.jpg": {
+          "bytes": 89837,
+          "quality": 80,
+          "width": 800,
+          "height": 600
+        },
+        "800.webp": {
+          "bytes": 75354,
+          "quality": 80,
+          "width": 800,
+          "height": 600
+        },
+        "1200.jpg": {
+          "bytes": 214104,
+          "quality": 80,
+          "width": 1200,
+          "height": 1799
+        },
+        "1200.webp": {
+          "bytes": 156578,
+          "quality": 80,
+          "width": 1200,
+          "height": 1799
+        }
+      }
+    },
+    {
+      "slug": "yulin-du-jiao-shan",
+      "filename": "广西壮族自治区玉林市容县都峤山风景区.jpg",
+      "outputs": {
+        "800.jpg": {
+          "bytes": 126087,
+          "quality": 80,
+          "width": 800,
+          "height": 600
+        },
+        "800.webp": {
+          "bytes": 117082,
+          "quality": 80,
+          "width": 800,
+          "height": 600
+        },
+        "1200.jpg": {
+          "bytes": 315751,
+          "quality": 75,
+          "width": 1200,
+          "height": 1799
+        },
+        "1200.webp": {
+          "bytes": 280132,
+          "quality": 80,
+          "width": 1200,
+          "height": 1799
+        }
+      }
+    },
+    {
+      "slug": "yulin-wu-cai-tian-yuan-xian-dai-te-se-nong-ye-shi-fan-qu",
+      "filename": "广西壮族自治区玉林市市辖区“五彩田园”现代特色农业示范区.jpg",
+      "outputs": {
+        "800.jpg": {
+          "bytes": 111535,
+          "quality": 80,
+          "width": 800,
+          "height": 600
+        },
+        "800.webp": {
+          "bytes": 93054,
+          "quality": 80,
+          "width": 800,
+          "height": 600
+        },
+        "1200.jpg": {
+          "bytes": 301049,
+          "quality": 75,
+          "width": 1200,
+          "height": 1800
+        },
+        "1200.webp": {
+          "bytes": 240410,
+          "quality": 80,
+          "width": 1200,
+          "height": 1800
+        }
+      }
+    },
+    {
+      "slug": "baise-le-ye-da-shi-wei-tian-keng-qun",
+      "filename": "广西壮族自治区百色市乐业县乐业大石围天坑群景区.jpg",
+      "outputs": {
+        "800.jpg": {
+          "bytes": 112003,
+          "quality": 80,
+          "width": 800,
+          "height": 600
+        },
+        "800.webp": {
+          "bytes": 101220,
+          "quality": 80,
+          "width": 800,
+          "height": 600
+        },
+        "1200.jpg": {
+          "bytes": 305276,
+          "quality": 70,
+          "width": 1200,
+          "height": 1800
+        },
+        "1200.webp": {
+          "bytes": 326286,
+          "quality": 80,
+          "width": 1200,
+          "height": 1800
+        }
+      }
+    },
+    {
+      "slug": "baise-e-quan-sheng-tai",
+      "filename": "广西壮族自治区百色市靖西市鹅泉生态风景区.jpg",
+      "outputs": {
+        "800.jpg": {
+          "bytes": 116858,
+          "quality": 80,
+          "width": 800,
+          "height": 600
+        },
+        "800.webp": {
+          "bytes": 102862,
+          "quality": 80,
+          "width": 800,
+          "height": 600
+        },
+        "1200.jpg": {
+          "bytes": 316911,
+          "quality": 70,
+          "width": 1200,
+          "height": 1800
+        },
+        "1200.webp": {
+          "bytes": 300362,
+          "quality": 80,
+          "width": 1200,
+          "height": 1800
+        }
+      }
+    },
+    {
+      "slug": "guigang-gui-ping-xi-shan-feng-jing-ming-sheng-qu",
+      "filename": "广西壮族自治区贵港市桂平西山风景名胜区.jpg",
+      "outputs": {
+        "800.jpg": {
+          "bytes": 135097,
+          "quality": 80,
+          "width": 800,
+          "height": 600
+        },
+        "800.webp": {
+          "bytes": 120948,
+          "quality": 80,
+          "width": 800,
+          "height": 600
+        },
+        "1200.jpg": {
+          "bytes": 312338,
+          "quality": 60,
+          "width": 1200,
+          "height": 1800
+        },
+        "1200.webp": {
+          "bytes": 310240,
+          "quality": 75,
+          "width": 1200,
+          "height": 1800
+        }
+      }
+    },
+    {
+      "slug": "hezhou-ping-gui-guan-li-qu-yu-shi-lin",
+      "filename": "广西壮族自治区贺州市平桂管理区玉石林景区.jpg",
+      "outputs": {
+        "800.jpg": {
+          "bytes": 114382,
+          "quality": 80,
+          "width": 800,
+          "height": 600
+        },
+        "800.webp": {
+          "bytes": 101158,
+          "quality": 80,
+          "width": 800,
+          "height": 600
+        },
+        "1200.jpg": {
+          "bytes": 322514,
+          "quality": 80,
+          "width": 1200,
+          "height": 1799
+        },
+        "1200.webp": {
+          "bytes": 250610,
+          "quality": 80,
+          "width": 1200,
+          "height": 1799
+        }
+      }
+    },
+    {
+      "slug": "qinzhou-san-niang-wan",
+      "filename": "广西壮族自治区钦州市钦南区三娘湾景区.jpg",
+      "outputs": {
+        "800.jpg": {
+          "bytes": 59523,
+          "quality": 80,
+          "width": 800,
+          "height": 600
+        },
+        "800.webp": {
+          "bytes": 44832,
+          "quality": 80,
+          "width": 800,
+          "height": 600
+        },
+        "1200.jpg": {
+          "bytes": 230055,
+          "quality": 80,
+          "width": 1200,
+          "height": 1799
+        },
+        "1200.webp": {
+          "bytes": 171340,
+          "quality": 80,
+          "width": 1200,
+          "height": 1799
+        }
+      }
+    },
+    {
+      "slug": "guilin-hua-jiang-xiang-mao-er-shan",
+      "filename": "广西桂林市兴安县华江乡猫儿山景区.jpg",
+      "outputs": {
+        "800.jpg": {
+          "bytes": 132223,
+          "quality": 80,
+          "width": 800,
+          "height": 600
+        },
+        "800.webp": {
+          "bytes": 125284,
+          "quality": 80,
+          "width": 800,
+          "height": 600
+        },
+        "1200.jpg": {
+          "bytes": 312710,
+          "quality": 65,
+          "width": 1200,
+          "height": 1799
+        },
+        "1200.webp": {
+          "bytes": 292282,
+          "quality": 75,
+          "width": 1200,
+          "height": 1799
+        }
+      }
+    },
+    {
+      "slug": "yulin-yun-tian-min-su-wen-hua-shi-jie",
+      "filename": "广西玉林云天民俗文化世界.jpg",
+      "outputs": {
+        "800.jpg": {
+          "bytes": 117639,
+          "quality": 80,
+          "width": 800,
+          "height": 600
+        },
+        "800.webp": {
+          "bytes": 101288,
+          "quality": 80,
+          "width": 800,
+          "height": 600
+        },
+        "1200.jpg": {
+          "bytes": 304607,
+          "quality": 80,
+          "width": 1200,
+          "height": 1799
+        },
+        "1200.webp": {
+          "bytes": 215708,
+          "quality": 80,
+          "width": 1200,
+          "height": 1799
+        }
+      }
+    },
+    {
+      "slug": "chongzuo-de-tian-kua-guo-pu-bu",
+      "filename": "德天跨国瀑布景区.jpg",
+      "outputs": {
+        "800.jpg": {
+          "bytes": 102853,
+          "quality": 80,
+          "width": 800,
+          "height": 600
+        },
+        "800.webp": {
+          "bytes": 88972,
+          "quality": 80,
+          "width": 800,
+          "height": 600
+        },
+        "1200.jpg": {
+          "bytes": 318330,
+          "quality": 70,
+          "width": 1200,
+          "height": 1799
+        },
+        "1200.webp": {
+          "bytes": 284856,
+          "quality": 75,
+          "width": 1200,
+          "height": 1799
+        }
+      }
+    },
+    {
+      "slug": "liuzhou-rong-shui-yuan-bao-shan-long-nu-gou",
+      "filename": "柳州市融水·元宝山龙女沟景区.jpg",
+      "outputs": {
+        "800.jpg": {
+          "bytes": 113199,
+          "quality": 80,
+          "width": 800,
+          "height": 600
+        },
+        "800.webp": {
+          "bytes": 98960,
+          "quality": 80,
+          "width": 800,
+          "height": 600
+        },
+        "1200.jpg": {
+          "bytes": 320629,
+          "quality": 65,
+          "width": 1200,
+          "height": 1799
+        },
+        "1200.webp": {
+          "bytes": 322392,
+          "quality": 80,
+          "width": 1200,
+          "height": 1799
+        }
+      }
+    },
+    {
+      "slug": "guilin-liang-jiang-si-hu-xiang-shan",
+      "filename": "桂林两江四湖·象山景区.jpg",
+      "outputs": {
+        "800.jpg": {
+          "bytes": 138228,
+          "quality": 80,
+          "width": 800,
+          "height": 600
+        },
+        "800.webp": {
+          "bytes": 133274,
+          "quality": 80,
+          "width": 800,
+          "height": 600
+        },
+        "1200.jpg": {
+          "bytes": 305398,
+          "quality": 60,
+          "width": 1200,
+          "height": 1800
+        },
+        "1200.webp": {
+          "bytes": 313548,
+          "quality": 75,
+          "width": 1200,
+          "height": 1800
+        }
+      }
+    },
+    {
+      "slug": "guilin-ba-jiao-zhai",
+      "filename": "桂林八角寨景区.jpg",
+      "outputs": {
+        "800.jpg": {
+          "bytes": 138071,
+          "quality": 80,
+          "width": 800,
+          "height": 600
+        },
+        "800.webp": {
+          "bytes": 140158,
+          "quality": 80,
+          "width": 800,
+          "height": 600
+        },
+        "1200.jpg": {
+          "bytes": 305190,
+          "quality": 45,
+          "width": 1200,
+          "height": 1801
+        },
+        "1200.webp": {
+          "bytes": 310692,
+          "quality": 45,
+          "width": 1200,
+          "height": 1801
+        }
+      }
+    },
+    {
+      "slug": "guilin-long-sheng-long-ji-ti-tian",
+      "filename": "桂林龙胜龙脊梯田景区.jpg",
+      "outputs": {
+        "800.jpg": {
+          "bytes": 117689,
+          "quality": 80,
+          "width": 800,
+          "height": 600
+        },
+        "800.webp": {
+          "bytes": 104682,
+          "quality": 80,
+          "width": 800,
+          "height": 600
+        },
+        "1200.jpg": {
+          "bytes": 314134,
+          "quality": 65,
+          "width": 1200,
+          "height": 1801
+        },
+        "1200.webp": {
+          "bytes": 287758,
+          "quality": 75,
+          "width": 1200,
+          "height": 1801
+        }
+      }
+    },
+    {
+      "slug": "wuzhou-qi-lou-cheng-long-mu-miao",
+      "filename": "梧州市骑楼城—龙母庙景区.jpg",
+      "outputs": {
+        "800.jpg": {
+          "bytes": 136997,
+          "quality": 80,
+          "width": 800,
+          "height": 600
+        },
+        "800.webp": {
+          "bytes": 130650,
+          "quality": 80,
+          "width": 800,
+          "height": 600
+        },
+        "1200.jpg": {
+          "bytes": 307712,
+          "quality": 55,
+          "width": 1200,
+          "height": 1801
+        },
+        "1200.webp": {
+          "bytes": 309856,
+          "quality": 70,
+          "width": 1200,
+          "height": 1801
+        }
+      }
+    },
+    {
+      "slug": "hechi-yi-zhou-liu-san-jie-gu-li",
+      "filename": "河池市宜州刘三姐故里旅游区.jpg",
+      "outputs": {
+        "800.jpg": {
+          "bytes": 133603,
+          "quality": 80,
+          "width": 800,
+          "height": 600
+        },
+        "800.webp": {
+          "bytes": 131320,
+          "quality": 80,
+          "width": 800,
+          "height": 600
+        },
+        "1200.jpg": {
+          "bytes": 314637,
+          "quality": 55,
+          "width": 1200,
+          "height": 1799
+        },
+        "1200.webp": {
+          "bytes": 323280,
+          "quality": 65,
+          "width": 1200,
+          "height": 1799
+        }
+      }
+    },
+    {
+      "slug": "beihai-wei-zhou-dao-nan-wan-e-yu-shan",
+      "filename": "涠洲岛南湾鳄鱼山景区.jpg",
+      "outputs": {
+        "800.jpg": {
+          "bytes": 131765,
+          "quality": 80,
+          "width": 800,
+          "height": 600
+        },
+        "800.webp": {
+          "bytes": 120836,
+          "quality": 80,
+          "width": 800,
+          "height": 600
+        },
+        "1200.jpg": {
+          "bytes": 306718,
+          "quality": 60,
+          "width": 1200,
+          "height": 1801
+        },
+        "1200.webp": {
+          "bytes": 308844,
+          "quality": 75,
+          "width": 1200,
+          "height": 1801
+        }
+      }
+    },
+    {
+      "slug": "beihai-wei-zhou-dao-sheng-tang",
+      "filename": "涠洲岛圣堂景区.jpg",
+      "outputs": {
+        "800.jpg": {
+          "bytes": 106125,
+          "quality": 80,
+          "width": 800,
+          "height": 600
+        },
+        "800.webp": {
+          "bytes": 90808,
+          "quality": 80,
+          "width": 800,
+          "height": 600
+        },
+        "1200.jpg": {
+          "bytes": 322722,
+          "quality": 80,
+          "width": 1200,
+          "height": 1800
+        },
+        "1200.webp": {
+          "bytes": 233520,
+          "quality": 80,
+          "width": 1200,
+          "height": 1800
+        }
+      }
+    },
+    {
+      "slug": "yulin-da-rong-shan-guo-jia-sen-lin-gong-yuan",
+      "filename": "玉林市大容山国家森林公园.jpg",
+      "outputs": {
+        "800.jpg": {
+          "bytes": 113192,
+          "quality": 80,
+          "width": 800,
+          "height": 600
+        },
+        "800.webp": {
+          "bytes": 99650,
+          "quality": 80,
+          "width": 800,
+          "height": 600
+        },
+        "1200.jpg": {
+          "bytes": 303156,
+          "quality": 75,
+          "width": 1200,
+          "height": 1800
+        },
+        "1200.webp": {
+          "bytes": 259196,
+          "quality": 80,
+          "width": 1200,
+          "height": 1800
+        }
+      }
+    },
+    {
+      "slug": "baise-qi-yi-ji-nian-yuan",
+      "filename": "百色起义纪念园景区.jpg",
+      "outputs": {
+        "800.jpg": {
+          "bytes": 102422,
+          "quality": 80,
+          "width": 800,
+          "height": 600
+        },
+        "800.webp": {
+          "bytes": 78312,
+          "quality": 80,
+          "width": 800,
+          "height": 600
+        },
+        "1200.jpg": {
+          "bytes": 292411,
+          "quality": 75,
+          "width": 1200,
+          "height": 1799
+        },
+        "1200.webp": {
+          "bytes": 237402,
+          "quality": 80,
+          "width": 1200,
+          "height": 1799
+        }
+      }
+    },
+    {
+      "slug": "hezhou-gu-po-shan",
+      "filename": "贺州姑婆山旅游区.jpg",
+      "outputs": {
+        "800.jpg": {
+          "bytes": 157777,
+          "quality": 80,
+          "width": 800,
+          "height": 600
+        },
+        "800.webp": {
+          "bytes": 157000,
+          "quality": 80,
+          "width": 800,
+          "height": 600
+        },
+        "1200.jpg": {
+          "bytes": 309521,
+          "quality": 30,
+          "width": 1200,
+          "height": 1801
+        },
+        "1200.webp": {
+          "bytes": 317242,
+          "quality": 30,
+          "width": 1200,
+          "height": 1801
+        }
+      }
+    },
+    {
+      "slug": "laibin-jin-xiu-xian-sheng-tang-shan",
+      "filename": "金秀县圣堂山景区.jpg",
+      "outputs": {
+        "800.jpg": {
+          "bytes": 78629,
+          "quality": 80,
+          "width": 800,
+          "height": 600
+        },
+        "800.webp": {
+          "bytes": 57148,
+          "quality": 80,
+          "width": 800,
+          "height": 600
+        },
+        "1200.jpg": {
+          "bytes": 258452,
+          "quality": 80,
+          "width": 1200,
+          "height": 1801
+        },
+        "1200.webp": {
+          "bytes": 175650,
+          "quality": 80,
+          "width": 1200,
+          "height": 1801
+        }
+      }
+    },
+    {
+      "slug": "laibin-jin-xiu-sheng-tang-da-xia-gu",
+      "filename": "金秀圣堂大峡谷景区.jpg",
+      "outputs": {
+        "800.jpg": {
+          "bytes": 141317,
+          "quality": 80,
+          "width": 800,
+          "height": 600
+        },
+        "800.webp": {
+          "bytes": 140922,
+          "quality": 80,
+          "width": 800,
+          "height": 600
+        },
+        "1200.jpg": {
+          "bytes": 314566,
+          "quality": 50,
+          "width": 1200,
+          "height": 1799
+        },
+        "1200.webp": {
+          "bytes": 324386,
+          "quality": 55,
+          "width": 1200,
+          "height": 1799
+        }
+      }
+    },
+    {
+      "slug": "baise-jing-xi-tong-ling-da-xia-gu",
+      "filename": "靖西通灵大峡谷景区.jpg",
+      "outputs": {
+        "800.jpg": {
+          "bytes": 102400,
+          "quality": 80,
+          "width": 800,
+          "height": 600
+        },
+        "800.webp": {
+          "bytes": 86716,
+          "quality": 80,
+          "width": 800,
+          "height": 600
+        },
+        "1200.jpg": {
+          "bytes": 294085,
+          "quality": 75,
+          "width": 1200,
+          "height": 1800
+        },
+        "1200.webp": {
+          "bytes": 248016,
+          "quality": 80,
+          "width": 1200,
+          "height": 1800
+        }
+      }
+    }
+  ]
+}

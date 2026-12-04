@@ -1,0 +1,49 @@
+# 智游东盟 deploy（§14.2，5 容器，镜像云上只 pull 不 build）
+services:
+  nginx:
+    image: nginx:1.27-alpine
+    ports: ["80:80"]
+    volumes:
+      - ./nginx.conf:/etc/nginx/conf.d/default.conf:ro
+      - ../web/dist:/usr/share/nginx/html:ro
+    depends_on: [api]
+    mem_limit: 64m
+
+  api:
+    image: ${REGISTRY:-local}/zhiyou-api:v1
+    env_file: .env
+    expose: ["8000"]
+    command: uvicorn app.main:app --host 0.0.0.0 --port 8000 --workers 2 --limit-concurrency 200
+    depends_on: [pg, redis]
+    mem_limit: 512m
+
+  scheduler:
+    image: ${REGISTRY:-local}/zhiyou-api:v1
+    env_file: .env
+    depends_on: [pg, redis]
+    # M1 占位：M3 接入 APScheduler（记忆整理 + 7 天清理），replicas 固定 1
+    command: python -c "import time; [time.sleep(3600) for _ in iter(int, 1)]"
+    mem_limit: 64m
+
+  pg:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: zy
+      POSTGRES_PASSWORD: ${PG_PASSWORD:-changeme}
+      POSTGRES_DB: zhiyou
+    command: postgres -c shared_buffers=256MB -c work_mem=8MB
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U zy"]
+      interval: 5s
+      retries: 10
+    mem_limit: 512m
+
+  redis:
+    image: redis:7-alpine
+    command: redis-server --maxmemory 96mb --maxmemory-policy allkeys-lru
+    mem_limit: 128m
+
+volumes:
+  pgdata:

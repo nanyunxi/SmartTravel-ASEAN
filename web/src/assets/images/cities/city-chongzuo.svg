@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="1024" height="1024" role="img" aria-labelledby="title desc" shape-rendering="geometricPrecision">
+  <title id="title">崇左 · Chongzuo · Sùng Tả · ชงตัว</title>
+  <desc id="desc">崇左：德天瀑布主瀑、明仕田园田畴曲线与友谊关城门剪影 | Chongzuo: main Detian waterfall, Mingshi pastoral field curves and Friendship Pass gate silhouette | Sùng Tả: thác Đức Thiên, đường cong ruộng Minh Sĩ và cổng Hữu Nghị Quan | ชงตัว: น้ำตกเต๋อเทียน เส้นทางนาสีหมิ่นสือ และประตูมิตรภาพ</desc>
+  
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#D7F8FB"/>
+      <stop offset="0.58" stop-color="#EEF2F1"/>
+      <stop offset="1" stop-color="#F8FAF9"/>
+    </linearGradient>
+    <linearGradient id="bottomFade" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#F8FAF9" stop-opacity="0"/>
+      <stop offset="1" stop-color="#F8FAF9"/>
+    </linearGradient>
+    <pattern id="grain" width="18" height="18" patternUnits="userSpaceOnUse">
+      <circle cx="3" cy="4" r="0.85" fill="#10313B" opacity="0.07"/>
+      <circle cx="12" cy="10" r="0.7" fill="#FFFFFF" opacity="0.55"/>
+      <circle cx="7" cy="15" r="0.55" fill="#10313B" opacity="0.04"/>
+    </pattern>
+  </defs>
+  <rect width="1024" height="1024" fill="url(#sky)"/>
+  
+      <path d="M0 650C92 586 160 552 232 570C302 588 344 640 414 622L414 704H0Z" fill="#236874" opacity="0.26"/>
+      <path d="M0 704C170 654 304 720 454 682C586 650 666 692 770 672L770 824H0Z" fill="#B5F4FA"/>
+      <path d="M0 735C164 691 292 749 438 715C574 685 650 721 756 699L758 717C650 739 574 703 438 733C292 767 164 709 0 753Z" fill="#236874" opacity="0.42"/>
+      <path d="M0 779C160 739 286 791 430 761C558 735 634 767 734 743L736 757C634 781 558 749 430 775C286 805 160 753 0 793Z" fill="#006C78" opacity="0.34"/>
+      <path d="M202 692V574H258V692ZM310 692V574H366V692Z" fill="#164451"/>
+      <path d="M258 692V610H310V692Z" fill="#236874"/>
+      <path d="M176.48 563.12Q231 538.28 285.52 563.12Q270.48 576.08 257.32 572.84L200.92 572.84Q187.76 577.16 176.48 563.12Z" fill="#10313B"/><path d="M284.48 563.12Q339 538.28 393.52 563.12Q378.48 576.08 365.32 572.84L308.92 572.84Q295.76 577.16 284.48 563.12Z" fill="#10313B"/><path d="M237.44 597.44Q285 575.36 332.56 597.44Q319.44 608.96 307.96 606.08L258.76 606.08Q247.28 609.92 237.44 597.44Z" fill="#10313B"/>
+      <path d="M270 692V656A14 14 0 0 1 298 656V692Z" fill="#EEF2F1"/>
+      <path d="M548 686L586 350L902 350L946 686Z" fill="#164451"/>
+      <path d="M586 350L634 396L676 350L720 404L766 350L812 402L858 350L902 396V686H548Z" fill="#236874"/>
+      <path d="M632 420C646 500 636 578 650 664C680 690 730 698 776 686C796 642 790 574 806 502L842 420Z" fill="#10313B"/>
+      <path d="M656 420C668 500 660 576 674 650C700 674 736 680 766 672C780 622 776 558 788 500L812 420Z" fill="#A9DEE2"/>
+      <path d="M704 420C712 498 708 568 718 634C730 652 746 658 760 650C768 602 766 548 774 500L788 420Z" fill="#FFFFFF" opacity="0.82"/>
+      <path d="M612 664C662 692 746 702 828 674C856 692 892 700 934 688V748C872 768 810 756 758 730C704 704 652 704 612 728Z" fill="#66E8F5"/>
+      <path d="M626 697C684 721 744 727 804 709C852 695 890 699 928 709L924 723C886 713 850 709 802 723C744 741 686 735 630 715Z" fill="#FFFFFF" opacity="0.78"/>
+      <path d="M0 850C188 810 338 842 500 858C674 876 844 844 1024 830V900H0Z" fill="#EEF2F1"/>
+  <rect width="1024" height="1024" fill="url(#grain)" opacity="0.42"/>
+  <rect y="838" width="1024" height="186" fill="url(#bottomFade)"/>
+</svg>

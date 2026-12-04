@@ -1,0 +1,27 @@
+:root {
+  --mini-primary: #1467e6;
+  --mini-primary-deep: #0c4ba8;
+  --mini-primary-soft: #e9f1fe;
+  --mini-bg: #f5f7fb;
+  --mini-surface: #ffffff;
+  --mini-text: #16212e;
+  --mini-text-2: #5b6b7d;
+  --mini-line: #e8edf3;
+  --mini-line-soft: #eff3f8;
+  /* 装饰色统一并入主色族，避免首页出现五色彩虹 */
+  --mini-orange: var(--mini-primary);
+  --mini-purple: var(--mini-primary);
+  --mini-teal: var(--mini-primary);
+  --mini-coral: var(--mini-primary);
+  --mini-lime: var(--mini-primary-soft);
+  --mini-lime-text: var(--mini-primary-deep);
+  --mini-radius-sm: 10px;
+  --mini-radius-md: 16px;
+  --mini-radius-lg: 20px;
+  --mini-shadow-1: 0 2px 10px rgba(31, 45, 61, 0.06);
+  --mini-shadow-2: 0 10px 28px rgba(31, 45, 61, 0.12);
+  --mini-dur-fast: 140ms;
+  --mini-dur-overlay: 160ms;
+  --mini-dur-med: 200ms;
+  --mini-ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+}

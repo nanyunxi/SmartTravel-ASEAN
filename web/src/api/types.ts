@@ -38,6 +38,9 @@ export interface Slots {
   start_date: string
   start_time: string
   opt_in: string[]
+  /* 偏好注入：体力档（weak 提升步行上限系数）与预算档换算锚点（每人每天金额） */
+  strength?: 'normal' | 'weak'
+  budget_per_day_cny?: number | null
 }
 
 export interface Citation {
@@ -80,6 +83,7 @@ export interface Stop {
   name_zh: string
   name_vi: string
   name_en: string
+  name_th: string
   address_zh: string
   category: PoiCategory
   arrive: string
@@ -95,6 +99,20 @@ export interface Stop {
   locked: boolean
 }
 
+/* 每日出发地 / 住宿点（新增字段，非求解产物）：只存在于本地行程数据里，
+   服务「今天从哪儿出门」的展示与出行顺序；同一天内唯一，多日行程可每天一个。
+   kind='stay' 表示这一天从住宿点（家 / 酒店）出发，卡片上只标「住宿」，不含价格、房型与任何预订入口。 */
+export type DayOriginKind = 'origin' | 'stay'
+export interface DayOrigin {
+  name: string
+  address: string
+  kind: DayOriginKind
+  located: boolean
+  lat?: number
+  lng?: number
+  poi_id?: number
+}
+
 export interface DayPlan {
   day_index: number
   date: string
@@ -104,10 +122,30 @@ export interface DayPlan {
   cost_cny: number
   cost_note: string | null
   stops: Stop[]
+  /* 新增可选字段：当天出发地；缺省即「未设置出发地」 */
+  origin?: DayOrigin | null
+  /* C2：天级锁定。锁定天在重排（对话改点 / 局部重排）时整体不动，
+     对它的 add/remove/swap 请求返回业务错误 LOCKED_DAY_CONFLICT。 */
+  locked_day?: boolean
+}
+
+/* 重排变更（C2 契约增补）：
+   - add_poi / remove_poi / lock / unlock：poi_id 必填，day_index 可选（默认第 1 天）；
+   - lock_day / unlock_day：仅 day_index；
+   - swap_poi：poi_id（被换下的点）+ replacement_poi_id（换上的点）+ day_index。
+   全部走 POST /itineraries/{id}/replan，仍强制 Idempotency-Key。 */
+export type ReplanChangeType = 'add_poi' | 'remove_poi' | 'lock' | 'unlock' | 'lock_day' | 'unlock_day' | 'swap_poi'
+export interface ReplanChange {
+  type: ReplanChangeType
+  poi_id?: number
+  day_index?: number
+  replacement_poi_id?: number
 }
 
 export interface Plan {
   days: DayPlan[]
+  /* 新增可选字段：「移出当天」的点位暂存于此，不进入任何一天的日程 */
+  unplanned?: Stop[]
 }
 
 export interface SolverStats {
@@ -145,6 +183,8 @@ export interface Itinerary {
   share_token: string
   version: number
   created_at: string
+  /* 示例行程一次性迁移标记：老设备里已存在的示例补一次「住宿出发地」，用户删掉后不再补回 */
+  sample_origin_seeded?: boolean
 }
 
 export type PoiCategory = 'scenic' | 'food' | 'market' | 'transport' | 'hotel'
@@ -154,6 +194,7 @@ export interface Poi {
   name_zh: string
   name_vi: string
   name_en: string
+  name_th: string
   category: PoiCategory
   lat: number
   lng: number
@@ -206,9 +247,20 @@ export interface Feedback {
   kind: 'wrong' | 'expired' | 'missing' | 'onsite_answer'
   user_value: string
   note: string
-  status: 'pending' | 'accepted' | 'rejected' | 'duplicate'
+  status: 'pending' | 'accepted' | 'rejected' | 'duplicate' | 'held'
   created_at: string
   reviewed_by?: number | null
+  /* 景区详情页「报告问题」上下文：指向 scenic 台账的 scenicId（如 guilin-xiufeng-a1b2c3d），无 fact 归属 */
+  scenic_id?: string | null
+  scenic_name?: string | null
+}
+
+export interface ImportRowResult {
+  row: number
+  ok: boolean
+  skipped?: boolean
+  field?: string
+  message?: string
 }
 
 export interface ImportBatch {
@@ -219,6 +271,7 @@ export interface ImportBatch {
   ok_count: number
   error_count: number
   errors: { row: number; field: string; message: string }[]
+  results: ImportRowResult[]
   created_at: string
 }
 
@@ -242,7 +295,7 @@ export interface EvalRun {
   items: { case_no: number; verdict: 'correct' | 'wrong' | 'unsupported' | 'unjudged'; output: string }[]
 }
 
-/* SSE 事件（§7.4） */
+/* SSE 事件（设计文档 §7.4 固定 11 种；id 为传输层序号，用于 Last-Event-ID 去重） */
 export type SseEvent =
   | { event: 'state'; data: { state: string } }
   | { event: 'slots'; data: { slots: Slots; missing: string[] } }
@@ -255,6 +308,26 @@ export type SseEvent =
   | { event: 'warning'; data: { code: string; message: string; refs: string[] } }
   | { event: 'done'; data: { message_id: number; latency_ms: number; awaiting_user: boolean; await?: string } }
   | { event: 'error'; data: { code: string; message: string } }
+
+export type SseEventWithId = SseEvent & { id: number }
+
+export interface StreamInput {
+  text?: string
+  choice?: { slot: string; value: unknown }
+  conflictChoice?: { key: 'less' | 'more'; options: ConflictOption[]; reason_key: string }
+}
+
+export interface StreamState {
+  status: 'streaming' | 'done'
+  input: StreamInput
+  produced: number
+  lastAck: number
+  startedAt: number
+  seq: number
+  turnKey: string
+  slotsSnapshot: Slots
+  askRound: number
+}
 
 export interface ConflictOption {
   key: 'less' | 'more'
@@ -321,8 +394,12 @@ export interface Conversation {
   ask_round: number
 }
 
+/* 错误体固定信封（设计文档 §7.2）：{error:{code,message,request_id,details}} */
 export interface ApiError {
-  code: string
-  message: string
-  details?: Record<string, unknown>
+  error: {
+    code: string
+    message: string
+    request_id: string
+    details?: Record<string, unknown>
+  }
 }
