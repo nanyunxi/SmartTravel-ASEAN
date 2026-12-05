@@ -1,21 +1,29 @@
 <script setup lang="ts">
-import { computed, onMounted, ref } from 'vue'
+import { computed, onMounted } from 'vue'
 import { useRouter } from 'vue-router'
 import { useI18n } from 'vue-i18n'
-import { api } from '@/api/client'
+import { USE_HTTP, api } from '@/api/client'
 import type { Feedback } from '@/api/types'
 import { useAuthStore } from '@/stores/auth'
 import { ensureFeedbackDemo, feedbackMeta } from '@/api/mock/feedbackMeta'
+import { useUiStore } from '@/stores/ui'
 
 const props = withDefaults(defineProps<{ limit?: number; showViewAll?: boolean }>(), { limit: 20, showViewAll: true })
 const router = useRouter()
 const auth = useAuthStore()
 const { t } = useI18n()
-const items = ref<Feedback[]>([])
+/* 当前列表：mock 直接读本地库；真实后端读镜像，随 /admin/feedback 加载与本会话内的提交更新 */
+const items = computed(() => api.listFeedback().filter(item => auth.isLoggedIn ? item.user_id === auth.user?.id : item.user_id === null))
 
-onMounted(() => {
-  ensureFeedbackDemo()
-  items.value = api.listFeedback().filter(item => auth.isLoggedIn ? item.user_id === auth.user?.id : item.user_id === null)
+onMounted(async () => {
+  // ensureFeedbackDemo / feedbackMeta 是演示数据：只在 mock 模式使用，避免演示内容混进真实后端模式
+  if (!USE_HTTP) ensureFeedbackDemo()
+  try {
+    await api.refreshFeedback()
+  } catch (e) {
+    // 网络层失败由「后端不可用」提示条呈现；其余按 code 提示。列表保留已有数据
+    useUiStore().handleApiError(e)
+  }
 })
 
 const visible = computed(() => items.value.slice(0, props.limit || items.value.length))
@@ -47,11 +55,12 @@ function statusKey(item: Feedback) {
 }
 
 function processedAt(item: Feedback) {
-  return feedbackMeta(item.id).reviewed_at ?? (item.reviewed_by ? item.created_at : '')
+  const meta = USE_HTTP ? null : feedbackMeta(item.id)
+  return meta?.reviewed_at ?? (item.reviewed_at ?? (item.reviewed_by ? item.created_at : ''))
 }
 
 function reason(item: Feedback) {
-  const value = feedbackMeta(item.id).review_note ?? item.note
+  const value = (USE_HTTP ? null : feedbackMeta(item.id))?.review_note ?? item.note
   return value.length > 20 ? `${value.slice(0, 20)}…` : value
 }
 </script>

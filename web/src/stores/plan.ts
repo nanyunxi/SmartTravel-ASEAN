@@ -1,7 +1,7 @@
 import { defineStore } from 'pinia'
 import { ref } from 'vue'
-import type { DayOrigin, Itinerary, ReplanDiff } from '@/api/types'
-import { api, errCode } from '@/api/client'
+import type { DayOrigin, Itinerary, MaybePromise, ReplanDiff } from '@/api/types'
+import { USE_HTTP, api, errCode } from '@/api/client'
 import { saveSnapshot } from '@/sw/snapshot'
 import { useUiStore } from './ui'
 
@@ -16,33 +16,46 @@ export const usePlanStore = defineStore('plan', () => {
   let lastKey: string | null = null
   let lastChange: ReplanChange | null = null
 
-  function load(id: number) {
-    loading.value = true
-    error.value = null
+  /* mock 同步返回：就地处理，不经过加载态（与原先行为一致）；
+     真实后端返回 Promise：等待期间显示骨架屏 */
+  function run<T>(pending: () => MaybePromise<T>, onDone: (value: T) => void, onFail: (e: unknown) => void): Promise<void> {
+    let value: MaybePromise<T>
     try {
-      current.value = api.getItinerary(id)
-      diff.value = null
+      value = pending()
     } catch (e) {
-      error.value = errCode(e) ?? 'INTERNAL'
-      current.value = null
-    } finally { loading.value = false }
+      onFail(e)
+      return Promise.resolve()
+    }
+    if (!(value instanceof Promise)) {
+      try { onDone(value) } catch (e) { onFail(e) }
+      return Promise.resolve()
+    }
+    loading.value = true
+    return value.then(onDone, onFail).finally(() => { loading.value = false })
+  }
+  function fail(e: unknown) {
+    error.value = errCode(e) ?? 'INTERNAL'
+    current.value = null
+  }
+
+  function load(id: number) {
+    error.value = null
+    return run(() => api.getItinerary(id), it => { current.value = it; diff.value = null }, fail)
   }
   function loadByToken(token: string) {
-    loading.value = true
     error.value = null
-    try { current.value = api.getByShareToken(token) }
-    catch (e) {
-      error.value = errCode(e) ?? 'INTERNAL'
-      current.value = null
-    }
-    finally { loading.value = false }
+    return run(() => api.getByShareToken(token), it => { current.value = it }, fail)
   }
   function reload() {
-    if (current.value) current.value = api.getItinerary(current.value.id)
+    if (!current.value) return
+    const pending = api.getItinerary(current.value.id)
+    if (pending instanceof Promise) void pending.then(it => { current.value = it }).catch(e => useUiStore().handleApiError(e))
+    else current.value = pending
   }
-  /* 重排必带 Idempotency-Key；同 key 10 分钟内返回同一结果 */
+  /* 重排必带 Idempotency-Key；同 key 10 分钟内返回同一结果。
+     mock 同步完成；真实后端要等服务端重排，调用方须 await。 */
   function replan(change: ReplanChange) {
-    if (!current.value) return null
+    if (!current.value) return Promise.resolve(null)
     actionSeq += 1
     const key = `idem:${current.value.id}:${change.type}:${change.poi_id}:${change.day_index ?? 0}:${actionSeq}`
     lastKey = key
@@ -50,13 +63,13 @@ export const usePlanStore = defineStore('plan', () => {
     return execReplan(key, change)
   }
   function retryLastReplan() {
-    if (!current.value || !lastKey || !lastChange) return null
+    if (!current.value || !lastKey || !lastChange) return Promise.resolve(null)
     return execReplan(lastKey, lastChange)
   }
-  function execReplan(key: string, change: ReplanChange) {
+  async function execReplan(key: string, change: ReplanChange) {
     const ui = useUiStore()
     try {
-      const r = api.replan(current.value!.id, change, key)
+      const r = await api.replan(current.value!.id, change, key)
       current.value = r.itinerary
       diff.value = r.diff
       void saveSnapshot(r.itinerary)
@@ -73,12 +86,12 @@ export const usePlanStore = defineStore('plan', () => {
   }
   async function claim() {
     if (!current.value) return
-    const it = api.claim(current.value.id)
+    const it = await api.claim(current.value.id)
     current.value = it
     return it
   }
   /* 本地编辑：出发地与卡片排序只动本机行程数据，不触发求解器与版本号。
-     本地编辑函数直接改 mock db 里的对象，这里换一份深拷贝交给视图，
+     本地编辑函数直接改存储里的对象，这里换一份深拷贝交给视图，
      保证新增的 origin / unplanned 字段也能被响应式追踪到。 */
   function commit(it: Itinerary) {
     current.value = JSON.parse(JSON.stringify(it)) as Itinerary
@@ -106,8 +119,15 @@ export const usePlanStore = defineStore('plan', () => {
   }
   async function saveOffline() {
     if (!current.value) return
-    await saveSnapshot(current.value)
-    useUiStore().toastKey('itinerary.offlineSaved', 'success')
+    const ui = useUiStore()
+    try {
+      // 真实后端：登录用户的行程先让服务端重建快照；匿名行程该接口仅所有者可用，只存本机
+      if (USE_HTTP && current.value.user_id) await api.buildOfflineSnapshot(current.value.id)
+      await saveSnapshot(current.value)
+      ui.toastKey('itinerary.offlineSaved', 'success')
+    } catch (e) {
+      ui.handleApiError(e)
+    }
   }
 
   return {

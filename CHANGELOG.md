@@ -2,6 +2,36 @@
 
 > 按时间倒序记录**实际发生**的变更；未验证项不写成"已完成验收"。
 
+## 2026-12-06 · 前端：全模块接真实后端 + 泰语内容标注
+
+### 任务 1 · 前端全部模块接真实后端（上线准备清单 #9）
+- `VITE_USE_MOCK=false` 时整个 H5 走真实后端（`web/src/api/http.ts`）；缺省 / `true` 保持 mock，mock 行为零回归。
+- 新增 `api/adapters.ts`（纯映射）、`api/httpMirror.ts`（服务端数据响应式镜像）、`api/sse.ts`（SSE 解析，按 `event` 分发）。
+- `api/client.ts` 逐模块分流：会话（列表/创建/详情/改名归档、消息 SSE、segments、timeline）、行程（生成、匿名、claim、replan + Idempotency-Key、locks、offline-snapshot、export、local-card、share）、POI/事实检索、反馈、admin；auth/meta 语义不变。
+- SSE 契约：按 `event` 分发（固定 11 种），不解析文本判断阶段；`ask`/`conflict` 后收到 `done{awaiting_user:true}` 即结束并关流；`plan` 先于 `done`；重连带 `Last-Event-ID`（服务端只补发 30 秒窗口，前端最多重连 2 次）；流内 `error` 按 code 走 i18n；HTTP 401 用 refresh token 刷新重试一次（SSE 路径同样覆盖）。
+- 后端不可达时明确提示（顶部持久横幅 `role="alert"`），不静默吞错、不自动回退 mock，提示里给出切回 mock 的方法。
+- `vite.config.ts` 改为函数式配置，`VITE_API_PROXY` 有值时把 `/api` 同源代理到后端（后端无 CORS）。
+- 错误归一化：识别 FastAPI 默认 `{detail:...}`（400/422 → `VALIDATION_ERROR`，404 → `NOT_FOUND`）。
+
+### 任务 2 · 泰语界面标注"泰语内容暂未提供"（清单 #11）
+- 新增 `components/ContentLocaleNotice.vue`：`auth.isTh` 时在内容区顶部展示持久提示条（`role="status"`，非 toast、不阻塞），文案走四语 key `content.thFallbackNotice`。
+- 接入 `ChatWindow.vue`（有内容时）与 `ItineraryView.vue`（`.itin__notice`，在导出图区域之外）；`LocalCardView` 按设计不加。
+- `App.vue` 的 `CONTENT_ROUTES` 让内容层视图不再显示全局提示条（对照卡抽屉随之不再显示）。
+- 新增 `tools/check-locales.mjs` 轻量校验（en/vi-VN/zh-CN key 全等、th-TH ⊆ en、界面层命名空间 th-TH 齐全），串入 `npm run typecheck`，另加 `i18n:check`。
+
+### 回归收尾修复（前端缺陷，非后端）
+- `ShareView.vue`：`loading` 初始 `true`，mock 同步分支未复位 → 分享页一直骨架屏；已补 `loading.value = false`。
+- `ShareView.vue` + `stores/plan.ts`：`api.getByShareToken(...)` 被挪到 `try` 之外，mock 同步抛错逃出 `load()`/`run()` 崩掉视图 `mounted`；改为传 thunk，在 `run` 内捕获。
+
+### 验证
+- `npm run typecheck`（vue-tsc + check-locales）通过；`npm run build` 通过。
+- mock 回归（浏览器）：首页 → 新建会话 → 示例 → 出发地/追问/冲突 → 行程卡片 → 行程页 → 导出（单次点击单次下载、抽屉关闭）→ 对照卡 → 分享（复制/换发/撤销/分享页）→ 我的/行程列表；th-TH 提示条位置正确。无运行时错误。
+- 真实后端（本地真实后端代码 + SQLite 测试替身，无 PG/Redis/DeepSeek/高德，且绕过两个 P0，**非生产栈**）：登录、会话 SSE 两轮事件序列（与契约一致，plan 先于 done）、行程页、导出、分享、离线快照、replan（unlock_day 成功）、后台、th-TH 提示条、后端不可达横幅、SSE 路径 401 刷新重试，均通过。
+- **未验证**：`locale`/`conflict` 事件在真实后端的触发；生产栈（PG/Redis/LLM/高德）行为。详见 `docs/前后端联调交接说明.md` §3/§8。
+
+### 后端缺陷（只记录，未改后端）
+- 见 `docs/前后端联调交接说明.md` §5（含本轮新实测的 replan 业务态 `INFEASIBLE` 被映射为 HTTP 500）。
+
 ## 2026-12-05 · 后端 M8：安全与配额修复
 
 ### 修复（代码审查发现的 9 项）

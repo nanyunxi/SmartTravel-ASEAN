@@ -1,13 +1,15 @@
 <script setup lang="ts">
 import { ref, onMounted } from 'vue'
 import { useRouter } from 'vue-router'
-import { api } from '@/api/client'
+import { USE_HTTP, api } from '@/api/client'
 import type { Itinerary } from '@/api/types'
 import { listSnapshots, type Snapshot } from '@/sw/snapshot'
+import { useUiStore } from '@/stores/ui'
 import TrustBadge from '@/components/TrustBadge.vue'
 import Icon from '@/components/Icon.vue'
 
 const router = useRouter()
+const ui = useUiStore()
 const trips = ref<Itinerary[]>([])
 const snaps = ref<Snapshot[]>([])
 const loading = ref(true)
@@ -16,6 +18,13 @@ const error = ref(false)
 onMounted(async () => {
   loading.value = true
   error.value = false
+  try {
+    // 真实后端：GET /itineraries 重新拉取后再读镜像；mock 下是空操作
+    await api.refreshItineraries()
+  } catch (e) {
+    // 拉取失败不挡住整页：保留镜像里已有的行程，原因交给错误码中枢提示
+    if (USE_HTTP) ui.handleApiError(e)
+  }
   try {
     trips.value = api.listMyItineraries()
     snaps.value = await listSnapshots()

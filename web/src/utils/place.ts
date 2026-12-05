@@ -1,5 +1,5 @@
 import type { Locale, Poi, Stop } from '@/api/types'
-import { api } from '@/api/client'
+import { USE_HTTP, api } from '@/api/client'
 
 /* 地址文案的「区县 · 街道」拆分：只按中文地址字符串切分，不做地理编码推断。
    例：桂林市阳朔县蟠桃路 → { district: '阳朔县', street: '蟠桃路' }；
@@ -33,9 +33,17 @@ export function poiName(p: { name_zh: string; name_vi: string; name_en: string; 
 }
 
 let poiIndex: Map<number, Poi> | null = null
+let poiIndexSource: Poi[] | null = null
 export function poiOf(poiId?: number): Poi | undefined {
   if (poiId == null) return undefined
-  if (!poiIndex) poiIndex = new Map(api.listPois().map(p => [p.id, p]))
+  const list = api.listPois()
+  /* mock 每次返回新数组但内容不变，仍只建一次索引；
+     真实后端的 POI 镜像在加载完成 / 切换账号时整体替换，数组对象变了就重建 */
+  if (USE_HTTP && poiIndex && poiIndexSource !== list) poiIndex = null
+  if (!poiIndex) {
+    poiIndex = new Map(list.map(p => [p.id, p]))
+    poiIndexSource = list
+  }
   return poiIndex.get(poiId)
 }
 

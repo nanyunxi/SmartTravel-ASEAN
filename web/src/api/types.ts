@@ -49,7 +49,8 @@ export interface Citation {
   original_text: string
   original_lang: 'zh-CN'
   translated_text: string
-  translation_status: 'machine' | 'reviewed' | 'pending'
+  /* missing：该语种暂无译文，只能看中文原文（OpenAPI `Citation.translation_status`） */
+  translation_status: 'machine' | 'reviewed' | 'pending' | 'missing'
   show_original_default: boolean
   fetched_at: string
   published_at: string | null
@@ -180,7 +181,9 @@ export interface Itinerary {
   solver_stats: SolverStats
   validator_report: ValidatorReport
   facts_snapshot: number[]
-  share_token: string
+  /* 分享令牌：null = 未分享 / 未知（真实后端 ItineraryDetail 不返回该字段，
+     须经 GET/POST/DELETE /itineraries/{id}/share 查询与管理；mock 始终有值） */
+  share_token: string | null
   version: number
   created_at: string
   /* 示例行程一次性迁移标记：老设备里已存在的示例补一次「住宿出发地」，用户删掉后不再补回 */
@@ -236,7 +239,10 @@ export interface FactRecord {
   verified_level: 'A' | 'B' | 'C'
   constraint_grade: ConstraintGrade
   grade_exception?: string
-  translations: Partial<Record<Locale, { quote: string; answer: string; status: 'machine' | 'reviewed' }>>
+  /* 译文状态含 missing：无译文只能看原文（OpenAPI `Fact.translations`）；
+     source 为真实后端随事实内嵌的来源（`GET /facts` / `GET /admin/facts`），mock 无此字段 */
+  translations: Partial<Record<Locale, { quote: string; answer: string; status: 'machine' | 'reviewed' | 'missing' }>>
+  source?: { title: string; publisher?: string | null; url?: string | null; source_type?: string } | null
 }
 
 export interface Feedback {
@@ -250,6 +256,7 @@ export interface Feedback {
   status: 'pending' | 'accepted' | 'rejected' | 'duplicate' | 'held'
   created_at: string
   reviewed_by?: number | null
+  reviewed_at?: string | null
   /* 景区详情页「报告问题」上下文：指向 scenic 台账的 scenicId（如 guilin-xiufeng-a1b2c3d），无 fact 归属 */
   scenic_id?: string | null
   scenic_name?: string | null
@@ -306,7 +313,8 @@ export type SseEvent =
   | { event: 'conflict'; data: { options: ConflictOption[]; reason_key: string } }
   | { event: 'explain_delta'; data: { text: string } }
   | { event: 'warning'; data: { code: string; message: string; refs: string[] } }
-  | { event: 'done'; data: { message_id: number; latency_ms: number; awaiting_user: boolean; await?: string } }
+  /* settled：后端意图路由「拒绝词结算」时带的扩展字段（无任何内容消息，直接结束本轮） */
+  | { event: 'done'; data: { message_id: number; latency_ms: number; awaiting_user: boolean; await?: string; settled?: string } }
   | { event: 'error'; data: { code: string; message: string } }
 
 export type SseEventWithId = SseEvent & { id: number }
@@ -375,11 +383,14 @@ export interface Segment {
 }
 
 export interface TimelineNode {
-  id: number
+  /* OpenAPI `TimelineNode.id` 为字符串（后端形如 plan_<消息id>）；mock 用本地自增数字 */
+  id: number | string
   conversation_id: number
   type: 'plan_created' | 'replan' | 'lock' | 'segment_marker'
   message_id: number
+  itinerary_id?: number | null
   label: string
+  /* OpenAPI 字段名为 at；适配层统一映射到 created_at */
   created_at: string
 }
 
@@ -392,6 +403,218 @@ export interface Conversation {
   last_active_at: string
   slots: Slots
   ask_round: number
+  created_at?: string
+}
+
+/* 同步（mock）或异步（真实后端）：client.ts 的分流方法在两种模式下的返回类型 */
+export type MaybePromise<T> = T | Promise<T>
+
+/* ============ 真实后端响应形状（Wire） ============
+   以 docs/design/openapi_智游东盟_v1.0.yaml 与 server/app/schemas/ 为准，字段保持后端原样，
+   由 api/adapters.ts 映射成上面的前端内存形状。与 OpenAPI 有出入的地方在注释里标明：
+   - 列表接口 OpenAPI 为 {items, next_cursor}，后端 /conversations、/itineraries、/pois、/facts 实际直接返回数组；
+   - ItineraryDetail 不含 title / request_json / share_token / user_id / guest_id / conversation_id；
+   - Message 的业务字段在 content_json 里合并（done 时一次写入），没有顶层 kind；
+   - ReplanResult.diff 没有 note，后端改在顶层给 note_key。 */
+export interface WireConversation {
+  id: number
+  user_id?: number | null
+  guest_id?: string | null
+  title?: string | null
+  status?: string
+  last_active_at?: string
+  created_at?: string
+  slots?: Partial<Slots> | null
+  ask_round?: number
+  locale?: string | null
+}
+
+export interface WireMessage {
+  id: number
+  conversation_id: number
+  role: 'user' | 'assistant' | 'system'
+  content_json?: Record<string, unknown> | null
+  locale?: string | null
+  detected_locale?: string | null
+  segment_id?: number | null
+  created_at?: string
+}
+
+export interface WireConversationDetail {
+  conversation: WireConversation
+  messages?: WireMessage[]
+}
+
+export interface WireTimelineNode {
+  id?: string
+  type?: string
+  message_id?: number | null
+  itinerary_id?: number | null
+  label?: string
+  at?: string
+}
+
+export interface WireSegment {
+  id: number
+  conversation_id: number
+  marker?: string | null
+  start_message_id?: number | null
+  end_message_id?: number | null
+  collapsed?: boolean | null
+}
+
+export interface WireSolverStats {
+  feasible?: boolean
+  optimal?: boolean
+  solve_ms?: number
+  dropped?: unknown[]
+  relaxations?: unknown[]
+}
+
+export interface WireValidatorReport {
+  passed?: boolean
+  verified?: boolean
+  errors?: { code?: string; message?: string; ref?: string }[]
+  warnings?: { code?: string; message?: string; refs?: string[] }[]
+  unverified_segments?: { from?: string; to?: string; reason?: string }[]
+  reference_based_stops?: number[]
+}
+
+export interface WireConflictOption {
+  key?: string
+  title_key?: string
+  desc_key?: string
+  stats?: { dropped?: string[]; extra_cost?: number | null; taxi_legs?: number | null; relaxations?: string[] }
+  plan?: Plan
+  itinerary_id?: number | null
+}
+
+export interface WireItineraryDetail {
+  itinerary_id?: number | null
+  version?: number
+  status?: string
+  locale?: string
+  solver_stats?: WireSolverStats | null
+  validator_report?: WireValidatorReport | null
+  plan?: Plan
+  conflict_options?: WireConflictOption[]
+  warnings?: { code: string; message?: string; refs?: string[] }[]
+}
+
+export interface WireReplanResult {
+  itinerary_id: number
+  version: number
+  diff?: Omit<ReplanDiff, 'note'>
+  plan?: Plan
+  solver_stats?: WireSolverStats | null
+  validator_report?: WireValidatorReport | null
+  note_key?: string | null
+}
+
+export interface WireShareStatus {
+  itinerary_id: number
+  shared: boolean
+  share_token: string | null
+  share_path: string | null
+}
+
+export interface WirePoi {
+  id: number
+  amap_id?: string | null
+  name_zh: string
+  name_vi?: string | null
+  name_en?: string | null
+  category?: string
+  lat: number
+  lng: number
+  address_zh?: string | null
+  stay_minutes?: number | null
+  walk_intensity?: number | null
+  lang_service?: boolean | null
+  status?: string | null
+}
+
+export interface WireFact {
+  id: number
+  fact_key: string
+  category?: string
+  poi_id?: number | null
+  question?: string | null
+  answer_value?: Record<string, unknown> | null
+  answer_text?: string | null
+  source_quote?: string | null
+  locator?: string | null
+  source?: { title?: string; publisher?: string | null; url?: string | null; source_type?: string } | null
+  translations?: Record<string, { quote?: string; answer?: string; status?: string }> | null
+  fetched_at?: string | null
+  valid_until?: string | null
+  review_due_at?: string | null
+  status?: string | null
+  conflict_group?: string | null
+  verified_level?: string
+  constraint_grade?: string
+}
+
+export interface WireFeedback {
+  id: number
+  fact_id?: number | null
+  itinerary_id?: number | null
+  user_id?: number | null
+  kind?: string
+  /* OpenAPI 定义为 object；前端以 {value: 文本} 包裹发送，读取时还原成字符串 */
+  user_value?: unknown
+  note?: string | null
+  status?: string
+  reviewed_by?: number | null
+  reviewed_at?: string | null
+  created_at?: string
+}
+
+export interface WireImportBatch {
+  id?: number
+  batch_id?: number
+  filename?: string
+  kind?: string
+  row_count?: number
+  ok_count?: number
+  error_count?: number
+  ok?: boolean
+  errors?: { row?: number; field?: string; message?: string }[]
+  created_at?: string
+}
+
+export interface WireEvalRun {
+  id: number
+  tier?: string
+  dataset_version?: string
+  status?: string
+  started_at?: string | null
+  finished_at?: string | null
+  metrics?: Record<string, unknown> | null
+}
+
+export interface WireLocalCard {
+  itinerary_id: number
+  cards: {
+    seq?: number
+    name_zh?: string
+    address_zh?: string | null
+    arrive?: string
+    ticket_cny?: number
+    from_zh?: string | null
+    to_zh?: string | null
+    travel_mode?: string
+    travel_minutes?: number
+  }[]
+}
+
+export interface WireOfflineSnapshot {
+  itinerary_id: number
+  version: number
+  locale: string
+  generated_at: string
+  plan: Plan
+  messages_i18n: Record<string, string>
 }
 
 /* 错误体固定信封（设计文档 §7.2）：{error:{code,message,request_id,details}} */

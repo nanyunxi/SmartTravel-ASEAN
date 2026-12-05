@@ -4,6 +4,7 @@ import { useRoute, useRouter } from 'vue-router'
 import { listSnapshots, getSnapshot, type Snapshot } from '@/sw/snapshot'
 import ItineraryDays from '@/components/itinerary/ItineraryDays.vue'
 import TrustBadge from '@/components/TrustBadge.vue'
+import ContentLocaleNotice from '@/components/ContentLocaleNotice.vue'
 import Icon from '@/components/Icon.vue'
 
 const route = useRoute()
@@ -45,6 +46,8 @@ async function pick(s: Snapshot) {
       <div class="topbar__title">{{ $t('offline.title') }}</div>
     </header>
     <div class="off__body">
+      <!-- 泰语界面：离线行程内容回退 en，顶部持久提示 -->
+      <ContentLocaleNotice v-if="!loading && !error && active" />
       <p class="off__desc">{{ $t('offline.desc') }}</p>
       <div v-if="loading" class="off__none">
         <div class="skeleton" style="width: 200px; height: 20px" />

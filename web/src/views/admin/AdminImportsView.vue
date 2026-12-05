@@ -25,10 +25,16 @@ function handleFile(file: File) {
   }
   reader.readAsText(file, 'utf-8')
 }
-function commitPreview() {
+async function commitPreview() {
   if (!preview.value) return
   const p = preview.value
-  lastBatch.value = api.importFile(p.filename, p.text)
+  try {
+    // mock 同步入库；真实后端 POST /admin/imports（multipart，仅支持 CSV），逐行校验在服务端做
+    lastBatch.value = await api.importFile(p.filename, p.text)
+  } catch (e) {
+    ui.handleApiError(e)
+    return
+  }
   preview.value = null
   version.value++
   ui.toastKey('admin.importOk', 'success')

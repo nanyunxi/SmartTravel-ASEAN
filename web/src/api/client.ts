@@ -1,16 +1,17 @@
-import type { ApiError, ChatMessage, Conversation, DayOrigin, EvalRun, FactRecord, Feedback, ImportBatch, ImportRowResult, Itinerary, Locale, ReplanChange, ReplanDiff, SseEventWithId, StreamState, TimelineNode, User } from './types'
+import type { ApiError, ChatMessage, Citation, Conversation, DayOrigin, EvalRun, FactRecord, Feedback, ImportBatch, ImportRowResult, Itinerary, Locale, ReplanChange, ReplanDiff, Segment, SseEventWithId, StreamState, TimelineNode, User, WireShareStatus } from './types'
+import type { MaybePromise, StreamInput } from './types'
 import { db, EVAL_CASES, getGuestCtx, nextId, persist, resetDb, setGuestCtx } from './mock/db'
 import { ORIGIN_CANDIDATES, SEED_POIS } from './mock/seed'
 import { agentStream, defaultSlots, detectLocale } from './mock/stream'
 import { injectPreferences } from './mock/preferences'
-import type { StreamInput } from './types'
-import { clearUnplanned, deleteStopLocal, ensureSampleItinerary, explainText, moveStopLocal, poiById, removeStopToUnplanned, replanItinerary, setDayOrigin, todayISO } from './mock/engine'
-import { http as httpApi, loadSession } from './http'
+import { citationFor as engineCitationFor, clearUnplanned, deleteStopLocal, ensureSampleItinerary, explainText, moveStopLocal, poiById, removeStopToUnplanned, replanItinerary, setDayOrigin, todayISO } from './mock/engine'
+import { findItinerary, nextLocalMessageId, putPlan } from './httpMirror'
+import { GUEST_KEY, http as httpApi, loadSession, refresh, unsupportedByServer } from './http'
 
-/* M1 联调开关：VITE_USE_MOCK=false 时 auth/meta 走真实 HTTP，其余模块仍走 mock。
-   默认 mock，保证无后端时演示可用。 */
+/* 联调开关：VITE_USE_MOCK 缺省 / true 时全 mock（本地无后端也能开发演示）；
+   VITE_USE_MOCK=false 时全部模块走真实 HTTP（api/http.ts）。每个方法开头的 USE_HTTP 分支只做分流，
+   下面的 mock 实现保持原样。返回 MaybePromise 的方法：mock 同步返回，真实后端返回 Promise，调用方一律 await。 */
 export const USE_HTTP = (import.meta.env.VITE_USE_MOCK ?? 'true') === 'false'
-const GUEST_KEY = 'zhiyou.v1.guest'
 
 const SESSION_KEY = 'zhiyou.v1.session'
 const DEVICE_KEY = 'zhiyou.v1.device'
@@ -96,11 +97,7 @@ export const api = {
   },
   /* 匿名链路第一步：先取游客令牌（设计文档 §5.5） */
   async guestSession(): Promise<{ guest_token: string; device_id: string }> {
-    if (USE_HTTP) {
-      const r = await httpApi.guestSession()
-      localStorage.setItem(GUEST_KEY, r.guest_token)
-      return r
-    }
+    if (USE_HTTP) return httpApi.guestSession()
     const id = deviceId()
     const token = 'guest.' + mockToken('guest:' + id, 'guest')
     db().guestTokens[id] = token
@@ -146,12 +143,15 @@ export const api = {
   },
 
   /* ---- conversations ---- */
+  /* 同步读取：mock 读本地库；真实后端读镜像（首次访问触发后台拉取，ChatView 的 computed 依赖镜像自动更新） */
   listConversations(): Conversation[] {
+    if (USE_HTTP) return httpApi.listConversations()
     const s = getSession()
     if (!s) return []
     return db().conversations.filter(c => c.user_id === s.user.id).sort((a, b) => b.last_active_at.localeCompare(a.last_active_at))
   },
-  createConversation(locale: Locale): Conversation {
+  createConversation(locale: Locale): MaybePromise<Conversation> {
+    if (USE_HTTP) return httpApi.createConversation(locale)
     const s = getSession()
     /* 「我的」里保存的偏好在此注入槽位：新会话首轮即生效（关闭长期记忆则不注入） */
     const slots = injectPreferences(defaultSlots(locale))
@@ -169,13 +169,19 @@ export const api = {
     else setGuestCtx(conv.guest_id!, conv)
     return conv
   },
-  getConversation(id: number): Conversation | null {
+  getConversation(id: number): MaybePromise<Conversation | null> {
+    if (USE_HTTP) return httpApi.getConversation(id)
     const inDb = db().conversations.find(c => c.id === id)
     if (inDb) return inDb
     const g = getGuestCtx(deviceId())
     return g && g.id === id ? g : null
   },
-  saveConversation(conv: Conversation) {
+  /* 流结束后取会话最新状态用于刷新标题 / 槽位：mock 读本地库（同步），真实后端读会话缓存（不另发请求） */
+  currentConversation(convId: number): Conversation | null {
+    return USE_HTTP ? httpApi.cachedConversation(convId) : this.getConversation(convId) as Conversation | null
+  },
+  saveConversation(conv: Conversation): MaybePromise<void> {
+    if (USE_HTTP) return httpApi.saveConversation(conv)
     if (conv.user_id) {
       const d = db()
       const i = d.conversations.findIndex(c => c.id === conv.id)
@@ -186,44 +192,84 @@ export const api = {
       setGuestCtx(conv.guest_id, conv)
     }
   },
-  getMessages(convId: number): ChatMessage[] {
+  getMessages(convId: number): MaybePromise<ChatMessage[]> {
+    if (USE_HTTP) return httpApi.listMessages(convId)
     return db().messages.filter(m => m.conversation_id === convId).sort((a, b) => a.id - b.id)
   },
+  /* 真实后端下消息由服务端在 done 时落库；这里的 save / remove 只维护本机会话副本（供 lastMessageId 等使用） */
   saveMessage(msg: ChatMessage) {
+    if (USE_HTTP) { httpApi.saveMessage(msg); return }
     const d = db()
     const i = d.messages.findIndex(m => m.id === msg.id)
     if (i >= 0) d.messages[i] = msg
     else d.messages.push(msg)
     persist()
   },
-  newMessageId() { return nextId('message') },
+  newMessageId() { return USE_HTTP ? nextLocalMessageId() : nextId('message') },
   removeMessage(id: number) {
+    if (USE_HTTP) { httpApi.removeMessage(id); return }
     const d = db()
     const i = d.messages.findIndex(m => m.id === id)
     if (i >= 0) d.messages.splice(i, 1)
     persist()
   },
   addTimelineNode(convId: number, type: TimelineNode['type'], messageId: number, label: string): TimelineNode {
+    if (USE_HTTP) return httpApi.addTimelineNode(convId, type, messageId, label)
     const node: TimelineNode = { id: nextId('timeline'), conversation_id: convId, type, message_id: messageId, label, created_at: new Date().toISOString() }
     db().timeline.push(node)
     persist()
     return node
   },
   lastMessageId(convId: number): number {
-    const msgs = this.getMessages(convId)
+    if (USE_HTTP) return httpApi.lastMessageId(convId)
+    const msgs = this.getMessages(convId) as ChatMessage[]
     return msgs.length ? msgs[msgs.length - 1].id : 0
+  },
+  /* 分段：mock 写本地库；真实后端没有创建分段的接口，只记在本机会话 */
+  listSegments(convId: number): MaybePromise<Segment[]> {
+    if (USE_HTTP) return httpApi.listSegments(convId)
+    return db().segments.filter(s => s.conversation_id === convId)
+  },
+  listTimeline(convId: number): MaybePromise<TimelineNode[]> {
+    if (USE_HTTP) return httpApi.listTimeline(convId)
+    return db().timeline.filter(t => t.conversation_id === convId).sort((a, b) => Number(a.id) - Number(b.id))
+  },
+  createSegment(convId: number, startId: number, endId: number): Segment | null {
+    if (USE_HTTP) return httpApi.createSegment(convId, startId, endId)
+    const list = db().segments
+    if (list.some(s => s.conversation_id === convId && s.start_message_id === startId && s.end_message_id === endId)) return null
+    const n = list.filter(s => s.conversation_id === convId).length + 1
+    const seg: Segment = { id: nextId('segment'), conversation_id: convId, marker: `规划 #${n}`, start_message_id: startId, end_message_id: endId, collapsed: false }
+    list.push(seg)
+    persist()
+    return seg
+  },
+  updateSegment(id: number, patch: { marker?: string; collapsed?: boolean }): MaybePromise<void> {
+    if (USE_HTTP) return httpApi.updateSegment(id, patch)
+    const s = db().segments.find(x => x.id === id)
+    if (s) { Object.assign(s, patch); persist() }
   },
 
   /* ---- chat SSE（事件带 id；Last-Event-ID 重连，补发 ≤30s） ---- */
   getStreamState(convId: number): StreamState | null {
+    if (USE_HTTP) return httpApi.streamStateOf(convId)
     return db().streamState[String(convId)] ?? null
   },
+  /* 真实后端的 Last-Event-ID 由流本身维护（http.ts streamMessages），这里无需单独确认 */
   ackEvent(convId: number, id: number) {
+    if (USE_HTTP) return
     const st = db().streamState[String(convId)]
     if (st) { st.lastAck = Math.max(st.lastAck, id); persist() }
   },
   async *sendMessage(convId: number, input: StreamInput, clientMessageId?: number): AsyncGenerator<SseEventWithId> {
-    const conv = this.getConversation(convId)
+    if (USE_HTTP) {
+      /* 与 mock 一致：用户消息先用调用方给的本地 id 记入本机会话，失败回滚时按同一 id 移除 */
+      const text = input.text ?? (input.choice ? `choice:${input.choice.slot}` : input.conflictChoice ? `conflict:${input.conflictChoice.key}` : '')
+      httpApi.saveMessage({ id: clientMessageId ?? nextLocalMessageId(), conversation_id: convId, role: 'user', kind: input.text ? 'text' : 'choice', text, created_at: new Date().toISOString(), segment_id: null })
+      yield* httpApi.streamMessages(convId, input)
+      return
+    }
+    const conv = this.getConversation(convId) as Conversation | null
     if (!conv) throw err('VALIDATION_ERROR', '会话不存在')
     const s = getSession()
     const anon = !s
@@ -279,6 +325,10 @@ export const api = {
   },
   /* 断流恢复：先按 Last-Event-ID 补发 30s 内事件，再续跑未完成的部分（按 turnKey 复用行程） */
   async *resumeStream(convId: number, lastEventId: number): AsyncGenerator<SseEventWithId> {
+    if (USE_HTTP) {
+      yield* httpApi.resumeStream(convId, lastEventId)
+      return
+    }
     const key = String(convId)
     const st = db().streamState[key]
     if (!st) return
@@ -288,7 +338,7 @@ export const api = {
       if (entry.id > lastEventId && entry.at >= cutoff) yield { ...entry.ev, id: entry.id }
     }
     if (st.status !== 'streaming') return
-    const conv = this.getConversation(convId)
+    const conv = this.getConversation(convId) as Conversation | null
     if (!conv) { st.status = 'done'; persist(); return }
     conv.slots = JSON.parse(JSON.stringify(st.slotsSnapshot))
     conv.ask_round = st.askRound
@@ -306,12 +356,21 @@ export const api = {
     this.saveConversation(conv)
     persist()
   },
+  /* 上一轮未正常结束时的输入（供会话打开时提示重试）；mock 没有这条记录 */
+  pendingStreamInput(convId: number): StreamInput | null {
+    return USE_HTTP ? httpApi.pendingStreamInput(convId) : null
+  },
+  /* 按 id 找行程：mock 查本地库；真实后端查本机会话缓存（SSE plan 事件 / 请求过的详情） */
+  findItinerary(id: number): Itinerary | null {
+    return USE_HTTP ? findItinerary(id) : db().itineraries.find(i => i.id === id) ?? null
+  },
   anonQuotaUsed(): number {
     return db().anonQuota[`${deviceId()}:${todayISO()}`] ?? 0
   },
 
   /* ---- itineraries ---- */
-  getItinerary(id: number): Itinerary {
+  getItinerary(id: number): MaybePromise<Itinerary> {
+    if (USE_HTTP) return httpApi.getItinerary(id)
     const it = db().itineraries.find(x => x.id === id)
     if (!it) throw err('VALIDATION_ERROR', '行程不存在')
     const s = getSession()
@@ -319,20 +378,28 @@ export const api = {
     if (it.guest_id && it.guest_id !== deviceId() && !s) throw err('AUTH_FORBIDDEN', '无权查看该行程')
     return it
   },
-  getByShareToken(token: string): Itinerary {
+  getByShareToken(token: string): MaybePromise<Itinerary> {
+    if (USE_HTTP) return httpApi.getByShareToken(token)
     if (token === 'demo-sample') return ensureSampleItinerary()
     const it = db().itineraries.find(x => x.share_token === token)
     if (!it) throw err('VALIDATION_ERROR', '分享链接不存在或已失效')
     return it
   },
+  /* 同步读取：mock 读本地库；真实后端读镜像（未加载时触发后台拉取，依赖它的 computed 自动更新） */
   listMyItineraries(): Itinerary[] {
+    if (USE_HTTP) return httpApi.listItineraries()
     const s = getSession()
     const dev = deviceId()
     return db().itineraries
       .filter(i => (s && i.user_id === s.user.id) || (!s && i.guest_id === dev) || i.share_token === 'demo-sample')
       .sort((a, b) => b.created_at.localeCompare(a.created_at))
   },
-  claim(id: number): Itinerary {
+  /* 视图挂载时显式刷新行程列表（mock 数据本就在本地，无需请求） */
+  async refreshItineraries(): Promise<void> {
+    if (USE_HTTP) await refresh.itineraries()
+  },
+  claim(id: number): MaybePromise<Itinerary> {
+    if (USE_HTTP) return httpApi.claim(id)
     const s = getSession()
     if (!s) throw err('AUTH_INVALID', '请先登录')
     const it = db().itineraries.find(x => x.id === id)
@@ -346,12 +413,13 @@ export const api = {
   /* 重排必带 Idempotency-Key：同 key 10 分钟内返回同一结果（设计文档 §7.1）。
      C2 契约：change.type 扩展 lock_day / unlock_day / swap_poi；对锁定天的增删换返回
      LOCKED_DAY_CONFLICT（业务态），前端按 code 提示。 */
-  replan(id: number, change: ReplanChange, idempotencyKey: string): { itinerary: Itinerary; diff: ReplanDiff } {
+  replan(id: number, change: ReplanChange, idempotencyKey: string): MaybePromise<{ itinerary: Itinerary; diff: ReplanDiff }> {
+    if (USE_HTTP) return httpApi.replan(id, change, idempotencyKey)
     const hit = db().idempotency[idempotencyKey]
     if (hit && Date.now() - hit.at < 600_000) {
-      return { itinerary: this.getItinerary(hit.itineraryId), diff: hit.diff }
+      return { itinerary: this.getItinerary(hit.itineraryId) as Itinerary, diff: hit.diff }
     }
-    const it = this.getItinerary(id)
+    const it = this.getItinerary(id) as Itinerary
     const r = replanItinerary(it, change)
     if ('error' in r) throw err(r.error, r.error, { business: true })
     db().idempotency[idempotencyKey] = { at: Date.now(), itineraryId: r.itinerary.id, diff: r.diff }
@@ -361,11 +429,13 @@ export const api = {
   sampleItinerary(): Itinerary { return ensureSampleItinerary() },
 
   /* 分享页「一键复制为我的行程」：深拷贝分享快照，生成新行程归属当前用户。
-     每次调用生成新副本（新 id / 新 share_token），不覆盖已有行程；未登录抛 AUTH_INVALID。 */
-  cloneItineraryByToken(token: string): Itinerary {
+     每次调用生成新副本（新 id / 新 share_token），不覆盖已有行程；未登录抛 AUTH_INVALID。
+     真实后端没有「按分享令牌复制」的接口，ItineraryDetail 也不带槽位，无法重新生成：明确报错。 */
+  cloneItineraryByToken(token: string): MaybePromise<Itinerary> {
+    if (USE_HTTP) throw unsupportedByServer('分享页「存为我的行程」')
     const s = getSession()
     if (!s) throw err('AUTH_INVALID', '请先登录')
-    const src = this.getByShareToken(token)
+    const src = this.getByShareToken(token) as Itinerary
     const clone: Itinerary = JSON.parse(JSON.stringify(src))
     clone.id = nextId('itinerary')
     clone.user_id = s.user.id
@@ -380,24 +450,50 @@ export const api = {
     return clone
   },
 
+  /* ---- 分享管理（真实后端：GET / POST / DELETE /itineraries/{id}/share）----
+     ItineraryDetail 不返回 share_token，分享链接一律从这里取，不再读 itinerary.share_token。
+     POST：尚未分享的在此创建分享；已分享的换发新令牌，旧链接立即失效。DELETE：撤销，重复调用幂等。 */
+  getShareStatus(id: number): MaybePromise<WireShareStatus> {
+    if (USE_HTTP) return httpApi.shareStatus(id)
+    return shareStatusOf(this.getItinerary(id) as Itinerary)
+  },
+  createShare(id: number): MaybePromise<WireShareStatus> {
+    if (USE_HTTP) return httpApi.createShare(id)
+    const it = this.getItinerary(id) as Itinerary
+    it.share_token = Math.random().toString(36).slice(2, 10) + Math.random().toString(36).slice(2, 10)
+    persist()
+    return shareStatusOf(it)
+  },
+  revokeShare(id: number): MaybePromise<WireShareStatus> {
+    if (USE_HTTP) return httpApi.revokeShare(id)
+    const it = this.getItinerary(id) as Itinerary
+    it.share_token = null
+    persist()
+    return shareStatusOf(it)
+  },
+
   /* ---- 本地行程编辑（不跑求解器：出发地 / 排序 / 移动 / 移出 / 删除） ----
-     出发地写 plan_json.days[n].origin，「移出当天」写 plan_json.unplanned；见 types.ts 注释 */
+     出发地写 plan_json.days[n].origin，「移出当天」写 plan_json.unplanned；见 types.ts 注释。
+     真实后端没有这些编辑的接口：只改本机会话里的行程副本并写入本机缓存，不落库；
+     离开页面再进入（重新请求服务端）后以服务端版本为准。 */
   setDayOrigin(id: number, dayIndex: number, origin: DayOrigin | null): Itinerary {
-    return setDayOrigin(this.getItinerary(id), dayIndex, origin)
+    return commitLocal(setDayOrigin(editableItinerary(id), dayIndex, origin))
   },
   moveStopLocal(id: number, fromDay: number, poiId: number, toDay: number, toIndex?: number): Itinerary {
-    return moveStopLocal(this.getItinerary(id), fromDay, poiId, toDay, toIndex)
+    return commitLocal(moveStopLocal(editableItinerary(id), fromDay, poiId, toDay, toIndex))
   },
   removeStopLocal(id: number, dayIndex: number, poiId: number): Itinerary {
-    return removeStopToUnplanned(this.getItinerary(id), dayIndex, poiId)
+    return commitLocal(removeStopToUnplanned(editableItinerary(id), dayIndex, poiId))
   },
   deleteStopLocal(id: number, dayIndex: number, poiId: number): Itinerary {
-    return deleteStopLocal(this.getItinerary(id), dayIndex, poiId)
+    return commitLocal(deleteStopLocal(editableItinerary(id), dayIndex, poiId))
   },
   clearUnplanned(id: number, poiId: number): Itinerary {
-    return clearUnplanned(this.getItinerary(id), poiId)
+    return commitLocal(clearUnplanned(editableItinerary(id), poiId))
   },
-  exportText(it: Itinerary, locale: Locale): string {
+  /* 导出文本：mock 由本地引擎拼装；真实后端走 GET /itineraries/{id}/export?format=text */
+  exportText(it: Itinerary, locale: Locale): MaybePromise<string> {
+    if (USE_HTTP) return httpApi.exportText(it.id)
     const lines: string[] = []
     lines.push(`# ${it.title} (v${it.version})`)
     lines.push(explainText(it.plan_json, it.request_json, it.status, locale))
@@ -420,15 +516,24 @@ export const api = {
     }
     return lines.join('\n')
   },
+  /* 手动重建离线快照：真实后端 POST /itineraries/{id}/offline-snapshot（仅所有者可用）；mock 无此接口 */
+  async buildOfflineSnapshot(id: number): Promise<void> {
+    if (USE_HTTP) await httpApi.offlineSnapshot(id)
+  },
 
   /* ---- pois & facts ---- */
+  /* 同步读取：真实后端读镜像。GET /pois、GET /facts 仅登录用户可读，游客不请求（镜像为空） */
   listPois(category?: string) {
+    if (USE_HTTP) return httpApi.listPois(category)
     return db().pois.filter(p => !category || p.category === category)
   },
   originCandidates() {
+    // 真实后端：任何点位都能作出发地（choice.origin 只校验 poi_id），不按交通 / 住宿过滤 —— 后端点位库目前只有景区类
+    if (USE_HTTP) return httpApi.listPois()
     return ORIGIN_CANDIDATES.map(id => poiById(id)).filter(Boolean)
   },
   listFacts(filter?: { category?: string; status?: string; keyword?: string; dueSort?: boolean }): FactRecord[] {
+    if (USE_HTTP) return httpApi.listFacts(filter ?? {})
     let list = [...db().facts]
     if (filter?.category) list = list.filter(f => f.category === filter.category)
     if (filter?.status) list = list.filter(f => f.status === filter.status)
@@ -439,9 +544,22 @@ export const api = {
     if (filter?.dueSort) list.sort((a, b) => (a.review_due_at ?? '9999').localeCompare(b.review_due_at ?? '9999'))
     return list
   },
-  getFact(id: number) { return db().facts.find(f => f.id === id) ?? null },
-  sourceOf(f: FactRecord) { return f.source_id ? db().sources.find(s => s.id === f.source_id) ?? null : null },
-  submitFeedback(input: { fact_id: number | null; itinerary_id: number | null; kind: Feedback['kind']; user_value: string; note: string; scenic_id?: string | null; scenic_name?: string | null }): Feedback {
+  getFact(id: number) {
+    if (USE_HTTP) return httpApi.getFact(id)
+    return db().facts.find(f => f.id === id) ?? null
+  },
+  sourceOf(f: FactRecord) {
+    if (USE_HTTP) return f.source ? { id: 0, ...f.source, fetched_at: f.fetched_at, published_at: null } : null
+    return f.source_id ? db().sources.find(s => s.id === f.source_id) ?? null : null
+  },
+  /* 出处译文：切换界面语言只重渲染、不重新求解（§10.5）。
+     真实后端从事实表的缓存译文取（th-TH 回退 en）；没有译文返回 null，调用方沿用计划里自带的那份 */
+  citationFor(factId: number, locale: Locale, fallback?: Citation): Citation | null {
+    if (USE_HTTP) return fallback ? httpApi.citationTranslation(factId, locale, fallback) : null
+    return engineCitationFor(factId, locale)
+  },
+  submitFeedback(input: { fact_id: number | null; itinerary_id: number | null; kind: Feedback['kind']; user_value: string; note: string; scenic_id?: string | null; scenic_name?: string | null }): MaybePromise<Feedback> {
+    if (USE_HTTP) return httpApi.submitFeedback(input)
     const s = getSession()
     const fb: Feedback = {
       id: nextId('feedback'),
@@ -458,9 +576,15 @@ export const api = {
 
   /* ---- admin：反馈复核（采纳 / 驳回 / 待定，状态回写） ---- */
   listFeedback(status?: string) {
+    if (USE_HTTP) return httpApi.listFeedback(status)
     return db().feedback.filter(f => !status || f.status === status).sort((a, b) => a.created_at.localeCompare(b.created_at))
   },
-  reviewFeedback(id: number, action: 'accept' | 'reject' | 'hold') {
+  /* 视图挂载时显式刷新（真实后端 GET /admin/feedback，仅 admin） */
+  async refreshFeedback(): Promise<void> {
+    if (USE_HTTP) await refresh.feedback()
+  },
+  reviewFeedback(id: number, action: 'accept' | 'reject' | 'hold'): MaybePromise<Feedback> {
+    if (USE_HTTP) return httpApi.reviewFeedback(id, action)
     const fb = db().feedback.find(f => f.id === id)
     if (!fb) throw err('VALIDATION_ERROR', '反馈不存在')
     fb.status = action === 'accept' ? 'accepted' : action === 'reject' ? 'rejected' : 'held'
@@ -483,6 +607,7 @@ export const api = {
 
   /* ---- admin：导入（CSV 17 列 / MD front-matter，§12.1–12.2） ---- */
   listImports(): ImportBatch[] {
+    if (USE_HTTP) return httpApi.listImports()
     return [...db().imports].sort((a, b) => b.id - a.id)
   },
   parseImportFile(filename: string, text: string): { kind: 'csv' | 'md'; rows: Record<string, string>[]; headerError?: string } {
@@ -502,7 +627,9 @@ export const api = {
     })
     return { kind: 'csv', rows }
   },
-  importFile(filename: string, text: string): ImportBatch {
+  /* 真实后端：multipart 上传 CSV（POST /admin/imports），逐行校验在服务端做，这里只映射结果 */
+  importFile(filename: string, text: string): MaybePromise<ImportBatch> {
+    if (USE_HTTP) return httpApi.importFile(filename, text)
     const parsed = this.parseImportFile(filename, text)
     const errors: ImportBatch['errors'] = []
     const results: ImportRowResult[] = []
@@ -579,14 +706,33 @@ export const api = {
 
   /* ---- admin：评测（只读：跑批结果列表 + 报告预览） ---- */
   listEvalRuns(): EvalRun[] {
+    if (USE_HTTP) return httpApi.evalRuns()
     return [...db().evalRuns].sort((a, b) => b.id - a.id)
   },
-  getEvalRun(id: number): EvalRun | null {
+  getEvalRun(id: number): MaybePromise<EvalRun | null> {
+    if (USE_HTTP) return httpApi.getEvalRun(id)
     return db().evalRuns.find(r => r.id === id) ?? null
   },
   evalCase(caseNo: number) {
     return EVAL_CASES.find(c => c.case_no === caseNo) ?? null
   }
+}
+
+/* 本地编辑的作用对象：mock 是库里的那份；真实后端是本机会话缓存的行程副本 */
+function editableItinerary(id: number): Itinerary {
+  if (!USE_HTTP) return api.getItinerary(id) as Itinerary
+  const it = findItinerary(id)
+  if (!it) throw err('NOT_FOUND', '行程不存在')
+  return it
+}
+/* 真实后端下把本地编辑结果写回本机缓存（plan 缓存 + 行程镜像） */
+function commitLocal(it: Itinerary): Itinerary {
+  if (USE_HTTP) putPlan(it)
+  return it
+}
+
+function shareStatusOf(it: Itinerary): WireShareStatus {
+  return { itinerary_id: it.id, shared: !!it.share_token, share_token: it.share_token ?? null, share_path: it.share_token ? `/share/${it.share_token}` : null }
 }
 
 /* hard 级来源判定：运营方官网或政府公示（§12.2） */

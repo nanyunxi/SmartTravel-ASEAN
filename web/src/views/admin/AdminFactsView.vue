@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { ref, computed } from 'vue'
+import { ref, computed, onMounted } from 'vue'
 import { api } from '@/api/client'
 import type { Feedback } from '@/api/types'
 import { useUiStore } from '@/stores/ui'
@@ -18,11 +18,19 @@ const list = computed(() => {
 function factOf(id: number | null) {
   return id ? api.getFact(id) : null
 }
-function review(id: number, action: 'accept' | 'reject' | 'hold') {
-  api.reviewFeedback(id, action)
+async function review(id: number, action: 'accept' | 'reject' | 'hold') {
+  try {
+    // mock 同步回写；真实后端 PATCH /admin/feedback/{id}
+    await api.reviewFeedback(id, action)
+  } catch (e) {
+    ui.handleApiError(e)
+    return
+  }
   version.value++
   ui.toastKey(action === 'accept' ? 'admin.acceptOk' : action === 'reject' ? 'admin.rejectOk' : 'admin.holdOk', 'success')
 }
+/* 真实后端：挂载时重新拉取列表（GET /admin/feedback）；mock 直接读本地库 */
+onMounted(() => { void api.refreshFeedback().catch(e => ui.handleApiError(e)) })
 const KIND_LABEL: Record<string, string> = { wrong: '纠错', expired: '过期', missing: '缺失', onsite_answer: '现场求证' }
 const STATUS_LABEL: Record<Feedback['status'], { text: string; cls: string }> = {
   pending: { text: '待复核', cls: 'tag--warn' },

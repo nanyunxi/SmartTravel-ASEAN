@@ -28,11 +28,12 @@ const sending = ref(false)
 
 const isScenic = props.mode === 'scenic'
 
-function submit() {
+async function submit() {
   if (!value.value.trim()) return
   sending.value = true
   try {
-    api.submitFeedback({
+    // mock 同步入库；真实后端 POST /facts/{id}/feedback（无 fact 归属的反馈后端没有接口，api 层抛 UNSUPPORTED_BY_SERVER）
+    await api.submitFeedback({
       fact_id: isScenic ? null : props.factId,
       itinerary_id: props.itineraryId ?? null,
       kind: kind.value,

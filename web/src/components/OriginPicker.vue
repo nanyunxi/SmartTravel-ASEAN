@@ -1,10 +1,12 @@
 <script setup lang="ts">
+import { computed } from 'vue'
 import { api } from '@/api/client'
 import Icon from './Icon.vue'
 
 defineProps<{ active: boolean }>()
 const emit = defineEmits<{ pick: [poiId: number, name: string] }>()
-const candidates = api.originCandidates()
+/* 出发地候选：mock 读固定点位；真实后端读 POI 镜像（随 GET /pois 加载更新，游客与未加载时为空） */
+const candidates = computed(() => api.originCandidates())
 </script>
 
 <template>
@@ -26,6 +28,7 @@ const candidates = api.originCandidates()
         <span class="origin__sub">{{ p!.name_en }}</span>
       </button>
     </div>
+    <p v-if="!candidates.length" class="origin__empty">{{ $t('chat.originEmpty') }}</p>
   </div>
 </template>
 
@@ -49,4 +52,5 @@ const candidates = api.originCandidates()
 .origin__opt:disabled { cursor: default; opacity: 0.7; }
 .origin__name { font-size: 13.5px; font-weight: 800; color: var(--ink-900); }
 .origin__sub { font-size: 11.5px; color: var(--text-3); }
+.origin__empty { font-size: 12.5px; line-height: 1.6; color: var(--text-2); }
 </style>

@@ -31,12 +31,12 @@ export const useAssistantStore = defineStore('assistant', () => {
     /* 带预置输入的入口 → 开新会话（与旧行为一致）；纯入口（FAB 等）→ 接着上次对话 */
     if (pendingText.value || !chat.conv) {
       const savedId = Number(localStorage.getItem(LAST_CONV_KEY) ?? 0)
-      chat.open(pendingText.value ? undefined : (savedId || undefined))
+      await chat.open(pendingText.value ? undefined : (savedId || undefined))
     }
     if (chat.conv) {
       if (pendingRhythm.value) {
         chat.conv.slots.rhythm = pendingRhythm.value
-        api.saveConversation(chat.conv)
+        void Promise.resolve(api.saveConversation(chat.conv)).catch(() => { /* 槽位回写失败不打断打开 */ })
       }
       localStorage.setItem(LAST_CONV_KEY, String(chat.conv.id))
     }
@@ -75,8 +75,7 @@ export const useAssistantStore = defineStore('assistant', () => {
   /* 「开始新对话」入口：清空当前上下文，建新会话（内容保留在会话列表里） */
   function startNew() {
     const chat = useChatStore()
-    chat.open()
-    if (chat.conv) localStorage.setItem(LAST_CONV_KEY, String(chat.conv.id))
+    void chat.open().then(c => { if (c) localStorage.setItem(LAST_CONV_KEY, String(c.id)) })
     pendingText.value = ''
     pendingRhythm.value = null
   }

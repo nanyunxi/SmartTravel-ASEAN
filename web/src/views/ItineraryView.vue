@@ -4,7 +4,7 @@ import { useRoute, useRouter } from 'vue-router'
 import { useI18n } from 'vue-i18n'
 import { Popup as VanPopup } from 'vant'
 import html2canvas from 'html2canvas'
-import { api } from '@/api/client'
+import { USE_HTTP, api } from '@/api/client'
 import type { DayOrigin, DayPlan, Stop } from '@/api/types'
 import { recordItineraryVisit } from '@/api/mock/footprints'
 import { usePlanStore } from '@/stores/plan'
@@ -13,6 +13,7 @@ import { useUiStore } from '@/stores/ui'
 import Icon from '@/components/Icon.vue'
 import TrustBadge from '@/components/TrustBadge.vue'
 import LangSwitch from '@/components/LangSwitch.vue'
+import ContentLocaleNotice from '@/components/ContentLocaleNotice.vue'
 import PoiPicker from '@/components/PoiPicker.vue'
 import LocalCardView from '@/views/LocalCardView.vue'
 import ItineraryDays from '@/components/itinerary/ItineraryDays.vue'
@@ -35,6 +36,10 @@ const exporting = ref(false)
 const showTrustDetail = ref(false)
 const showExport = ref(false)
 const showLocalCard = ref(false)
+/* 分享管理抽屉 */
+const showShare = ref(false)
+const shareUrl = ref('')
+const sharing = ref(false)
 const checkinDone = ref(false)
 /* 卡片「⋯」菜单与出发地面板 */
 const menu = ref<{ dayIndex: number; poiId: number } | null>(null)
@@ -198,11 +203,12 @@ async function deleteStop() {
   await removeStopAt(m.dayIndex, m.poiId)
 }
 
-function addPoi(poiId: number) {
+async function addPoi(poiId: number) {
   if (pickerDay.value == null) return
   const day = pickerDay.value
   pickerDay.value = null
-  const r = plan.replan({ type: 'add_poi', poi_id: poiId, day_index: day })
+  // mock 同步完成；真实后端要等服务端重排，拿到结果后再提示
+  const r = await plan.replan({ type: 'add_poi', poi_id: poiId, day_index: day })
   if (r) {
     plan.clearUnplanned(poiId)
     ui.toast(diffNote.value || 'OK', 'success')
@@ -218,15 +224,55 @@ async function claim() {
     ui.toastKey('itinerary.claimOk', 'success')
   } catch (e) { ui.handleApiError(e) }
 }
+/* 分享链接：ItineraryDetail 不带 share_token，一律从分享状态接口取；从未分享过的在点「分享」时创建。
+   点一下即复制（与原先一致），并打开管理抽屉，可换发新链接（旧链接立即失效）或停止分享。 */
 async function share() {
-  if (!it.value) return
-  const url = `${location.origin}/share/${it.value.share_token}`
+  if (!it.value || sharing.value) return
+  // 分享管理仅限已登录的所有者：未登录由错误码中枢引导登录；匿名行程要先认领
+  if (USE_HTTP && auth.isLoggedIn && isAnon.value) {
+    ui.toastKey('itinerary.shareNeedClaim', 'text')
+    return
+  }
+  sharing.value = true
+  showShare.value = true
   try {
-    await navigator.clipboard.writeText(url)
+    const id = it.value.id
+    const status = await api.getShareStatus(id)
+    const token = status.share_token ?? (await api.createShare(id)).share_token
+    shareUrl.value = token ? `${location.origin}/share/${token}` : ''
+    if (shareUrl.value) await copyShareUrl()
+  } catch (e) {
+    ui.handleApiError(e)
+  } finally { sharing.value = false }
+}
+async function copyShareUrl() {
+  try {
+    await navigator.clipboard.writeText(shareUrl.value)
     ui.toastKey('itinerary.shareCopied', 'success')
   } catch {
-    window.prompt('Copy link', url)
+    window.prompt('Copy link', shareUrl.value)
   }
+}
+async function rotateShare() {
+  if (!it.value || sharing.value) return
+  sharing.value = true
+  try {
+    const status = await api.createShare(it.value.id)
+    shareUrl.value = status.share_token ? `${location.origin}/share/${status.share_token}` : ''
+  } catch (e) {
+    ui.handleApiError(e)
+  } finally { sharing.value = false }
+}
+async function revokeShare() {
+  if (!it.value || sharing.value) return
+  sharing.value = true
+  try {
+    await api.revokeShare(it.value.id)
+    shareUrl.value = ''
+    ui.toastKey('itinerary.shareRevoked', 'success')
+  } catch (e) {
+    ui.handleApiError(e)
+  } finally { sharing.value = false }
 }
 /* 1080 竖版图片导出 */
 async function exportImage() {
@@ -245,16 +291,24 @@ async function exportImage() {
     ui.toastKey('errors.generic', 'fail')
   } finally { exporting.value = false }
 }
-function exportText() {
+async function exportText() {
   if (!it.value) return
   showExport.value = false
-  const text = api.exportText(it.value, auth.locale)
-  const blob = new Blob([text], { type: 'text/plain;charset=utf-8' })
-  const a = document.createElement('a')
-  a.download = `zhiyou-itinerary-v${it.value.version}.txt`
-  a.href = URL.createObjectURL(blob)
-  a.click()
-  URL.revokeObjectURL(a.href)
+  // 导出接口仅登录的所有者可用：未登录先去登录（错误码中枢对 401 也是同样处理）
+  if (USE_HTTP && !auth.isLoggedIn) {
+    router.push(`/login?next=/itinerary/${it.value.id}`)
+    return
+  }
+  try {
+    // mock 同步返回；真实后端 GET /itineraries/{id}/export?format=text
+    const text = await api.exportText(it.value, auth.locale)
+    const blob = new Blob([text], { type: 'text/plain;charset=utf-8' })
+    const a = document.createElement('a')
+    a.download = `zhiyou-itinerary-v${it.value.version}.txt`
+    a.href = URL.createObjectURL(blob)
+    a.click()
+    URL.revokeObjectURL(a.href)
+  } catch (e) { ui.handleApiError(e) }
 }
 function openLocalCard() {
   showExport.value = false
@@ -291,6 +345,9 @@ function backToChat() {
         <div class="topbar__title">{{ it.title }}</div>
         <span class="tag tag--ghost num">v{{ it.version }}</span>
       </header>
+
+      <!-- 泰语界面：行程内容回退 en，顶部持久提示。放在导出图片区域（planEl）之外，不进导出图 -->
+      <div class="itin__notice"><ContentLocaleNotice /></div>
 
       <div class="itin__body" ref="planEl">
         <!-- 可信度头 + 语言切换 -->
@@ -488,6 +545,36 @@ function backToChat() {
         </div>
       </van-popup>
 
+      <!-- 分享管理抽屉：链接取自分享状态接口；换发后旧链接立即失效 -->
+      <van-popup v-model:show="showShare" position="bottom" round>
+        <div class="itin__export">
+          <div class="itin__exporttitle">{{ $t('itinerary.share') }}</div>
+          <p v-if="sharing" class="itin__sharenote">{{ $t('common.loading') }}</p>
+          <template v-else-if="shareUrl">
+            <div class="itin__sharelink num">{{ shareUrl }}</div>
+            <button class="itin__exportopt" @click="copyShareUrl">
+              <Icon name="share" :size="19" />
+              <div><b>{{ $t('itinerary.shareCopy') }}</b></div>
+              <Icon name="chevron" :size="14" />
+            </button>
+            <button class="itin__exportopt" @click="rotateShare">
+              <Icon name="refresh" :size="19" />
+              <div><b>{{ $t('itinerary.shareRotate') }}</b><span>{{ $t('itinerary.shareRotateDesc') }}</span></div>
+              <Icon name="chevron" :size="14" />
+            </button>
+            <button class="itin__exportopt" @click="revokeShare">
+              <Icon name="close" :size="19" />
+              <div><b>{{ $t('itinerary.shareRevoke') }}</b><span>{{ $t('itinerary.shareRevokeDesc') }}</span></div>
+              <Icon name="chevron" :size="14" />
+            </button>
+          </template>
+          <template v-else>
+            <p class="itin__sharenote">{{ $t('itinerary.shareNone') }}</p>
+            <button class="btn btn--primary btn--block" @click="share">{{ $t('itinerary.shareCreate') }}</button>
+          </template>
+        </div>
+      </van-popup>
+
       <!-- 中文对照卡抽屉（也可直达 /itinerary/:id/local-card） -->
       <van-popup v-model:show="showLocalCard" position="bottom" round :style="{ height: '88vh' }">
         <div class="itin__lcwrap">
@@ -536,6 +623,7 @@ function backToChat() {
 .itin { min-height: 100vh; display: flex; flex-direction: column; background: var(--paper); }
 .itin__top { position: sticky; top: 0; z-index: 50; }
 .itin__body { flex: 1; max-width: var(--app-max); margin: 0 auto; width: 100%; padding: 14px 14px calc(var(--tabbar-h) + env(safe-area-inset-bottom)); }
+.itin__notice { max-width: var(--app-max); margin: 0 auto; width: 100%; padding: 12px 14px 0; }
 .itin__trust { padding: 14px; margin-bottom: 12px; }
 .itin__weather { padding: 12px 14px; margin-bottom: 12px; }
 .itin__whead { display: flex; align-items: center; gap: 6px; }
@@ -646,6 +734,10 @@ function backToChat() {
 .itin__exportopt b { font-size: 14px; color: var(--ink-900); }
 .itin__exportopt span { font-size: 12px; color: var(--text-3); }
 .itin__exportopt > svg:last-child { color: var(--text-3); }
+
+/* 分享管理抽屉 */
+.itin__sharelink { margin-bottom: 12px; padding: 11px 13px; border: 1px solid var(--line-soft); border-radius: 12px; background: var(--paper); font-size: 12.5px; color: var(--ink-800); word-break: break-all; user-select: all; }
+.itin__sharenote { margin-bottom: 14px; font-size: 13px; line-height: 1.6; color: var(--text-2); }
 
 /* 对照卡抽屉 */
 .itin__lcwrap { height: 88vh; display: flex; flex-direction: column; }

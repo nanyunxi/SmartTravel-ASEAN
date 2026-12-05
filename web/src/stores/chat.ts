@@ -1,8 +1,7 @@
 import { defineStore } from 'pinia'
 import { ref, computed } from 'vue'
 import type { ChatMessage, ConflictOption, Conversation, Segment, SseEvent, SseEventWithId, TimelineNode } from '@/api/types'
-import { api, errCode } from '@/api/client'
-import { db, nextId, persist } from '@/api/mock/db'
+import { USE_HTTP, api, errCode } from '@/api/client'
 import { useAuthStore } from './auth'
 import { useUiStore } from './ui'
 import { saveSnapshot } from '@/sw/snapshot'
@@ -29,46 +28,76 @@ export const useChatStore = defineStore('chat', () => {
 
   const planCount = computed(() => messages.value.filter(m => m.kind === 'plan').length)
 
-  function loadSegmentsTimeline(convId: number) {
-    segments.value = db().segments.filter(s => s.conversation_id === convId)
-    timeline.value = db().timeline.filter(t => t.conversation_id === convId).sort((a, b) => a.id - b.id)
+  /* 分段 / 时间轴：mock 读本地库；真实后端 GET /conversations/{id}/segments 与 /timeline */
+  async function loadSegmentsTimeline(convId: number) {
+    segments.value = await api.listSegments(convId)
+    timeline.value = await api.listTimeline(convId)
   }
 
-  function open(convId?: number) {
+  let openSeq = 0
+
+  /* 打开会话。mock 下各步同步完成；真实后端要等网络，调用方须 await。
+     请求失败交给错误码中枢提示，会话保持为空，不回退到 mock 数据。
+     连续切换会话时只认最后一次：较慢的旧请求不覆盖当前会话。 */
+  async function open(convId?: number) {
     const auth = useAuthStore()
-    if (convId) {
-      const c = api.getConversation(convId)
-      if (c) {
-        conv.value = c
-        if (c.slots.locale !== auth.locale) {
-          c.slots.locale = auth.locale
-          api.saveConversation(c)
+    const seq = ++openSeq
+    try {
+      let opened: Conversation
+      if (convId) {
+        const c = await api.getConversation(convId)
+        if (seq !== openSeq) return null
+        if (c) {
+          if (c.slots.locale !== auth.locale) {
+            c.slots.locale = auth.locale
+            void Promise.resolve(api.saveConversation(c)).catch(() => { /* 语种回写失败不打断打开 */ })
+          }
+          opened = c
+        } else {
+          opened = await api.createConversation(auth.locale)
         }
       } else {
-        conv.value = api.createConversation(auth.locale)
+        opened = await api.createConversation(auth.locale)
       }
-    } else {
-      conv.value = api.createConversation(auth.locale)
+      if (seq !== openSeq) return null
+      const msgs = await api.getMessages(opened.id)
+      const segs = await api.listSegments(opened.id)
+      const nodes = await api.listTimeline(opened.id)
+      if (seq !== openSeq) return null
+      conv.value = opened
+      messages.value = msgs
+      segments.value = segs
+      timeline.value = nodes
+      awaiting.value = null
+      streamError.value = false
+      currentState.value = ''
+      seenEventIds.clear()
+      // 恢复未完成的等待态
+      const last = messages.value[messages.value.length - 1]
+      if (last?.role === 'assistant') {
+        if (last.kind === 'ask' && last.ask) awaiting.value = { kind: 'ask', messageId: last.id, slot: last.ask.slot, options: last.ask.options }
+        if (last.kind === 'origin') awaiting.value = { kind: 'origin', messageId: last.id }
+        if (last.kind === 'conflict' && last.conflict) awaiting.value = { kind: 'conflict', messageId: last.id, conflict: last.conflict }
+      }
+      // SSE 中途刷新恢复：按 Last-Event-ID 续流（补发 ≤30s + 续跑未完成部分）
+      const st = api.getStreamState(opened.id)
+      if (st?.status === 'streaming') void runStream(api.resumeStream(opened.id, st.lastAck))
+      else markInterrupted(opened.id)
+      return opened
+    } catch (e) {
+      if (seq === openSeq) useUiStore().handleApiError(e)
+      return null
     }
-    messages.value = api.getMessages(conv.value.id)
-    loadSegmentsTimeline(conv.value.id)
-    awaiting.value = null
-    streamError.value = false
-    currentState.value = ''
-    seenEventIds.clear()
-    // 恢复未完成的等待态
-    const last = messages.value[messages.value.length - 1]
-    if (last?.role === 'assistant') {
-      if (last.kind === 'ask' && last.ask) awaiting.value = { kind: 'ask', messageId: last.id, slot: last.ask.slot, options: last.ask.options }
-      if (last.kind === 'origin') awaiting.value = { kind: 'origin', messageId: last.id }
-      if (last.kind === 'conflict' && last.conflict) awaiting.value = { kind: 'conflict', messageId: last.id, conflict: last.conflict }
-    }
-    // SSE 中途刷新恢复：按 Last-Event-ID 续流（补发 ≤30s + 续跑未完成部分）
-    const st = api.getStreamState(conv.value.id)
-    if (st?.status === 'streaming') {
-      void runStream(api.resumeStream(conv.value.id, st.lastAck))
-    }
-    return conv.value
+  }
+
+  /* 真实后端：上一轮没收到终止事件就中断了（流式恢复记录还在），且已超出补发窗口，不再自动续流。
+     留一条可重试的错误消息，重试沿用记录里的原始输入。mock 没有这条记录，不受影响。 */
+  function markInterrupted(convId: number) {
+    const input = api.pendingStreamInput(convId)
+    if (!input) return
+    lastInput.value = input
+    streamError.value = true
+    messages.value.push({ id: api.newMessageId(), conversation_id: convId, role: 'assistant', kind: 'error', text: 'STREAM_INTERRUPTED', created_at: new Date().toISOString(), segment_id: null })
   }
 
   function pushUser(text: string, kind: ChatMessage['kind'] = 'text') {
@@ -125,7 +154,7 @@ export const useChatStore = defineStore('chat', () => {
       streaming.value = false
       currentState.value = ''
       // db 返回同一原始对象，直接赋值不会触发 ref；复制后才能刷新标题与槽位渲染
-      const fresh = api.getConversation(conv.value.id)
+      const fresh = api.currentConversation(conv.value.id)
       if (fresh) conv.value = JSON.parse(JSON.stringify(fresh)) as Conversation
     }
     return null
@@ -182,10 +211,18 @@ export const useChatStore = defineStore('chat', () => {
             explainMsg.warnings = warnings
             api.saveMessage(explainMsg)
           }
+          // 真实后端在追问轮也会发 warning（如 UNDERSTANDING_UNCERTAIN）：没有解释与行程消息时挂在最后一条上，不静默丢弃
+          if (USE_HTTP && warnings.length && !explainMsg && !planMsg) {
+            const last = turnMessages[turnMessages.length - 1]
+            if (last) {
+              last.warnings = warnings
+              api.saveMessage(last)
+            }
+          }
           if (planMsg) {
             planMsg.warnings = warnings
             api.saveMessage(planMsg)
-            const itin = db().itineraries.find(i => i.id === planMsg!.itinerary_id)
+            const itin = planMsg.itinerary_id == null ? undefined : api.findItinerary(planMsg.itinerary_id)
             if (itin) {
               void saveSnapshot(itin)
               if (!timeline.value.some(n => n.type === 'plan_created' && n.message_id === planMsg!.id)) {
@@ -205,7 +242,11 @@ export const useChatStore = defineStore('chat', () => {
           break
         }
         case 'error':
+          // 流内 error 事件：留一条可重试的错误消息，并按 code 走错误码中枢（登录引导 / 配额 / 通用提示）
           streamError.value = true
+          const em: ChatMessage = { ...base, id: api.newMessageId(), kind: 'error', text: ev.data.code || 'INTERNAL' }
+          messages.value.push(em); turnMessages.push(em); api.saveMessage(em)
+          ui.handleApiError({ error: { code: ev.data.code, message: ev.data.message, request_id: '' } })
           break
       }
     }
@@ -213,20 +254,18 @@ export const useChatStore = defineStore('chat', () => {
 
   function makeSegment(startId: number, endId: number) {
     const cid = conv.value!.id
-    if (db().segments.some(s => s.conversation_id === cid && s.start_message_id === startId && s.end_message_id === endId)) return
-    const n = db().segments.filter(s => s.conversation_id === cid).length + 1
-    const seg: Segment = { id: nextId('segment'), conversation_id: cid, marker: `规划 #${n}`, start_message_id: startId, end_message_id: endId, collapsed: false }
-    db().segments.push(seg)
-    persist()
+    const seg = api.createSegment(cid, startId, endId)
+    if (!seg) return
     segments.value.push(seg)
     addTimeline('segment_marker', endId, seg.marker)
   }
 
   function addTimeline(type: TimelineNode['type'], messageId: number, label: string) {
-    if (db().timeline.some(n => n.conversation_id === conv.value!.id && n.type === type && n.message_id === messageId && n.label === label)) return
-    const node: TimelineNode = { id: nextId('timeline'), conversation_id: conv.value!.id, type, message_id: messageId, label, created_at: new Date().toISOString() }
-    db().timeline.push(node)
-    persist()
+    const cid = conv.value!.id
+    /* 去重范围：mock 查本地库（与原先一致）；真实后端没有同步可查的接口，查会话内已加载的节点 */
+    const existing = USE_HTTP ? timeline.value : api.listTimeline(cid) as TimelineNode[]
+    if (existing.some(n => n.conversation_id === cid && n.type === type && n.message_id === messageId && n.label === label)) return
+    const node = api.addTimelineNode(cid, type, messageId, label)
     timeline.value.push(node)
   }
 
@@ -263,17 +302,19 @@ export const useChatStore = defineStore('chat', () => {
     return Promise.resolve(null)
   }
 
-  function renameSegment(id: number, marker: string) {
-    const s = db().segments.find(x => x.id === id)
-    if (s) { s.marker = marker; persist() }
+  /* 分段改名 / 折叠：先改会话里的那份，再同步到存储（mock 本地库 / 真实后端 PATCH /segments/{id}） */
+  function patchSegment(id: number, patch: { marker?: string; collapsed?: boolean }) {
     const local = segments.value.find(x => x.id === id)
-    if (local) local.marker = marker
+    if (!local) return
+    Object.assign(local, patch)
+    void Promise.resolve(api.updateSegment(id, patch)).catch(e => useUiStore().handleApiError(e))
+  }
+  function renameSegment(id: number, marker: string) {
+    patchSegment(id, { marker })
   }
   function toggleSegment(id: number) {
-    const s = db().segments.find(x => x.id === id)
-    if (s) { s.collapsed = !s.collapsed; persist() }
     const local = segments.value.find(x => x.id === id)
-    if (local) local.collapsed = !local.collapsed
+    if (local) patchSegment(id, { collapsed: !local.collapsed })
   }
   function isCollapsed(msgId: number): boolean {
     return segments.value.some(s => s.collapsed && msgId > s.start_message_id && msgId <= s.end_message_id)

@@ -2,7 +2,7 @@
 import type { TimelineNode } from '@/api/types'
 import Icon from './Icon.vue'
 
-defineProps<{ nodes: TimelineNode[]; activeId?: number }>()
+defineProps<{ nodes: TimelineNode[]; activeId?: number | string }>()
 const emit = defineEmits<{ jump: [messageId: number] }>()
 
 const ICONS: Record<TimelineNode['type'], string> = {

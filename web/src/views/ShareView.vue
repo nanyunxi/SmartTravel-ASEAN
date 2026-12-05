@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { ref, onMounted } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
-import { api, errCode } from '@/api/client'
+import { USE_HTTP, api, errCode } from '@/api/client'
 import type { Itinerary } from '@/api/types'
 import { useAuthStore } from '@/stores/auth'
 import { usePlanStore } from '@/stores/plan'
@@ -11,6 +11,7 @@ import AseanBand from '@/components/AseanBand.vue'
 import TrustBadge from '@/components/TrustBadge.vue'
 import ItineraryDays from '@/components/itinerary/ItineraryDays.vue'
 import LangSwitch from '@/components/LangSwitch.vue'
+import ContentLocaleNotice from '@/components/ContentLocaleNotice.vue'
 import Icon from '@/components/Icon.vue'
 
 const route = useRoute()
@@ -23,19 +24,40 @@ const loading = ref(true)
 const error = ref<string | null>(null)
 const cloning = ref(false)
 
-function load() {
-  loading.value = true
+/* GET /share/{token}：公开只读。mock 同步返回，不经过加载态（与原先一致）；真实后端要等网络 */
+function load(): Promise<void> {
   error.value = null
-  try { it.value = api.getByShareToken(route.params.token as string) }
-  catch (e) { error.value = errCode(e) ?? 'INTERNAL' }
-  finally { loading.value = false }
+  let pending: Itinerary | Promise<Itinerary>
+  try {
+    pending = api.getByShareToken(route.params.token as string)
+  } catch (e) {
+    // 同步抛出（mock 的链接失效）：与异步失败同样处理，不静默吞错、不崩 mounted
+    error.value = errCode(e) ?? 'INTERNAL'
+    loading.value = false
+    ui.handleApiError(e)
+    return Promise.resolve()
+  }
+  if (!(pending instanceof Promise)) {
+    it.value = pending
+    loading.value = false
+    return Promise.resolve()
+  }
+  loading.value = true
+  return pending
+    .then(v => { it.value = v })
+    .catch(e => {
+      error.value = errCode(e) ?? 'INTERNAL'
+      // 链接失效 / 后端不可达：除错误态外按 code 提示，不静默吞错
+      ui.handleApiError(e)
+    })
+    .finally(() => { loading.value = false })
 }
 onMounted(() => {
-  load()
+  const loaded = load()
   /* 供底部胶囊的「保存离线」使用 */
-  plan.loadByToken(route.params.token as string)
-  /* 登录回跳（/login?next=/share/:token?clone=1）：已登录则自动完成克隆 */
-  maybeCloneAfterLogin()
+  void plan.loadByToken(route.params.token as string)
+  /* 登录回跳（/login?next=/share/:token?clone=1）：已登录则自动完成克隆；真实后端要等行程加载完 */
+  void loaded.then(maybeCloneAfterLogin)
 })
 
 /* 「存为我的行程」：游客先去登录（带 next 回跳），回来后自动克隆并进入新行程 */
@@ -44,16 +66,17 @@ function cloneMine() {
     router.push({ path: '/login', query: { next: `/share/${route.params.token}?clone=1` } })
     return
   }
-  doClone()
+  void doClone()
 }
 function maybeCloneAfterLogin() {
-  if (route.query.clone === '1' && auth.isLoggedIn && it.value) doClone()
+  if (route.query.clone === '1' && auth.isLoggedIn && it.value) void doClone()
 }
-function doClone() {
+async function doClone() {
   if (cloning.value) return
   cloning.value = true
   try {
-    const clone = api.cloneItineraryByToken(route.params.token as string)
+    // 真实后端没有「按分享令牌复制行程」的接口：api 层抛 UNSUPPORTED_BY_SERVER，在这里按 code 提示
+    const clone = await api.cloneItineraryByToken(route.params.token as string)
     ui.toastKey('share.cloned', 'success')
     router.replace(`/itinerary/${clone.id}`)
   } catch (e) {
@@ -100,6 +123,8 @@ async function share() {
         <KarstScene band class="share__scene" />
       </header>
       <div class="share__body">
+        <!-- 泰语界面：分享的行程内容回退 en，顶部持久提示 -->
+        <ContentLocaleNotice />
         <div class="share__noterow">
           <LangSwitch compact />
           <span class="share__note">{{ $t('share.snapshotNote') }}</span>

@@ -2,7 +2,7 @@
 import { ref, computed } from 'vue'
 import { Popup as VanPopup } from 'vant'
 import type { Citation } from '@/api/types'
-import { citationFor } from '@/api/mock/engine'
+import { api } from '@/api/client'
 import { useAuthStore } from '@/stores/auth'
 import Icon from './Icon.vue'
 import FeedbackSheet from './FeedbackSheet.vue'
@@ -13,12 +13,14 @@ const localeStore = useAuthStore()
 const showOriginal = ref(false)
 const feedbackOpen = ref(false)
 
-/* 切换界面语言只重渲染：按当前语种重新取译文，plan 数据不动（§10.5） */
-const live = computed<Citation>(() => citationFor(props.citation.fact_id, localeStore.locale) ?? props.citation)
+/* 切换界面语言只重渲染：按当前语种重新取译文，plan 数据不动（§10.5）。
+   mock 从演示语言包取；真实后端取事实表里的缓存译文（th-TH 回退 en），没有译文就沿用计划里自带的那份 */
+const live = computed<Citation>(() => api.citationFor(props.citation.fact_id, localeStore.locale, props.citation) ?? props.citation)
 const isZh = computed(() => localeStore.locale === 'zh-CN')
 const displayQuote = computed(() => isZh.value ? live.value.original_text : live.value.translated_text)
 const statusTag = computed(() => {
   if (isZh.value) return null
+  if (live.value.translation_status === 'missing') return 'missing'
   return live.value.translation_status === 'reviewed' ? 'reviewed' : 'machine'
 })
 </script>
@@ -47,8 +49,8 @@ const statusTag = computed(() => {
         <div class="cs__quote">
           <div class="cs__quotelabel">
             {{ isZh ? $t('itinerary.originalZh') : $t('itinerary.source') + ' · ' + $t('itinerary.originalZh') }}
-            <span v-if="statusTag" class="tag" :class="statusTag === 'reviewed' ? 'tag--ok' : 'tag--warn'">
-              {{ statusTag === 'reviewed' ? $t('itinerary.reviewed') : $t('itinerary.machineTrans') }}
+            <span v-if="statusTag" class="tag" :class="statusTag === 'reviewed' ? 'tag--ok' : statusTag === 'missing' ? 'tag--ghost' : 'tag--warn'">
+              {{ statusTag === 'reviewed' ? $t('itinerary.reviewed') : statusTag === 'missing' ? $t('itinerary.translationMissing') : $t('itinerary.machineTrans') }}
             </span>
           </div>
           <blockquote class="cs__quotetext" :lang="isZh ? 'zh-CN' : undefined">{{ displayQuote }}</blockquote>

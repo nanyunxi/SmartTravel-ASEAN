@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { computed, ref, watch } from 'vue'
+import { computed, ref, watch, onMounted } from 'vue'
 import { useRouter } from 'vue-router'
 import { useI18n } from 'vue-i18n'
 import { Switch as VanSwitch } from 'vant'
@@ -59,8 +59,10 @@ const joinedDays = computed(() => {
   }
   return Math.max(1, Math.floor((Date.now() - new Date(value).getTime()) / 86400_000))
 })
-/* 我的行程入口：显示当前账号行程数量 */
-const tripsCount = ref(api.listMyItineraries().length)
+/* 我的行程入口：显示当前账号行程数量（真实后端读镜像，随列表加载更新） */
+const tripsCount = computed(() => api.listMyItineraries().length)
+/* 真实后端：挂载时重新拉取行程列表（GET /itineraries）；mock 直接读本地库 */
+onMounted(() => { void api.refreshItineraries().catch(e => ui.handleApiError(e)) })
 
 function refreshFootprints() {
   const data = loadFootprints()

@@ -13,6 +13,7 @@ import SlotCard from './SlotCard.vue'
 import AskCard from './AskCard.vue'
 import OriginPicker from './OriginPicker.vue'
 import ConflictCard from './ConflictCard.vue'
+import ContentLocaleNotice from './ContentLocaleNotice.vue'
 import TrustBadge from './TrustBadge.vue'
 
 const props = withDefaults(defineProps<{ mode?: 'fullscreen' | 'sheet'; guestGate?: boolean; greeting?: string; quickAsks?: string[] }>(), { mode: 'fullscreen', guestGate: false, greeting: '', quickAsks: () => [] })
@@ -150,6 +151,8 @@ defineExpose({ jumpTo, scrollBottom })
 <template>
   <div class="cw" :class="{ 'cw--sheet': mode === 'sheet' }">
     <div ref="streamEl" class="cw__stream">
+      <!-- 泰语界面：对话里的解释与行程内容回退 en，有内容时在顶部持久提示 -->
+      <ContentLocaleNotice v-if="chat.messages.length" />
       <div v-if="!chat.messages.length" class="cw__empty">
         <!-- 悬浮助手首屏：助手主动发问 + 快捷问题（点击直接作为用户消息发送） -->
         <template v-if="greeting">
@@ -223,6 +226,13 @@ defineExpose({ jumpTo, scrollBottom })
             <Icon name="warn" :size="15" />
             {{ $t('chat.streamError') }}
             <button class="btn btn--ghost btn--sm" @click="chat.retryLast()">{{ $t('chat.retry') }}</button>
+          </div>
+
+          <!-- 追问轮的警告：真实后端在 ask / origin 轮也会发 warning，这些消息没有解释块可挂 -->
+          <div v-if="m.warnings?.length && m.kind !== 'explain' && m.kind !== 'plan' && m.kind !== 'error'" class="cw__warns">
+            <span v-for="w in m.warnings" :key="w.code" class="tag tag--warn">
+              {{ WARN_KEYS[w.code] ? $t(WARN_KEYS[w.code]) : w.message }}
+            </span>
           </div>
         </div>
       </template>

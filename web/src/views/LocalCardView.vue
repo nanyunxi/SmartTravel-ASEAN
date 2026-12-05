@@ -28,10 +28,17 @@ watch(() => props.itinerary, v => { if (v) it.value = v })
 
 onMounted(() => {
   if (props.itinerary) return
+  // mock 同步返回，不经过加载态（与原先一致）；真实后端 GET /itineraries/{id} 要等网络
+  const pending = api.getItinerary(Number(route.params.id))
+  if (!(pending instanceof Promise)) {
+    try { it.value = pending } catch (e) { error.value = errCode(e) ?? 'INTERNAL' }
+    return
+  }
   loading.value = true
-  try { it.value = api.getItinerary(Number(route.params.id)) }
-  catch (e) { error.value = errCode(e) ?? 'INTERNAL' }
-  finally { loading.value = false }
+  void pending
+    .then(v => { it.value = v })
+    .catch(e => { error.value = errCode(e) ?? 'INTERNAL' })
+    .finally(() => { loading.value = false })
 })
 
 function go(n: number) {

@@ -4,6 +4,7 @@ import { useRoute, useRouter } from 'vue-router'
 import { Popup as VanPopup } from 'vant'
 import { api } from '@/api/client'
 import { useChatStore } from '@/stores/chat'
+import { useAuthStore } from '@/stores/auth'
 import Icon from '@/components/Icon.vue'
 import ChatWindow from '@/components/ChatWindow.vue'
 import TimelineRail from '@/components/TimelineRail.vue'
@@ -15,13 +16,19 @@ const chat = useChatStore()
 const cwRef = ref<InstanceType<typeof ChatWindow> | null>(null)
 const showConvList = ref(false)
 const showTimeline = ref(false)
-const activeNode = ref<number | undefined>(undefined)
+const activeNode = ref<number | string | undefined>(undefined)
 const conversations = computed(() => api.listConversations())
 
+/* 打开会话：mock 下各步同步完成；真实后端要等网络，失败由错误码中枢提示，不回退到 mock 数据。
+   路由归一（/chat/new → /chat/:id）会再次触发本函数：目标就是当前会话时不再重复加载，
+   避免与随后的待发送输入抢写消息列表；连续切换会话时只认最后一次 */
+let openSeq = 0
 async function openConv(id?: number) {
+  const seq = ++openSeq
   const raw = route.params.id as string
   const convId = id ?? (raw && raw !== 'new' ? Number(raw) : undefined)
-  chat.open(convId)
+  if (!(convId != null && chat.conv?.id === convId)) await chat.open(convId)
+  if (seq !== openSeq) return
   if (chat.conv && router.currentRoute.value.params.id !== String(chat.conv.id)) {
     router.replace(`/chat/${chat.conv.id}`)
   }
@@ -32,7 +39,7 @@ async function openConv(id?: number) {
     const p = JSON.parse(pending) as { text: string; rhythm: 'relaxed' | 'intensive' }
     if (p.rhythm) {
       chat.conv.slots.rhythm = p.rhythm
-      api.saveConversation(chat.conv)
+      void Promise.resolve(api.saveConversation(chat.conv)).catch(() => { /* 节奏偏好回写失败不打断会话 */ })
     }
     if (p.text) {
       await nextTick()
@@ -43,7 +50,15 @@ async function openConv(id?: number) {
   cwRef.value?.scrollBottom()
 }
 
-onMounted(() => openConv())
+onMounted(async () => {
+  /* 直接深链 /chat/new（或刷新）时可能还没有游客令牌：先补一个，
+     否则首条消息会因 GUEST_INVALID 回滚、消息不上屏。首页入口已保证，这里兜底深链场景。 */
+  const auth = useAuthStore()
+  if (!auth.isLoggedIn && !api.hasGuestToken()) {
+    await api.guestSession().catch(() => { /* 取令牌失败交由发送链路统一提示 */ })
+  }
+  openConv()
+})
 watch(() => route.params.id, (v) => { if (v) openConv() })
 
 function onScrollMsg(messageId: number) {

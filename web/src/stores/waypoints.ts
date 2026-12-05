@@ -109,7 +109,7 @@ export const useWaypointStore = defineStore('waypoints', () => {
     selected.value = []
   }
 
-  function addSelected() {
+  async function addSelected() {
     const items = [...selected.value]
     let replanned = 0
     let changed = 0
@@ -122,7 +122,7 @@ export const useWaypointStore = defineStore('waypoints', () => {
       }
       const poi = matchingPoi(item)
       if (poi && plan.current) {
-        const result = plan.replan({ type: 'add_poi', poi_id: poi.id })
+        const result = await plan.replan({ type: 'add_poi', poi_id: poi.id })
         if (result) replanned += 1
       }
     }
@@ -131,21 +131,21 @@ export const useWaypointStore = defineStore('waypoints', () => {
     return { saved: changed, replanned }
   }
 
-  function addOne(item: Waypoint) {
+  async function addOne(item: Waypoint) {
     if (isInItinerary(item)) return false
     removedFromPlan.value.delete(item.scenicId)
     if (!added.value.some(savedItem => savedItem.scenicId === item.scenicId)) added.value.push(item)
     const poi = matchingPoi(item)
-    if (poi && plan.current) plan.replan({ type: 'add_poi', poi_id: poi.id })
+    if (poi && plan.current) await plan.replan({ type: 'add_poi', poi_id: poi.id })
     ui.toast(i18n.global.t('waypoints.added', { n: 1 }), 'success')
     return true
   }
 
-  function remove(item: Waypoint) {
+  async function remove(item: Waypoint) {
     const stop = currentStop(item)
     if (stop && plan.current) {
       const dayIndex = plan.current.plan_json.days.findIndex(day => day.stops.some(candidate => candidate.poi_id === stop.poi_id)) + 1
-      const result = plan.replan({ type: 'remove_poi', poi_id: stop.poi_id, day_index: dayIndex })
+      const result = await plan.replan({ type: 'remove_poi', poi_id: stop.poi_id, day_index: dayIndex })
       if (result) removedFromPlan.value.add(item.scenicId)
     }
     added.value = added.value.filter(savedItem => savedItem.scenicId !== item.scenicId)
