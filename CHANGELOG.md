@@ -1,0 +1,50 @@
+# CHANGELOG
+
+> 按时间倒序记录**实际发生**的变更；未验证项不写成"已完成验收"。
+
+## 2026-12-05 · 前端：深蓝底文字统一为白色
+
+### 变更
+- `web/src/styles/base.css`：`.btn--primary`、`.btn--seal`、`.van-button--primary`、`--van-button-primary-color` 四处蓝底黑字改为白字（`var(--text-inverse)`）。
+- `web/src/components/ChatWindow.vue`：用户消息气泡 `.cw__user`、发送按钮 `.cw__send` 改白字。
+- `web/src/views/LocalCardView.vue`：导出按钮 `.lc__export` 改白字。
+- 原因：蓝底（`#1467e6`）配深墨黑字（`#0a1722`）对比度约 3.55:1，低于 WCAG AA 4.5:1；配白字约 5.1:1，达标。此前全站蓝底文字有两套（白/黑）并存，不统一。
+- 未改：浅蓝底（`.tag--info`/`.tag--jade` 等）与珊瑚橙印章（`.seal`/`.cite__seal`）保持深色字，符合对比度与视觉规范。
+
+### 验证
+- `npm run typecheck` 通过；`npm run build` 通过。
+
+## 2026-12-05 · 后端 M2–M5 + 智能体落地（当前工作区，未提交）
+
+### 新增
+- **后端计算内核接线**（阶段 1）：`app/facts/{ledger,search,translate}.py`（保守交集、票价分组、词法检索、译文数字守卫）、`app/integrations/amap.py`（路径缓存+配额守卫+估算降级）、`app/services/itinerary.py`（生成/重排/冲突两方案）、`app/schemas/`（请求响应契约）。
+- **智能体编排**（阶段 2）：`app/agent/fsm.py`（状态机+规则抽取兜底）、`locale.py`（语种检测）、`tools/`（10 工具）、`prompts/`（模板+三阶段提示词）。
+- **业务端点**（阶段 3）：`app/api/v1/chat.py`（会话 CRUD+SSE）、`share.py`（免登录分享）、`app/core/quota.py`（匿名护栏）；`itinerary.py`/`facts.py`/`admin.py` 补齐匿名/认领/快照/导出/对照卡/锁定/反馈/后台全量。
+- **收口**（阶段 4）：`app/scheduler/main.py`（独立调度器）、`alembic/versions/0001_init_schema_*.py`（19 表 init 迁移）、19 条冒烟映射。
+- **智能体落地模块**（M6）：`app/llm/`（适配层+fallback）、`agent/{runner,session_service,intent_router,memory,compression}.py`、`agent/tools/scope_guard.py`。
+- **接线验证**（M7）：`tests/test_m7_wiring.py`（5 项）防"只建不接"。
+- **交接文档**：根 `README.md`、`docs/HANDOFF_2026-12-05_后端与智能体.md`、前后端联调/真实环境验证/部署运维/数据字典/种子导入/环境变量说明、`docs/plan/M5~M7_*.md`。
+
+### 变更
+- `requirements.txt`：修正 `ortools==9.14.6204`→`9.14.6206`（PyPI 无该版本）；补 `email-validator==2.2.0`；新增 `pytest-asyncio`。
+- `app/models/__init__.py`：`conversations` 补 `slots/ask_round/guest_id/session_generation/session_state_version/active_state` 列；`user_id` 改为可空以支持匿名会话（`ck_conv_owner` 保证归属）。
+- `app/solver/model.py`：适配 OR-Tools 9.14（`RoutingIndexManager` 新签名、`GetDimensionOrDie`）；新增路径矩阵与放宽参数；修复 `split_days` 的 `placed` 未绑定 bug。
+- `app/validator/checker.py`：扩展时间窗/预算/锁定/餐窗/引用独立重算。
+- `app/core/config.py`：补智能体/压缩/记忆/多渠道配置项。
+- `app/core/errors.py`：补 `SESSION_STATE_CONFLICT`。
+- `deploy/docker-compose.yml`：scheduler 由占位 sleep 改为 `python -m app.scheduler.main`。
+- `deploy/.env.example`：补智能体全部配置项。
+- `tests/test_smoke.py`：DB 依赖用例加 skip 守卫（无 PG 时如实跳过）；修正 `.local` 保留域邮箱为 `.test`。
+
+### 测试
+- `server/tests/` 共 **110 passed, 2 skipped**（纯逻辑；2 项 skip 因本机无 PostgreSQL，已如实标注未验证）。
+- 应用启动正常（50 条路由）。
+- **未验证**：真实 PG/Redis/DeepSeek key/高德 key、并发压测、云部署、前端联调（见 `docs/真实环境验证交接记录.md`）。
+
+## 2026-11-25 · 前端与项目初始化（历史）
+
+- `2c308c8` 补齐后端服务、前端完整页面与设计资产。
+- `5110531` H5 前端完整实现（Vue3+Vant4+四语+SSE mock 引擎+离线+后台）。
+- `1af487d` 归档设计文档 v1.0、OpenAPI 契约、三轮评审与阳朔点位溯源资料。
+
+> 更早记录见 git log。本文件只记录对交接有意义的关键变更，不逐条罗列每次编辑。

@@ -21,8 +21,7 @@ services:
     image: ${REGISTRY:-local}/zhiyou-api:v1
     env_file: .env
     depends_on: [pg, redis]
-    # M1 占位：M3 接入 APScheduler（记忆整理 + 7 天清理），replicas 固定 1
-    command: python -c "import time; [time.sleep(3600) for _ in iter(int, 1)]"
+    command: python -m app.scheduler.main
     mem_limit: 64m
 
   pg:

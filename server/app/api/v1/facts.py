@@ -14,7 +14,9 @@ from sqlalchemy.orm import Session
 
 from app.api.deps import get_current_user
 from app.core.db import get_db
-from app.models import FactRecord, Poi
+from app.core.errors import ApiError
+from app.models import FactFeedback, FactRecord, Poi
+from app.schemas.catalog import FeedbackIn
 
 router = APIRouter(tags=["catalog"])
 
@@ -96,3 +98,33 @@ def list_pois(
         }
         for p in rows
     ]
+
+
+@router.post("/facts/{fact_id}/feedback")
+def submit_feedback(
+    fact_id: int,
+    body: FeedbackIn,
+    db: Session = Depends(get_db),
+    user: object = Depends(get_current_user),
+) -> dict[str, Any]:
+    """用户纠错 / 现场求证回填（§12.4）。提交后本地标注"已反馈，待核对"，不改写当前行程结论。"""
+    fact = db.get(FactRecord, fact_id)
+    if fact is None:
+        raise ApiError("NOT_FOUND", "事实不存在")
+    fb = FactFeedback(
+        fact_id=fact_id, itinerary_id=body.itinerary_id, user_id=user.id, kind=body.kind,
+        user_value=body.user_value, note=body.note, status="pending",
+    )
+    db.add(fb)
+    db.flush()
+    return _feedback_out(fb)
+
+
+def _feedback_out(fb: FactFeedback) -> dict[str, Any]:
+    return {
+        "id": fb.id, "fact_id": fb.fact_id, "itinerary_id": fb.itinerary_id, "user_id": fb.user_id,
+        "kind": fb.kind, "user_value": fb.user_value, "note": fb.note, "status": fb.status,
+        "reviewed_by": fb.reviewed_by,
+        "reviewed_at": fb.reviewed_at.isoformat() if fb.reviewed_at else None,
+        "created_at": fb.created_at.isoformat(),
+    }

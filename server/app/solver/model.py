@@ -55,6 +55,12 @@ class SolveRequest:
     party_elders: int = 0
     party_children: int = 0
     locked_ids: list[int] = field(default_factory=list)
+    # 可选路径矩阵：{"{from_id}->{to_id}": {"minutes","mode","estimated","distance_m"}}，
+    # from_id=0 表示当日起点（origin）。命中且 estimated=False 的腿为实测/缓存实测值。
+    matrix: dict[str, dict] | None = None
+    # 冲突方案放宽标记（§8.5）：放宽预算 / 放宽体力（改打车，等价于提高步行上限）
+    relax_budget: bool = False
+    relax_walk: bool = False
 
 
 @dataclass
@@ -74,7 +80,13 @@ def haversine_m(lat1: float, lng1: float, lat2: float, lng2: float) -> float:
 
 
 def travel_minutes(p: SolveRequest, a: PoiInput | None, b: PoiInput) -> tuple[int, str, bool]:
-    """(分钟, 模式, 是否估算)。无高德矩阵时按直线距离估算（provider=estimate，§13 降级）。"""
+    """(分钟, 模式, 是否估算)。矩阵命中且非估算时用实测值；否则按直线距离估算（provider=estimate，§13 降级）。"""
+    if p.matrix:
+        a_id = 0 if a is None else a.id
+        leg = p.matrix.get(f"{a_id}->{b.id}")
+        if leg and not leg.get("estimated"):
+            mode = leg.get("mode") or "transit"
+            return int(leg["minutes"]), mode, False
     la_lat, la_lng = (p.origin_lat, p.origin_lng) if a is None else (a.lat, a.lng)
     dist = haversine_m(la_lat, la_lng, b.lat, b.lng)
     # 近距步行，远距公交（阳朔县域场景的保守近似）
@@ -87,6 +99,22 @@ def travel_minutes(p: SolveRequest, a: PoiInput | None, b: PoiInput) -> tuple[in
 
 def _round_up30(m: int) -> int:
     return ((m + 29) // 30) * 30
+
+
+_WALK_BY_INTENSITY = {1: 20, 2: 40, 3: 70}
+
+
+def _walk_of(p: PoiInput) -> int:
+    return 10 if p.category == "food" else _WALK_BY_INTENSITY.get(p.walk_intensity, 40)
+
+
+def _leg_cost(mode: str, distance_m: float, heads: int, estimated: bool) -> float:
+    """交通花费口径（与前端一致）：步行 0；transit 估算 10/人、实测 15/人；driving 按公里。"""
+    if mode == "walking":
+        return 0.0
+    if mode == "transit":
+        return (10.0 if estimated else 15.0) * heads
+    return math.ceil((distance_m or 0.0) / 1000.0 * 2.5)
 
 
 # ---------- 阶段 A：分日（地理聚类 + 每日容量） ----------
@@ -107,6 +135,7 @@ def split_days(req: SolveRequest, pois: list[PoiInput]) -> list[list[PoiInput]]:
         if not placed:
             buckets.append([p])
     for p in rest:
+        placed = False
         for bucket in buckets:
             if len(bucket) < cap:
                 bucket.append(p)
@@ -123,12 +152,11 @@ def split_days(req: SolveRequest, pois: list[PoiInput]) -> list[list[PoiInput]]:
 
 # ---------- 阶段 B：单日 OR-Tools Routing（§8.4 伪码） ----------
 
-def _route_one_day(req: SolveRequest, subset: list[PoiInput], day_index: int) -> tuple[list[PoiInput] | None, list[int], bool]:
+def _route_one_day(req: SolveRequest, subset: list[PoiInput], day_index: int, walk_cap: int) -> tuple[list[PoiInput] | None, list[int], bool]:
     """返回 (有序子集或 None, dropped_ids, hit_timeout)。无解时 None。"""
     n = len(subset) + 2
     start_min = to_min(req.start_time)
     day_span = to_min(PARAMS.day_end) - start_min
-    walk_cap = PARAMS.walk_cap.get(req.rhythm, 120)
 
     def travel_cb(from_i: int, to_i: int) -> int:
         def poi_at(idx: int) -> PoiInput | None:
@@ -169,14 +197,15 @@ def _route_one_day(req: SolveRequest, subset: list[PoiInput], day_index: int) ->
             return order, dropped, True
         return None, dropped, True
 
-    mgr = pywrapcp.RoutingIndexManager(n, 1, [0, n - 1])
+    mgr = pywrapcp.RoutingIndexManager(n, 1, [0], [n - 1])
     routing = pywrapcp.RoutingModel(mgr)
 
     transit_cb_index = routing.RegisterTransitCallback(travel_cb)
     routing.SetArcCostEvaluatorOfAllVehicles(transit_cb_index)
 
     # 时间维：slack 600s，容量 = 当日跨度；POI 时间窗按 entry_cutoff 收口（§8.2）
-    time_dim = routing.AddDimension(transit_cb_index, 600, day_span, True, "Time")
+    routing.AddDimension(transit_cb_index, 600, day_span, True, "Time")
+    time_dim = routing.GetDimensionOrDie("Time")
     for i, poi in enumerate(subset, start=1):
         index = mgr.NodeToIndex(i)
         time_dim.CumulVar(index).SetRange(poi.open_min - start_min, poi.entry_cutoff_min - start_min)
@@ -225,7 +254,7 @@ def _global_check(req: SolveRequest, daily: list[list[PoiInput]], dropped: list[
     missing_locked = [pid for pid in req.locked_ids if pid not in seen]
     if missing_locked:
         return f"locked_pois_missing:{missing_locked}"
-    if req.budget_cny is not None:
+    if req.budget_cny is not None and not req.relax_budget:
         total = sum(p.ticket_cny for bucket in daily for p in bucket)
         if total > req.budget_cny:
             return "budget_exceeded"
@@ -235,6 +264,7 @@ def _global_check(req: SolveRequest, daily: list[list[PoiInput]], dropped: list[
 def _build_plan(req: SolveRequest, daily: list[list[PoiInput]], start_day_iso: str) -> dict:
     from datetime import date as _date, timedelta as _timedelta
     base = _date.fromisoformat(start_day_iso)
+    heads = req.party_adults + req.party_elders + req.party_children
     days_out: list[dict] = []
     total_cost = 0.0
     for d_index, bucket in enumerate(daily, start=1):
@@ -245,16 +275,20 @@ def _build_plan(req: SolveRequest, daily: list[list[PoiInput]], start_day_iso: s
         day_cost = 0.0
         for seq, p in enumerate(bucket, start=1):
             t, mode, estimated = travel_minutes(req, prev, p)
+            la_lat, la_lng = (req.origin_lat, req.origin_lng) if prev is None else (prev.lat, prev.lng)
+            distance_m = haversine_m(la_lat, la_lng, p.lat, p.lng)
             arrive = cur + t
             leave = _round_up30(arrive + p.stay_minutes)
             walk_total += t if mode == "walking" else 0
-            day_cost += p.ticket_cny
+            walk_total += _walk_of(p)
+            day_cost += p.ticket_cny + _leg_cost(mode, distance_m, heads, estimated)
             stops.append({
                 "seq": seq, "poi_id": p.id, "name_zh": p.name_zh, "name_vi": p.name_vi,
                 "name_en": p.name_en, "name_th": p.name_th, "address_zh": p.address_zh,
                 "category": p.category, "arrive": to_hhmm(arrive), "leave": to_hhmm(leave),
-                "stay_minutes": p.stay_minutes, "walk_minutes": t,
-                "travel": {"mode": mode, "minutes": t, "from": "origin" if prev is None else f"poi_{prev.id}",
+                "stay_minutes": p.stay_minutes, "walk_minutes": _walk_of(p),
+                "travel": {"mode": mode, "minutes": t, "distance_m": int(distance_m),
+                           "from": "origin" if prev is None else f"poi_{prev.id}",
                            "from_zh": req.origin_name if prev is None else prev.name_zh,
                            "to_zh": p.name_zh, "estimated": estimated},
                 "ticket_cny": p.ticket_cny, "ticket_note": None, "ticket_known": p.ticket_known,
@@ -282,6 +316,14 @@ def solve(req: SolveRequest, pois: list[PoiInput]) -> SolveOutcome:
     candidates = [p for p in pois if p.category != "food" or p.locked]
     if len(candidates) > req.days * PARAMS.poi_cap.get(req.rhythm, 5):
         stats["relaxations"].append("candidates_trimmed_by_capacity")
+    if req.relax_budget:
+        stats["relaxations"].append("budget")
+    if req.relax_walk:
+        stats["relaxations"].append("stamina")
+
+    walk_cap = PARAMS.walk_cap.get(req.rhythm, 120)
+    if req.relax_walk:
+        walk_cap = 100_000  # 放宽体力：等价于改打车，步行上限不再约束
 
     buckets = split_days(req, candidates)
     daily: list[list[PoiInput]] = []
@@ -290,7 +332,7 @@ def solve(req: SolveRequest, pois: list[PoiInput]) -> SolveOutcome:
         if not subset:
             daily.append([])
             continue
-        ordered, day_dropped, _timeout = _route_one_day(req, subset, d_index)
+        ordered, day_dropped, _timeout = _route_one_day(req, subset, d_index, walk_cap)
         dropped.extend(day_dropped)
         if ordered is None:
             return SolveOutcome(False, f"day_{d_index}_infeasible", {}, {**stats, "solve_ms": int((time.monotonic() - started) * 1000), "dropped": dropped})

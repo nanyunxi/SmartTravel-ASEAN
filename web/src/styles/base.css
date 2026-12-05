@@ -209,7 +209,7 @@ img, svg { display: block; max-width: 100%; }
 }
 .btn--primary {
   background: var(--jade-600);
-  color: var(--ink-950);
+  color: var(--text-inverse);
   box-shadow: 0 3px 10px rgba(20, 49, 58, 0.16);
 }
 .btn--ink {
@@ -219,7 +219,7 @@ img, svg { display: block; max-width: 100%; }
 }
 .btn--seal {
   background: var(--jade-600);
-  color: var(--ink-950);
+  color: var(--text-inverse);
   box-shadow: 0 3px 10px rgba(20, 49, 58, 0.16);
 }
 .btn--ghost {
@@ -332,7 +332,7 @@ img, svg { display: block; max-width: 100%; }
   --van-active-color: var(--jade-100);
   --van-button-primary-background: var(--jade-600);
   --van-button-primary-border-color: var(--jade-600);
-  --van-button-primary-color: var(--ink-950);
+  --van-button-primary-color: var(--text-inverse);
   --van-tabbar-item-active-color: var(--jade-700);
   --van-tabs-bottom-bar-color: var(--jade-700);
   --van-switch-on-background: var(--jade-600);
@@ -348,14 +348,16 @@ img, svg { display: block; max-width: 100%; }
   --van-radius-md: 12px;
   --van-radius-lg: 16px;
 }
-.van-popup { background: var(--surface); }
+/* Toast 继承自 Popup，同特异性且本规则在后，会覆盖 .van-toast 的深色背景，
+   造成白底 + 白字（--van-toast-text-color）的空白方框。排除 toast。 */
+.van-popup:not(.van-toast) { background: var(--surface); }
 .van-toast { font-size: 13.5px; border-radius: 12px; pointer-events: none; }
 .van-dialog { border-radius: 18px; overflow: hidden; }
 .van-dialog__header { font-family: var(--font-display); font-weight: 800; padding-top: 22px; }
 .van-button--primary {
   background: var(--jade-600);
   border-color: var(--jade-600);
-  color: var(--ink-950);
+  color: var(--text-inverse);
 }
 .van-cell { background: var(--surface); }
 .van-field__control { color: var(--text); }

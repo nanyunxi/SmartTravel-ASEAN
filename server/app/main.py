@@ -13,7 +13,7 @@ from contextlib import asynccontextmanager
 from fastapi import FastAPI, Request
 from fastapi.responses import ORJSONResponse
 
-from app.api.v1 import admin, auth, facts, itinerary, meta
+from app.api.v1 import admin, auth, chat, facts, itinerary, meta, share
 from app.core.config import get_settings
 from app.core.errors import ApiError, api_error_handler, unhandled_error_handler
 from app.core.logging import request_id_var, setup_logging
@@ -47,8 +47,10 @@ def create_app() -> FastAPI:
     prefix = "/api/v1"
     app.include_router(auth.router, prefix=prefix)
     app.include_router(meta.router, prefix=prefix)
+    app.include_router(chat.router, prefix=prefix)
     app.include_router(facts.router, prefix=prefix)
     app.include_router(itinerary.router, prefix=prefix)
+    app.include_router(share.router, prefix=prefix)
     app.include_router(admin.router, prefix=prefix)
     return app
 

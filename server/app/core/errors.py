@@ -35,6 +35,7 @@ ERROR_CATALOG: dict[str, tuple[int, str]] = {
     "NO_WINDOW": (409, "该点位无可用时间窗"),
     "NO_FIT": (409, "当天没有可插入的时段"),
     "LOCKED_DAY_CONFLICT": (409, "该天已锁定，请先解锁后再调整"),
+    "SESSION_STATE_CONFLICT": (409, "会话状态已变化，请刷新后重试"),
     "INTERNAL": (500, "服务内部错误"),
 }
 

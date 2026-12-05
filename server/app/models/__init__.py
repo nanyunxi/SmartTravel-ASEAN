@@ -45,14 +45,24 @@ class User(Base):
 class Conversation(Base):
     __tablename__ = "conversations"
     id: Mapped[int] = mapped_column(BigInteger, primary_key=True, autoincrement=True)
-    user_id: Mapped[int] = mapped_column(ForeignKey("users.id", ondelete="CASCADE"), nullable=False)
+    user_id: Mapped[int | None] = mapped_column(ForeignKey("users.id", ondelete="CASCADE"))
     title: Mapped[str | None] = mapped_column(Text)
     status: Mapped[str] = mapped_column(String(10), nullable=False, default="active")
     last_active_at: Mapped[datetime] = mapped_column(_ts(), nullable=False, server_default=UTC_NOW)
     summary_md: Mapped[str | None] = mapped_column(Text)
+    # SSE 对话状态（§7.4 抽取结果与追问轮次；设计 §6.2 未列，前端 types.ts 已携带，
+    # 为满足契约补列。匿名会话无 user_id，用 guest_id 归属。
+    guest_id: Mapped[str | None] = mapped_column(String(64))
+    slots: Mapped[dict[str, Any] | None] = mapped_column(JSONB)
+    ask_round: Mapped[int] = mapped_column(SmallInteger, nullable=False, default=0)
+    # 会话级乐观并发与状态版本（落地设计 §3.1，蓝图 §3.1）
+    session_generation: Mapped[int] = mapped_column(Integer, nullable=False, default=1)
+    session_state_version: Mapped[int] = mapped_column(Integer, nullable=False, default=1)
+    active_state: Mapped[str] = mapped_column(String(16), nullable=False, default="EXTRACT")
     created_at: Mapped[datetime] = mapped_column(_ts(), nullable=False, server_default=UTC_NOW)
     __table_args__ = (Index("ix_conv_user_active", "user_id", "last_active_at"),
-                      CheckConstraint("status IN ('active','archived')", name="ck_conv_status"))
+                      CheckConstraint("status IN ('active','archived')", name="ck_conv_status"),
+                      CheckConstraint("user_id IS NOT NULL OR guest_id IS NOT NULL", name="ck_conv_owner"))
 
 
 class Message(Base):

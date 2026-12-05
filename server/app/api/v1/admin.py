@@ -1,23 +1,30 @@
-"""admin 接口：CSV/Markdown 导入（导入即拒，不做静默修正，§12.2）。
+"""admin 接口（设计文档 §12 / §7.3）。
 
-CSV 表头固定 17 列（§12.1），缺列整批拒绝。校验规则逐行落地：
-必填 / 枚举 / 引用完整性 / 重复 / 日期 / 长度 / 证据分级 / 约束等级。
+- CSV/Markdown 导入（导入即拒，不做静默修正，§12.2）。
+- 事实台账：列表 / 编辑 / 复审 / 下线；所有写操作落 audit_log。
+- POI 维护。
+- 反馈复核：采纳时回写 fact_records，user 来源最高 reference（§12.4 防污染）。
+- 评测：创建/查询跑批（§15.2）。
 """
 from __future__ import annotations
 
+import base64
 import csv
 import io
 import json
-from datetime import UTC, date, datetime
+from datetime import UTC, date, datetime, timedelta
+from typing import Any
 
-from fastapi import APIRouter, Depends, UploadFile
+from fastapi import APIRouter, Depends, Query, UploadFile
 from sqlalchemy.orm import Session
 
 from app.api.deps import get_admin
 from app.core.db import get_db
 from app.core.errors import ApiError
 from app.core.logging import log, request_id_var, setup_logging  # noqa: F401
-from app.models import AuditLog, FactRecord, FactSource, ImportBatch, Poi
+from app.models import (
+    AuditLog, EvalItem, EvalRun, FactFeedback, FactRecord, FactSource, ImportBatch, Poi, User,
+)
 
 router = APIRouter(prefix="/admin", tags=["admin"])
 
@@ -33,6 +40,8 @@ def _parse_date(value: str | None) -> date | None:
     return date.fromisoformat(value.strip())
 
 
+# ---------------- 导入 ----------------
+
 @router.post("/imports")
 async def upload_import(file: UploadFile, db: Session = Depends(get_db), admin: object = Depends(get_admin)) -> dict:
     raw = await file.read()
@@ -46,7 +55,6 @@ async def upload_import(file: UploadFile, db: Session = Depends(get_db), admin: 
     if reader.fieldnames is None or [h.strip() for h in reader.fieldnames] != CSV_HEADER:
         raise ApiError("IMPORT_SCHEMA_ERROR", "CSV 表头与 17 列定义不符，整批拒绝", {"expected": CSV_HEADER, "got": reader.fieldnames})
 
-    # 已知 amap_id（引用完整性）
     known_amap = {row.amap_id for row in db.query(Poi).filter(Poi.amap_id.isnot(None)).all() if row.amap_id}
 
     for idx, row in enumerate(reader, start=2):
@@ -97,10 +105,8 @@ async def upload_import(file: UploadFile, db: Session = Depends(get_db), admin: 
         else:
             ok_rows.append({k: row.get(k) or "" for k in CSV_HEADER})
 
-    # 同 fact_key 不同来源：标记 conflict_group（保守：key 本身作为组名）
     conflict_keys = [k for k, url in seen_keys.items() if url and [r for r in ok_rows if r["fact_key"] == k] and sum(1 for r in ok_rows if r["fact_key"] == k) > 1]
 
-    # 事务性：任一错误行 → 整批不写 facts（导入即拒），只留痕
     batch = ImportBatch(
         filename=filename, kind="csv", row_count=len(ok_rows) + len({e["row"] for e in errors}),
         ok_count=len(ok_rows) if not errors else 0, error_count=len(errors),
@@ -138,3 +144,286 @@ async def upload_import(file: UploadFile, db: Session = Depends(get_db), admin: 
 def list_imports(db: Session = Depends(get_db), _admin: object = Depends(get_admin)) -> list[dict]:
     rows = db.query(ImportBatch).order_by(ImportBatch.id.desc()).limit(50).all()
     return [{"id": b.id, "filename": b.filename, "kind": b.kind, "row_count": b.row_count, "ok_count": b.ok_count, "error_count": b.error_count, "created_at": str(b.created_at)} for b in rows]
+
+
+# ---------------- 事实台账 ----------------
+
+def _fact_out(rec: FactRecord, sources: dict[int, FactSource] | None = None) -> dict[str, Any]:
+    src = (sources or {}).get(rec.source_id)
+    return {
+        "id": rec.id, "fact_key": rec.fact_key, "category": rec.category, "poi_id": rec.poi_id,
+        "question": rec.question, "answer_value": rec.answer_value, "answer_text": rec.answer_text,
+        "source_quote": rec.source_quote, "locator": rec.locator,
+        "fetched_at": rec.fetched_at.date().isoformat(),
+        "valid_until": rec.valid_until.isoformat() if rec.valid_until else None,
+        "review_due_at": rec.review_due_at.isoformat() if rec.review_due_at else None,
+        "status": rec.status, "conflict_group": rec.conflict_group, "verified_level": rec.verified_level,
+        "constraint_grade": rec.constraint_grade, "translations": rec.translations or {},
+        "source": ({"title": src.title, "publisher": src.publisher, "url": src.url, "source_type": src.source_type} if src else None),
+    }
+
+
+def _cursor_decode(cursor: str | None) -> int:
+    if not cursor:
+        return 0
+    try:
+        return int(base64.urlsafe_b64decode(cursor.encode()).decode())
+    except Exception:
+        return 0
+
+
+def _cursor_encode(offset: int, limit: int, total: int) -> str | None:
+    if offset + limit >= total:
+        return None
+    return base64.urlsafe_b64encode(str(offset + limit).encode()).decode()
+
+
+@router.get("/facts")
+def list_facts(
+    q: str | None = Query(default=None),
+    status: str | None = Query(default=None),
+    review_due_before: str | None = Query(default=None),
+    cursor: str | None = Query(default=None),
+    limit: int = Query(default=20, ge=1, le=100),
+    db: Session = Depends(get_db),
+    _admin: object = Depends(get_admin),
+) -> dict:
+    offset = _cursor_decode(cursor)
+    q_ = db.query(FactRecord)
+    if status:
+        q_ = q_.filter(FactRecord.status == status)
+    if review_due_before:
+        q_ = q_.filter(FactRecord.review_due_at <= _parse_date(review_due_before))
+    if q:
+        q_ = q_.filter((FactRecord.fact_key.ilike(f"%{q}%")) | (FactRecord.question.ilike(f"%{q}%")))
+    total = q_.count()
+    rows = q_.order_by(FactRecord.review_due_at.nullslast(), FactRecord.id).offset(offset).limit(limit).all()
+    sources = {s.id: s for s in db.query(FactSource).filter(FactSource.id.in_({r.source_id for r in rows})).all()} if rows else {}
+    return {"items": [_fact_out(r, sources) for r in rows], "next_cursor": _cursor_encode(offset, limit, total)}
+
+
+class FactPatchBody:
+    pass
+
+
+@router.patch("/facts/{fact_id}")
+def patch_fact(
+    fact_id: int,
+    body: dict,
+    db: Session = Depends(get_db),
+    admin: object = Depends(get_admin),
+) -> dict:
+    rec = db.get(FactRecord, fact_id)
+    if rec is None:
+        raise ApiError("NOT_FOUND", "事实不存在")
+    if "answer_value" in body:
+        rec.answer_value = body["answer_value"]
+    if "answer_text" in body:
+        rec.answer_text = body["answer_text"]
+    if "source_quote" in body:
+        if len(body["source_quote"]) < 15:
+            raise ApiError("VALIDATION_ERROR", "source_quote 原文片段不足 15 字")
+        rec.source_quote = body["source_quote"]
+    if "valid_until" in body:
+        rec.valid_until = _parse_date(body["valid_until"])
+    if "review_due_at" in body:
+        rec.review_due_at = _parse_date(body["review_due_at"])
+    db.add(AuditLog(actor_id=admin.id, action="fact_update", target_type="fact_records", target_id=str(fact_id), payload={}))
+    db.flush()
+    return _fact_out(rec)
+
+
+@router.post("/facts/{fact_id}/review")
+def review_fact(
+    fact_id: int,
+    body: dict | None = None,
+    db: Session = Depends(get_db),
+    admin: object = Depends(get_admin),
+) -> dict:
+    rec = db.get(FactRecord, fact_id)
+    if rec is None:
+        raise ApiError("NOT_FOUND", "事实不存在")
+    body = body or {}
+    if body.get("review_due_at"):
+        rec.review_due_at = _parse_date(body["review_due_at"])
+    else:
+        rec.review_due_at = date.today() + timedelta(days=180)
+    if body.get("refetched"):
+        rec.fetched_at = datetime.now(UTC)
+    rec.status = "active"
+    db.add(AuditLog(actor_id=admin.id, action="fact_review", target_type="fact_records", target_id=str(fact_id), payload={"review_due_at": str(rec.review_due_at)}))
+    db.flush()
+    return _fact_out(rec)
+
+
+@router.post("/facts/{fact_id}/offline")
+def offline_fact(
+    fact_id: int,
+    db: Session = Depends(get_db),
+    admin: object = Depends(get_admin),
+) -> dict:
+    rec = db.get(FactRecord, fact_id)
+    if rec is None:
+        raise ApiError("NOT_FOUND", "事实不存在")
+    rec.status = "offline"
+    db.add(AuditLog(actor_id=admin.id, action="fact_offline", target_type="fact_records", target_id=str(fact_id), payload={}))
+    db.flush()
+    return _fact_out(rec)
+
+
+# ---------------- POI 维护 ----------------
+
+def _poi_out(p: Poi) -> dict[str, Any]:
+    return {
+        "id": p.id, "amap_id": p.amap_id, "name_zh": p.name_zh, "name_vi": p.name_vi, "name_en": p.name_en,
+        "category": p.category, "lat": float(p.lat), "lng": float(p.lng), "address_zh": p.address_zh,
+        "open_windows": p.open_windows, "ticket": p.ticket, "stay_minutes": p.stay_minutes,
+        "walk_intensity": p.walk_intensity, "lang_service": p.lang_service, "status": p.status,
+    }
+
+
+@router.get("/pois")
+def list_pois(
+    q: str | None = Query(default=None),
+    limit: int = Query(default=200, ge=1, le=500),
+    db: Session = Depends(get_db),
+    _admin: object = Depends(get_admin),
+) -> list[dict]:
+    q_ = db.query(Poi)
+    if q:
+        q_ = q_.filter(Poi.name_zh.ilike(f"%{q}%"))
+    return [_poi_out(p) for p in q_.order_by(Poi.id).limit(limit).all()]
+
+
+@router.patch("/pois/{poi_id}")
+def patch_poi(
+    poi_id: int,
+    body: dict,
+    db: Session = Depends(get_db),
+    admin: object = Depends(get_admin),
+) -> dict:
+    p = db.get(Poi, poi_id)
+    if p is None:
+        raise ApiError("NOT_FOUND", "POI 不存在")
+    if "name_vi" in body:
+        p.name_vi = body["name_vi"]
+    if "name_en" in body:
+        p.name_en = body["name_en"]
+    if "stay_minutes" in body:
+        p.stay_minutes = int(body["stay_minutes"])
+    if "walk_intensity" in body:
+        wi = int(body["walk_intensity"])
+        if not 1 <= wi <= 3:
+            raise ApiError("VALIDATION_ERROR", "walk_intensity 必须在 1–3")
+        p.walk_intensity = wi
+    if "lang_service" in body:
+        p.lang_service = bool(body["lang_service"])
+    if "status" in body:
+        if body["status"] not in ("active", "review", "offline"):
+            raise ApiError("VALIDATION_ERROR", "status 非法")
+        p.status = body["status"]
+    db.add(AuditLog(actor_id=admin.id, action="poi_update", target_type="pois", target_id=str(poi_id), payload={}))
+    db.flush()
+    return _poi_out(p)
+
+
+# ---------------- 反馈复核 ----------------
+
+def _feedback_out(fb: FactFeedback) -> dict[str, Any]:
+    return {
+        "id": fb.id, "fact_id": fb.fact_id, "itinerary_id": fb.itinerary_id, "user_id": fb.user_id,
+        "kind": fb.kind, "user_value": fb.user_value, "note": fb.note, "status": fb.status,
+        "reviewed_by": fb.reviewed_by,
+        "reviewed_at": fb.reviewed_at.isoformat() if fb.reviewed_at else None,
+        "created_at": fb.created_at.isoformat(),
+    }
+
+
+@router.get("/feedback")
+def list_feedback(
+    status: str | None = Query(default=None),
+    limit: int = Query(default=20, ge=1, le=100),
+    db: Session = Depends(get_db),
+    _admin: object = Depends(get_admin),
+) -> dict:
+    q_ = db.query(FactFeedback)
+    if status:
+        q_ = q_.filter(FactFeedback.status == status)
+    rows = q_.order_by(FactFeedback.created_at).limit(limit).all()
+    return {"items": [_feedback_out(fb) for fb in rows], "next_cursor": None}
+
+
+@router.patch("/feedback/{feedback_id}")
+def review_feedback(
+    feedback_id: int,
+    body: dict,
+    db: Session = Depends(get_db),
+    admin: object = Depends(get_admin),
+) -> dict:
+    """采纳/驳回；采纳时回写 fact_records（§12.4）。user 来源最高 reference，不许直接升 hard。"""
+    fb = db.get(FactFeedback, feedback_id)
+    if fb is None:
+        raise ApiError("NOT_FOUND", "反馈不存在")
+    action = body.get("action")
+    if action not in ("accept", "reject", "hold"):
+        raise ApiError("VALIDATION_ERROR", "action 必须为 accept/reject/hold")
+    fb.status = {"accept": "accepted", "reject": "rejected", "hold": "held"}[action]
+    fb.reviewed_by = admin.id
+    fb.reviewed_at = datetime.now(UTC)
+    if action == "accept" and fb.fact_id:
+        rec = db.get(FactRecord, fb.fact_id)
+        if rec is not None:
+            if fb.user_value:
+                rec.answer_value = fb.user_value
+            if fb.note:
+                rec.answer_text = (rec.answer_text or "") + f"（用户回填：{fb.note}，待二次核实）"
+            rec.fetched_at = datetime.now(UTC)
+            rec.review_due_at = date.today() + timedelta(days=180)
+            if rec.constraint_grade == "hard":
+                rec.constraint_grade = "reference"  # 防污染：user 来源最高 reference
+    db.add(AuditLog(actor_id=admin.id, action="feedback_review", target_type="fact_feedback", target_id=str(feedback_id), payload={"action": action}))
+    db.flush()
+    return _feedback_out(fb)
+
+
+# ---------------- 评测 ----------------
+
+@router.post("/eval/runs")
+def create_eval_run(
+    body: dict,
+    db: Session = Depends(get_db),
+    admin: object = Depends(get_admin),
+) -> dict:
+    tier = body.get("tier")
+    if tier not in ("bare", "rag", "validated"):
+        raise ApiError("VALIDATION_ERROR", "tier 必须为 bare/rag/validated")
+    run = EvalRun(
+        tier=tier, dataset_version=body.get("dataset_version", "v1"), started_at=datetime.now(UTC),
+        metrics=None, operator_id=admin.id,
+    )
+    db.add(run)
+    db.flush()
+    db.add(AuditLog(actor_id=admin.id, action="eval_run_create", target_type="eval_runs", target_id=str(run.id), payload={"tier": tier}))
+    db.flush()
+    return _eval_run_out(run)
+
+
+@router.get("/eval/runs/{run_id}")
+def get_eval_run(
+    run_id: int,
+    db: Session = Depends(get_db),
+    _admin: object = Depends(get_admin),
+) -> dict:
+    run = db.get(EvalRun, run_id)
+    if run is None:
+        raise ApiError("NOT_FOUND", "跑批不存在")
+    return _eval_run_out(run)
+
+
+def _eval_run_out(run: EvalRun) -> dict[str, Any]:
+    return {
+        "id": run.id, "tier": run.tier, "dataset_version": run.dataset_version,
+        "status": "running", "started_at": run.started_at.isoformat() if run.started_at else None,
+        "finished_at": run.finished_at.isoformat() if run.finished_at else None,
+        "metrics": run.metrics,
+    }

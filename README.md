@@ -1,0 +1,159 @@
+# 智游东盟 · SmartTravel ASEAN（H5）
+
+面向东盟入境游客的桂林—阳朔行程智能体。用户多为境外用户，常处弱网/离线，语言非中文。
+核心链路：**选来源与偏好 → AI 对话生成行程 → 时间轴/日程查看与调整 → 中文对照卡 → 分享 / 离线**。
+
+模式：Operate（访客可先体验，登录后保存与同步）。语言：`zh-CN / en / vi-VN / th-TH` 四语。
+
+## 技术栈
+
+| 层 | 技术 |
+|---|---|
+| 前端 | Vue 3 + TypeScript + Vite、Vant 4、Pinia、vue-i18n 9；本地打包、无 CDN、前端不持任何 key |
+| 后端 | Python 3.11 + FastAPI + SQLAlchemy 2.0 + Alembic + PostgreSQL + Redis |
+| 求解 | OR-Tools 9.14（两阶段 Routing：分日聚类 → 每日时间窗/步行/预算 → 全局复核） |
+| 模型 | DeepSeek（`integrations/deepseek.py`），经 `llm/` 适配层可扩展多渠道回退 |
+| 部署 | Docker Compose（nginx / api / scheduler / pg / redis 五容器） |
+
+视觉世界：海盐青蓝 `#0C6E75`、浅档 `#2FA4B0`、珊瑚橙 `#FF7A59`（仅 logo 描边与小面积印章）、冷白底 `#F8FAF9`、正文 `#14313A`、次要文字 `#5C6C68`、警告 `#C97B2E`、危险 `#C0453C`、成功 `#1F9D74`；圆角 16、轻阴影、卡片间距 12。
+
+## 目录结构
+
+```
+SmartTravel-ASEAN/
+├─ server/                    # 后端（FastAPI）
+│  ├─ app/
+│  │  ├─ main.py              # 应用组装、路由注册、错误信封
+│  │  ├─ core/                # config / db / errors / logging / security / quota
+│  │  ├─ api/v1/             # auth / chat / itinerary / facts / admin / share / meta
+│  │  ├─ agent/              # 智能体：fsm / runner / session_service / intent_router
+│  │  │                      #        locale / memory / compression / tools(+scope_guard) / prompts
+│  │  ├─ llm/                # LLM 适配层：adapter / deepseek / litellm / registry(fallback)
+│  │  ├─ solver/             # model / params / pool / replan（确定性求解）
+│  │  ├─ validator/          # checker（独立重算校验器）
+│  │  ├─ facts/             # ledger（口径合并）/ search（词法检索）/ translate（译文+数字守卫）
+│  │  ├─ integrations/       # deepseek / amap（密钥只从环境变量读）
+│  │  ├─ services/          # itinerary（生成/重排/冲突）/ chat（会话与 SSE）
+│  │  ├─ models/            # SQLAlchemy 全表
+│  │  └─ schemas/          # 请求/响应契约（与 OpenAPI、前端 types 对齐）
+│  ├─ alembic/               # 迁移（versions/0001_init_schema_*.py）
+│  ├─ data/                  # pois_v1.csv / facts_v1.csv（种子数据）
+│  ├─ tests/                # M2 内核 / M3 智能体 / M4 端点 / M5 收口 / M6 智能体落地
+│  ├─ requirements.txt
+│  └─ pytest.ini
+├─ web/                       # 前端（Vue3 H5，含 mock 引擎，可切真实后端）
+├─ deploy/                    # docker-compose.yml / nginx.conf / .env.example
+└─ docs/                     # 设计、评审、计划、交接文档（见下方文档索引）
+```
+
+## 快速开始
+
+### 后端
+
+```bash
+cd server
+python -m venv .venv
+# Windows
+.venv\Scripts\python -m pip install -r requirements.txt
+# Linux/macOS
+# .venv/bin/pip install -r requirements.txt
+
+# 配置环境变量（参考 deploy/.env.example）
+#  必填：APP_SECRET、DATABASE_URL、REDIS_URL
+#  可选：DEEPSEEK_API_KEY、AMAP_KEY、智能体与压缩相关项
+
+# 建库 + 种子
+alembic upgrade head
+python -c "from app.core.db import get_engine; from app.models import Base; from app.core.seed import seed_users; from sqlalchemy.orm import Session; Base.metadata.create_all(get_engine()); s=Session(get_engine()); seed_users(s); s.commit()"
+
+# 启动
+uvicorn app.main:app --reload --host 0.0.0.0 --port 8000
+# 调度器（独立进程，记忆整理 + 7 天清理，replicas=1）
+python -m app.scheduler.main
+```
+
+演示账号（`seed.py`，密码均为 `123456`，**上线前必须改**）：`admin@demo.zhiyou`（admin）、`user@demo.zhiyou`（user）、`user_en@demo.zhiyou`（user）。
+
+### 前端
+
+```bash
+cd web
+npm install
+npm run dev        # http://127.0.0.1:5173
+npm run typecheck
+npm run build
+```
+
+前端默认走本地 mock（`web/src/api/mock/`）；设 `VITE_USE_MOCK=false` 时 auth/meta 走真实 HTTP，其余模块仍走 mock，接真实后端时逐步切换。
+
+### 一键部署
+
+```bash
+cd deploy
+cp .env.example .env   # 填真实值
+docker compose up -d   # 五容器；镜像需在本地/CI 构建后推送，云上只 pull（不在 2C2G 上构建）
+```
+
+## 测试
+
+```bash
+cd server
+.venv\Scripts\python -m pytest tests/
+```
+
+- 纯逻辑（求解器、校验器、台账、模板、FSM、护栏、调度器、智能体落地模块）不依赖 PG/Redis，全部单测覆盖。
+- 依赖真实 PostgreSQL 的用例（如 `test_smoke.py` 的注册/导入）在无库时**自动跳过**，如实标注"未验证"，不伪造运行结果。
+
+## 核心设计原则（六条铁律，写进代码评审）
+
+1. **求解与校验永不经过 LLM**：任何进入 `plan_json` 的时间、价格、时长、顺序，必须由求解器或数据库产生。
+2. **LLM 不产出数字**：解释文本中的数字由模板槽位从 `plan_json`/`facts[]` 注入，不经模型生成。
+3. **无出处不输出**：数值断言在台账找不到对应表述时，替换为"暂无公开依据，建议现场确认"。
+4. **校验器独立重算**：不复用求解器中间结果，逐项重算（时间链、时间窗、步行、预算、引用）。
+5. **所有外部调用必须可降级**：LLM/高德/Redis/求解池缺失或超时均有降级路径（见 `docs/design/设计文档_智游东盟_H5_v1.0.md` §13）。
+6. **译文只译措辞，不改数字**：译文数字与中文原文逐一比对，不一致即回退原文并标"译文待校对"。
+
+补充：**模型只允许调用 `search_facts` / `get_poi`**，求解/校验/渲染由编排器在确定性阶段调用，从结构上杜绝"模型自己排行程、自己报价格"。
+
+## 环境变量
+
+完整清单见 `deploy/.env.example`。关键项：
+
+| 变量 | 说明 |
+|---|---|
+| `APP_SECRET` / `DATABASE_URL` / `REDIS_URL` | **必填**，缺失启动即失败 |
+| `DEEPSEEK_API_KEY` / `DEEPSEEK_BASE_URL` / `DEEPSEEK_MODEL` | 模型接入（密钥只从环境变量读，绝不进浏览器） |
+| `AMAP_KEY` / `AMAP_DAILY_BUDGET` | 高德地图（配额守卫，缺失走估算降级） |
+| `TRAVEL_AGENT_*` / `TRAVEL_CONTEXT_COMPRESSION_*` / `TRAVEL_MEMORY_*` | 智能体执行预算、摘要压缩、记忆（见 §17.1） |
+| `ANON_*` | 匿名试用护栏（每设备 2 次/日、每 IP 5 次/日、全局 200 次 LLM/日） |
+
+## 文档索引
+
+| 文档 | 内容 |
+|---|---|
+| `PRODUCT.md` | 产品定位、核心链路、技术栈、视觉规范 |
+| `docs/design/设计文档_智游东盟_H5_v1.0.md` | **主设计文档**：架构、求解器、校验器、错误码、部署、验收（业务契约真源） |
+| `docs/design/openapi_智游东盟_v1.0.yaml` | **接口契约**（后端与前端共同遵守） |
+| `docs/design/开发文档_A_智游东盟.md` | 开发分工与实施说明 |
+| `docs/plan/M1~M4_*.md` | 四个里程碑的计划与验收项 |
+| `docs/plan/M5_收口.md`、`M6_智能体落地.md`、`M7_接线验证.md` | 后续阶段计划与接线验证约定 |
+| `docs/HANDOFF_2026-11-25.md` | 前端交接（页面、SSE 事件、mock 落点、已验证范围） |
+| `docs/HANDOFF_2026-12-05_后端与智能体.md` | **后端+智能体交接文档（当前进度、待办、未验证项）** |
+| `docs/后端开发报告_阶段1-4_2026-12-05.md` | 后端 M2–M5 四阶段开发报告（9 节结构） |
+| `docs/智能体落地设计_按蓝图实现.md` | 智能体落地设计（架构、工作流、约束、记忆、提示词） |
+| `docs/前后端联调交接说明.md` | mock → 真实后端切换与 SSE 契约核对 |
+| `docs/真实环境验证交接记录.md` | PG/Redis/LLM/高德/压测补验后的状态更新处（未验证项唯一记录处） |
+| `docs/部署运维手册.md` | 2C2G swap、容器内存上限、健康检查、日志、SSE 部署、镜像构建发布 |
+| `docs/数据库数据字典.md` | 19 表的字段/约束/索引与 ER 图（由 ORM 生成） |
+| `docs/种子数据导入说明.md` | POI/事实台账 CSV 导入路径与校验规则 |
+| `docs/环境变量逐项说明.md` | 所有环境变量的逐项含义与默认值 |
+| `CHANGELOG.md` | 变更记录（按实际发生，未验证项不写成已验收） |
+| `docs/审计报告_仓库资产与敏感信息_2026-12-04.md` | 仓库资产与敏感信息审计 |
+
+> 业务口径冲突时以设计文档为准；落地架构、会话机制、约束工程化、系统提示词以智能体落地设计为准。
+
+## 约束
+
+- Vue 3 + TS + Vite、Vant 4、Pinia、vue-i18n 9；本地打包、无 CDN、前端不持任何 key。
+- 镜像不在云上构建（`ortools` 与 `vite build` 在 2C2G 上会 OOM），构建在本地或 CI 完成后推镜像，云上只 pull。
+- 密钥只从后端环境变量读取，不进代码、不进浏览器。

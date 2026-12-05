@@ -1,5 +1,7 @@
-"""行程接口：查询 / 局部重排（C2 契约，§7.5 / §8.6）。
+"""行程接口：生成 / 查询 / 局部重排 / 锁定 / 认领 / 快照 / 导出 / 对照卡（§7.3 / §7.5 / §8.6）。
 
+- POST /itineraries 由确认槽位生成行程（用户）。
+- POST /itineraries/anonymous 免登录生成"两天一晚"（游客令牌，受匿名护栏限制）。
 - POST /itineraries/{id}/replan 必带 Idempotency-Key，同 key 10 分钟内返回同一结果。
 - 结构变更（add/remove/swap）遇 locked_day=True 返回业务错误 LOCKED_DAY_CONFLICT；
   错误以固定信封返回（errors.* 由前端 i18n 按 code 提示）。
@@ -12,15 +14,19 @@ import copy
 import time
 from typing import Any
 
-from fastapi import APIRouter, Depends, Header
-from pydantic import BaseModel
+from fastapi import APIRouter, Depends, Header, Request
+from fastapi.responses import PlainTextResponse
 from sqlalchemy.orm import Session
 
-from app.api.deps import get_current_user
+from app.api.deps import get_current_user, get_guest_id, optional_guest_id
 from app.core.db import get_db
 from app.core.errors import ApiError
+from app.core.quota import check_anon_quota
+from app.core.security import new_share_token
 from app.models import Itinerary, User
-from app.solver.replan import apply_lock_change, check_locked_day, replan_diff
+from app.schemas.itinerary import ItineraryCreate, ReplanIn
+from app.schemas.slots import SlotsIn
+from app.services import itinerary as svc
 
 router = APIRouter(prefix="/itineraries", tags=["itinerary"])
 
@@ -30,16 +36,13 @@ IDEMPOTENCY_TTL = 600  # 10 分钟，与 web/src/api/client.ts 一致
 _idempotency: dict[str, tuple[float, dict[str, Any]]] = {}
 
 
-class ReplanChangeIn(BaseModel):
-    type: str
-    poi_id: int | None = None
-    day_index: int | None = None
-    replacement_poi_id: int | None = None
+# ---------------- 内部工具 ----------------
 
-
-class ReplanIn(BaseModel):
-    change: ReplanChangeIn
-    frozen: dict[str, Any] | None = None
+def _client_ip(request: Request) -> str:
+    xff = request.headers.get("X-Forwarded-For")
+    if xff:
+        return xff.split(",")[0].strip()
+    return request.client.host if request.client else "unknown"
 
 
 def _load_owned(db: Session, itinerary_id: int, user: User) -> Itinerary:
@@ -52,6 +55,90 @@ def _load_owned(db: Session, itinerary_id: int, user: User) -> Itinerary:
 def _code(value_error: ValueError) -> str:
     return str(value_error)
 
+
+# ---------------- 生成 ----------------
+
+@router.post("")
+def create_itinerary(
+    body: ItineraryCreate,
+    db: Session = Depends(get_db),
+    user: User = Depends(get_current_user),
+) -> dict[str, Any]:
+    """由确认后的槽位生成行程（§7.3）。"""
+    slots = body.request
+    locale = body.locale or slots.locale
+    it, detail = svc.generate_itinerary(
+        db, slots, locale,
+        owner={"user_id": user.id, "guest_id": None},
+        conversation_id=body.conversation_id,
+    )
+    return detail
+
+
+@router.post("/anonymous")
+def create_anonymous(
+    body: ItineraryCreate,
+    request: Request,
+    db: Session = Depends(get_db),
+    guest_id: str = Depends(get_guest_id),
+) -> dict[str, Any]:
+    """免登录生成"两天一晚"：days 由服务端强制为 2，忽略请求里的其他天数（§5.4 / §13）。"""
+    slots = body.request.model_copy(update={"days": 2})
+    check_anon_quota(guest_id, _client_ip(request))
+    locale = body.locale or slots.locale
+    it, detail = svc.generate_itinerary(
+        db, slots, locale,
+        owner={"user_id": None, "guest_id": guest_id},
+        conversation_id=body.conversation_id,
+    )
+    return detail
+
+
+# ---------------- 查询 / 认领 ----------------
+
+@router.get("")
+def list_itineraries(
+    db: Session = Depends(get_db),
+    user: User = Depends(get_current_user),
+) -> list[dict[str, Any]]:
+    rows = db.query(Itinerary).filter(Itinerary.user_id == user.id).order_by(Itinerary.id.desc()).limit(50).all()
+    return [svc.to_detail(r) for r in rows]
+
+
+@router.post("/{itinerary_id}/claim")
+def claim_itinerary(
+    itinerary_id: int,
+    db: Session = Depends(get_db),
+    user: User = Depends(get_current_user),
+    guest_id: str | None = Depends(optional_guest_id),
+) -> dict[str, Any]:
+    """登录后认领匿名行程：user_id 落到当前账号，guest_id 置空，plan_json 与 version 不变。"""
+    it = db.get(Itinerary, itinerary_id)
+    if it is None:
+        raise ApiError("NOT_FOUND", "行程不存在")
+    if it.user_id is not None:
+        if it.user_id != user.id:
+            raise ApiError("AUTH_FORBIDDEN", "无权认领该行程")
+        return svc.to_detail(it)
+    if guest_id is None or it.guest_id != guest_id:
+        raise ApiError("AUTH_FORBIDDEN", "只能认领本设备的匿名行程")
+    it.user_id = user.id
+    it.guest_id = None
+    db.flush()
+    return svc.to_detail(it)
+
+
+@router.get("/{itinerary_id}")
+def get_itinerary(
+    itinerary_id: int,
+    db: Session = Depends(get_db),
+    user: User = Depends(get_current_user),
+) -> dict[str, Any]:
+    it = _load_owned(db, itinerary_id, user)
+    return svc.to_detail(it)
+
+
+# ---------------- 局部重排 ----------------
 
 @router.post("/{itinerary_id}/replan")
 def replan(
@@ -77,6 +164,8 @@ def replan(
     day_index = int(change.get("day_index") or 1)
 
     try:
+        from app.solver.replan import apply_lock_change, check_locked_day
+
         # 天级锁定守卫优先于结构变更；状态变更始终允许
         check_locked_day(before, change["type"], day_index)
         note_key = apply_lock_change(before, change) if change["type"] in {
@@ -96,36 +185,196 @@ def replan(
     except ValueError as exc:
         raise ApiError(_code(exc), _code(exc), {"business": True}) from exc
 
-    # 结构变更尚未接真机求解器：本阶段明确返回未实现，不伪造重排结果。
+    # 结构变更接真机求解器：仅解受影响天，冻结天不动
     if note_key is None:
-        raise ApiError("INTERNAL", "结构变更重排尚未接入求解器")
+        result = svc.replan_structural(db, it, change, day_index)
+        if "error" in result:
+            raise ApiError(result["error"], result["error"], {"business": True})
+        before = result["before"]
+        it.plan_json = result["plan"]
+        it.version += 1
+        it.validator_report = result["report"]
+        it.status = svc.status_from_report(result["report"])
+    else:
+        it.plan_json = before
+        it.version += 1
 
-    it.plan_json = before
-    it.version += 1
     db.flush()
     result = {
         "itinerary_id": it.id,
         "version": it.version,
         # 状态变更不改站点顺序，diff 为 0；保留结构供前端统一处理
-        "diff": replan_diff(before=original, after=before),
+        "diff": _replan_diff(original, it.plan_json),
         "note_key": note_key,
         "plan": it.plan_json,
+        "solver_stats": it.solver_stats,
+        "validator_report": it.validator_report,
     }
     _idempotency[scoped_key] = (time.time(), copy.deepcopy(result))
     return result
 
 
-@router.get("/{itinerary_id}")
-def get_itinerary(
+def _replan_diff(before: dict, after: dict) -> dict:
+    from app.solver.replan import replan_diff
+
+    return replan_diff(before=before, after=after)
+
+
+# ---------------- 锁定 ----------------
+
+@router.post("/{itinerary_id}/locks")
+def lock_poi(
+    itinerary_id: int,
+    body: dict,
+    db: Session = Depends(get_db),
+    user: User = Depends(get_current_user),
+) -> dict[str, Any]:
+    it = _load_owned(db, itinerary_id, user)
+    poi_id = int(body.get("poi_id"))
+    day_index = int(body.get("day_index") or 1)
+    change = {"type": "lock", "poi_id": poi_id, "day_index": day_index}
+    from app.solver.replan import check_locked_day
+
+    try:
+        check_locked_day(it.plan_json, change["type"], day_index)
+    except ValueError as exc:
+        raise ApiError(_code(exc), _code(exc), {"business": True}) from exc
+    from app.solver.replan import apply_lock_change
+
+    apply_lock_change(it.plan_json, change)
+    slots = it.request_json
+    must_visit = list(slots.get("must_visit") or [])
+    if poi_id not in must_visit:
+        must_visit.append(poi_id)
+    slots["must_visit"] = must_visit
+    it.request_json = slots
+    it.version += 1
+    db.flush()
+    return {"itinerary_id": it.id, "version": it.version, "plan": it.plan_json, "note_key": "lock"}
+
+
+@router.delete("/{itinerary_id}/locks/{poi_id}")
+def unlock_poi(
+    itinerary_id: int,
+    poi_id: int,
+    db: Session = Depends(get_db),
+    user: User = Depends(get_current_user),
+) -> dict[str, Any]:
+    it = _load_owned(db, itinerary_id, user)
+    day_index = 1
+    change = {"type": "unlock", "poi_id": poi_id, "day_index": day_index}
+    from app.solver.replan import apply_lock_change
+
+    apply_lock_change(it.plan_json, change)
+    slots = it.request_json
+    must_visit = [x for x in (slots.get("must_visit") or []) if x != poi_id]
+    slots["must_visit"] = must_visit
+    it.request_json = slots
+    it.version += 1
+    db.flush()
+    return {"itinerary_id": it.id, "version": it.version, "plan": it.plan_json, "note_key": "unlock"}
+
+
+# ---------------- 离线快照 / 导出 / 对照卡 ----------------
+
+def build_local_card(plan: dict) -> list[dict]:
+    cards: list[dict] = []
+    for day in plan.get("days", []):
+        origin = day.get("origin") or {}
+        for stop in day.get("stops", []):
+            travel = stop.get("travel") or {}
+            cards.append({
+                "seq": stop.get("seq"),
+                "name_zh": stop.get("name_zh", ""),
+                "address_zh": stop.get("address_zh") or "【待补中文地址】",
+                "arrive": stop.get("arrive", ""),
+                "ticket_cny": float(stop.get("ticket_cny") or 0),
+                "from_zh": travel.get("from_zh") or origin.get("address") or "",
+                "to_zh": travel.get("to_zh") or stop.get("name_zh", ""),
+                "travel_mode": travel.get("mode", "walking"),
+                "travel_minutes": int(travel.get("minutes") or 0),
+            })
+    return cards
+
+
+def build_export_text(plan: dict, locale: str, slots: dict) -> str:
+    lines: list[str] = []
+    for day in plan.get("days", []):
+        lines.append(f"## Day {day.get('day_index')} · {day.get('date')} ({day.get('start_time')}–{day.get('end_time')})")
+        for stop in day.get("stops", []):
+            name = stop.get("name_zh")
+            lines.append(f"- {stop.get('arrive')}–{stop.get('leave')} {name}")
+            travel = stop.get("travel") or {}
+            if travel:
+                est = " [estimate]" if travel.get("estimated") else ""
+                lines.append(f"  {travel.get('mode')} {travel.get('minutes')} min{est} from {travel.get('from_zh')}")
+            if stop.get("ticket_known"):
+                lines.append(f"  ticket ¥{stop.get('ticket_cny')}")
+            for cit in stop.get("citations", []):
+                lines.append(f"  [source] {cit.get('source_title')} ({cit.get('fetched_at')}): {cit.get('original_text')}")
+        lines.append("")
+    return "\n".join(lines)
+
+
+@router.post("/{itinerary_id}/offline-snapshot")
+def offline_snapshot(
     itinerary_id: int,
     db: Session = Depends(get_db),
     user: User = Depends(get_current_user),
 ) -> dict[str, Any]:
     it = _load_owned(db, itinerary_id, user)
     return {
-        "id": it.id,
+        "itinerary_id": it.id,
         "version": it.version,
-        "status": it.status,
-        "request_json": it.request_json,
-        "plan_json": it.plan_json,
+        "locale": it.locale,
+        "generated_at": _now_iso(),
+        "plan": it.plan_json,
+        "messages_i18n": _snapshot_i18n(it.plan_json, it.locale),
     }
+
+
+@router.get("/{itinerary_id}/export")
+def export_itinerary(
+    itinerary_id: int,
+    format: str = "text",
+    db: Session = Depends(get_db),
+    user: User = Depends(get_current_user),
+):
+    it = _load_owned(db, itinerary_id, user)
+    if format == "json":
+        return svc.to_detail(it)
+    if format == "local_card":
+        return {"itinerary_id": it.id, "cards": build_local_card(it.plan_json)}
+    return PlainTextResponse(build_export_text(it.plan_json, it.locale, it.request_json))
+
+
+@router.get("/{itinerary_id}/local-card")
+def local_card(
+    itinerary_id: int,
+    db: Session = Depends(get_db),
+    user: User = Depends(get_current_user),
+) -> dict[str, Any]:
+    it = _load_owned(db, itinerary_id, user)
+    return {"itinerary_id": it.id, "cards": build_local_card(it.plan_json)}
+
+
+def _now_iso() -> str:
+    from datetime import datetime, timezone
+
+    return datetime.now(timezone.utc).isoformat()
+
+
+def _snapshot_i18n(plan: dict, locale: str) -> dict[str, str]:
+    """离线快照携带的本地化文案（生成时随 plan 一并下发，断网可读）。"""
+    tpl = {
+        "zh-CN": {"day": "第{n}天", "stop": "第{seq}站", "arrive": "{arrive}到达"},
+        "vi-VN": {"day": "Ngày {n}", "stop": "Điểm {seq}", "arrive": "{arrive} đến"},
+        "en": {"day": "Day {n}", "stop": "Stop {seq}", "arrive": "arrive {arrive}"},
+        "th-TH": {"day": "วันที่ {n}", "stop": "จุด {seq}", "arrive": "ถึง {arrive}"},
+    }.get(locale, {})
+    out: dict[str, str] = {}
+    for day in plan.get("days", []):
+        out[f"day.{day.get('day_index')}"] = tpl.get("day", "Day {n}").format(n=day.get("day_index"))
+        for stop in day.get("stops", []):
+            out[f"stop.{day.get('day_index')}.{stop.get('seq')}"] = tpl.get("stop", "Stop {seq}").format(seq=stop.get("seq"))
+    return out

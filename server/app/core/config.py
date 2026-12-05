@@ -60,6 +60,30 @@ class Settings:
         # 语音（P2，默认关）
         self.asr_enabled: bool = os.environ.get("ASR_ENABLED", "false") == "true"
 
+        # ---- 智能体（落地设计 §17.1，蓝图 §13.1）----
+        self.travel_agent_mode: bool = os.environ.get("TRAVEL_AGENT_MODE", "true") == "true"
+        self.agent_max_steps: int = int(os.environ.get("TRAVEL_AGENT_MAX_STEPS", "10"))
+        self.agent_total_timeout_s: float = float(os.environ.get("TRAVEL_AGENT_TOTAL_TIMEOUT_S", "300"))
+        self.agent_solve_timeout_s: float = float(os.environ.get("TRAVEL_SOLVE_TIMEOUT_S", "3"))
+        # 上下文压缩（默认关闭，蓝图 §9.3）
+        self.context_compression_enabled: bool = os.environ.get("TRAVEL_CONTEXT_COMPRESSION_ENABLED", "false") == "true"
+        self.context_compression_trigger_tokens: int = int(os.environ.get("TRAVEL_CONTEXT_COMPRESSION_TRIGGER_TOKENS", "12000"))
+        self.context_protected_turns: int = int(os.environ.get("TRAVEL_CONTEXT_PROTECTED_TURNS", "4"))
+        # 记忆
+        self.memory_enabled_agent: bool = os.environ.get("TRAVEL_MEMORY_ENABLED", "true") == "true"
+        self.memory_recall_limit: int = int(os.environ.get("TRAVEL_MEMORY_RECALL_LIMIT", "5"))
+        self.conversation_retention_days: int = int(os.environ.get("TRAVEL_CONVERSATION_RETENTION_DAYS", "7"))
+        # 语种重试置信度阈值
+        self.locale_retry_confidence: float = float(os.environ.get("TRAVEL_LOCALE_RETRY_CONFIDENCE", "0.7"))
+        # 多渠道 LLM（可选，蓝图 §13.1；缺省仅 DeepSeek 单渠道）
+        self.litellm_model: str = os.environ.get("LITELLM_MODEL", "")
+        self.llm1_provider: str = os.environ.get("LLM_1_PROVIDER", "")
+        self.llm1_base_url: str = os.environ.get("LLM_1_BASE_URL", "")
+        self.llm1_api_key: str = os.environ.get("LLM_1_API_KEY", "")
+        self.llm1_models: str = os.environ.get("LLM_1_MODELS", "")
+        # 温度（多渠道共用）
+        self.llm_temperature: float = float(os.environ.get("LLM_TEMPERATURE", "0.2"))
+
 
 _settings: Settings | None = None
 

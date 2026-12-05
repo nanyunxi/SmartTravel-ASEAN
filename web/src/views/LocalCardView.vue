@@ -299,7 +299,7 @@ onUnmounted(() => stopSpeak())
   display: flex; align-items: center; justify-content: center; gap: 6px;
   border: none; border-radius: 999px; padding: 9px 15px; min-height: 48px;
   background: var(--jade-600);
-  color: var(--ink-950); font-size: 13px; font-weight: 800; cursor: pointer;
+  color: var(--text-inverse); font-size: 13px; font-weight: 800; cursor: pointer;
 }
 .lc__export:disabled { opacity: 0.6; }
 .lc__hint { text-align: center; font-size: 12.5px; color: var(--text-3); padding-bottom: calc(12px + env(safe-area-inset-bottom)); }

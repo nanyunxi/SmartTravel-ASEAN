@@ -282,7 +282,7 @@ defineExpose({ jumpTo, scrollBottom })
 .cw__user {
   align-self: flex-end; max-width: 82%;
   background: var(--jade-600);
-  color: var(--ink-950);
+  color: var(--text-inverse);
   border-radius: 16px 16px 4px 16px;
   padding: 10px 14px;
   font-size: 14.5px; line-height: 1.6;
@@ -337,7 +337,7 @@ defineExpose({ jumpTo, scrollBottom })
 .cw__send {
   width: 44px; height: 44px; border-radius: 14px; border: none;
   background: var(--jade-600);
-  color: var(--ink-950); display: grid; place-items: center; cursor: pointer;
+  color: var(--text-inverse); display: grid; place-items: center; cursor: pointer;
   box-shadow: 0 3px 10px rgba(20, 49, 58, 0.16);
   transition: transform var(--dur-fast), opacity var(--dur-fast);
   flex: none;
