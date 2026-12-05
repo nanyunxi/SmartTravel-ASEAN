@@ -3,7 +3,9 @@ export default {
     name: 'SmartTravel ASEAN',
     tagline: 'One sentence in your language, a route you can trust today',
     demoNote: 'Frontend demo mode · facts are real A-grade ledger entries (sources in docs/data); routes & solving are simulated locally',
-    offlineBanner: 'Offline mode, saved itineraries only'
+    offlineBanner: 'Offline mode, saved itineraries only',
+    backendUnavailable: 'Backend unavailable — some features are temporarily inaccessible',
+    backendUnavailableHint: 'Running against the real backend; nothing falls back to demo data. To switch back: set VITE_USE_MOCK=true in web/.env.local (or remove VITE_USE_MOCK=false), then restart npm run dev or rebuild.'
   },
   nav: { label: 'Main navigation', home: 'Home', destinations: 'Destinations', news: 'News', chat: 'Chat', plan: 'Trips', me: 'Me', admin: 'Admin' },
   news: {
@@ -189,6 +191,7 @@ export default {
     states: { EXTRACT: 'Understanding', RETRIEVE: 'Retrieving facts', SOLVE: 'Solving route', VALIDATE: 'Independent check', EXPLAIN: 'Writing explanation', REPLAN: 'Local replan' },
     slotTitle: 'What I understood', slotMissing: 'Still missing', editSlot: 'Tap a field to edit',
     originTitle: 'Where do you start?', originDesc: 'Origin drives the first leg and last-train math — please pick one (no default)',
+    originEmpty: 'No departure points to choose from yet (place data not loaded, or not visible to this account). You can also type your starting point in the chat, e.g. 从西街出发',
     askDays: 'How many days?', askParty: 'Who is travelling?',
     conflictTitle: 'That plan cannot finish — here are two workable options',
     conflictChoose: 'Choose this option',
@@ -217,6 +220,7 @@ export default {
   },
   conflict: {
     reason: { budget: 'Budget cannot cover all tickets and transport', walk: 'Walking exceeds the fitness limit' },
+    none: { title: 'Option', desc: 'See the plan and cost below' },
     less: { title: 'Option A · See less', budget: 'Skip 1 paid attraction, stay within budget', walk: 'Skip 1 walk-heavy stop, stay within limits' },
     more: { title: 'Option B · Spend more', budget: 'Keep everything, about ¥{n} over budget', walk: 'Keep everything, taxi instead of {n} walking legs' },
     relaxed: 'Relaxed for you', dropped: 'Dropped'
@@ -254,6 +258,20 @@ export default {
     export: 'Export', exportImage: 'Export image', exportText: 'Export text',
     exportImageDesc: 'portrait, auto height', localCardDesc: 'Pure Chinese · one stop per screen · exportable', localCardFull: 'Fullscreen',
     share: 'Share link', shareCopied: 'Link copied', localCard: 'Chinese card',
+    translationMissing: 'Translation not available yet',
+    shareCopy: 'Copy link', shareRotate: 'Create a new link', shareRotateDesc: 'The old link stops working immediately',
+    shareRevoke: 'Stop sharing', shareRevokeDesc: 'Anyone with the link will no longer be able to open it', shareNone: 'This trip has not been shared yet', shareCreate: 'Create share link',
+    shareRevoked: 'Sharing stopped', shareNeedClaim: 'Claim this trip first (tap Claim at the top), then share it',
+    /* 真实后端的 ReplanResult 不带说明文案：按变更类型渲染（{name} 点位名，{n} 天序） */
+    replanNotes: {
+      add_poi: 'Added "{name}" — later times on day {n} shifted; other days untouched.',
+      remove_poi: 'Removed "{name}" — day {n} retimed; other days unchanged.',
+      lock: 'Locked "{name}" — its position stays fixed on replans.',
+      unlock: 'Unlocked "{name}" — it may move on replans.',
+      lock_day: 'Day {n} locked — it stays as is on replans.',
+      unlock_day: 'Day {n} unlocked — it can be adjusted again.',
+      swap_poi: 'Day {n}: swapped in "{name}" — later times retimed.'
+    },
     offlineSaved: 'Offline snapshot saved', offlineSave: 'Save offline',
     claimOk: 'Claimed to your account',
     costFormula: 'Tickets ¥{ticket} + transport est. ¥{transit} + meals est. ¥{mealMin}-{mealMax} (tier-based)',
@@ -341,8 +359,8 @@ export default {
     speak: 'Read aloud for the driver', stopSpeak: 'Stop reading', ttsUnsupported: 'Speech playback is not supported in this browser'
   },
   share: {
-    title: 'Shared trip', readonly: 'Read-only snapshot',
-    snapshotNote: 'A snapshot — it does not change when the original trip is edited',
+    title: 'Shared trip', readonly: 'Read-only',
+    snapshotNote: 'Shows the trip as it is right now — it updates whenever the owner replans or locks a stop',
     openApp: 'Plan my own trip',
     cloned: 'Saved to your trips'
   },
@@ -457,7 +475,18 @@ export default {
     LOCKED_DAY_CONFLICT: 'This day is locked — unlock it before making changes',
     RATE_LIMITED: 'Too many requests — try again shortly',
     loginGuideTitle: 'Sign in required',
-    generic: 'Something went wrong — please retry'
+    generic: 'Something went wrong — please retry',
+    NOT_FOUND: 'Not found or no longer available',
+    POI_NOT_FOUND: 'Place not found',
+    SWAP_POI_NOT_FOUND: 'Swap place not found',
+    MAP_QUOTA_EXCEEDED: 'Map quota used up — using cached data and estimates',
+    IMPORT_SCHEMA_ERROR: 'Import format error — check the header and fields',
+    SESSION_STATE_CONFLICT: 'Conversation state changed — refresh and retry',
+    SCOPE_VIOLATION: 'Confirmed details cannot be changed directly — follow the prompt to choose again',
+    NETWORK_UNAVAILABLE: 'Network unavailable — check your connection and retry',
+    BACKEND_UNAVAILABLE: 'Backend service unavailable — please retry later',
+    STREAM_INTERRUPTED: 'Response interrupted — tap retry to continue',
+    UNSUPPORTED_BY_SERVER: 'This feature is not available yet (no backend endpoint for it)'
   },
   waypoints: {
     title: 'Waypoints', selected: '{n} selected', clear: 'Clear', add: 'Add to trip', addOne: 'Add waypoint',
@@ -529,6 +558,9 @@ export default {
     submit: 'Post review', submitted: 'Review posted', mine: 'Mine', delete: 'Delete',
     deleteTitle: 'Delete this review?', deleteBody: 'This cannot be undone.', deleted: 'Review deleted',
     quota: 'Browser storage is full — delete an older review before adding photos', anonymous: 'Guest'
+  },
+  content: {
+    thFallbackNotice: 'Thai content is not available yet — itinerary details and explanations are shown in English'
   },
   common: {
     loading: 'Loading…', empty: 'Nothing here yet', close: 'Close', confirm: 'Confirm', cancel: 'Cancel',

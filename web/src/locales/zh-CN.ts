@@ -3,7 +3,9 @@ export default {
     name: '智游东盟',
     tagline: '用母语说一句，拿到今天能走的行程',
     demoNote: '前端演示模式 · 事实为真实 A 级台账存量（出处见 docs/data），路径与求解为本地模拟',
-    offlineBanner: '离线模式，仅可查看已保存行程'
+    offlineBanner: '离线模式，仅可查看已保存行程',
+    backendUnavailable: '后端服务不可用，部分功能暂时无法访问',
+    backendUnavailableHint: '当前为真实后端模式，不会回退到演示数据。切回演示模式：在 web/.env.local 设置 VITE_USE_MOCK=true（或去掉 VITE_USE_MOCK=false），然后重启 npm run dev 或重新构建。'
   },
   nav: { label: '主导航', home: '首页', destinations: '目的地', news: '资讯', chat: '对话', plan: '行程', me: '我的', admin: '后台' },
   news: {
@@ -189,6 +191,7 @@ export default {
     states: { EXTRACT: '理解需求', RETRIEVE: '检索事实', SOLVE: '求解行程', VALIDATE: '独立校验', EXPLAIN: '生成解释', REPLAN: '局部重排' },
     slotTitle: '我理解到的需求', slotMissing: '还缺', editSlot: '点字段可修改',
     originTitle: '从哪里出发？', originDesc: '出发地决定首段耗时与末班倒推，请点选确认（不设默认）',
+    originEmpty: '暂无可选的出发地（点位数据未加载，或当前账号无权查看）。也可以直接在对话里输入，例如「从西街出发」',
     askDays: '打算玩几天？', askParty: '同行人构成？',
     conflictTitle: '这样排走不完，给你两个可执行方案',
     conflictChoose: '选这个方案',
@@ -217,6 +220,7 @@ export default {
   },
   conflict: {
     reason: { budget: '预算不够覆盖全部门票与交通', walk: '步行量超出体力上限' },
+    none: { title: '备选方案', desc: '以下方的行程与费用为准' },
     less: { title: '方案一 · 少看点', budget: '少去 1 个收费景点，预算内走完', walk: '少去 1 个步行多的景点，体力内走完' },
     more: { title: '方案二 · 多花钱', budget: '景点全保留，超支约 ¥{n}', walk: '景点全保留，改打车少走 {n} 段' },
     relaxed: '已为你放宽', dropped: '舍弃'
@@ -254,6 +258,20 @@ export default {
     export: '导出', exportImage: '导出图片', exportText: '导出文本',
     exportImageDesc: '竖版长图，高度自适应', localCardDesc: '纯中文 · 一屏一站 · 可导出', localCardFull: '全屏查看',
     share: '分享链接', shareCopied: '链接已复制', localCard: '中文对照卡',
+    translationMissing: '暂无译文',
+    shareCopy: '复制链接', shareRotate: '换发新链接', shareRotateDesc: '旧链接立即失效',
+    shareRevoke: '停止分享', shareRevokeDesc: '持有链接的人将无法再打开', shareNone: '这份行程尚未分享', shareCreate: '生成分享链接',
+    shareRevoked: '已停止分享', shareNeedClaim: '请先认领这份行程（点上方「认领」），再分享',
+    /* 真实后端的 ReplanResult 不带说明文案：按变更类型渲染（{name} 点位名，{n} 天序） */
+    replanNotes: {
+      add_poi: '加了「{name}」，第 {n} 天后续时刻已顺延，其余天未动。',
+      remove_poi: '去掉「{name}」后，第 {n} 天已重新计时，其余天保持不变。',
+      lock: '已锁定「{name}」，之后重排它的位置不动。',
+      unlock: '已解锁「{name}」，重排时它可以移动。',
+      lock_day: '已锁定第 {n} 天，之后重排整天保持不动。',
+      unlock_day: '已解锁第 {n} 天，之后可以调整。',
+      swap_poi: '第 {n} 天已把原点位替换为「{name}」，后续时刻已重新计时。'
+    },
     offlineSaved: '已保存离线快照', offlineSave: '保存离线',
     claimOk: '已认领到当前账号',
     costFormula: '门票 ¥{ticket} + 交通估算 ¥{transit} + 餐饮估算 ¥{mealMin}-{mealMax}（按档位估算）',
@@ -341,8 +359,8 @@ export default {
     speak: '朗读给司机听', stopSpeak: '停止朗读', ttsUnsupported: '当前浏览器不支持语音朗读'
   },
   share: {
-    title: '行程分享', readonly: '只读快照',
-    snapshotNote: '分享为快照，不随原行程修改而变',
+    title: '行程分享', readonly: '只读',
+    snapshotNote: '展示行程的当前状态，所有者重排或锁定后会同步变化',
     openApp: '我也要做一份',
     cloned: '已复制为我的行程'
   },
@@ -457,7 +475,18 @@ export default {
     LOCKED_DAY_CONFLICT: '该天已锁定，请先解锁后再调整',
     RATE_LIMITED: '请求过频，请稍后再试',
     loginGuideTitle: '需要登录',
-    generic: '出了点问题，请重试'
+    generic: '出了点问题，请重试',
+    NOT_FOUND: '内容不存在或已失效',
+    POI_NOT_FOUND: '点位不存在',
+    SWAP_POI_NOT_FOUND: '替换点位不存在',
+    MAP_QUOTA_EXCEEDED: '地图配额已用完，正在使用缓存与估算',
+    IMPORT_SCHEMA_ERROR: '导入格式错误，请检查表头与字段',
+    SESSION_STATE_CONFLICT: '会话状态已变化，请刷新后重试',
+    SCOPE_VIOLATION: '已确认的信息不能直接修改，请按提示重新选择',
+    NETWORK_UNAVAILABLE: '网络连接失败，请检查网络后重试',
+    BACKEND_UNAVAILABLE: '后端服务不可用，请稍后重试',
+    STREAM_INTERRUPTED: '回复中断，请点击重试继续',
+    UNSUPPORTED_BY_SERVER: '该功能暂未开放（当前后端未提供此接口）'
   },
   waypoints: {
     title: '途径地', selected: '已选 {n} 个', clear: '清空', add: '加入行程', addOne: '添加途径地',
@@ -529,6 +558,9 @@ export default {
     submit: '提交评价', submitted: '评价已发布', mine: '我的评价', delete: '删除',
     deleteTitle: '删除这条评价？', deleteBody: '删除后不可恢复。', deleted: '评价已删除',
     quota: '浏览器存储空间已满，请先删除旧评价再上传照片', anonymous: '游客'
+  },
+  content: {
+    thFallbackNotice: '泰语内容暂未提供，行程内容与解释暂以英文显示'
   },
   common: {
     loading: '加载中…', empty: '暂无内容', close: '关闭', confirm: '确认', cancel: '取消',

@@ -3,7 +3,9 @@ export default {
     name: 'SmartTravel ASEAN',
     tagline: 'Nói một câu tiếng mẹ đẻ, nhận lịch trình đi được ngay hôm nay',
     demoNote: 'Chế độ demo giao diện · dữ kiện là sổ cái hạng A thật (nguồn trong docs/data); đường đi và giải lịch trình mô phỏng cục bộ',
-    offlineBanner: 'Chế độ ngoại tuyến, chỉ xem lịch trình đã lưu'
+    offlineBanner: 'Chế độ ngoại tuyến, chỉ xem lịch trình đã lưu',
+    backendUnavailable: 'Backend không khả dụng — một số tính năng tạm thời không truy cập được',
+    backendUnavailableHint: 'Đang chạy với backend thật, không quay về dữ liệu demo. Để quay lại chế độ demo: đặt VITE_USE_MOCK=true trong web/.env.local (hoặc bỏ VITE_USE_MOCK=false), rồi khởi động lại npm run dev hoặc build lại.'
   },
   nav: { label: 'Điều hướng chính', home: 'Trang chủ', destinations: 'Điểm đến', news: 'Tin tức', chat: 'Trò chuyện', plan: 'Lịch trình', me: 'Của tôi', admin: 'Quản trị' },
   news: {
@@ -189,6 +191,7 @@ export default {
     states: { EXTRACT: 'Hiểu nhu cầu', RETRIEVE: 'Tra dữ kiện', SOLVE: 'Giải lịch trình', VALIDATE: 'Kiểm tra độc lập', EXPLAIN: 'Viết giải thích', REPLAN: 'Xếp lại cục bộ' },
     slotTitle: 'Tôi hiểu được', slotMissing: 'Còn thiếu', editSlot: 'Chạm vào trường để sửa',
     originTitle: 'Bạn xuất phát từ đâu?', originDesc: 'Điểm xuất phát quyết định chặng đầu và giờ tàu cuối — hãy chọn (không có mặc định)',
+    originEmpty: 'Chưa có điểm xuất phát để chọn (dữ liệu địa điểm chưa tải xong hoặc tài khoản này không xem được). Bạn cũng có thể gõ trực tiếp điểm xuất phát trong khung chat, ví dụ 从西街出发',
     askDays: 'Đi mấy ngày?', askParty: 'Những ai cùng đi?',
     conflictTitle: 'Xếp như vậy không đi kịp — đây là hai phương án khả thi',
     conflictChoose: 'Chọn phương án này',
@@ -217,6 +220,7 @@ export default {
   },
   conflict: {
     reason: { budget: 'Ngân sách không đủ cho tất cả vé và đi lại', walk: 'Lượng đi bộ vượt giới hạn thể lực' },
+    none: { title: 'Phương án', desc: 'Xem lịch trình và chi phí bên dưới' },
     less: { title: 'Phương án A · Xem ít hơn', budget: 'Bỏ 1 điểm thu phí, đi trong ngân sách', walk: 'Bỏ 1 điểm đi bộ nhiều, đi trong giới hạn' },
     more: { title: 'Phương án B · Chi nhiều hơn', budget: 'Giữ tất cả, vượt khoảng ¥{n}', walk: 'Giữ tất cả, đi taxi thay {n} chặng đi bộ' },
     relaxed: 'Đã nới cho bạn', dropped: 'Đã bỏ'
@@ -254,6 +258,20 @@ export default {
     export: 'Xuất', exportImage: 'Xuất ảnh', exportText: 'Xuất văn bản',
     exportImageDesc: 'ảnh dọc, chiều cao tự động', localCardDesc: 'Thuần tiếng Trung · mỗi màn một điểm · xuất được', localCardFull: 'Toàn màn hình',
     share: 'Liên kết chia sẻ', shareCopied: 'Đã sao chép liên kết', localCard: 'Thẻ tiếng Trung',
+    translationMissing: 'Chưa có bản dịch',
+    shareCopy: 'Sao chép liên kết', shareRotate: 'Tạo liên kết mới', shareRotateDesc: 'Liên kết cũ sẽ ngừng hoạt động ngay',
+    shareRevoke: 'Dừng chia sẻ', shareRevokeDesc: 'Người có liên kết sẽ không còn mở được nữa', shareNone: 'Lịch trình này chưa được chia sẻ', shareCreate: 'Tạo liên kết chia sẻ',
+    shareRevoked: 'Đã dừng chia sẻ', shareNeedClaim: 'Nhận lịch trình này vào tài khoản trước (nhấn Nhận ở phía trên), rồi mới chia sẻ được',
+    /* 真实后端的 ReplanResult 不带说明文案：按变更类型渲染（{name} 点位名，{n} 天序） */
+    replanNotes: {
+      add_poi: 'Đã thêm "{name}", giờ các điểm sau trong ngày {n} đã dời lại, các ngày khác giữ nguyên.',
+      remove_poi: 'Đã bỏ "{name}", ngày {n} đã tính lại giờ, các ngày khác giữ nguyên.',
+      lock: 'Đã khóa "{name}", vị trí sẽ cố định khi xếp lại.',
+      unlock: 'Đã mở khóa "{name}", có thể di chuyển khi xếp lại.',
+      lock_day: 'Đã khóa ngày {n}, cả ngày sẽ giữ nguyên khi xếp lại.',
+      unlock_day: 'Đã mở khóa ngày {n}, có thể chỉnh sửa lại.',
+      swap_poi: 'Ngày {n} đã thay "{name}" — các giờ sau được tính lại.'
+    },
     offlineSaved: 'Đã lưu bản ngoại tuyến', offlineSave: 'Lưu ngoại tuyến',
     claimOk: 'Đã nhận vào tài khoản của bạn',
     costFormula: 'Vé ¥{ticket} + đi lại ước tính ¥{transit} + ăn uống ước tính ¥{mealMin}-{mealMax} (ước theo hạng)',
@@ -341,8 +359,8 @@ export default {
     speak: 'Đọc to cho tài xế nghe', stopSpeak: 'Dừng đọc', ttsUnsupported: 'Trình duyệt này không hỗ trợ đọc to'
   },
   share: {
-    title: 'Lịch trình chia sẻ', readonly: 'Bản chụp chỉ đọc',
-    snapshotNote: 'Bản chụp — không đổi khi lịch trình gốc bị sửa',
+    title: 'Lịch trình chia sẻ', readonly: 'Chỉ đọc',
+    snapshotNote: 'Hiển thị lịch trình ở trạng thái hiện tại — cập nhật khi chủ lịch trình sắp xếp lại hoặc khóa một điểm',
     openApp: 'Tôi cũng muốn lập lịch trình',
     cloned: 'Đã lưu thành lịch trình của bạn'
   },
@@ -457,7 +475,18 @@ export default {
     LOCKED_DAY_CONFLICT: 'Ngày này đã khóa — hãy mở khóa trước khi chỉnh sửa',
     RATE_LIMITED: 'Quá nhiều yêu cầu — thử lại sau',
     loginGuideTitle: 'Cần đăng nhập',
-    generic: 'Có lỗi xảy ra — hãy thử lại'
+    generic: 'Có lỗi xảy ra — hãy thử lại',
+    NOT_FOUND: 'Không tìm thấy hoặc đã hết hiệu lực',
+    POI_NOT_FOUND: 'Không tìm thấy địa điểm',
+    SWAP_POI_NOT_FOUND: 'Không tìm thấy địa điểm thay thế',
+    MAP_QUOTA_EXCEEDED: 'Đã dùng hết hạn mức bản đồ — đang dùng dữ liệu đã lưu và ước tính',
+    IMPORT_SCHEMA_ERROR: 'Lỗi định dạng nhập — kiểm tra tiêu đề cột và các trường',
+    SESSION_STATE_CONFLICT: 'Trạng thái hội thoại đã thay đổi — làm mới và thử lại',
+    SCOPE_VIOLATION: 'Không thể thay đổi trực tiếp thông tin đã xác nhận — làm theo hướng dẫn để chọn lại',
+    NETWORK_UNAVAILABLE: 'Mạng không khả dụng — kiểm tra kết nối và thử lại',
+    BACKEND_UNAVAILABLE: 'Dịch vụ backend không khả dụng — vui lòng thử lại sau',
+    STREAM_INTERRUPTED: 'Phản hồi bị gián đoạn — nhấn thử lại để tiếp tục',
+    UNSUPPORTED_BY_SERVER: 'Tính năng này chưa khả dụng (backend chưa có giao thức tương ứng)'
   },
   waypoints: {
     title: 'Điểm đường đi', selected: 'Đã chọn {n}', clear: 'Xóa', add: 'Thêm vào hành trình', addOne: 'Thêm điểm đường đi',
@@ -529,6 +558,9 @@ export default {
     submit: 'Gửi đánh giá', submitted: 'Đã đăng đánh giá', mine: 'Của tôi', delete: 'Xóa',
     deleteTitle: 'Xóa đánh giá này?', deleteBody: 'Không thể hoàn tác.', deleted: 'Đã xóa đánh giá',
     quota: 'Bộ nhớ trình duyệt đã đầy — hãy xóa đánh giá cũ trước khi thêm ảnh', anonymous: 'Khách'
+  },
+  content: {
+    thFallbackNotice: 'Nội dung tiếng Thái chưa có — chi tiết lịch trình và phần giải thích hiển thị bằng tiếng Anh'
   },
   common: {
     loading: 'Đang tải…', empty: 'Chưa có gì', close: 'Đóng', confirm: 'Xác nhận', cancel: 'Hủy',
