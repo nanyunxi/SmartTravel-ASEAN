@@ -682,6 +682,7 @@ paths:
     get:
       tags: [itineraries]
       summary: 免登录查看分享行程
+      description: 返回该行程**当前**的 `plan_json`（实时联动，不是快照）：行程被重排/锁定后，链接内容随之变化。停止公开由所有者 `DELETE /itineraries/{id}/share`。
       security: []
       responses:
         '200':
@@ -690,6 +691,50 @@ paths:
             application/json:
               schema: { $ref: '#/components/schemas/ItineraryDetail' }
         '404':
+          $ref: '#/components/responses/Error'
+  /itineraries/{id}/share:
+    parameters:
+      - $ref: '#/components/parameters/ItineraryId'
+    get:
+      tags: [itineraries]
+      summary: 查看分享状态与当前令牌（仅所有者）
+      responses:
+        '200':
+          description: 成功
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/ShareStatus' }
+        '401':
+          $ref: '#/components/responses/Error'
+        '403':
+          $ref: '#/components/responses/Error'
+    post:
+      tags: [itineraries]
+      summary: 更新分享令牌
+      description: 换发新的 `share_token`，旧链接立即 404；尚未分享的行程在此创建分享。行程本身不变。
+      responses:
+        '200':
+          description: 成功
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/ShareStatus' }
+        '401':
+          $ref: '#/components/responses/Error'
+        '403':
+          $ref: '#/components/responses/Error'
+    delete:
+      tags: [itineraries]
+      summary: 撤销分享
+      description: 清空 `share_token`，链接立即失效；行程本身不受影响。重复调用幂等。
+      responses:
+        '200':
+          description: 成功
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/ShareStatus' }
+        '401':
+          $ref: '#/components/responses/Error'
+        '403':
           $ref: '#/components/responses/Error'
   /pois:
     get:
@@ -1316,6 +1361,14 @@ components:
             properties:
               code: { type: string }
               message: { type: string }
+    ShareStatus:
+      type: object
+      required: [itinerary_id, shared]
+      properties:
+        itinerary_id: { type: integer, format: int64 }
+        shared: { type: boolean }
+        share_token: { type: string, nullable: true }
+        share_path: { type: string, nullable: true, description: '前端路由，如 `/share/<token>`；未分享时为 null' }
     ReplanRequest:
       type: object
       required: [change]

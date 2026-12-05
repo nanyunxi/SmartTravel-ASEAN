@@ -3,6 +3,7 @@
 - POI/路径走高德开放接口；密钥只从环境变量读，绝不进浏览器。
 - `route_cache` 主缓存，按 30 分钟分桶；transit 区分 peak/offpeak。
 - 配额守卫：每日预算 `min(官方日配额, 800)`；80% 只用缓存，100% 全估算。
+  计数落 Redis（`quota.daily_incr`），多 worker 共享同一份预算；仅 Redis 不可用时降级进程内计数。
 - 降级：无 key / 超时 / 配额耗尽 → 直线距离 ×1.4 估算，`provider=estimate`。
 """
 from __future__ import annotations
@@ -11,11 +12,13 @@ import hashlib
 import math
 import time
 from dataclasses import dataclass
-from datetime import date, datetime, timezone
+from datetime import datetime, timezone
 from typing import Any
 
 from sqlalchemy.orm import Session
 
+from app.core import clock
+from app.core import quota as _quota
 from app.core.config import get_settings
 from app.models import RouteCache
 from app.solver.model import haversine_m
@@ -48,30 +51,28 @@ def cache_key(mode: str, origin: tuple[float, float], dest: tuple[float, float],
     return hashlib.md5(raw.encode("utf-8")).hexdigest()
 
 
-def _quota_state() -> dict[str, int]:
-    """当日配额计数；Redis 缺失时进程内计数兜底（§13）。"""
-    state = getattr(_quota_state, "_state", None)
-    if state is None:
-        state = {"date": date.today().isoformat(), "used": 0}
-        _quota_state._state = state
-    today = date.today().isoformat()
-    if state["date"] != today:
-        state["date"], state["used"] = today, 0
-    return state
+def _quota_key() -> str:
+    """当日计数键；日键与 TTL 同按项目时区（见 quota.daily_incr）。"""
+    return f"amap:calls:{clock.today_iso()}"
+
+
+def _quota_used() -> int:
+    """当日已用次数。Redis 计数，所有 worker 共享；Redis 缺失时才是进程内计数。"""
+    return _quota.daily_incr(_quota_key(), 0)
 
 
 def quota_remaining() -> int:
     budget = get_settings().amap_daily_budget
-    return max(0, budget - _quota_state()["used"])
+    return max(0, budget - _quota_used())
 
 
 def _quota_exceeded() -> bool:
-    return _quota_state()["used"] >= get_settings().amap_daily_budget
+    return _quota_used() >= get_settings().amap_daily_budget
 
 
 def _quota_state_at_80() -> bool:
     budget = get_settings().amap_daily_budget
-    return _quota_state()["used"] >= int(budget * 0.8)
+    return _quota_used() >= int(budget * 0.8)
 
 
 def get_route_matrix(
@@ -92,19 +93,22 @@ def get_route_matrix(
     s = get_settings()
     provider = "estimate"
     legs: dict[str, LegResult] = {}
+    # 每次建矩阵只读一次当日用量（Redis 计数），不逐腿查询
+    budget_open = bool(s.amap_key) and not _quota_state_at_80()
 
     for i, a in enumerate(poi_ids):
         for b in poi_ids[i + 1:]:
             if (a, b) in legs:
                 continue
-            key = cache_key(mode, coords.get(a, (0.0, 0.0)), coords.get(b, (0.0, 0.0)), depart_bucket or _bucket(datetime.now(timezone.utc)))
+            # 出发时段按项目时区分桶（桂林本地的高峰/平峰）
+            key = cache_key(mode, coords.get(a, (0.0, 0.0)), coords.get(b, (0.0, 0.0)), depart_bucket or _bucket(clock.now()))
             row = db.get(RouteCache, key) if db is not None else None
             if row is not None and row.expires_at > datetime.now(timezone.utc) and row.mode == mode:
                 legs[f"{a}->{b}"] = LegResult(row.mode, int(row.duration_s or 0), int(row.distance_m or 0), False, row.provider)
                 legs[f"{b}->{a}"] = legs[f"{a}->{b}"]
                 provider = row.provider
                 continue
-            if not force_estimate and s.amap_key and not _quota_exceeded() and not _quota_state_at_80():
+            if not force_estimate and budget_open:
                 # 真实调用路径：此处不实现高德 HTTP（需真实 key 与网络），按设计走估算降级。
                 est = estimate_leg(coords.get(a, (0.0, 0.0)), coords.get(b, (0.0, 0.0)), mode)
             else:
@@ -116,8 +120,12 @@ def get_route_matrix(
     return {"legs": legs, "provider": provider, "quota_remaining": quota_remaining()}
 
 
-def record_amap_call(count: int = 1) -> None:
-    _quota_state()["used"] += count
+def record_amap_call(count: int = 1) -> int:
+    """记入当日高德调用次数，返回当日累计（所有 worker 共享）。
+
+    接真实高德 HTTP 时应在发起请求**之前**调用以预占预算，并发下才不会超支。
+    """
+    return _quota.daily_incr(_quota_key(), count)
 
 
 def warm_cache(db: Session, coords: dict[int, tuple[float, float]], days_ahead: int = 1) -> int:

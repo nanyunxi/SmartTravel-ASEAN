@@ -12,11 +12,11 @@ from __future__ import annotations
 
 import json
 from dataclasses import dataclass, field
-from datetime import date
 from typing import Any
 
 from sqlalchemy.orm import Session
 
+from app.core import clock
 from app.models import FactRecord, FactSource, Poi
 from app.solver.params import to_min
 
@@ -204,7 +204,7 @@ def fact_index(db: Session, fact_ids: set[int]) -> dict[int, dict]:
     if not fact_ids:
         return {}
     rows = db.query(FactRecord).filter(FactRecord.id.in_(fact_ids)).all()
-    today = date.today()
+    today = clock.today()
     idx: dict[int, dict] = {}
     for f in rows:
         expired = bool(f.valid_until and f.valid_until < today) or f.status != "active"

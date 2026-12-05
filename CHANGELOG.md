@@ -2,6 +2,35 @@
 
 > 按时间倒序记录**实际发生**的变更；未验证项不写成"已完成验收"。
 
+## 2026-12-05 · 后端 M8：安全与配额修复
+
+### 修复（代码审查发现的 9 项）
+- **P0 refresh token 可吊销**：登录/注册签发时把 jti 写入新增列 `users.refresh_jti`（迁移 `0002_users_refresh_jti`）；
+  `/auth/refresh` 只接受与库中 jti 一致的 token；`/auth/logout` 清空该列即吊销。每个账号同一时间只有一个有效 refresh token。
+- **P0 每日配额时区绕过**：新增 `app/core/clock.py`，"每日"统一按项目时区 Asia/Shanghai，日键与 Redis TTL 同一口径
+  （原先日键用本地日期、TTL 按 UTC 零点，北京时间 08:00 会被重置）；进程内降级计数换日清空。
+- **P0 高德日预算多 worker 失效**：计数由进程内变量改为 Redis（`quota.daily_incr`，键 `amap:calls:<日期>`）；
+  Redis 连接失败不再缓存到进程结束（否则各 worker 各算各的），恢复后回灌降级期间的计数。
+- **P1 分享链接可撤销**：新增 `GET/POST/DELETE /itineraries/{id}/share`（查看状态 / 换发令牌 / 撤销）；
+  `share.py` 说明改为实际语义（返回当前 `plan_json`，实时联动，不是快照）。
+- **P1 APP_SECRET 占位符**：生产环境（`APP_ENV` 未设或为 `prod`）检测到占位符拒绝启动；非生产告警。
+- **P1 演示账号弱口令**：`seed.py` 不再内置弱口令，口令读 `SEED_*_PASSWORD`，未设置则随机生成并在生成处输出一次；
+  显式设置的弱口令会被拒绝。种子邮箱改为文档约定的 `*@demo.zhiyou`（旧裸用户名过不了登录接口的 `EmailStr` 校验）。
+- **P1 时区混用**：FSM、服务层、事实台账、后台的"今天"以及路径缓存时段分桶统一走项目时区。
+- **P2 鉴权依赖裸 except**：`get_owner` 只兜令牌解码异常，数据库异常向上抛；
+  顺带修复过期/伪造令牌返回 500 的问题（现为 401 `AUTH_INVALID` / `GUEST_INVALID`）。
+- **P2 500 无日志**：未处理异常写结构化日志，`request_id` 与错误信封、`X-Request-ID` 一致；不记异常消息与请求内容。
+
+### 测试
+- 新增 `tests/test_m8_refresh_revocation.py`、`test_m8_daily_quota.py`、`test_m8_hardening.py`（桩在 `tests/m8_fakes.py`），
+  全量 **198 passed, 2 skipped**。
+- 反向验证：这批新用例在修复前的代码上 66 失败 / 22 通过（通过项为 `clock.py` 自身单测与"行为不变"回归守卫）。
+- `tests/test_smoke.py`：邮箱域由 `.test` 改为 `example.com`——`.test` 与 `.local` 同为 RFC 6761 保留域，会被 `EmailStr` 判 422。
+
+### 未验证
+- 迁移 `0002` 只离线渲染了 SQL，未在真实 PostgreSQL 执行；Redis 共享计数、refresh 吊销落库、容器内拒绝启动均未在真实环境跑通。
+- 详见 `docs/HANDOFF_2026-12-05_后端与智能体.md` 第 5 节。
+
 ## 2026-12-05 · 前端：深蓝底文字统一为白色
 
 ### 变更
@@ -14,7 +43,7 @@
 ### 验证
 - `npm run typecheck` 通过；`npm run build` 通过。
 
-## 2026-12-05 · 后端 M2–M5 + 智能体落地（当前工作区，未提交）
+## 2026-12-05 · 后端 M2–M5 + 智能体落地
 
 ### 新增
 - **后端计算内核接线**（阶段 1）：`app/facts/{ledger,search,translate}.py`（保守交集、票价分组、词法检索、译文数字守卫）、`app/integrations/amap.py`（路径缓存+配额守卫+估算降级）、`app/services/itinerary.py`（生成/重排/冲突两方案）、`app/schemas/`（请求响应契约）。
@@ -34,7 +63,7 @@
 - `app/core/errors.py`：补 `SESSION_STATE_CONFLICT`。
 - `deploy/docker-compose.yml`：scheduler 由占位 sleep 改为 `python -m app.scheduler.main`。
 - `deploy/.env.example`：补智能体全部配置项。
-- `tests/test_smoke.py`：DB 依赖用例加 skip 守卫（无 PG 时如实跳过）；修正 `.local` 保留域邮箱为 `.test`。
+- `tests/test_smoke.py`：DB 依赖用例加 skip 守卫（无 PG 时如实跳过）；修正 `.local` 保留域邮箱为 `.test`（M8 更正：`.test` 同为保留域，已改为 `example.com`）。
 
 ### 测试
 - `server/tests/` 共 **110 passed, 2 skipped**（纯逻辑；2 项 skip 因本机无 PostgreSQL，已如实标注未验证）。

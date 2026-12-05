@@ -14,6 +14,7 @@ from typing import Any
 
 from sqlalchemy.orm import Session
 
+from app.core import clock
 from app.core.errors import ApiError
 from app.facts import ledger
 from app.integrations import amap
@@ -27,7 +28,7 @@ from app.validator.checker import validate
 # ---------------- 基础 ----------------
 
 def _today_iso() -> str:
-    return date.today().isoformat()
+    return clock.today_iso()
 
 
 def default_title(slots: SlotsIn) -> str:
@@ -158,7 +159,7 @@ def enrich_plan(
     """为每个 stop 挂出处引用与警告；为每天挂出发地（前端展示用，不参与求解）。"""
     by_id = {c.poi.id: c for c in candidates}
     facts_map = ledger.load_facts(db, poi_ids={c.poi.id for c in candidates})
-    today = date.today()
+    today = clock.today()
     origin = slots.origin
 
     for day in plan.get("days", []):

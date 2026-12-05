@@ -1,9 +1,15 @@
-"""auth 接口：注册 / 登录 / 刷新 / 吊销 / 当前用户（§7.3）。"""
+"""auth 接口：注册 / 登录 / 刷新 / 吊销 / 当前用户（§7.3）。
+
+refresh token 可服务端吊销：登录/注册签发时把 jti 写入 `users.refresh_jti`，
+refresh 只接受与库中 jti 一致的 token，logout 清空该列。
+每个账号同一时间只有一个有效 refresh token——在别处登录会让旧设备的 refresh token 失效。
+"""
 from __future__ import annotations
 
 import re
 from datetime import UTC, datetime
 
+import jwt
 from fastapi import APIRouter, Depends
 from pydantic import BaseModel, EmailStr, Field
 from sqlalchemy.orm import Session
@@ -60,7 +66,8 @@ def register(body: RegisterIn, db: Session = Depends(get_db)) -> dict:
                 display_name=body.display_name or body.email.split("@")[0], locale=body.locale)
     db.add(user)
     db.flush()
-    refresh, _jti = issue_refresh_token(user.id)  # jti 落库见 M3 会话模块
+    refresh, jti = issue_refresh_token(user.id)
+    user.refresh_jti = jti
     return _session_payload(user, refresh)
 
 
@@ -70,7 +77,8 @@ def login(body: LoginIn, db: Session = Depends(get_db)) -> dict:
     if user is None or not verify_password(body.password, user.password_hash):
         raise ApiError("AUTH_INVALID", "邮箱或密码不正确")
     user.last_login_at = datetime.now(UTC)
-    refresh, _jti = issue_refresh_token(user.id)
+    refresh, jti = issue_refresh_token(user.id)
+    user.refresh_jti = jti
     return _session_payload(user, refresh)
 
 
@@ -79,17 +87,21 @@ def refresh(body: RefreshIn, db: Session = Depends(get_db)) -> dict:
     from app.core.security import decode_token
     try:
         payload = decode_token(body.refresh_token, expected_typ="refresh")
-    except Exception:
+        user_id = int(payload["sub"])
+    except (jwt.PyJWTError, KeyError, TypeError, ValueError):
         raise ApiError("AUTH_INVALID", "refresh token 无效或已过期") from None
-    user = db.get(User, int(payload["sub"]))
-    if user is None:
-        raise ApiError("AUTH_INVALID")
+    user = db.get(User, user_id)
+    # 服务端吊销：只接受与库中 jti 一致的 token（已登出 / 已在别处重新登录的旧 token 在此被拒）
+    if user is None or not user.refresh_jti or user.refresh_jti != payload.get("jti"):
+        raise ApiError("AUTH_INVALID", "refresh token 无效或已过期")
     return _session_payload(user)
 
 
 @router.post("/logout")
-def logout(user: User = Depends(get_current_user)) -> dict:
-    # refresh 吊销在 M3 会话模块落库后生效；本阶段无状态 JWT 仅前端清持
+def logout(user: User = Depends(get_current_user), db: Session = Depends(get_db)) -> dict:
+    # 清空 jti 即吊销该账号当前签发的 refresh token；access token 无状态，仍有效至自然过期（2h）
+    user.refresh_jti = None
+    db.flush()
     return {"ok": True}
 
 

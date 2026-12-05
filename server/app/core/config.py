@@ -2,9 +2,16 @@
 from __future__ import annotations
 
 import os
+import re
 import sys
 
 REQUIRED = ["APP_SECRET", "DATABASE_URL", "REDIS_URL"]
+
+# APP_SECRET 占位符：deploy/.env.example 的模板值及常见写法（比较前去掉大小写与分隔符差异）。
+# 生产环境出现即拒绝启动——占位符可被任何人用来签发 admin token。
+PLACEHOLDER_SECRETS = {"changeme32bytesrandom", "changeme", "placeholder", "yoursecrethere", "replaceme", "secret", "pleasechangeme"}
+MIN_SECRET_LEN = 32
+PRODUCTION_ENVS = {"prod", "production"}
 
 
 class Settings:
@@ -17,6 +24,7 @@ class Settings:
 
         self.app_env: str = os.environ.get("APP_ENV", "prod")
         self.app_secret: str = os.environ["APP_SECRET"]
+        self._check_secret()
         self.database_url: str = os.environ["DATABASE_URL"]
         self.redis_url: str = os.environ["REDIS_URL"]
 
@@ -83,6 +91,25 @@ class Settings:
         self.llm1_models: str = os.environ.get("LLM_1_MODELS", "")
         # 温度（多渠道共用）
         self.llm_temperature: float = float(os.environ.get("LLM_TEMPERATURE", "0.2"))
+
+    @property
+    def is_production(self) -> bool:
+        return self.app_env.strip().lower() in PRODUCTION_ENVS
+
+    def _check_secret(self) -> None:
+        """APP_SECRET 占位符检测：生产拒绝启动；非生产只告警，开发/测试仍可用占位符。"""
+        secret = self.app_secret.strip()
+        normalized = re.sub(r"[^a-z0-9]", "", secret.lower())
+        is_placeholder = normalized.startswith("changeme") or normalized in PLACEHOLDER_SECRETS
+        if is_placeholder:
+            if self.is_production:
+                raise RuntimeError(
+                    "APP_SECRET 仍为占位符，生产环境（APP_ENV=prod）拒绝启动。"
+                    "请用 python -c \"import secrets; print(secrets.token_urlsafe(32))\" 生成随机值后写入环境变量"
+                )
+            print("[config] 警告：APP_SECRET 为占位符，仅限本地开发使用", file=sys.stderr)
+        elif self.is_production and len(secret) < MIN_SECRET_LEN:
+            print(f"[config] 警告：生产环境 APP_SECRET 短于 {MIN_SECRET_LEN} 字节，建议更换为随机值", file=sys.stderr)
 
 
 _settings: Settings | None = None

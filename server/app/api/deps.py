@@ -1,4 +1,8 @@
-"""鉴权依赖：Bearer 解析 + 角色守卫。游客令牌与用户令牌分开校验（§7.1）。"""
+"""鉴权依赖：Bearer 解析 + 角色守卫。游客令牌与用户令牌分开校验（§7.1）。
+
+令牌验签失败/过期/类型不符一律转成鉴权错误（401 信封），不会以 500 暴露；
+数据库异常不会被吞掉——它必须向上抛，否则 DB 故障会被误当成"游客"继续处理。
+"""
 from __future__ import annotations
 
 import jwt
@@ -20,9 +24,34 @@ def _credentials(cred: HTTPAuthorizationCredentials | None) -> str:
     return cred.credentials
 
 
+def _decode(token: str, expected_typ: str, code: str) -> dict:
+    """验签并校验令牌类型；解码类异常统一转成 `code` 对应的 401，不区分过期与伪造。"""
+    try:
+        return decode_token(token, expected_typ)
+    except jwt.PyJWTError as exc:
+        raise ApiError(code) from exc
+
+
+def _decode_optional(token: str, expected_typ: str) -> dict | None:
+    """同 `_decode`，但解码失败返回 None（供"access 不行再试 guest"的回退路径）。"""
+    try:
+        return decode_token(token, expected_typ)
+    except jwt.PyJWTError:
+        return None
+
+
+def _user_id(payload: dict) -> int | None:
+    """取整数 sub；格式异常按无效令牌处理。"""
+    try:
+        return int(payload["sub"])
+    except (KeyError, TypeError, ValueError):
+        return None
+
+
 def get_current_user(cred: HTTPAuthorizationCredentials | None = Depends(bearer), db: Session = Depends(get_db)) -> User:
-    payload = decode_token(_credentials(cred), expected_typ="access")
-    user = db.get(User, int(payload["sub"]))
+    payload = _decode(_credentials(cred), expected_typ="access", code="AUTH_INVALID")
+    uid = _user_id(payload)
+    user = db.get(User, uid) if uid is not None else None
     if user is None:
         raise ApiError("AUTH_INVALID")
     return user
@@ -36,7 +65,7 @@ def get_admin(user: User = Depends(get_current_user)) -> User:
 
 def get_guest_id(cred: HTTPAuthorizationCredentials | None = Depends(bearer)) -> str:
     """游客令牌：sub=guest:<device_id>（不建账号）。"""
-    payload = decode_token(_credentials(cred), expected_typ="guest")
+    payload = _decode(_credentials(cred), expected_typ="guest", code="GUEST_INVALID")
     sub = str(payload.get("sub", ""))
     if not sub.startswith("guest:"):
         raise ApiError("GUEST_INVALID")
@@ -60,13 +89,14 @@ def get_owner(cred: HTTPAuthorizationCredentials | None = Depends(bearer), db: S
     """
     if cred is None:
         raise ApiError("AUTH_INVALID", "缺少 Authorization 头")
-    try:
-        payload = decode_token(cred.credentials, expected_typ="access")
-        user = db.get(User, int(payload["sub"]))
+    payload = _decode_optional(cred.credentials, expected_typ="access")
+    if payload is not None:
+        # 这里只兜令牌解码错误（上面已转成 None）；db.get 的异常必须向上抛，
+        # 否则数据库故障会被静默降级成游客身份。
+        uid = _user_id(payload)
+        user = db.get(User, uid) if uid is not None else None
         if user is not None:
             return {"user_id": user.id, "guest_id": None, "user": user}
-    except Exception:
-        pass
     try:
         gid = get_guest_id(cred)
         return {"user_id": None, "guest_id": gid, "user": None}

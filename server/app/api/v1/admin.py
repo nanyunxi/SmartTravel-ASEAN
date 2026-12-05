@@ -19,6 +19,7 @@ from fastapi import APIRouter, Depends, Query, UploadFile
 from sqlalchemy.orm import Session
 
 from app.api.deps import get_admin
+from app.core import clock
 from app.core.db import get_db
 from app.core.errors import ApiError
 from app.core.logging import log, request_id_var, setup_logging  # noqa: F401
@@ -247,7 +248,7 @@ def review_fact(
     if body.get("review_due_at"):
         rec.review_due_at = _parse_date(body["review_due_at"])
     else:
-        rec.review_due_at = date.today() + timedelta(days=180)
+        rec.review_due_at = clock.today() + timedelta(days=180)
     if body.get("refetched"):
         rec.fetched_at = datetime.now(UTC)
     rec.status = "active"
@@ -378,7 +379,7 @@ def review_feedback(
             if fb.note:
                 rec.answer_text = (rec.answer_text or "") + f"（用户回填：{fb.note}，待二次核实）"
             rec.fetched_at = datetime.now(UTC)
-            rec.review_due_at = date.today() + timedelta(days=180)
+            rec.review_due_at = clock.today() + timedelta(days=180)
             if rec.constraint_grade == "hard":
                 rec.constraint_grade = "reference"  # 防污染：user 来源最高 reference
     db.add(AuditLog(actor_id=admin.id, action="feedback_review", target_type="fact_feedback", target_id=str(feedback_id), payload={"action": action}))

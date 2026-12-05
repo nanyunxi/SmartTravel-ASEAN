@@ -1,4 +1,10 @@
-"""JWT 与 argon2id 密码哈希（§3：access 2h + refresh 7d，refresh 服务端可吊销）。"""
+"""JWT 与 argon2id 密码哈希（§3：access 2h + refresh 7d）。
+
+- access token 无状态，到期前无法吊销（TTL 短）。
+- refresh token 服务端可吊销：签发时返回 jti，由 auth 登录/注册写入 `users.refresh_jti`；
+  refresh 只接受与库中 jti 一致的 token，logout 清空该列即立即使其失效。
+  每个账号同一时间只有一个有效 refresh token（在别处登录会让旧的失效）。
+"""
 from __future__ import annotations
 
 import secrets
@@ -43,7 +49,7 @@ def issue_access_token(user_id: int, role: str) -> str:
 
 
 def issue_refresh_token(user_id: int) -> tuple[str, str]:
-    """返回 (token, jti)。jti 由调用方落库以便吊销。"""
+    """返回 (token, jti)。调用方必须把 jti 写入 users.refresh_jti，否则该 token 无法用于 refresh。"""
     s = get_settings()
     now = int(time.time())
     jti = uuid.uuid4().hex

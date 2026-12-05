@@ -149,11 +149,12 @@ def test_anon_quota_ip_limit(monkeypatch) -> None:
         assert exc.code == "ANON_QUOTA_EXCEEDED"
 
 
-def test_anon_disabled_rejects() -> None:
+def test_anon_disabled_rejects(monkeypatch) -> None:
+    """护栏总开关关闭时一律拒绝。用 monkeypatch 以便用后恢复，避免把假配置泄漏给后续用例。"""
     from app.core import quota
 
     reset_local_counters()
-    quota._get_redis = lambda: None
+    monkeypatch.setattr(quota, "_get_redis", lambda: None)
 
     class FakeSettings:
         anon_enabled = False
@@ -161,14 +162,14 @@ def test_anon_disabled_rejects() -> None:
         anon_ip_daily = 5
         anon_llm_daily_budget = 200
 
-    quota.get_settings = lambda: FakeSettings()
+    monkeypatch.setattr(quota, "get_settings", lambda: FakeSettings())
     try:
         quota.check_anon_quota("dev-1", "1.1.1.1")
         assert False
     except ApiError as exc:
         assert exc.code == "ANON_QUOTA_EXCEEDED"
     finally:
-        quota.reset_local_counters()
+        reset_local_counters()
 
 
 # ---------------- 快照 i18n ----------------

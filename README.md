@@ -60,7 +60,8 @@ python -m venv .venv
 
 # 配置环境变量（参考 deploy/.env.example）
 #  必填：APP_SECRET、DATABASE_URL、REDIS_URL
-#  可选：DEEPSEEK_API_KEY、AMAP_KEY、智能体与压缩相关项
+#  注意：APP_ENV 未设置即按生产对待，APP_SECRET 为占位符（如 .env.example 的模板值）会拒绝启动
+#  可选：DEEPSEEK_API_KEY、AMAP_KEY、智能体与压缩相关项、SEED_*_PASSWORD（演示账号口令）
 
 # 建库 + 种子
 alembic upgrade head
@@ -72,7 +73,7 @@ uvicorn app.main:app --reload --host 0.0.0.0 --port 8000
 python -m app.scheduler.main
 ```
 
-演示账号（`seed.py`，密码均为 `123456`，**上线前必须改**）：`admin@demo.zhiyou`（admin）、`user@demo.zhiyou`（user）、`user_en@demo.zhiyou`（user）。
+演示账号（`seed.py`，已存在的账号跳过）：`admin@demo.zhiyou`（admin）、`user@demo.zhiyou`（user）、`user_en@demo.zhiyou`（user）。**没有内置缺省密码**：分别读环境变量 `SEED_ADMIN_PASSWORD` / `SEED_USER_PASSWORD` / `SEED_USER_EN_PASSWORD`；未设置时生成随机密码，并在种子命令输出中**只显示一次**，请立即保存。
 
 ### 前端
 
@@ -101,7 +102,7 @@ cd server
 .venv\Scripts\python -m pytest tests/
 ```
 
-- 纯逻辑（求解器、校验器、台账、模板、FSM、护栏、调度器、智能体落地模块）不依赖 PG/Redis，全部单测覆盖。
+- 纯逻辑（求解器、校验器、台账、模板、FSM、护栏、调度器、智能体落地模块、M8 安全与配额修复）不依赖 PG/Redis，全部单测覆盖；M8 用例见 `tests/test_m8_*.py`。
 - 依赖真实 PostgreSQL 的用例（如 `test_smoke.py` 的注册/导入）在无库时**自动跳过**，如实标注"未验证"，不伪造运行结果。
 
 ## 核心设计原则（六条铁律，写进代码评审）
@@ -121,11 +122,12 @@ cd server
 
 | 变量 | 说明 |
 |---|---|
-| `APP_SECRET` / `DATABASE_URL` / `REDIS_URL` | **必填**，缺失启动即失败 |
+| `APP_SECRET` / `DATABASE_URL` / `REDIS_URL` | **必填**，缺失启动即失败；生产环境（`APP_ENV` 未设或为 `prod`）下 `APP_SECRET` 为占位符同样拒绝启动 |
+| `SEED_ADMIN_PASSWORD` / `SEED_USER_PASSWORD` / `SEED_USER_EN_PASSWORD` | 演示账号口令（可选；留空则随机生成并打印一次） |
 | `DEEPSEEK_API_KEY` / `DEEPSEEK_BASE_URL` / `DEEPSEEK_MODEL` | 模型接入（密钥只从环境变量读，绝不进浏览器） |
 | `AMAP_KEY` / `AMAP_DAILY_BUDGET` | 高德地图（配额守卫，缺失走估算降级） |
 | `TRAVEL_AGENT_*` / `TRAVEL_CONTEXT_COMPRESSION_*` / `TRAVEL_MEMORY_*` | 智能体执行预算、摘要压缩、记忆（见 §17.1） |
-| `ANON_*` | 匿名试用护栏（每设备 2 次/日、每 IP 5 次/日、全局 200 次 LLM/日） |
+| `ANON_*` | 匿名试用护栏（每设备 2 次/日、每 IP 5 次/日、全局 200 次 LLM/日）；"每日"按项目时区 Asia/Shanghai 换日，计数落 Redis |
 
 ## 文档索引
 

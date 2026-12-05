@@ -24,6 +24,7 @@ from app.agent.prompts import templates
 from app.agent.prompts.schema import EXTRACT_PROMPT, ExtractOut
 from app.agent.tools import get_poi, render_explanation
 from app.agent.tools.scope_guard import ScopeGuard, TravelScope
+from app.core import clock
 from app.llm.registry import get_llm_registry
 from app.models import Conversation
 from app.schemas.slots import OriginIn, SlotsIn
@@ -40,16 +41,15 @@ _VI_NUM = {"một": 1, "hai": 2, "ba": 3, "bốn": 4, "năm": 5}
 
 
 def _today_iso() -> str:
-    from datetime import date
-
-    return date.today().isoformat()
+    """行程"今天"按项目时区（Asia/Shanghai）：部署在 UTC 容器里不会差一天。"""
+    return clock.today_iso()
 
 
 def _extract_start_date(text: str) -> str | None:
     import datetime as _dt
 
     fmt = lambda d: d.strftime("%Y-%m-%d")
-    add_days = lambda n: (_dt.date.today() + _dt.timedelta(days=n)).strftime("%Y-%m-%d")
+    add_days = lambda n: (clock.today() + _dt.timedelta(days=n)).strftime("%Y-%m-%d")
     if re.search(r"大后天", text):
         return add_days(3)
     if re.search(r"后天|ngày mốt|มะรืนนี้", text):

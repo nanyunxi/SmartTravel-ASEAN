@@ -40,6 +40,8 @@ def create_app() -> FastAPI:
         import uuid
         rid = request.headers.get("X-Request-ID") or f"req_{uuid.uuid4().hex[:12]}"
         request_id_var.set(rid)
+        # 同时挂到 request.state：未处理异常由最外层 ServerErrorMiddleware 处理，看不到本协程上下文里的 contextvar
+        request.state.request_id = rid
         response = await call_next(request)
         response.headers["X-Request-ID"] = rid
         return response

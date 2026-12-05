@@ -142,11 +142,17 @@ def test_llm_unavailable_falls_back_to_rules() -> None:
     assert understood
 
 
-def test_amap_quota_exceeded_uses_estimate() -> None:
+def test_amap_quota_exceeded_uses_estimate(monkeypatch) -> None:
     """高德配额耗尽 → 直线估算，标 provider=estimate（§13）。"""
+    from app.core import quota
     from app.integrations import amap
 
-    amap._quota_state()["used"] = amap.get_settings().amap_daily_budget
+    quota.reset_local_counters()
+    monkeypatch.setattr(quota, "_get_redis", lambda: None)  # 本机无 Redis：走进程内计数
+    budget = amap.get_settings().amap_daily_budget
+    assert amap.record_amap_call(budget) == budget
+    assert amap._quota_exceeded() is True
+    assert amap.quota_remaining() == 0
     leg = amap.estimate_leg((24.776, 110.494), (24.9265, 110.5305))
     assert leg.estimated is True
     assert leg.provider == "estimate"

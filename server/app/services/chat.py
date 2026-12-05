@@ -15,6 +15,7 @@ from sqlalchemy.orm import Session
 
 from app.agent.fsm import AgentFSM
 from app.agent.session_service import SessionService
+from app.core import clock
 from app.core.errors import ApiError
 from app.models import Conversation, Message, Segment
 from app.schemas.slots import SlotsIn
@@ -32,7 +33,7 @@ def new_conversation(db: Session, owner: dict[str, Any], locale: str, title: str
     conv = Conversation(
         user_id=owner.get("user_id"), guest_id=owner.get("guest_id"),
         title=title or "新对话", status="active", last_active_at=_now(),
-        slots=SlotsIn(locale=locale, start_date=datetime.now(timezone.utc).date().isoformat()).model_dump(),
+        slots=SlotsIn(locale=locale, start_date=clock.today_iso()).model_dump(),
         ask_round=0,
     )
     db.add(conv)

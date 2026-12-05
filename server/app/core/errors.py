@@ -5,11 +5,17 @@ SOLVER_INFEASIBLE、SOLVER_TIMEOUT、FACT_EXPIRED 是业务态：HTTP 200 + warn
 """
 from __future__ import annotations
 
+import logging
+import traceback
 import uuid
 from typing import Any
 
 from fastapi import Request
 from fastapi.responses import ORJSONResponse
+
+from app.core.logging import log, request_id_var
+
+logger = logging.getLogger("zhiyou.errors")
 
 # code -> (HTTP 状态, 用户可读消息)
 ERROR_CATALOG: dict[str, tuple[int, str]] = {
@@ -52,14 +58,54 @@ class ApiError(Exception):
         super().__init__(self.message)
 
 
-def error_envelope(code: str, message: str, details: dict[str, Any] | None = None) -> dict[str, Any]:
-    return {"error": {"code": code, "message": message, "request_id": f"req_{uuid.uuid4().hex[:12]}", "details": details or {}}}
+def error_envelope(code: str, message: str, details: dict[str, Any] | None = None, request_id: str | None = None) -> dict[str, Any]:
+    """固定信封。处理器会传入本次请求的 ID，使响应体里的 request_id 与响应头 X-Request-ID、日志一致。"""
+    return {"error": {"code": code, "message": message, "request_id": request_id or f"req_{uuid.uuid4().hex[:12]}", "details": details or {}}}
 
 
-async def api_error_handler(_: Request, exc: ApiError) -> ORJSONResponse:
-    return ORJSONResponse(status_code=exc.status, content=error_envelope(exc.code, exc.message, exc.details))
+def _request_id(request: Request | None) -> str:
+    """本次请求的 ID：优先请求 ID 中间件挂在 request.state 上的值，其次客户端透传的头，最后新生成。"""
+    rid = ""
+    if request is not None:
+        rid = getattr(request.state, "request_id", "") or request.headers.get("X-Request-ID") or ""
+    if not rid or rid == "-":
+        rid = request_id_var.get()
+    return rid if rid and rid != "-" else f"req_{uuid.uuid4().hex[:12]}"
 
 
-async def unhandled_error_handler(_: Request, exc: Exception) -> ORJSONResponse:
-    # 绝不返回堆栈或内部细节
-    return ORJSONResponse(status_code=500, content=error_envelope("INTERNAL", ERROR_CATALOG["INTERNAL"][1]))
+def _route_path(request: Request) -> str:
+    """记路由模板（如 /api/v1/share/{token}）而不是实际路径，避免把路径里的令牌写进日志。"""
+    route = request.scope.get("route")
+    return getattr(route, "path", None) or request.url.path
+
+
+def _app_frames(exc: BaseException, limit: int = 8) -> list[str]:
+    """应用代码内的栈帧位置（文件:行 函数名）。
+
+    不含局部变量与异常消息：数据库异常的消息里会带 SQL 参数（邮箱、口令哈希等）。
+    """
+    frames: list[str] = []
+    for fs in traceback.extract_tb(exc.__traceback__):
+        name = fs.filename.replace("\\", "/")
+        if "/app/" in name:
+            frames.append(f"{name.split('/app/', 1)[1]}:{fs.lineno} {fs.name}")
+    if not frames:  # 异常不经过应用代码（如中间件层）时，至少给出最内层位置
+        last = traceback.extract_tb(exc.__traceback__)[-1:]
+        frames = [f"{fs.filename}:{fs.lineno} {fs.name}" for fs in last]
+    return frames[-limit:]
+
+
+async def api_error_handler(request: Request, exc: ApiError) -> ORJSONResponse:
+    return ORJSONResponse(status_code=exc.status, content=error_envelope(exc.code, exc.message, exc.details, request_id=_request_id(request)))
+
+
+async def unhandled_error_handler(request: Request, exc: Exception) -> ORJSONResponse:
+    # 绝不返回堆栈或内部细节；细节只进结构化日志，request_id 与响应体/响应头可互查
+    rid = _request_id(request)
+    log(logger, logging.ERROR, "unhandled_exception", request_id=rid, method=request.method,
+        path=_route_path(request), error=type(exc).__name__, trace=_app_frames(exc))
+    return ORJSONResponse(
+        status_code=500,
+        content=error_envelope("INTERNAL", ERROR_CATALOG["INTERNAL"][1], request_id=rid),
+        headers={"X-Request-ID": rid},
+    )

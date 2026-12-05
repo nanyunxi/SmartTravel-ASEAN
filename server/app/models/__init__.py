@@ -36,6 +36,9 @@ class User(Base):
     locale: Mapped[str] = mapped_column(String(10), nullable=False, default="vi-VN")
     memory_enabled: Mapped[bool] = mapped_column(Boolean, nullable=False, default=True)
     last_login_at: Mapped[datetime | None] = mapped_column(_ts())
+    # 当前有效的 refresh token（jti）：登录/注册时写入，refresh 时校验，logout 清除。
+    # 为空 = 没有可用 refresh token（已登出，或在别处重新登录使旧 token 失效）。
+    refresh_jti: Mapped[str | None] = mapped_column(String(64))
     created_at: Mapped[datetime] = mapped_column(_ts(), nullable=False, server_default=UTC_NOW)
     __table_args__ = (CheckConstraint("role IN ('admin','user')", name="ck_users_role"),
                       CheckConstraint("locale IN ('zh-CN','vi-VN','en','th-TH')", name="ck_users_locale"))

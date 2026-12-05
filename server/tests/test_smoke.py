@@ -1,6 +1,7 @@
 """M1 冒烟测试（§15.5 第 1、8 条）。需要本地 PG；CI 中用 docker 起库后运行。
 
 本地无 PG 时整组自动跳过（如实标注未验证，不伪造运行结果）。
+邮箱用 example.com：`.test` / `.local` 是 RFC 6761 保留域，会被 EmailStr 校验判 422。
 运行前：
     export DATABASE_URL=postgresql+psycopg://zy:zy@localhost:5432/zhiyou
     alembic upgrade head
@@ -41,7 +42,7 @@ PG_REQUIRED = pytest.mark.skipif(not _pg_available(), reason="本地无可用 Po
 @PG_REQUIRED
 def test_register_login_refresh_me() -> None:
     """冒烟 1：注册→登录→刷新 token→/me 正确。"""
-    email = "smoke1@zhiyou.test"
+    email = "smoke1@example.com"
     r = client.post("/api/v1/auth/register", json={"email": email, "password": "123456", "locale": "vi-VN"})
     assert r.status_code == 200, r.text
     r = client.post("/api/v1/auth/login", json={"email": email, "password": "123456"})
@@ -58,7 +59,7 @@ def test_register_login_refresh_me() -> None:
 @PG_REQUIRED
 def test_import_bad_csv_rejected() -> None:
     """冒烟 8：admin 导入含错行 CSV → 返回行号与字段，事务回滚（不落 facts）。"""
-    email = "smoke8@zhiyou.test"
+    email = "smoke8@example.com"
     client.post("/api/v1/auth/register", json={"email": email, "password": "123456"})
     login = client.post("/api/v1/auth/login", json={"email": email, "password": "123456"})
     # 非 admin → 403
