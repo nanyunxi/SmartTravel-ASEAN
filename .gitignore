@@ -5,6 +5,8 @@ dist-ssr/
 .env
 .env.*
 !.env.example
+server/*.db
+server/*.sqlite*
 __pycache__/
 *.pyc
 .venv/
