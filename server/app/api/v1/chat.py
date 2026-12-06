@@ -9,14 +9,16 @@ from __future__ import annotations
 import json
 from typing import Any, AsyncIterator
 
-from fastapi import APIRouter, Depends, Header
+from fastapi import APIRouter, Depends, Header, Request
 from fastapi.responses import StreamingResponse
 from pydantic import BaseModel, Field
 from sqlalchemy.orm import Session
 
 from app.api.deps import get_current_user, get_owner
-from app.core.db import get_db
+from app.core.db import get_db, new_session
 from app.core.errors import ApiError
+from app.core.net import client_ip
+from app.core.quota import check_anon_quota
 from app.services import chat as chat_svc
 
 router = APIRouter(tags=["conversations"])
@@ -73,6 +75,10 @@ def create_conversation(
     owner: dict = Depends(get_owner),
 ) -> dict:
     locale = body.locale or (owner.get("user") and owner["user"].locale) or "vi-VN"
+    if locale not in ("zh-CN", "en", "vi-VN", "th-TH"):
+        # SlotsIn.locale 是 Literal，非法值会抛 pydantic ValidationError（ValueError 子类）；
+        # 在边界显式校验，返回 422 而不是让异常冒泡成 500。
+        raise ApiError("VALIDATION_ERROR", "不支持的语种")
     conv = chat_svc.new_conversation(db, {"user_id": owner.get("user_id"), "guest_id": owner.get("guest_id")}, locale, body.title)
     return _conv_out(conv)
 
@@ -119,11 +125,18 @@ def list_messages(
 async def send_message(
     conv_id: int,
     body: MessageIn,
+    request: Request,
     db: Session = Depends(get_db),
     owner: dict = Depends(get_owner),
     last_event_id: str | None = Header(default=None, alias="Last-Event-ID"),
 ) -> StreamingResponse:
     conv = chat_svc.get_conversation(db, owner, conv_id)
+
+    # 匿名护栏（§13）：游客的每条消息都计入设备/IP 配额，堵住"只给
+    # /itineraries/anonymous 计数、对话路径不限量"的绕过口子。登录用户不受影响。
+    guest_id = owner.get("guest_id")
+    if guest_id:
+        check_anon_quota(guest_id, client_ip(request))
 
     if body.conflict_choice is not None:
         input_dict: dict[str, Any] = {"conflict_choice": body.conflict_choice}
@@ -135,15 +148,27 @@ async def send_message(
     replay_seq = int(last_event_id) if last_event_id and last_event_id.isdigit() else 0
 
     async def gen() -> AsyncIterator[str]:
-        for ev in chat_svc.replay_events(conv_id, replay_seq):
-            yield _sse(ev["event"], ev["data"])
+        # 请求级会话在返回 StreamingResponse 后、响应体开始流式之前就已被 get_db 收尾
+        # （commit + close，FastAPI 依赖收尾先于生成器执行）。流内必须自开会话，否则本轮的
+        # 会话槽位 / 标题 / 消息写入会落在已关闭的会话上、无法落库。
+        stream_db = new_session()
         try:
-            async for ev in chat_svc.run_stream(db, conv, input_dict, owner):
-                yield _sse(ev["event"], ev["data"], ev.get("id"))
-        except ApiError as exc:
-            yield _sse("error", {"code": exc.code, "message": exc.message})
+            conv_stream = chat_svc.get_conversation(stream_db, owner, conv_id)
+            for ev in chat_svc.replay_events(conv_id, replay_seq):
+                yield _sse(ev["event"], ev["data"])
+            try:
+                async for ev in chat_svc.run_stream(stream_db, conv_stream, input_dict, owner):
+                    yield _sse(ev["event"], ev["data"], ev.get("id"))
+            except ApiError as exc:
+                yield _sse("error", {"code": exc.code, "message": exc.message})
+            finally:
+                chat_svc.clear_stream_log(conv_id)
+                stream_db.commit()
+        except Exception:
+            stream_db.rollback()
+            raise
         finally:
-            chat_svc.clear_stream_log(conv_id)
+            stream_db.close()
 
     return StreamingResponse(
         gen(), media_type="text/event-stream",

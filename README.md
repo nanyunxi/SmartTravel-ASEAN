@@ -85,7 +85,7 @@ npm run typecheck
 npm run build
 ```
 
-前端默认走本地 mock（`web/src/api/mock/`）；设 `VITE_USE_MOCK=false` 时 auth/meta 走真实 HTTP，其余模块仍走 mock，接真实后端时逐步切换。
+前端默认走本地 mock（`web/src/api/mock/`）；设 `VITE_USE_MOCK=false` 时**整个 H5 走真实后端**（唯一请求核 `web/src/api/http.ts`），不再有模块走 mock。后端无 CORS，开发时需在 `web/.env.local` 同时设 `VITE_API_PROXY=http://127.0.0.1:8000` 把 `/api` 同源代理到后端；详情见 `docs/前后端联调交接说明.md` §1。`VITE_USE_MOCK` 缺省 / `true` 保持 mock，mock 行为零回归。
 
 ### 一键部署
 
@@ -102,8 +102,21 @@ cd server
 .venv\Scripts\python -m pytest tests/
 ```
 
-- 纯逻辑（求解器、校验器、台账、模板、FSM、护栏、调度器、智能体落地模块、M8 安全与配额修复）不依赖 PG/Redis，全部单测覆盖；M8 用例见 `tests/test_m8_*.py`。
+- 纯逻辑（求解器、校验器、台账、模板、FSM、护栏、调度器、智能体落地模块、M8 安全与配额修复）不依赖 PG/Redis，全部单测覆盖；M8 用例见 `tests/test_m8_*.py`。当前基线 **202 passed / 2 skipped**。
 - 依赖真实 PostgreSQL 的用例（如 `test_smoke.py` 的注册/导入）在无库时**自动跳过**，如实标注"未验证"，不伪造运行结果。
+
+### 本地联调（无 PG/Redis/DeepSeek/高德）
+
+本机没有 PG/Redis/LLM/高德 key 时，可用仓库内的 SQLite + 测试替身启动器跑**真实后端代码**做前后端联调：
+
+```bash
+# 终端 1：本地真实后端（http://127.0.0.1:8000），注意非生产栈
+PATCH_TEARDOWN=1 server/.venv/Scripts/python.exe web/scripts/real_backend.py
+# 终端 2：前端 HTTP 模式
+cd web && VITE_USE_MOCK=false VITE_API_PROXY=http://127.0.0.1:8000 npm run dev
+```
+
+`web/scripts/real_backend.py`（被 gitignore）用 SQLite(WAL) 代替 PG、无 Redis/LLM/高德走降级路径，此前为绕过两个 P0 打的补丁已随缺陷修复移除，现在**直接跑仓库真实代码**。联调口径与结果见 `docs/前后端联调交接说明.md` §8：**不是生产栈**，不能替代真实 PG/Redis/LLM/高德验证。
 
 ## 核心设计原则（六条铁律，写进代码评审）
 

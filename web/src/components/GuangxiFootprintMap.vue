@@ -439,7 +439,7 @@ onBeforeUnmount(() => {
       <span v-if="legendOpen" class="guangxi-map__legenditems">
         <span><i class="guangxi-map__swatch"></i>{{ t('me.map.never') }}</span>
         <span><i class="guangxi-map__swatch guangxi-map__swatch--lit"></i>{{ t('me.map.once') }}</span>
-        <span><i class="guangxi-map__swatch guangxi-map__swatch--many">2</i>{{ t('me.map.many') }}</span>
+        <span><i class="guangxi-map__swatch guangxi-map__swatch--many"></i>{{ t('me.map.many') }}</span>
       </span>
       <Icon name="chevron" :size="12" :style="{ transform: legendOpen ? 'rotate(90deg)' : 'none' }" />
     </button>

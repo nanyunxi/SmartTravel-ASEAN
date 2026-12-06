@@ -342,7 +342,7 @@ const googleHref = computed(() => googleMapsUri(mapTarget.value))
 .scenic-detail { min-height: 100vh; padding-bottom: calc(60px + env(safe-area-inset-bottom) + 20px); overflow-x: clip; background: var(--mini-bg); }
 .scenic-detail__top { gap: 6px; min-height: 64px; height: auto; padding-top: calc(6px + env(safe-area-inset-top)); padding-bottom: 6px; background: var(--mini-bg); border-bottom-color: var(--mini-line); }
 .scenic-detail__back { display: inline-flex; flex: none; align-items: center; gap: 4px; min-width: 44px; min-height: 44px; padding: 0 6px; border: 0; background: transparent; color: var(--mini-primary-deep); font-size: 12px; font-weight: 700; white-space: nowrap; cursor: pointer; }
-.scenic-detail__title { flex: 1; min-width: 0; overflow: hidden; font-size: 15px; white-space: nowrap; text-overflow: ellipsis; }
+.scenic-detail__title { flex: 1; min-width: 0; overflow: hidden; font-size: 15px; line-height: 1.35; white-space: normal; text-overflow: clip; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; }
 .scenic-detail__action { flex: none; min-width: 96px; min-height: 44px; padding: 0 12px; border: 1px solid #1467e6; border-radius: 12px; background: #1467e6; color: #ffffff; font-size: 12px; font-weight: 700; white-space: nowrap; cursor: pointer; }
 .scenic-detail__action--on { background: var(--mini-surface); color: #1467e6; }
 .scenic-detail__crumbs { display: flex; align-items: center; gap: 6px; max-width: var(--app-max); min-height: 44px; margin: 0 auto; padding: 0 14px; overflow-x: auto; color: var(--text-3); font-size: 12px; white-space: nowrap; scrollbar-width: none; }

@@ -113,7 +113,11 @@ def timeline_nodes(db: Session, conv_id: int) -> list[dict]:
     nodes: list[dict] = []
     for msg in db.query(Message).filter(Message.conversation_id == conv_id).order_by(Message.id).all():
         content = msg.content_json or {}
+        # 新写入的消息带 kind；历史消息（早期未写 kind）按内容字段兜底派生，
+        # 避免时间轴恒空（P1 缺陷）。
         kind = content.get("kind")
+        if not kind and content.get("plan") is not None:
+            kind = "plan"
         itinerary_id = content.get("itinerary_id")
         if kind == "plan":
             nodes.append({
@@ -174,12 +178,12 @@ async def run_stream(
     if text:
         kind = "text" if not (input.get("choice") or input.get("conflict_choice")) else "choice"
         user_msg = append_message(
-            db, conv, "user", {"text": text, "kind": kind}, locale=conv.locale if conv.locale else None,
+            db, conv, "user", {"text": text, "kind": kind}, locale=(conv.slots or {}).get("locale") or None,
         )
         if conv.title in (None, "", "新对话"):
             conv.title = text[:30]
     if conv.slots is None:
-        conv.slots = SlotsIn(locale=conv.locale or "vi-VN").model_dump()
+        conv.slots = SlotsIn(locale=(conv.slots or {}).get("locale") or "vi-VN").model_dump()
     db.flush()
 
     seq = 0
@@ -197,6 +201,7 @@ async def run_stream(
             elif ev["event"] == "conflict":
                 assistant_content["conflict"] = data
             elif ev["event"] == "plan":
+                assistant_content["kind"] = "plan"
                 assistant_content["plan"] = data.get("plan")
                 assistant_content["itinerary_id"] = data.get("itinerary_id")
             elif ev["event"] == "explain_delta":
@@ -225,5 +230,5 @@ async def run_stream(
 
     # 持久化 assistant 消息（done 合并 slots/plan/conflict/explain，§7.4）
     if assistant_content:
-        append_message(db, conv, "assistant", assistant_content, locale=conv.locale or None)
+        append_message(db, conv, "assistant", assistant_content, locale=(conv.slots or {}).get("locale") or None)
     db.flush()

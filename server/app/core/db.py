@@ -38,3 +38,15 @@ def get_db() -> Generator[Session, None, None]:
         raise
     finally:
         db.close()
+
+
+def new_session() -> Session:
+    """新开一个独立会话。
+
+    请求级 `get_db` 在端点返回响应（尤其 `StreamingResponse`）之后、响应体开始流式之前
+    就已 commit+close（FastAPI 依赖收尾先于生成器执行）。SSE 这类长生命周期场景必须
+    自开会话，否则流内的写入会落在已关闭的会话上、无法落库。
+    """
+    get_engine()
+    assert _session_factory is not None
+    return _session_factory()

@@ -2,6 +2,28 @@
 
 > 按时间倒序记录**实际发生**的变更；未验证项不写成"已完成验收"。
 
+## 2026-12-06 · 联调缺陷修复：前后端自测（智能体范围外）
+
+### 后端修复（在代码中，非临时补丁）
+- **P0 SSE 落库**：`core/db.py` 新增 `new_session()`；`api/v1/chat.py` 的 SSE 生成器自开会话，流结束 commit/close——修复 FastAPI 依赖收尾先于流生成器导致会话槽位/标题/状态不落库、消息留在未提交事务的问题。
+- **P0 `Conversation.locale`**：`services/chat.py` 三处改用 `(conv.slots or {}).get("locale")`（模型无 `locale` 列），不再每条消息抛 `AttributeError`、返回空 event-stream。
+- **P0 官方 CSV 导入**：`api/v1/admin.py` 仅当 `source_url` 非空且相同时才算重复跳过；同键异源进冲突组照常入库。实测官方 `facts_v1.csv` 从 `error_count:6 / ok_count:0` 变为 `ok_count:22 / error_count:0`。
+- **P1 timeline**：`services/chat.py` 落库 assistant 消息写 `kind="plan"`，`timeline_nodes` 对历史消息按 `plan` 字段兜底派生——不再恒空。
+- **P1 匿名认领**：`api/deps.py` 新增 `guest_id_from_header` 读 `X-Guest-Token`，`api/v1/itinerary.py` 的 claim 改用它——带 access token + X-Guest-Token 认领返回 200。
+- **P2 业务错误 4xx**：locks 两处捕获 `ValueError`；`INVALID_CHANGE_TYPE`（422）/ `INFEASIBLE`（409）加入 `ERROR_CATALOG`；建会话边界显式校验 locale（422）——不再冒 500。
+- `web/scripts/real_backend.py`（gitignore）移除 `patch_known_backend_bug()` / `PATCH_TEARDOWN` 两个临时补丁，直接跑仓库真实代码。
+
+### 验证（非生产栈：本地真实后端代码 + SQLite + 测试替身，无 PG/Redis/DeepSeek/高德）
+- 后端 API **19/19 通过**（httpx 脚本，逐项覆盖上述缺陷 + SSE 落库 + 事件序列 + 4xx 映射）。
+- 后端单测 **202 passed / 2 skipped**（无回归）。
+- 前端 HTTP 全流程通过（登录 → SSE 出行程 → 行程页 → 导出 → 分享 → 离线快照 → replan → 后台 → th-TH 提示条），`pageErrors: []`；`npm run typecheck` + `npm run build` 通过。
+- **未验证**：`locale`/`conflict` 事件在真实后端触发；生产栈（PG/Redis/LLM/高德）；联调文档 §5.2 剩余项 #9–#13。
+
+### 文档
+- `README.md`：更正"VITE_USE_MOCK=false 仍走 mock"的过时说法；新增本地联调（无 PG/Redis）启动方式；测试基线改 202/2。
+- `docs/前后端联调交接说明.md`：§5 拆为"已修复 / 仍未修复"，§7/§8 更新为本轮无补丁复测结果。
+- `docs/HANDOFF_2026-12-05_后端与智能体.md`：§2 进度、§5 未验证项、§6 待办 #8/#9/#10 标记完成。
+
 ## 2026-12-06 · 前端：全模块接真实后端 + 泰语内容标注
 
 ### 任务 1 · 前端全部模块接真实后端（上线准备清单 #9）

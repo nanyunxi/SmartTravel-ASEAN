@@ -50,7 +50,8 @@ async def upload_import(file: UploadFile, db: Session = Depends(get_db), admin: 
     filename = file.filename or "upload.csv"
     errors: list[dict] = []
     ok_rows: list[dict] = []
-    seen_keys: dict[str, str] = {}  # fact_key -> source_url
+    skipped: list[dict] = []
+    seen_keys: dict[str, str] = {}  # fact_key -> source_url（首次出现）
 
     reader = csv.DictReader(io.StringIO(text_data))
     if reader.fieldnames is None or [h.strip() for h in reader.fieldnames] != CSV_HEADER:
@@ -92,24 +93,36 @@ async def upload_import(file: UploadFile, db: Session = Depends(get_db), admin: 
             except json.JSONDecodeError:
                 row_errors.append({"row": idx, "field": "answer_value", "message": "answer_value 不是合法 JSON"})
 
+        # 同键去重：同键同源（source_url 非空且相同）视为重复行，跳过且不计错误；
+        # 同键异源（含 source_url 为空的不同行）进 conflict 组，照常入库。
         key = get("fact_key")
+        conflict = False
         if key and not row_errors:
             prev_url = seen_keys.get(key)
-            if prev_url == get("source_url"):
-                row_errors.append({"row": idx, "field": "fact_key", "message": "同 fact_key 且同来源，跳过"})
-            elif prev_url is not None:
-                row_errors.append({"row": idx, "field": "fact_key", "message": "同 fact_key 不同来源，进 conflict 组", "conflict": True})
-            seen_keys[key] = get("source_url")
+            cur_url = get("source_url")
+            if prev_url is not None and prev_url and cur_url and prev_url == cur_url:
+                skipped.append({"row": idx, "field": "fact_key", "message": "同 fact_key 且同来源，跳过"})
+                seen_keys[key] = cur_url
+                continue
+            if prev_url is not None:
+                conflict = True
+                row["conflict_group"] = row.get("conflict_group") or key
+            seen_keys[key] = cur_url
 
         if row_errors:
             errors.extend(row_errors)
-        else:
-            ok_rows.append({k: row.get(k) or "" for k in CSV_HEADER})
+            continue
+        ok_rows.append({k: row.get(k) or "" for k in CSV_HEADER} | ({"__conflict": "1"} if conflict else {}))
 
-    conflict_keys = [k for k, url in seen_keys.items() if url and [r for r in ok_rows if r["fact_key"] == k] and sum(1 for r in ok_rows if r["fact_key"] == k) > 1]
+    # 冲突组：同一 fact_key 出现多行即视为冲突组（CSV 已带 conflict_group 时优先用它）
+    key_counts: dict[str, int] = {}
+    for r in ok_rows:
+        key_counts[r["fact_key"]] = key_counts.get(r["fact_key"], 0) + 1
+    conflict_keys = {k for k, n in key_counts.items() if n > 1}
 
     batch = ImportBatch(
-        filename=filename, kind="csv", row_count=len(ok_rows) + len({e["row"] for e in errors}),
+        filename=filename, kind="csv",
+        row_count=len(ok_rows) + len(skipped) + len({e["row"] for e in errors}),
         ok_count=len(ok_rows) if not errors else 0, error_count=len(errors),
         errors={"items": errors[:200]},
     )
@@ -132,7 +145,7 @@ async def upload_import(file: UploadFile, db: Session = Depends(get_db), admin: 
             locator=r["locator"] or None, fetched_at=datetime.combine(_parse_date(r["fetched_at"]), datetime.min.time(), tzinfo=UTC),
             valid_until=_parse_date(r["valid_until"]), review_due_at=_parse_date(r["review_due_at"]),
             verified_level=r["verified_level"], constraint_grade=r["constraint_grade"],
-            conflict_group=(r["fact_key"] if r["fact_key"] in conflict_keys else r["conflict_group"] or None),
+            conflict_group=r["conflict_group"] or (r["fact_key"] if r["fact_key"] in conflict_keys else None),
             status="active", translations={},
         )
         db.add(rec)

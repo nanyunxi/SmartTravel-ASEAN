@@ -6,7 +6,7 @@
 from __future__ import annotations
 
 import jwt
-from fastapi import Depends
+from fastapi import Depends, Header
 from fastapi.security import HTTPAuthorizationCredentials, HTTPBearer
 from sqlalchemy.orm import Session
 
@@ -80,6 +80,22 @@ def optional_guest_id(cred: HTTPAuthorizationCredentials | None = Depends(bearer
         return get_guest_id(cred)
     except ApiError:
         return None
+
+
+def guest_id_from_header(x_guest_token: str | None = Header(default=None, alias="X-Guest-Token")) -> str | None:
+    """从 X-Guest-Token 头解析游客身份（认领场景）。
+
+    登录用户用 Authorization 带 access token，游客归属在独立的 X-Guest-Token 头里；
+    此前只读 Bearer，导致带 access token 时 guest_id 恒为 None、认领必然 403。
+    """
+    if not x_guest_token:
+        return None
+    try:
+        payload = decode_token(x_guest_token, expected_typ="guest")
+    except jwt.PyJWTError:
+        return None
+    sub = str(payload.get("sub", ""))
+    return sub.removeprefix("guest:") if sub.startswith("guest:") else None
 
 
 def get_owner(cred: HTTPAuthorizationCredentials | None = Depends(bearer), db: Session = Depends(get_db)) -> dict:

@@ -18,9 +18,10 @@ from fastapi import APIRouter, Depends, Header, Request
 from fastapi.responses import PlainTextResponse
 from sqlalchemy.orm import Session
 
-from app.api.deps import get_current_user, get_guest_id, optional_guest_id
+from app.api.deps import get_current_user, get_guest_id, guest_id_from_header
 from app.core.db import get_db
 from app.core.errors import ApiError
+from app.core.net import client_ip
 from app.core.quota import check_anon_quota
 from app.core.security import new_share_token
 from app.models import Itinerary, User
@@ -37,13 +38,6 @@ _idempotency: dict[str, tuple[float, dict[str, Any]]] = {}
 
 
 # ---------------- 内部工具 ----------------
-
-def _client_ip(request: Request) -> str:
-    xff = request.headers.get("X-Forwarded-For")
-    if xff:
-        return xff.split(",")[0].strip()
-    return request.client.host if request.client else "unknown"
-
 
 def _load_owned(db: Session, itinerary_id: int, user: User) -> Itinerary:
     it = db.get(Itinerary, itinerary_id)
@@ -84,7 +78,7 @@ def create_anonymous(
 ) -> dict[str, Any]:
     """免登录生成"两天一晚"：days 由服务端强制为 2，忽略请求里的其他天数（§5.4 / §13）。"""
     slots = body.request.model_copy(update={"days": 2})
-    check_anon_quota(guest_id, _client_ip(request))
+    check_anon_quota(guest_id, client_ip(request))
     locale = body.locale or slots.locale
     it, detail = svc.generate_itinerary(
         db, slots, locale,
@@ -110,7 +104,7 @@ def claim_itinerary(
     itinerary_id: int,
     db: Session = Depends(get_db),
     user: User = Depends(get_current_user),
-    guest_id: str | None = Depends(optional_guest_id),
+    guest_id: str | None = Depends(guest_id_from_header),
 ) -> dict[str, Any]:
     """登录后认领匿名行程：user_id 落到当前账号，guest_id 置空，plan_json 与 version 不变。"""
     it = db.get(Itinerary, itinerary_id)
@@ -233,15 +227,13 @@ def lock_poi(
     poi_id = int(body.get("poi_id"))
     day_index = int(body.get("day_index") or 1)
     change = {"type": "lock", "poi_id": poi_id, "day_index": day_index}
-    from app.solver.replan import check_locked_day
+    from app.solver.replan import apply_lock_change, check_locked_day
 
     try:
         check_locked_day(it.plan_json, change["type"], day_index)
+        apply_lock_change(it.plan_json, change)
     except ValueError as exc:
         raise ApiError(_code(exc), _code(exc), {"business": True}) from exc
-    from app.solver.replan import apply_lock_change
-
-    apply_lock_change(it.plan_json, change)
     slots = it.request_json
     must_visit = list(slots.get("must_visit") or [])
     if poi_id not in must_visit:
@@ -265,7 +257,10 @@ def unlock_poi(
     change = {"type": "unlock", "poi_id": poi_id, "day_index": day_index}
     from app.solver.replan import apply_lock_change
 
-    apply_lock_change(it.plan_json, change)
+    try:
+        apply_lock_change(it.plan_json, change)
+    except ValueError as exc:
+        raise ApiError(_code(exc), _code(exc), {"business": True}) from exc
     slots = it.request_json
     must_visit = [x for x in (slots.get("must_visit") or []) if x != poi_id]
     slots["must_visit"] = must_visit
