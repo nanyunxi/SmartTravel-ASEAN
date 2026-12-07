@@ -33,6 +33,13 @@ export class ApiHttpError extends Error {
     super(envelope.error.message)
     this.name = 'ApiHttpError'
   }
+  /* 错误码中枢 errCode（client.ts）按 e.error.code 取 code：mock 直接 throw err() 对象
+     （{error:{code,...}}），本类多包了一层 envelope。getter 暴露内层 {code,...}，
+     两种来源在 handleApiError/errToast 里统一按 code 处理。
+     缺这个 getter 时实测 401 只弹通用文案「出了点问题」，AUTH_INVALID 也不跳登录页。 */
+  get error(): ApiError["error"] {
+    return this.envelope.error
+  }
 }
 
 export function loadSession(): HttpSession | null {

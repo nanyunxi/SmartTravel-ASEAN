@@ -1,7 +1,9 @@
 <script setup lang="ts">
 import { ref, onMounted } from 'vue'
 import { useRouter } from 'vue-router'
+import { useI18n } from 'vue-i18n'
 import { USE_HTTP, api } from '@/api/client'
+import { useAuthStore } from '@/stores/auth'
 import type { Itinerary } from '@/api/types'
 import { listSnapshots, type Snapshot } from '@/sw/snapshot'
 import { useUiStore } from '@/stores/ui'
@@ -9,7 +11,9 @@ import TrustBadge from '@/components/TrustBadge.vue'
 import Icon from '@/components/Icon.vue'
 
 const router = useRouter()
+const { tm } = useI18n()
 const ui = useUiStore()
+const auth = useAuthStore()
 const trips = ref<Itinerary[]>([])
 const snaps = ref<Snapshot[]>([])
 const loading = ref(true)
@@ -34,13 +38,24 @@ onMounted(async () => {
     loading.value = false
   }
 })
+
+/* 两个生成按钮统一进 AI 对话页（与首页 goChat 约定一致）：
+   - 开始规划：空输入进对话页，由 ChatView 显示引导；
+   - 免登录试生成：预置「两天一晚」并先补游客令牌，避免首条消息 GUEST_INVALID 回滚。 */
+async function goChat(payload: string) {
+  if (!auth.isLoggedIn && !api.hasGuestToken()) {
+    await api.guestSession().catch(() => { /* 失败交由发送链路统一提示 */ })
+  }
+  if (payload) sessionStorage.setItem('zhiyou.pendingInput', JSON.stringify({ text: payload, rhythm: 'relaxed' }))
+  await router.push('/chat/new')
+}
 </script>
 
 <template>
   <div class="trips">
     <header class="topbar">
       <div class="topbar__title">{{ $t('nav.plan') }}</div>
-      <button class="btn btn--primary btn--sm trips__start" @click="router.push('/')"><Icon name="plus" :size="14" /> {{ $t('home.startCta') }}</button>
+      <button class="btn btn--primary btn--sm trips__start" @click="goChat('')"><Icon name="plus" :size="14" /> {{ $t('home.startCta') }}</button>
     </header>
     <div class="trips__body">
       <div v-if="loading" class="trips__empty">
@@ -68,7 +83,7 @@ onMounted(async () => {
       </div>
       <div v-else class="trips__empty">
         <p>{{ $t('home.noRecent') }}</p>
-        <button class="btn btn--primary trips__anon" @click="router.push('/')">{{ $t('home.tryAnon') }}</button>
+        <button class="btn btn--primary trips__anon" @click="goChat((tm('chat.examples') as string[])[0] ?? '')">{{ $t('home.tryAnon') }}</button>
       </div>
 
       <div class="section-head"><span class="section-head__zh">{{ $t('offline.title') }}</span></div>
