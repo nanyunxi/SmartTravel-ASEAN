@@ -105,8 +105,8 @@ const serviceIcons = ['source', 'languages', 'offline', 'card']
 
 /* 所有 AI 入口统一：跳转到独立 AI 对话页（/chat/new）。
    预置输入与节奏通过 sessionStorage 传给 ChatView，由它作为首条消息发送。
-   首页各按钮（开始规划 / 立即出发 / 分类 / 搜索提交）一律走页面跳转，
-   只有悬浮球（AssistantFab）保留原地展开面板。 */
+   首页各按钮（开始规划 / 立即出发 / 分类 / 搜索提交）与悬浮球（AssistantFab）
+   一律走页面跳转，进入同一个对话界面。 */
 async function goChat(payload: string, nextRhythm: 'relaxed' | 'intensive' = rhythm.value) {
   /* 游客身份需先取令牌，否则对话页首条消息会 GUEST_INVALID 回滚 */
   if (!auth.isLoggedIn && !api.hasGuestToken()) {
