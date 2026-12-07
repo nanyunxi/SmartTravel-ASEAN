@@ -265,7 +265,7 @@ defineExpose({ jumpTo, scrollBottom })
 
 <style scoped>
 .cw { display: flex; flex-direction: column; height: 100%; min-height: 0; }
-.cw__stream { flex: 1; overflow-y: auto; padding: 16px 14px 10px; display: flex; flex-direction: column; gap: 12px; scroll-behavior: smooth; }
+.cw__stream { flex: 1; overflow-y: auto; padding: 16px 14px calc(84px + env(safe-area-inset-bottom, 0px)); display: flex; flex-direction: column; gap: 12px; scroll-behavior: smooth; }
 .cw--sheet .cw__stream { padding: 12px 12px 8px; }
 .cw__empty { display: flex; flex-direction: column; align-items: center; gap: 12px; margin: auto; color: var(--text-3); font-size: 13px; text-align: center; padding: 20px; }
 /* 助手主动发问的气泡（assistant 首屏用） */
@@ -330,22 +330,51 @@ defineExpose({ jumpTo, scrollBottom })
 .cw__prog { position: sticky; bottom: 0; }
 .cw__awaiting { display: flex; align-items: center; gap: 7px; justify-content: center; font-size: 12px; color: var(--amber-deep); font-weight: 700; padding: 4px; }
 .cw__awaitdot { width: 8px; height: 8px; border-radius: 50%; background: var(--amber); }
+/* AI 输入胶囊：与底部导航 float-capsule 同款毛玻璃材质（双圆角 32 / 70% 半透明 / blur 20 / inset 描边）。
+   悬浮在底部 safe+8，左右 12，聊天流通过 padding-bottom 给它留位。 */
 .cw__inputbar {
   flex: none; display: flex; gap: 9px; align-items: flex-end;
-  padding: 10px 12px calc(10px + env(safe-area-inset-bottom));
-  background: var(--surface);
-  border-top: 1px solid var(--line-soft);
+  position: fixed;
+  left: 12px; right: 12px;
+  bottom: calc(env(safe-area-inset-bottom, 0px) + 8px);
+  z-index: 60;
+  width: auto;
+  margin-inline: auto;
+  max-width: calc(var(--app-max) - 24px);
+  min-height: 64px;
+  padding: 10px 12px;
+  border: 0;
+  border-radius: 32px;
+  background: rgba(255, 255, 255, 0.94);
+  background: color-mix(in srgb, var(--mini-surface) 94%, transparent);
+  box-shadow: var(--mini-shadow-2), inset 0 0 0 1px var(--mini-line);
+}
+@supports ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .cw__inputbar {
+    background: rgba(255, 255, 255, 0.7);
+    background: color-mix(in srgb, var(--mini-surface) 70%, transparent);
+    -webkit-backdrop-filter: blur(20px) saturate(180%);
+    backdrop-filter: blur(20px) saturate(180%);
+  }
+}
+/* sheet 模式（AssistantFab 内嵌面板）：不悬浮，去掉底部/横向定位，避免脱离面板 */
+.cw--sheet .cw__inputbar {
+  position: static;
+  left: auto; right: auto; bottom: auto;
+  width: 100%; max-width: none; margin: 0;
+  border-radius: 24px;
 }
 .cw__input {
-  flex: 1; border: 1.5px solid var(--line-strong); border-radius: 14px;
-  padding: 10px 13px; font-size: 14.5px; font-family: inherit;
-  resize: none; outline: none; background: var(--paper); color: var(--text);
+  flex: 1; border: 0; border-radius: 22px;
+  padding: 11px 14px; font-size: 14.5px; font-family: inherit;
+  resize: none; outline: none; background: transparent; color: var(--text);
   max-height: 96px; line-height: 1.5;
-  transition: border-color var(--dur-fast);
+  transition: background var(--dur-fast);
 }
-.cw__input:focus { border-color: var(--jade-500); }
+.cw__input::placeholder { color: var(--text-3); }
+.cw__input:focus { background: rgba(255, 255, 255, 0.35); }
 .cw__send {
-  width: 44px; height: 44px; border-radius: 14px; border: none;
+  width: 44px; height: 44px; border-radius: 50%; border: 0;
   background: var(--jade-600);
   color: var(--text-inverse); display: grid; place-items: center; cursor: pointer;
   box-shadow: 0 3px 10px rgba(20, 49, 58, 0.16);
