@@ -47,8 +47,17 @@ const router = createRouter({
   }
 })
 
+export const CHAT_RETURN_KEY = 'zhiyou.v1.chat.returnTo'
+
 router.beforeEach((to, from) => {
   if (from.fullPath) useNavigationStore().saveScroll(from.fullPath, window.scrollY)
+
+  /* 记录进入 AI 对话的来源页：从非 chat 路由进 /chat/:id 时记下来源，
+     供 ChatView 返回按钮「从哪来回哪去」。在 chat 内部切换会话不覆盖；
+     深链直接进 chat 时 from 为空，回退默认首页。 */
+  if (to.path.startsWith('/chat/') && !from.path.startsWith('/chat/') && from.fullPath) {
+    sessionStorage.setItem(CHAT_RETURN_KEY, from.fullPath)
+  }
 
   // admin 后台：仅管理员可进
   if (to.path.startsWith('/admin')) {

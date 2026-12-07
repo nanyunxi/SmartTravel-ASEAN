@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { ref, computed, onMounted, nextTick, watch } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
+import { CHAT_RETURN_KEY } from '@/router'
 import { Popup as VanPopup } from 'vant'
 import { api } from '@/api/client'
 import { useChatStore } from '@/stores/chat'
@@ -78,12 +79,19 @@ function openOther(id: number) {
   showConvList.value = false
   router.push(`/chat/${id}`)
 }
+/* 返回进入 AI 前的来源页（从哪来回哪去，如从 /trips 进就回 /trips）；
+   深链进入无来源记录时回退首页。 */
+function goBack() {
+  const to = sessionStorage.getItem(CHAT_RETURN_KEY) || '/'
+  sessionStorage.removeItem(CHAT_RETURN_KEY)
+  void router.push(to)
+}
 </script>
 
 <template>
   <div class="chatpage">
     <header class="topbar chatpage__top">
-      <button class="topbar__back" @click="router.push('/')"><Icon name="back" :size="16" /></button>
+      <button class="topbar__back" @click="goBack"><Icon name="back" :size="16" /></button>
       <div class="topbar__title">{{ chat.conv?.title ?? $t('chat.title') }}</div>
       <button class="chatpage__iconbtn" :aria-label="$t('chat.convList')" :title="$t('chat.convList')" @click="showConvList = true"><Icon name="chat" :size="17" /></button>
       <button class="chatpage__iconbtn" :aria-label="$t('chat.newConv')" :title="$t('chat.newConv')" @click="newConv"><Icon name="plus" :size="17" /></button>
