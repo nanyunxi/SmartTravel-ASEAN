@@ -1,0 +1,263 @@
+"""LLM 统一出口（pydantic-ai 1.x）。
+
+替代原手写四件套（adapter / registry / deepseek / litellm）与 integrations/deepseek.py：
+- 结构化抽取：`extract_agent`（Agent[..., ExtractOut]），输出校验失败由框架自动重试；
+- 自由文本：`complete()`，返回 (text, usage)；usage 取真实 token，缺失时才字符估算并 log；
+- 运维护栏（pydantic-ai 不内置，必须保留）：并发信号量 + 熔断（仅 429/402/5xx/超时触发，
+  401/403/400 直接抛 LLM_UNAVAILABLE 不开熔断）；
+- 多渠道 fallback：配置了 LITELLM_MODEL 时，DeepSeek 失败/熔断后按同签名尝试 litellm 兼容端点。
+
+降级语义不变：所有失败抛 RuntimeError（含 LLM_UNAVAILABLE 字样），调用方捕获后走规则兜底。
+"""
+from __future__ import annotations
+
+import asyncio
+import logging
+import time
+from dataclasses import dataclass
+from typing import Any
+
+from pydantic_ai import Agent
+from pydantic_ai.models.openai import OpenAIChatModel
+from pydantic_ai.providers.openai import OpenAIProvider
+
+from app.core.config import get_settings
+
+# 注意：EXTRACT_PROMPT / ExtractOut 走函数内惰性导入。
+# app.agent.prompts 在包初始化时会经 tools → facts → translate 反向导入本模块，
+# 模块级导入会形成循环（translate 需要 complete）。
+
+logger = logging.getLogger("zhiyou.llm.agent")
+
+# ---------------- 熔断 + 并发信号量（从 integrations/deepseek.py 迁移） ----------------
+
+_BREAK_SECONDS = 60.0
+# 触发熔断的状态/异常：限流、欠费、服务端错误、超时
+_BREAK_STATUS = {402, 429}
+
+
+class LlmGate:
+    """一次进程内的 LLM 护栏：并发信号量 + 熔断。
+
+    - 熔断只在"服务端侧问题"时打开（429/402/5xx/超时）；
+    - 401/403/400 属配置错误（key 错、模型名错），不熔断——否则坏 key 会惩罚所有用户。
+    """
+
+    def __init__(self) -> None:
+        self._sem: asyncio.Semaphore | None = None
+        self._break_until = 0.0
+
+    def _semaphore(self) -> asyncio.Semaphore:
+        if self._sem is None:
+            self._sem = asyncio.Semaphore(max(1, get_settings().llm_max_concurrency))
+        return self._sem
+
+    def circuit_open(self) -> bool:
+        return time.monotonic() < self._break_until
+
+    def open_break(self, seconds: float = _BREAK_SECONDS) -> None:
+        self._break_until = time.monotonic() + seconds
+
+    def reset(self) -> None:
+        self._break_until = 0.0
+        self._sem = None
+
+    @staticmethod
+    def should_break(exc: BaseException) -> bool:
+        """是否属于"服务端侧问题"（应熔断）。配置类错误返回 False。"""
+        status = getattr(exc, "status_code", None)
+        if status is None:
+            # pydantic-ai 会把 HTTP 错误包成 ModelHTTPError（带 status_code）
+            status = getattr(exc, "status", None)
+        if isinstance(status, int):
+            if status in _BREAK_STATUS or status >= 500:
+                return True
+            if status in (400, 401, 403):
+                return False
+        # 超时/连接类
+        name = type(exc).__name__.lower()
+        if "timeout" in name or "connect" in name:
+            return True
+        return False
+
+
+_gate = LlmGate()
+
+
+def get_gate() -> LlmGate:
+    return _gate
+
+
+def reset_gate() -> None:
+    """测试用：清空熔断状态与信号量。"""
+    _gate.reset()
+
+
+# ---------------- 模型构造 ----------------
+
+def _normalize_base_url(url: str) -> str:
+    """裸域名补 /v1（DeepSeek 两种都兼容；OpenAI SDK 需要带 /v1 的 base_url）。"""
+    u = (url or "").rstrip("/")
+    if not u:
+        return "https://api.deepseek.com/v1"
+    if u.endswith("/v1"):
+        return u
+    return u + "/v1"
+
+
+def build_deepseek_model() -> OpenAIChatModel:
+    s = get_settings()
+    if not s.deepseek_api_key:
+        raise RuntimeError("LLM_UNAVAILABLE: DEEPSEEK_API_KEY 未配置")
+    provider = OpenAIProvider(
+        base_url=_normalize_base_url(s.deepseek_base_url),
+        api_key=s.deepseek_api_key,
+    )
+    return OpenAIChatModel(model_name=s.deepseek_model, provider=provider)
+
+
+def build_litellm_model() -> OpenAIChatModel:
+    """LiteLLM 兼容端点（同 OpenAI 协议）。未配置 base_url 时复用 LLM_1_BASE_URL。"""
+    s = get_settings()
+    base = s.llm1_base_url or s.deepseek_base_url
+    key = s.llm1_api_key or s.deepseek_api_key
+    if not s.litellm_model or not base or not key:
+        raise RuntimeError("LLM_UNAVAILABLE: litellm 渠道未完整配置")
+    provider = OpenAIProvider(base_url=_normalize_base_url(base), api_key=key)
+    return OpenAIChatModel(model_name=s.litellm_model, provider=provider)
+
+
+def _settings_dict(*, json_mode: bool = False, temperature: float | None = None,
+                   max_tokens: int | None = None) -> dict[str, Any]:
+    s = get_settings()
+    out: dict[str, Any] = {"timeout": s.llm_timeout}
+    out["temperature"] = s.llm_temperature if temperature is None else temperature
+    if max_tokens is not None:
+        out["max_tokens"] = max_tokens
+    if json_mode:
+        # OpenAI 兼容渠道的 JSON 模式
+        out["extra_body"] = {"response_format": {"type": "json_object"}}
+    return out
+
+
+# ---------------- 结构化抽取（①） ----------------
+
+def build_extract_agent(model: Any = None) -> Agent:
+    """构造抽取 Agent。model 可注入（测试用 TestModel/FunctionModel）。"""
+    from app.agent.prompts.schema import EXTRACT_PROMPT, ExtractOut
+
+    return Agent(
+        model if model is not None else build_deepseek_model(),
+        output_type=ExtractOut,
+        system_prompt=EXTRACT_PROMPT,
+        retries=1,
+    )
+
+
+# 模块级惰性单例：真实调用时才构造（缺 key 时 import 不炸）
+_extract_agent: Agent | None = None
+
+
+def get_extract_agent() -> Agent:
+    global _extract_agent
+    if _extract_agent is None:
+        _extract_agent = build_extract_agent()
+    return _extract_agent
+
+
+def reset_extract_agent() -> None:
+    global _extract_agent
+    _extract_agent = None
+
+
+# ---------------- 自由文本（②③） ----------------
+
+@dataclass
+class Usage:
+    prompt_tokens: int = 0
+    completion_tokens: int = 0
+    total_tokens: int = 0
+
+
+def _estimate_usage(messages: list[dict], text: str) -> Usage:
+    """仅在响应缺失 usage 时的兜底估算（全项目唯一一处字符估算）。"""
+    src = sum(len(str(m.get("content", ""))) for m in messages)
+    p = max(1, int(src / 1.6))
+    c = max(1, int(len(text) / 1.6))
+    logger.warning("llm_usage_missing, falling back to char estimate",
+                   extra={"extra_fields": {"prompt_chars": src, "out_chars": len(text)}})
+    return Usage(prompt_tokens=p, completion_tokens=c, total_tokens=p + c)
+
+
+def _usage_of(result: Any) -> Usage | None:
+    u = getattr(result, "usage", None)
+    if u is None:
+        return None
+    inp = int(getattr(u, "input_tokens", 0) or getattr(u, "prompt_tokens", 0) or 0)
+    out = int(getattr(u, "output_tokens", 0) or getattr(u, "completion_tokens", 0) or 0)
+    total = int(getattr(u, "total_tokens", 0) or 0) or (inp + out)
+    if inp == 0 and out == 0 and total == 0:
+        return None
+    return Usage(prompt_tokens=inp, completion_tokens=out, total_tokens=total)
+
+
+async def _complete_once(model: Any, messages: list[dict], *, json_mode: bool,
+                         temperature: float | None, max_tokens: int | None) -> tuple[str, Usage]:
+    """单渠道一次调用（含信号量）。失败原样抛出，由 complete() 决定熔断/回退。"""
+    agent = Agent(
+        model,
+        output_type=str,
+        retries=0,
+        model_settings=_settings_dict(json_mode=json_mode, temperature=temperature, max_tokens=max_tokens),
+    )
+    async with _gate._semaphore():
+        result = await agent.run(messages[-1]["content"] if messages else "")
+    text = result.output if isinstance(result.output, str) else str(result.output)
+    usage = _usage_of(result) or _estimate_usage(messages, text)
+    return text, usage
+
+
+async def complete(
+    messages: list[dict],
+    *,
+    json_mode: bool = False,
+    temperature: float | None = None,
+    max_tokens: int | None = None,
+) -> tuple[str, Usage]:
+    """通用文本出口。返回 (text, usage)。全部渠道失败抛 RuntimeError(LLM_UNAVAILABLE)。
+
+    降级语义：调用方捕获异常走规则兜底（与旧 registry.complete 一致）。
+    """
+    s = get_settings()
+    if _gate.circuit_open():
+        raise RuntimeError("LLM_UNAVAILABLE: circuit open")
+
+    channels: list[Any] = []
+    deepseek_err: Exception | None = None
+    try:
+        channels.append(build_deepseek_model())
+    except Exception as exc:  # 未配置 key 等
+        deepseek_err = exc
+
+    last_exc: Exception | None = deepseek_err
+    for model in channels:
+        try:
+            return await _complete_once(model, messages, json_mode=json_mode,
+                                        temperature=temperature, max_tokens=max_tokens)
+        except Exception as exc:
+            last_exc = exc
+            logger.warning("llm channel failed", extra={"extra_fields": {"channel": "deepseek", "err": str(exc)}})
+            if _gate.should_break(exc):
+                _gate.open_break()
+
+    # 多渠道 fallback：仅当配置了 litellm
+    if s.litellm_model:
+        try:
+            lite = build_litellm_model()
+            return await _complete_once(lite, messages, json_mode=json_mode,
+                                        temperature=temperature, max_tokens=max_tokens)
+        except Exception as exc:
+            last_exc = exc
+            logger.warning("llm channel failed", extra={"extra_fields": {"channel": "litellm", "err": str(exc)}})
+
+    raise RuntimeError(f"LLM_UNAVAILABLE: {last_exc}") from last_exc

@@ -15,7 +15,7 @@ from typing import Any
 
 from sqlalchemy.orm import Session
 
-from app.integrations.deepseek import chat
+from app.llm.agent import complete
 from app.models import AuditLog, FactRecord
 
 _NUMBER_RE = re.compile(r"\d+(?:[.,]\d+)*(?::\d{1,2})?")
@@ -79,7 +79,7 @@ async def translate_fact(
         return {"fact_id": fact_id, "locale": locale, "translated_text": "", "status": "missing", "warning": "NO_SOURCE_TEXT"}
 
     try:
-        translated = await chat([{"role": "user", "content": _PROMPT.format(locale=eff, text=source)}])
+        translated, _usage = await complete([{"role": "user", "content": _PROMPT.format(locale=eff, text=source)}])
     except Exception:
         # 降级：只显示中文原文，不阻断（§13）
         return {

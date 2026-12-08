@@ -112,10 +112,12 @@ def test_job_summarize_commits_user_memory(sqlite_engine, monkeypatch) -> None:
 
     conv_id = _seed_settled_conversation(sqlite_engine)
 
-    async def fake_chat(*_a, **_kw):
-        return '{"preference":"喜欢山水","tags":["nature"],"evidence_turns":[1]}'
+    async def fake_complete(*_a, **_kw):
+        # 新出口签名：(text, usage)
+        from app.llm.agent import Usage
+        return '{"preference":"喜欢山水","tags":["nature"],"evidence_turns":[1]}', Usage(1, 1, 2)
 
-    monkeypatch.setattr(sched, "chat", fake_chat)
+    monkeypatch.setattr(sched, "complete", fake_complete)
 
     sched._job_summarize()
 

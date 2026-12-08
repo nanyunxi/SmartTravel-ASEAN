@@ -1,0 +1,139 @@
+"""pydantic-ai 统一出口单测：extract_agent 合法/非法输出、LlmGate 熔断细分、complete 降级。
+
+用 TestModel/FunctionModel 驱动，不依赖真实 key/网络。
+"""
+from __future__ import annotations
+
+import logging
+import os
+
+os.environ.setdefault("APP_SECRET", "test-secret")
+os.environ.setdefault("DATABASE_URL", "postgresql+psycopg://zy:zy@localhost:5432/zhiyou")
+os.environ.setdefault("REDIS_URL", "redis://localhost:6379/0")
+
+import pytest
+from pydantic_ai.models.test import TestModel
+
+from app.llm import agent as llm_agent
+
+
+VALID_SLOTS = {
+    "days": 2,
+    "origin": {"name": "阳朔县城", "name_zh": "阳朔县城", "lat": 24.776, "lng": 110.494, "poi_id": 13},
+    "party": {"adults": 2, "elders": 0, "children": 0},
+    "budget_cny": 500,
+    "diet": [],
+    "interests": ["nature"],
+    "rhythm": "relaxed",
+    "must_visit": [],
+    "locale": "vi-VN",
+    "start_date": "2026-12-06",
+    "start_time": "09:00",
+    "opt_in": [],
+}
+
+
+@pytest.mark.asyncio
+async def test_extract_agent_returns_typed_output() -> None:
+    """TestModel 驱动：extract_agent 的 result.output 是 ExtractOut（结构化，非字符串）。"""
+    # ExtractOut 的外层是 {"slots": {...}, "understood": bool}
+    payload = {"slots": VALID_SLOTS, "understood": True}
+    agent = llm_agent.build_extract_agent(TestModel(custom_output_args=payload))
+    result = await agent.run("两天两个人预算500")
+    from app.agent.prompts.schema import ExtractOut
+
+    assert isinstance(result.output, ExtractOut)
+    assert result.output.slots.days == 2
+
+
+@pytest.mark.asyncio
+async def test_extract_agent_invalid_output_falls_back(monkeypatch, caplog) -> None:
+    """非法输出：框架重试后仍失败 → _extract_with_llm 记 llm_extract_failed 并返回 None（走规则兜底）。"""
+    from app.agent import fsm as fsm_mod
+
+    class _BrokenAgent:
+        async def run(self, *_a, **_kw):
+            raise RuntimeError("output validation failed")
+
+    monkeypatch.setattr(llm_agent, "get_extract_agent", lambda: _BrokenAgent())
+    caplog.set_level(logging.WARNING)
+
+    out = await fsm_mod._extract_with_llm("随便说点什么", None, "vi-VN")
+    assert out is None
+    assert any("llm_extract_failed" in r.message or "llm_extract_failed" in r.getMessage()
+               for r in caplog.records), [r.getMessage() for r in caplog.records]
+
+
+@pytest.mark.asyncio
+async def test_complete_returns_text_and_usage(monkeypatch) -> None:
+    """complete 返回 (text, usage)，usage 来自框架真实计数（TestModel 有 token 统计）。"""
+    llm_agent.reset_gate()
+    fake_model = TestModel(custom_output_text="你好")
+
+    monkeypatch.setattr(llm_agent, "build_deepseek_model", lambda: fake_model)
+    monkeypatch.setattr(llm_agent, "get_settings", lambda: type("_S", (), {
+        "deepseek_api_key": "k", "litellm_model": "", "llm_timeout": 5,
+        "llm_temperature": 0.2, "llm_max_concurrency": 2,
+        "deepseek_base_url": "https://x", "deepseek_model": "m",
+        "llm1_base_url": "", "llm1_api_key": "",
+    })())
+
+    text, usage = await llm_agent.complete([{"role": "user", "content": "hi"}])
+    assert text == "你好"
+    assert usage.total_tokens > 0
+
+
+def _settings_stub(**over):
+    base = {
+        "deepseek_api_key": "k", "litellm_model": "", "llm_timeout": 5,
+        "llm_temperature": 0.2, "llm_max_concurrency": 2,
+        "deepseek_base_url": "https://x", "deepseek_model": "m",
+        "llm1_base_url": "", "llm1_api_key": "",
+    }
+    base.update(over)
+    return type("_S", (), base)()
+
+
+@pytest.mark.asyncio
+async def test_complete_opens_breaker_on_5xx(monkeypatch) -> None:
+    """5xx 触发熔断：之后直接短路抛 LLM_UNAVAILABLE，不再打网络。"""
+    llm_agent.reset_gate()
+
+    class _Err(Exception):
+        status_code = 503
+
+    async def boom(*_a, **_kw):
+        raise _Err("server error")
+
+    monkeypatch.setattr(llm_agent, "_complete_once", boom)
+    monkeypatch.setattr(llm_agent, "build_deepseek_model", lambda: object())
+    monkeypatch.setattr(llm_agent, "get_settings", lambda: _settings_stub())
+
+    with pytest.raises(RuntimeError):
+        await llm_agent.complete([{"role": "user", "content": "x"}])
+    assert llm_agent.get_gate().circuit_open() is True
+    # 熔断后直接短路（不再调用 _complete_once）
+    with pytest.raises(RuntimeError, match="LLM_UNAVAILABLE"):
+        await llm_agent.complete([{"role": "user", "content": "x"}])
+    llm_agent.reset_gate()
+
+
+@pytest.mark.asyncio
+async def test_complete_401_does_not_open_breaker(monkeypatch) -> None:
+    """401（key 错）不熔断：避免坏 key 惩罚所有用户。"""
+    llm_agent.reset_gate()
+
+    class _Err(Exception):
+        status_code = 401
+
+    async def boom(*_a, **_kw):
+        raise _Err("unauthorized")
+
+    monkeypatch.setattr(llm_agent, "_complete_once", boom)
+    monkeypatch.setattr(llm_agent, "build_deepseek_model", lambda: object())
+    monkeypatch.setattr(llm_agent, "get_settings", lambda: _settings_stub(deepseek_api_key="bad"))
+
+    with pytest.raises(RuntimeError):
+        await llm_agent.complete([{"role": "user", "content": "x"}])
+    assert llm_agent.get_gate().circuit_open() is False
+    llm_agent.reset_gate()

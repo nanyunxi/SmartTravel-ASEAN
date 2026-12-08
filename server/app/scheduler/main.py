@@ -21,7 +21,7 @@ from sqlalchemy import delete, func
 from sqlalchemy.orm import Session
 
 from app.core.db import session_scope
-from app.integrations.deepseek import chat
+from app.llm.agent import complete
 from app.models import Conversation, Itinerary, Message, Segment, User, UserMemory
 
 logger = logging.getLogger("zhiyou.scheduler")
@@ -78,7 +78,7 @@ async def _do_summarize(db: Session, conv: Conversation) -> bool:
     msgs = db.query(Message).filter(Message.conversation_id == conv.id).order_by(Message.id).limit(12).all()
     transcript = "\n".join(f"{m.role}: {json.dumps(m.content_json, ensure_ascii=False)}" for m in msgs)
     try:
-        raw = await chat([{"role": "user", "content": (
+        raw, _usage = await complete([{"role": "user", "content": (
             "把下面这段旅行对话整理为偏好摘要，只输出 JSON：\n"
             '{"preference":"...","tags":[],"evidence_turns":[]}\n'
             "不要出现对话中没有的明确数字。\n\n对话：\n" + transcript

@@ -21,48 +21,54 @@ from app.agent.session_service import ConversationSnapshot, SessionService
 from app.agent.compression import CompressionConfig, CompressionService
 from app.agent.tools.scope_guard import GuardResult, ScopeGuard, TravelScope
 from app.agent.prompts import loader
-from app.llm.adapter import ChatAdapter, LlmResponse, LlmUsage
-from app.llm.registry import LlmRegistry
+from app.llm import agent as llm_agent
 
 
-# ---------------- llm 适配层 ----------------
+# ---------------- llm 统一出口（pydantic-ai） ----------------
 
-class _FakeAdapter(ChatAdapter):
-    name = "fake"
+def test_llm_gate_breaker_only_on_server_side_errors() -> None:
+    """熔断细分：429/402/5xx/超时熔断；401/403/400 不熔断（配置错误不惩罚所有用户）。"""
 
-    def __init__(self, fail: bool = False, text: str = "{}") -> None:
-        self.fail = fail
-        self.text = text
+    class _HttpErr(Exception):
+        def __init__(self, status_code: int) -> None:
+            self.status_code = status_code
 
-    async def complete(self, messages, *, json_mode=False, temperature=0.2, max_tokens=1024):
-        if self.fail:
-            raise RuntimeError("boom")
-        return LlmResponse(text=self.text, usage=LlmUsage(prompt_tokens=10, completion_tokens=5, total_tokens=15),
-                           provider=self.name, model="fake-model")
+    assert llm_agent.LlmGate.should_break(_HttpErr(429)) is True
+    assert llm_agent.LlmGate.should_break(_HttpErr(402)) is True
+    assert llm_agent.LlmGate.should_break(_HttpErr(503)) is True
+    assert llm_agent.LlmGate.should_break(_HttpErr(401)) is False
+    assert llm_agent.LlmGate.should_break(_HttpErr(403)) is False
+    assert llm_agent.LlmGate.should_break(_HttpErr(400)) is False
+    assert llm_agent.LlmGate.should_break(TimeoutError("t")) is True
+
+
+def test_llm_gate_opens_and_resets() -> None:
+    gate = llm_agent.LlmGate()
+    assert gate.circuit_open() is False
+    gate.open_break(0.01)
+    assert gate.circuit_open() is True
+    gate.reset()
+    assert gate.circuit_open() is False
 
 
 @pytest.mark.asyncio
-async def test_llm_registry_fallback_chain() -> None:
-    """主渠道失败自动回退次渠道（落地设计 §14）。"""
-    chain = [_FakeAdapter(fail=True), _FakeAdapter(fail=False, text='{"ok":1}')]
-    reg = LlmRegistry(chain=chain)
-    resp = await reg.complete([{"role": "user", "content": "x"}])
-    assert resp.provider == "fake"
-    assert resp.text == '{"ok":1}'
-
-
-@pytest.mark.asyncio
-async def test_llm_registry_all_fail_raises() -> None:
-    chain = [_FakeAdapter(fail=True), _FakeAdapter(fail=True)]
-    reg = LlmRegistry(chain=chain)
+async def test_complete_without_key_raises_llm_unavailable(monkeypatch) -> None:
+    """无 key 时 complete 抛 RuntimeError(LLM_UNAVAILABLE)，调用方走规则兜底。"""
+    llm_agent.reset_gate()
+    monkeypatch.setattr(llm_agent, "get_settings",
+                        lambda: type("_S", (), {"deepseek_api_key": "", "litellm_model": "",
+                                                "llm_timeout": 5, "llm_temperature": 0.2,
+                                                "llm_max_concurrency": 2, "deepseek_base_url": "",
+                                                "deepseek_model": "x", "llm1_base_url": "", "llm1_api_key": ""})())
     with pytest.raises(RuntimeError, match="LLM_UNAVAILABLE"):
-        await reg.complete([{"role": "user", "content": "x"}])
+        await llm_agent.complete([{"role": "user", "content": "x"}])
 
 
-def test_llm_default_chain_is_deepseek() -> None:
-    """默认只走 DeepSeek 单渠道，不破坏既有行为。"""
-    reg = LlmRegistry(chain=[_FakeAdapter(fail=False)])
-    assert [a.name for a in reg.get_chain()] == ["fake"]
+def test_base_url_normalization() -> None:
+    """裸域名补 /v1；已带 /v1 不重复拼接。"""
+    assert llm_agent._normalize_base_url("https://api.deepseek.com") == "https://api.deepseek.com/v1"
+    assert llm_agent._normalize_base_url("https://api.deepseek.com/v1") == "https://api.deepseek.com/v1"
+    assert llm_agent._normalize_base_url("https://api.deepseek.com/") == "https://api.deepseek.com/v1"
 
 
 # ---------------- session_service ----------------

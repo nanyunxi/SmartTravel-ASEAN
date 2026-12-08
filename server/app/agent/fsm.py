@@ -11,6 +11,7 @@ CONFLICT / PLAN_READY → EXPLAIN → PERSIST → DONE；失败走 FAIL_SOFT。
 from __future__ import annotations
 
 import functools
+import logging
 import re
 import time
 from contextvars import ContextVar
@@ -30,10 +31,11 @@ from app.agent.prompts.schema import EXTRACT_PROMPT, ExtractOut
 from app.agent.tools import get_poi, render_explanation
 from app.agent.tools.scope_guard import ScopeGuard, TravelScope
 from app.core import clock
-from app.llm.registry import get_llm_registry
 from app.models import Conversation
 from app.schemas.slots import OriginIn, SlotsIn
 from app.services import itinerary as svc
+
+logger = logging.getLogger("zhiyou.agent.fsm")
 
 
 # ---------------- 规则抽取兜底 ----------------
@@ -198,26 +200,38 @@ _fsm_context: ContextVar["AgentFSM | None"] = ContextVar("fsm_context", default=
 
 
 async def _extract_with_llm(text: str, base: SlotsIn, locale: str) -> SlotsIn | None:
-    """LLM 结构化抽取。保留三参数签名供测试 monkeypatch；运行时经 contextvar 注入实例能力。"""
+    """LLM 结构化抽取（pydantic-ai Agent，输出校验失败由框架自动重试）。
+
+    保留三参数签名供测试 monkeypatch；运行时经 contextvar 注入实例能力。
+    任何失败 → log WARNING 后返回 None，由调用方走规则抽取兜底（§5.7）。
+    """
     fsm = _fsm_context.get()
     # 预算守卫：剩余预算不足一次有意义的 LLM 往返时跳过，不烧计费请求
     if fsm is not None and fsm.runner.budget.budget_exhausted():
         return None
     try:
-        registry = get_llm_registry()
-        messages: list[dict] = [{"role": "system", "content": EXTRACT_PROMPT}]
+        from app.llm.agent import get_extract_agent
+
+        prompt_parts: list[str] = []
         if fsm is not None:
             mem = fsm._recall_memory()
             if mem:
                 mem_text = "\n".join(f"- {m.get('content_md', '')}（{m.get('note', '')}）" for m in mem)
-                messages.append({"role": "system", "content": f"历史偏好参考（仅作参考，不作为行程事实）：\n{mem_text}"})
-        messages.append({"role": "user", "content": text})
-        resp = await registry.complete(messages, json_mode=True)
+                prompt_parts.append(f"历史偏好参考（仅作参考，不作为行程事实）：\n{mem_text}")
+        prompt_parts.append(text)
+
+        result = await get_extract_agent().run("\n\n".join(prompt_parts))
         if fsm is not None:
-            fsm.runner.trace.record_llm(resp.provider, resp.model, resp.usage.total_tokens, "EXTRACT")
-        out = ExtractOut.model_validate_json(resp.text)
-        return out.slots
-    except Exception:
+            u = getattr(result, "usage", None)
+            tokens = 0
+            if u is not None:
+                tokens = int(getattr(u, "total_tokens", 0) or 0) or (
+                    int(getattr(u, "input_tokens", 0) or 0) + int(getattr(u, "output_tokens", 0) or 0))
+            fsm.runner.trace.record_llm("deepseek", "extract", tokens, "EXTRACT")
+        out = result.output
+        return out.slots if isinstance(out, ExtractOut) else None
+    except Exception as exc:
+        logger.warning("llm_extract_failed", extra={"extra_fields": {"err": str(exc)}})
         return None
 
 
