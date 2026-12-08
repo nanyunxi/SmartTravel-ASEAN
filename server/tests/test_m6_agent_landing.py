@@ -65,10 +65,15 @@ async def test_complete_without_key_raises_llm_unavailable(monkeypatch) -> None:
 
 
 def test_base_url_normalization() -> None:
-    """裸域名补 /v1；已带 /v1 不重复拼接。"""
+    """裸域名补 /v1；已有路径原样保留（否则智谱 /api/paas/v4 会变 /v4/v1 → 404）。"""
     assert llm_agent._normalize_base_url("https://api.deepseek.com") == "https://api.deepseek.com/v1"
-    assert llm_agent._normalize_base_url("https://api.deepseek.com/v1") == "https://api.deepseek.com/v1"
     assert llm_agent._normalize_base_url("https://api.deepseek.com/") == "https://api.deepseek.com/v1"
+    assert llm_agent._normalize_base_url("https://api.deepseek.com/v1") == "https://api.deepseek.com/v1"
+    # 带路径的第三方兼容端点必须原样保留
+    assert llm_agent._normalize_base_url("https://open.bigmodel.cn/api/paas/v4") == \
+        "https://open.bigmodel.cn/api/paas/v4"
+    assert llm_agent._normalize_base_url("https://x.com/openai/deployments/abc") == \
+        "https://x.com/openai/deployments/abc"
 
 
 # ---------------- session_service ----------------

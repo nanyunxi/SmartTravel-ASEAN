@@ -100,7 +100,12 @@ def _normalize_base_url(url: str) -> str:
     u = (url or "").rstrip("/")
     if not u:
         return "https://api.deepseek.com/v1"
-    if u.endswith("/v1"):
+    # 只在"裸域名/无路径"时补 /v1。已有路径（如智谱 /api/paas/v4、Azure 的
+    # /openai/deployments/xxx）必须原样保留，否则会拼出 /v4/v1 这种 404 路径。
+    from urllib.parse import urlparse
+
+    path = (urlparse(u).path or "").rstrip("/")
+    if path:
         return u
     return u + "/v1"
 
