@@ -132,6 +132,3 @@ class IntentRouter:
         if isinstance(slots, dict) and slots.get("itinerary_id") is not None:
             return True
         return False
-
-
-_ = Any

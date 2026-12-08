@@ -61,14 +61,35 @@ def test_register_persists_refresh_jti() -> None:
     assert created.refresh_jti == _jti_of(token)
 
 
-def test_refresh_accepts_current_token_and_keeps_contract() -> None:
-    """契约不变：/refresh 只返回新 access token，不换发 refresh token（前端不处理轮换）。"""
+def test_refresh_accepts_current_token_and_rotates() -> None:
+    """FIX-07 轮换契约：/refresh 返回新 access token **和新的 refresh token**，
+    且库中 jti 被替换——旧 refresh token 随即失效。"""
     user = _user()
     db = FakeSession(user)
-    out = _refresh(_login(db, user), db)
+    old = _login(db, user)
+    old_jti = user.refresh_jti
+    out = _refresh(old, db)
     assert out["access_token"] and out["expires_in"] == get_settings().access_ttl
-    assert "refresh_token" not in out
+    # 轮换：返回新 refresh token，且与旧的不同
+    assert out.get("refresh_token") and out["refresh_token"] != old
+    assert user.refresh_jti != old_jti
     assert out["user"]["id"] == user.id
+    # 旧 token 再用即失效
+    with pytest.raises(ApiError) as exc:
+        _refresh(old, db)
+    assert exc.value.code == "AUTH_INVALID"
+
+
+def test_refresh_reuse_clears_jti() -> None:
+    """盗用信号：用已被轮换掉的旧 token 刷新 → 401 且 jti 被清空（强制重新登录）。"""
+    user = _user()
+    db = FakeSession(user)
+    old = _login(db, user)
+    _refresh(old, db)                     # 第一次：轮换成功
+    assert user.refresh_jti is not None
+    with pytest.raises(ApiError):
+        _refresh(old, db)                 # 第二次用旧 token：拒绝
+    assert user.refresh_jti is None       # 并清空 jti
 
 
 def test_logout_revokes_refresh_token() -> None:
@@ -92,7 +113,11 @@ def test_logout_is_idempotent() -> None:
 
 
 def test_relogin_invalidates_previous_refresh_token() -> None:
-    """每个账号同一时间只有一个有效 refresh token：在别处登录后，旧 token 立即失效。"""
+    """每个账号同一时间只有一个有效 refresh token：在别处登录后，旧 token 立即失效。
+
+    注意（FIX-07）：用旧 token 尝试刷新会触发盗用信号——除 401 外还会清空 jti，
+    因此之后连"最新那个"也必须重新登录。这里验证的正是这个更严格的行为。
+    """
     user = _user()
     db = FakeSession(user)
     first = _login(db, user)
@@ -101,7 +126,20 @@ def test_relogin_invalidates_previous_refresh_token() -> None:
     with pytest.raises(ApiError) as exc:
         _refresh(first, db)
     assert exc.value.code == "AUTH_INVALID"
-    assert _refresh(second, db)["user"]["id"] == user.id
+    # 盗用信号：jti 已被清空，最新 token 也需重新登录
+    assert user.refresh_jti is None
+    with pytest.raises(ApiError):
+        _refresh(second, db)
+
+
+def test_relogin_keeps_latest_token_when_old_is_not_used() -> None:
+    """只重新登录、不拿旧 token 试探时，最新 token 仍可正常刷新（不误伤）。"""
+    user = _user()
+    db = FakeSession(user)
+    _login(db, user)
+    second = _login(db, user)
+    out = _refresh(second, db)
+    assert out["user"]["id"] == user.id
 
 
 def test_refresh_rejects_token_whose_jti_was_never_stored() -> None:

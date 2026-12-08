@@ -6,7 +6,7 @@
 """
 from __future__ import annotations
 
-import json
+import logging
 import time
 from datetime import datetime, timezone
 from typing import Any, AsyncIterator
@@ -15,14 +15,24 @@ from sqlalchemy.orm import Session
 
 from app.agent.fsm import AgentFSM
 from app.agent.session_service import SessionService
+from app.agent.memory import MemoryService
 from app.core import clock
+from app.core import kv
 from app.core.errors import ApiError
-from app.models import Conversation, Message, Segment
+from app.core.logging import log
+from app.models import AuditLog, Conversation, Message, Segment
 from app.schemas.slots import SlotsIn
 
-# 流日志：Last-Event-ID 补发窗口（§7.4 最多补 30 秒）。生产多 worker 应落 Redis。
-_STREAM_LOG: dict[int, list[dict]] = {}
+logger = logging.getLogger("zhiyou.chat")
+
+# 流日志：Last-Event-ID 补发窗口（§7.4 最多补 30 秒）。
+# 落 Redis ZSET（键 stream_log:{conv_id}，score=seq），多 worker 共享；Redis 不可用时
+# 由 core/kv.py 自动降级为进程内存储（单 worker 下等价）。
 _STREAM_LOG_TTL = 30.0
+
+
+def _stream_key(conv_id: int) -> str:
+    return f"stream_log:{conv_id}"
 
 
 def _now() -> datetime:
@@ -140,19 +150,55 @@ def timeline_nodes(db: Session, conv_id: int) -> list[dict]:
 # ---------------- SSE 流 ----------------
 
 def _log_stream(conv_id: int, event: dict, seq: int) -> None:
-    _STREAM_LOG.setdefault(conv_id, []).append({"seq": seq, "at": time.time(), "event": event})
-    # 只保留 30 秒窗口
+    """写入补发日志，并按 30 秒窗口裁剪。
+
+    Redis ZSET：score=seq，member=事件 JSON。每次写入后删除 score 早于窗口的成员
+    （用"seq 窗口"近似时间窗口：同一轮内 seq 单调递增，保留最近 TTL 秒的事件由
+    时间戳判断——这里直接按写入时间裁剪，见下方 _prune）。
+    """
+    key = _stream_key(conv_id)
+    ts_key = f"{key}:ts"
+    kv.zadd(key, {float(seq): event})
+    kv.expire(key, int(_STREAM_LOG_TTL) + 5)
+    stamps = kv.get(ts_key)
+    if not isinstance(stamps, dict):
+        stamps = {}
+    stamps[str(seq)] = time.time()
+    kv.set_ex(ts_key, stamps, int(_STREAM_LOG_TTL) + 5)
+    _prune(conv_id)
+
+
+def _prune(conv_id: int) -> None:
+    """只保留 30 秒窗口内的事件。
+
+    以写入时刻为界：把"过期事件"从 ZSET 移除。ZSET 的 score 是 seq 而非时间，
+    所以另用普通键记录 seq→写入时间，超出窗口即删（降级路径同样成立）。
+    """
+    key = _stream_key(conv_id)
+    ts_key = f"{key}:ts"
+    stamps = kv.get(ts_key) or {}
+    if not isinstance(stamps, dict):
+        return
     cutoff = time.time() - _STREAM_LOG_TTL
-    _STREAM_LOG[conv_id] = [e for e in _STREAM_LOG[conv_id] if e["at"] >= cutoff]
+    stale = [seq for seq, at in stamps.items() if at < cutoff]
+    if stale:
+        nums = [float(s) for s in stale]
+        kv.zremrangebyscore(key, min(nums), max(nums))
+        for s in stale:
+            stamps.pop(s, None)
+        kv.set_ex(ts_key, stamps, int(_STREAM_LOG_TTL) + 5)
 
 
 def replay_events(conv_id: int, last_event_id: int) -> list[dict]:
-    cutoff = time.time() - _STREAM_LOG_TTL
-    return [e["event"] for e in _STREAM_LOG.get(conv_id, []) if e["seq"] > last_event_id and e["at"] >= cutoff]
+    """补发 last_event_id 之后、且仍在 30 秒窗口内的事件。"""
+    key = _stream_key(conv_id)
+    _prune(conv_id)
+    return kv.zrangebyscore(key, float(last_event_id) + 0.5, float("inf"))
 
 
 def clear_stream_log(conv_id: int) -> None:
-    _STREAM_LOG.pop(conv_id, None)
+    kv.delete(_stream_key(conv_id))
+    kv.delete(f"{_stream_key(conv_id)}:ts")
 
 
 async def run_stream(
@@ -220,6 +266,30 @@ async def run_stream(
                     )
                 except Exception:
                     pass
+                # P1-9：trace 落库 + 完成轮次的偏好写入。写失败仅 log，不阻断响应。
+                try:
+                    trace = fsm.runner.trace
+                    db.add(AuditLog(
+                        actor_id=owner.get("user_id"),
+                        action="agent_trace", target_type="conversations", target_id=str(conv.id),
+                        payload={"steps": trace.steps, "token_total": trace.token_total},
+                    ))
+                    db.flush()
+                except Exception as exc:
+                    log(logger, logging.WARNING, "agent_trace_write_failed", conv_id=conv.id, err=str(exc))
+                if not data.get("awaiting_user") and not anon and owner.get("user_id") is not None:
+                    try:
+                        slots = SlotsIn(**(conv.slots or {}))
+                        origin = slots.origin.name_zh if slots.origin and slots.origin.name_zh else (
+                            slots.origin.name if slots.origin else "")
+                        party = slots.party
+                        base = (f"出发地：{origin}；天数：{slots.days}；"
+                                f"同行：成人{party.adults}/老人{party.elders}/儿童{party.children}；")
+                        summary = base + (f"预算：{int(slots.budget_cny)}元" if slots.budget_cny is not None else "预算未定")
+                        MemoryService().save(db, owner["user_id"],
+                                             {"preference": summary, "tags": list(slots.interests or [])})
+                    except Exception as exc:
+                        log(logger, logging.WARNING, "memory_save_failed", conv_id=conv.id, err=str(exc))
             yield {**ev, "id": seq}
     except ApiError as exc:
         seq += 1

@@ -39,13 +39,19 @@ class Settings:
         self.llm_timeout: int = int(os.environ.get("LLM_TIMEOUT", "12"))
         self.llm_max_concurrency: int = int(os.environ.get("LLM_MAX_CONCURRENCY", "4"))
 
-        # 地图
+        # 地图（预留：路径规划 HTTP 尚未接入，配置后不生效；当前所有腿走估算降级）
         self.amap_key: str = os.environ.get("AMAP_KEY", "")
         self.amap_daily_budget: int = int(os.environ.get("AMAP_DAILY_BUDGET", "800"))
 
         # 求解
         self.solver_timeout: int = int(os.environ.get("SOLVER_TIMEOUT", "3"))
         self.solver_pool_size: int = int(os.environ.get("SOLVER_POOL_SIZE", "1"))
+
+        # 部署档位（FIX-05）：single = 允许求解池故障时降级进程内直解；
+        # multi = 多实例部署，禁止静默直解（互斥/排队在多实例下失效，会打爆 CPU）。
+        self.deployment_mode: str = os.environ.get("DEPLOYMENT_MODE", "single")
+        if self.deployment_mode not in ("single", "multi"):
+            raise ValueError(f"DEPLOYMENT_MODE 必须是 single 或 multi，当前为 {self.deployment_mode!r}")
 
         # 语言（§10.1 四种界面语言 + 内容承诺分层）
         self.supported_locales: list[str] = os.environ.get("SUPPORTED_LOCALES", "vi-VN,en,th-TH,zh-CN").split(",")

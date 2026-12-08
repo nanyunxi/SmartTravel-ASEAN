@@ -3,9 +3,17 @@
 refresh token 可服务端吊销：登录/注册签发时把 jti 写入 `users.refresh_jti`，
 refresh 只接受与库中 jti 一致的 token，logout 清空该列。
 每个账号同一时间只有一个有效 refresh token——在别处登录会让旧设备的 refresh token 失效。
+
+**refresh 轮换（FIX-07）**：`/auth/refresh` 在 jti 校验通过后签发**新的** refresh token
+并覆盖 `users.refresh_jti`，响应体带回新 `refresh_token`。轮换语义：
+- 旧前端不读取新 refresh_token 不受影响（它仍可用当前这个再刷一次，但那次之后旧值失效）；
+- 旧 refresh token 在下一次任何 refresh 后立即失效（因为库中 jti 已被替换）；
+- 收到与库中 jti 不一致的 refresh token（疑似盗用/旧设备）时，除 401 外**清空 jti**，
+  强制该账号重新登录（不记录令牌内容，只记事件）。
 """
 from __future__ import annotations
 
+import logging
 import re
 from datetime import UTC, datetime
 
@@ -18,8 +26,11 @@ from app.api.deps import get_current_user
 from app.core.config import get_settings
 from app.core.db import get_db
 from app.core.errors import ApiError
+from app.core.logging import log
 from app.core.security import hash_password, issue_access_token, issue_refresh_token, verify_password
 from app.models import User
+
+logger = logging.getLogger("zhiyou.auth")
 
 router = APIRouter(prefix="/auth", tags=["auth"])
 _EMAIL_RE = re.compile(r"^[^@\s]+@[^@\s]+\.[^@\s]+$")
@@ -92,9 +103,19 @@ def refresh(body: RefreshIn, db: Session = Depends(get_db)) -> dict:
         raise ApiError("AUTH_INVALID", "refresh token 无效或已过期") from None
     user = db.get(User, user_id)
     # 服务端吊销：只接受与库中 jti 一致的 token（已登出 / 已在别处重新登录的旧 token 在此被拒）
-    if user is None or not user.refresh_jti or user.refresh_jti != payload.get("jti"):
+    if user is None or not user.refresh_jti:
         raise ApiError("AUTH_INVALID", "refresh token 无效或已过期")
-    return _session_payload(user)
+    if user.refresh_jti != payload.get("jti"):
+        # 盗用信号：该 token 已被新登录替换或已轮换。清空 jti 强制重新登录（不记录令牌内容）
+        user.refresh_jti = None
+        db.flush()
+        log(logger, logging.WARNING, "refresh_token_reuse", user_id=user.id)
+        raise ApiError("AUTH_INVALID", "refresh token 无效或已过期")
+
+    # 轮换：签发新 refresh token 并覆盖 jti，旧 token 立即失效
+    new_refresh, new_jti = issue_refresh_token(user.id)
+    user.refresh_jti = new_jti
+    return _session_payload(user, new_refresh)
 
 
 @router.post("/logout")
@@ -107,7 +128,12 @@ def logout(user: User = Depends(get_current_user), db: Session = Depends(get_db)
 
 @router.get("/me")
 def me(user: User = Depends(get_current_user)) -> dict:
-    return {"id": user.id, "email": user.email, "role": user.role, "display_name": user.display_name, "locale": user.locale, "memory_enabled": user.memory_enabled}
+    return _user_out(user)
+
+
+def _user_out(user: User) -> dict:
+    return {"id": user.id, "email": user.email, "role": user.role, "display_name": user.display_name,
+            "locale": user.locale, "memory_enabled": user.memory_enabled}
 
 
 class PatchMeIn(BaseModel):
@@ -126,4 +152,4 @@ def patch_me(body: PatchMeIn, user: User = Depends(get_current_user), db: Sessio
         user.display_name = body.display_name
     if body.memory_enabled is not None:
         user.memory_enabled = body.memory_enabled
-    return me.__wrapped__(user, db) if hasattr(me, "__wrapped__") else {"id": user.id, "email": user.email, "role": user.role, "display_name": user.display_name, "locale": user.locale, "memory_enabled": user.memory_enabled}
+    return _user_out(user)

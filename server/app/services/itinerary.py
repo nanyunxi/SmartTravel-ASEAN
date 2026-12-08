@@ -2,12 +2,14 @@
 
 铁律落地：
 - 本模块不产出任何数字：时间/价格/顺序全部来自 solver 或 fact_records。
-- 求解经进程池（并发=1，`lock:solve` 互斥）；池不可用时降级为进程内直接求解，结果一致。
+- 求解经进程池（并发=1，`lock:solve` 互斥）。锁被占用 → 429 RATE_LIMITED；
+  池故障时 single 档位降级进程内直解、multi 档位直接报错（见 solve_payload）。
 - 校验器独立重算，不复用求解器中间结果。
 - 冲突时按 硬约束 > 体力 > 预算 > 兴趣 逐级放宽，产出两套方案（§8.5）。
 """
 from __future__ import annotations
 
+import logging
 from dataclasses import asdict
 from datetime import date
 from typing import Any
@@ -15,14 +17,18 @@ from typing import Any
 from sqlalchemy.orm import Session
 
 from app.core import clock
+from app.core.config import get_settings
 from app.core.errors import ApiError
+from app.core.logging import log
 from app.facts import ledger
 from app.integrations import amap
 from app.models import Itinerary, Poi
 from app.schemas.slots import SlotsIn
 from app.solver.model import SolveOutcome, SolveRequest, PoiInput, solve
-from app.solver.pool import solve_queued
+from app.solver.pool import SolveBusy, solve_queued
 from app.validator.checker import validate
+
+logger = logging.getLogger("zhiyou.itinerary")
 
 
 # ---------------- 基础 ----------------
@@ -56,7 +62,11 @@ def _coords_of(candidates: list[ledger.Candidate], origin: SlotsIn.origin | None
 
 
 def build_matrix(db: Session, coords: dict[int, tuple[float, float]], candidate_ids: list[int]) -> dict[str, dict]:
-    """从 route_cache 构建求解矩阵；无缓存腿由 amap 估算降级（§13）。"""
+    """从 route_cache 构建求解矩阵；未命中缓存时按估算降级（§13）。
+
+    注意：高德路径规划 HTTP **尚未接入**，当前所有腿都是 `estimate_leg` 的
+    直线距离 ×1.4 估算，`estimated=True`——不是真实路网时长。
+    """
     if not coords:
         return {}
     result = amap.get_route_matrix(db, candidate_ids, coords=coords, mode="driving")
@@ -121,14 +131,22 @@ def _solve_direct(payload: dict) -> dict:
 
 
 def solve_payload(payload: dict) -> dict:
-    """经进程池求解；池不可用/超时降级为进程内直接求解，结果一致（§13 降级）。"""
+    """经进程池求解；池故障时按部署档位决定是否降级（§13）。
+
+    - 锁被占用（`SolveBusy`）→ 抛 ApiError RATE_LIMITED（HTTP 429），
+      不再返回 None 让上层静默直解——互斥/排队上限必须真实生效。
+    - 其他池故障（超时/进程崩溃）：single 档位记录 warning 后降级进程内直解；
+      multi 档位直接抛 INTERNAL，禁止多实例下静默直解打爆 CPU。
+    """
     try:
-        result = solve_queued(payload)
-    except Exception:
-        result = None
-    if result is None:
+        return solve_queued(payload)
+    except SolveBusy:
+        raise ApiError("RATE_LIMITED", "求解通道繁忙，请稍后重试") from None
+    except Exception as exc:
+        log(logger, logging.WARNING, "solve_pool_failed", err=str(exc))
+        if get_settings().deployment_mode == "multi":
+            raise ApiError("INTERNAL", "求解服务暂不可用，请稍后重试") from exc
         return _solve_direct(payload)
-    return result
 
 
 # ---------------- 计划后处理 ----------------

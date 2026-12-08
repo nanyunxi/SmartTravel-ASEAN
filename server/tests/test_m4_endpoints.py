@@ -11,7 +11,7 @@ os.environ.setdefault("DATABASE_URL", "postgresql+psycopg://zy:zy@localhost:5432
 os.environ.setdefault("REDIS_URL", "redis://localhost:6379/0")
 
 from app.api.v1.itinerary import build_export_text, build_local_card
-from app.api.v1.itinerary import _idempotency, IDEMPOTENCY_TTL
+from app.api.v1.itinerary import IDEMPOTENCY_TTL
 from app.core.errors import ApiError, ERROR_CATALOG
 from app.core.quota import reset_local_counters
 
@@ -87,10 +87,12 @@ def test_export_text_marks_estimate() -> None:
 # ---------------- 幂等 ----------------
 
 def test_idempotency_returns_same_result_within_ttl() -> None:
-    key = "user1:test-key"
+    """幂等缓存经 core/kv（Redis 优先、不可用降级进程内），TTL 600 秒。"""
+    from app.api.v1.itinerary import _idem_get, _idem_put
+
     result = {"itinerary_id": 1, "version": 2}
-    _idempotency[key] = (0.0, result)  # 时间戳置 0，确保在 TTL 内
-    assert _idempotency[key][1] == result
+    _idem_put(1, "test-key", result)
+    assert _idem_get(1, "test-key") == result
     assert IDEMPOTENCY_TTL == 600
 
 

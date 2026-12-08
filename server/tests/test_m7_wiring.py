@@ -16,7 +16,6 @@ import pytest
 from app.agent.fsm import AgentFSM, _LightSnapshot, _fsm_context
 from app.agent.runner import Runner
 from app.agent.memory import MemoryService
-from app.agent.compression import CompressionService
 from app.agent.tools.scope_guard import ScopeGuard, TravelScope
 
 
@@ -38,7 +37,9 @@ def test_fsm_injects_landing_modules() -> None:
     fsm = AgentFSM(None, _FakeConv(), user_id=1)
     assert isinstance(fsm.runner, Runner)
     assert isinstance(fsm.memory, MemoryService)
-    assert isinstance(fsm.compression, CompressionService)
+    # P1-9：CompressionService 本迭代不接（默认关闭），不再实例化；
+    # 滚动摘要为后续项（蓝图 §9.3），启用时在 EXTRACT 上下文组装处接入。
+    assert not hasattr(fsm, "compression")
     assert isinstance(fsm.scope_guard, ScopeGuard)
     assert isinstance(fsm._scope, TravelScope)
 

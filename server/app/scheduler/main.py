@@ -20,7 +20,7 @@ from apscheduler.schedulers.blocking import BlockingScheduler
 from sqlalchemy import delete, func
 from sqlalchemy.orm import Session
 
-from app.core.db import get_db
+from app.core.db import session_scope
 from app.integrations.deepseek import chat
 from app.models import Conversation, Itinerary, Message, Segment, User, UserMemory
 
@@ -100,7 +100,11 @@ async def _do_summarize(db: Session, conv: Conversation) -> bool:
 
 
 def run_summarize(db: Session) -> dict[str, int]:
-    """扫活跃且 10 分钟无新消息的会话，逐条整理（同步包装异步 LLM 调用）。"""
+    """扫活跃且 10 分钟无新消息的会话，逐条整理（同步包装异步 LLM 调用）。
+
+    提交粒度下放到每个会话处理完即 commit：单个会话整理失败（返回 False）只影响该会话，
+    不回滚整批已成功的会话（原有 per-conversation try/except 语义保持）。
+    """
     now = datetime.now(UTC)
     convs = db.query(Conversation).filter(Conversation.status == "active").all()
     ok = 0
@@ -112,9 +116,16 @@ def run_summarize(db: Session) -> dict[str, int]:
         try:
             loop = asyncio.new_event_loop()
             asyncio.set_event_loop(loop)
-            ok += 1 if loop.run_until_complete(_do_summarize(db, c)) else 0
+            summarized = loop.run_until_complete(_do_summarize(db, c))
+        except Exception as exc:
+            logger.warning("summarize conversation failed",
+                           extra={"extra_fields": {"conv_id": c.id, "err": str(exc)}})
+            summarized = False
         finally:
             asyncio.set_event_loop(None)
+        if summarized:
+            ok += 1
+            db.commit()  # 单会话落库，失败会话不影响已成功的
     return {"summarized": ok}
 
 
@@ -132,17 +143,17 @@ def create_scheduler() -> BlockingScheduler:
 
 
 def _job_summarize() -> None:
-    db = next(get_db())
     try:
-        run_summarize(db)
+        with session_scope() as db:
+            run_summarize(db)
     except Exception as exc:
         logger.error("summarize job failed", extra={"extra_fields": {"err": str(exc)}})
 
 
 def _job_cleanup() -> None:
-    db = next(get_db())
     try:
-        run_cleanup(db)
+        with session_scope() as db:
+            run_cleanup(db)
     except Exception as exc:
         logger.error("cleanup job failed", extra={"extra_fields": {"err": str(exc)}})
 

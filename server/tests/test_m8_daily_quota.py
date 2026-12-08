@@ -228,17 +228,24 @@ def test_amap_80_percent_threshold(rig) -> None:
     assert amap.quota_remaining() == 160
 
 
-@pytest.mark.parametrize("amap_key, expected_reads", [("", 1), ("fake-amap-key", 2)])
-def test_get_route_matrix_reads_quota_once_per_call(rig, monkeypatch, amap_key, expected_reads) -> None:
-    """建矩阵时最多读一次阈值（仅配了 key 才读），不逐腿查 Redis（否则腿数一多就是 N 次往返）。"""
+@pytest.mark.parametrize("amap_key", ["", "fake-amap-key"])
+def test_get_route_matrix_reads_quota_once_per_call(rig, monkeypatch, amap_key) -> None:
+    """建矩阵时只读一次配额，不逐腿查 Redis（否则腿数一多就是 N 次往返）。
+
+    FIX-03 后估算路径是唯一实现：无论是否配置 AMAP_KEY，都不再额外读 80% 阈值
+    （原"有 key 时多读一次"的分支已随伪分支一起删除）。
+    """
     monkeypatch.setattr(amap, "get_settings", lambda: type("_S", (), {"amap_daily_budget": 800, "amap_key": amap_key})())
     amap.record_amap_call(10)
     rig.calls.clear()
     coords = {i: (24.77 + i * 0.01, 110.49 + i * 0.01) for i in (1, 2, 3, 4)}
     out = amap.get_route_matrix(None, [1, 2, 3, 4], coords=coords)
     assert len(out["legs"]) == 12                        # 6 条腿 × 双向
-    assert rig.calls.count("incrby") == expected_reads   # quota_remaining 1 次（+ 有 key 时阈值 1 次）
+    assert rig.calls.count("incrby") == 1                # 只有 quota_remaining 读 1 次
     assert out["quota_remaining"] == 790
+    # 估算路径：所有腿都是 estimate，不含真实路网结果
+    assert out["provider"] == "estimate"
+    assert all(leg.provider == "estimate" and leg.estimated for leg in out["legs"].values())
 
 
 def test_amap_quota_rolls_over_at_project_midnight(rig) -> None:

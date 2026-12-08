@@ -205,6 +205,3 @@ def _stable_key(args: dict[str, Any]) -> tuple:
         return tuple(sorted((k, str(v)) for k, v in args.items()))
     except TypeError:
         return tuple(sorted((k, repr(v)) for k, v in args.items()))
-
-
-_ = Any

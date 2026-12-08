@@ -174,15 +174,23 @@ async function requestText(path: string): Promise<string> {
 
 let refreshing: Promise<boolean> | null = null
 
-/* /auth/refresh 不换发 refresh token（M8 契约）：这里只更新 access token，不做轮换 */
+/* /auth/refresh 采用轮换语义（FIX-07）：响应会带回新的 refresh_token，旧值随即失效。
+   因此这里必须把新 refresh_token 一并写回会话，否则下一次刷新会拿旧 token 被拒（401）。 */
 async function tryRefresh(refreshToken: string): Promise<boolean> {
   refreshing ??= (async () => {
     try {
       const res = await fetch(BASE + '/auth/refresh', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ refresh_token: refreshToken }) })
       if (!res.ok) return false
-      const data = await res.json() as { access_token: string; expires_in?: number }
+      const data = await res.json() as { access_token: string; expires_in?: number; refresh_token?: string }
       const current = loadSession()
-      if (current) saveSession({ ...current, access_token: data.access_token, expires_in: data.expires_in })
+      if (current) {
+        saveSession({
+          ...current,
+          access_token: data.access_token,
+          expires_in: data.expires_in,
+          ...(data.refresh_token ? { refresh_token: data.refresh_token } : {})
+        })
+      }
       return true
     } catch {
       httpMirror.backendAvailable = false

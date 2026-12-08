@@ -13,7 +13,8 @@ services:
     image: ${REGISTRY:-local}/zhiyou-api:v1
     env_file: .env
     expose: ["8000"]
-    command: uvicorn app.main:app --host 0.0.0.0 --port 8000 --workers 2 --limit-concurrency 200
+    # Redis 横切落地前必须单 worker；FIX-06/08 完成后可恢复多 worker（同步修改此处）
+    command: uvicorn app.main:app --host 0.0.0.0 --port 8000 --workers 1 --limit-concurrency 200
     depends_on: [pg, redis]
     mem_limit: 512m
 

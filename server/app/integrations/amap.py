@@ -1,8 +1,10 @@
 """高德地图集成（设计文档 §3 / §13）。
 
-- POI/路径走高德开放接口；密钥只从环境变量读，绝不进浏览器。
+**当前状态：路径规划 HTTP 尚未接入，所有 leg 一律走确定性估算（`provider=estimate`）。**
+本模块保留缓存表、配额计数与估算降级的完整骨架，接真实高德时按下方注释启用。
+
 - `route_cache` 主缓存，按 30 分钟分桶；transit 区分 peak/offpeak。
-- 配额守卫：每日预算 `min(官方日配额, 800)`；80% 只用缓存，100% 全估算。
+- 配额守卫（接真实 HTTP 后启用）：每日预算 `min(官方日配额, 800)`；80% 只用缓存，100% 全估算。
   计数落 Redis（`quota.daily_incr`），多 worker 共享同一份预算；仅 Redis 不可用时降级进程内计数。
 - 降级：无 key / 超时 / 配额耗尽 → 直线距离 ×1.4 估算，`provider=estimate`。
 """
@@ -10,7 +12,6 @@ from __future__ import annotations
 
 import hashlib
 import math
-import time
 from dataclasses import dataclass
 from datetime import datetime, timezone
 from typing import Any
@@ -71,6 +72,10 @@ def _quota_exceeded() -> bool:
 
 
 def _quota_state_at_80() -> bool:
+    """是否已达日预算 80%（接真实高德 HTTP 后启用：80% 只用缓存、100% 全估算）。
+
+    当前估算路径不消耗配额，本函数暂无运行时调用点，保留供真实 HTTP 接入时使用。
+    """
     budget = get_settings().amap_daily_budget
     return _quota_used() >= int(budget * 0.8)
 
@@ -82,19 +87,18 @@ def get_route_matrix(
     mode: str = "driving",
     depart_bucket: str | None = None,
     coords: dict[int, tuple[float, float]] | None = None,
-    force_estimate: bool = False,
 ) -> dict[str, Any]:
     """返回 `{legs: {f"{a}->{b}": LegResult}, provider}`。
 
-    缓存命中优先；无高德 key 或配额耗尽直接估算。
+    当前实现只有**估算**一条路径（§13 降级）：真实高德 HTTP 尚未接入，
+    因此不存在"有 key 走 HTTP / 无 key 走估算"的分支——原 `force_estimate`
+    参数与两个逐字相同的分支已删除，避免造成"已接真实矩阵"的误解。
+    缓存命中优先；未命中时一律 `estimate_leg`，`provider=estimate`。
     """
     if coords is None:
         coords = {}
-    s = get_settings()
     provider = "estimate"
     legs: dict[str, LegResult] = {}
-    # 每次建矩阵只读一次当日用量（Redis 计数），不逐腿查询
-    budget_open = bool(s.amap_key) and not _quota_state_at_80()
 
     for i, a in enumerate(poi_ids):
         for b in poi_ids[i + 1:]:
@@ -108,11 +112,7 @@ def get_route_matrix(
                 legs[f"{b}->{a}"] = legs[f"{a}->{b}"]
                 provider = row.provider
                 continue
-            if not force_estimate and budget_open:
-                # 真实调用路径：此处不实现高德 HTTP（需真实 key 与网络），按设计走估算降级。
-                est = estimate_leg(coords.get(a, (0.0, 0.0)), coords.get(b, (0.0, 0.0)), mode)
-            else:
-                est = estimate_leg(coords.get(a, (0.0, 0.0)), coords.get(b, (0.0, 0.0)), mode)
+            est = estimate_leg(coords.get(a, (0.0, 0.0)), coords.get(b, (0.0, 0.0)), mode)
             legs[f"{a}->{b}"] = est
             legs[f"{b}->{a}"] = LegResult(est.mode, est.minutes, est.distance_m, est.estimated, est.provider)
             provider = est.provider
@@ -123,7 +123,8 @@ def get_route_matrix(
 def record_amap_call(count: int = 1) -> int:
     """记入当日高德调用次数，返回当日累计（所有 worker 共享）。
 
-    接真实高德 HTTP 时应在发起请求**之前**调用以预占预算，并发下才不会超支。
+    接真实高德 HTTP 时启用：应在发起请求**之前**调用以预占预算，并发下才不会超支。
+    当前估算路径不消耗配额，本函数暂无运行时调用点（保留给真实 HTTP 接入）。
     """
     return _quota.daily_incr(_quota_key(), count)
 
@@ -150,6 +151,3 @@ def warm_cache(db: Session, coords: dict[int, tuple[float, float]], days_ahead: 
                 written += 1
     db.flush()
     return written
-
-
-_ = time

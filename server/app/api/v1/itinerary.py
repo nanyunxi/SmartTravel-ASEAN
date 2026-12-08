@@ -11,7 +11,6 @@
 from __future__ import annotations
 
 import copy
-import time
 from typing import Any
 
 from fastapi import APIRouter, Depends, Header, Request
@@ -20,6 +19,7 @@ from sqlalchemy.orm import Session
 
 from app.api.deps import get_current_user, get_guest_id, guest_id_from_header
 from app.core.db import get_db
+from app.core import kv
 from app.core.errors import ApiError
 from app.core.net import client_ip
 from app.core.quota import check_anon_quota
@@ -33,8 +33,42 @@ router = APIRouter(prefix="/itineraries", tags=["itinerary"])
 
 IDEMPOTENCY_TTL = 600  # 10 分钟，与 web/src/api/client.ts 一致
 
-# 幂等缓存：生产应落 Redis/DB，这里进程内实现，语义与 TTL 一致
-_idempotency: dict[str, tuple[float, dict[str, Any]]] = {}
+# 幂等缓存：键 idem:{user_id}:{key}，落 Redis（SET NX EX 600）；Redis 不可用时由
+# core/kv.py 降级为进程内存储。降级路径加"每进程最多 1000 条、超出淘汰最旧"上限，
+# 防止客户端用随机 Idempotency-Key 无界撑大内存。
+_IDEM_MAX_LOCAL = 1000
+
+
+def _idem_key(user_id: int, key: str) -> str:
+    return f"idem:{user_id}:{key}"
+
+
+def _idem_get(user_id: int, key: str) -> dict[str, Any] | None:
+    hit = kv.get(_idem_key(user_id, key))
+    return hit if isinstance(hit, dict) else None
+
+
+def _idem_put(user_id: int, key: str, value: dict[str, Any]) -> None:
+    # nx=True：并发同 key 只保留第一个结果（其余请求仍各自算完，但缓存不被覆盖）
+    kv.set_ex(_idem_key(user_id, key), value, IDEMPOTENCY_TTL, nx=True)
+    _trim_local_idem()
+
+
+def _trim_local_idem() -> None:
+    """降级路径的内存上限保护（Redis 有 TTL 自动过期，进程内 dict 没有）。"""
+    if kv.available():
+        return
+    stamps = kv.get("idem:_local_ts")
+    if not isinstance(stamps, dict):
+        stamps = {}
+    if len(stamps) <= _IDEM_MAX_LOCAL:
+        return
+    # 淘汰最旧的一批（按写入时间）
+    oldest = sorted(stamps.items(), key=lambda kv_item: kv_item[1])[: len(stamps) - _IDEM_MAX_LOCAL]
+    for k, _ts in oldest:
+        kv.delete(k)
+        stamps.pop(k, None)
+    kv.set_ex("idem:_local_ts", stamps, IDEMPOTENCY_TTL)
 
 
 # ---------------- 内部工具 ----------------
@@ -147,10 +181,9 @@ def replan(
 
     # 归属校验先于幂等查询：避免猜中 key 就能读到他人结果；key 按用户隔离
     it = _load_owned(db, itinerary_id, user)
-    scoped_key = f"{user.id}:{idempotency_key}"
-    hit = _idempotency.get(scoped_key)
-    if hit and time.time() - hit[0] < IDEMPOTENCY_TTL:
-        return copy.deepcopy(hit[1])
+    hit = _idem_get(user.id, idempotency_key)
+    if hit is not None:
+        return copy.deepcopy(hit)
 
     original = copy.deepcopy(it.plan_json)
     before = copy.deepcopy(it.plan_json)
@@ -204,7 +237,7 @@ def replan(
         "solver_stats": it.solver_stats,
         "validator_report": it.validator_report,
     }
-    _idempotency[scoped_key] = (time.time(), copy.deepcopy(result))
+    _idem_put(user.id, idempotency_key, copy.deepcopy(result))
     return result
 
 

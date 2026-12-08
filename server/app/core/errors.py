@@ -42,6 +42,7 @@ ERROR_CATALOG: dict[str, tuple[int, str]] = {
     "NO_FIT": (409, "当天没有可插入的时段"),
     "LOCKED_DAY_CONFLICT": (409, "该天已锁定，请先解锁后再调整"),
     "SESSION_STATE_CONFLICT": (409, "会话状态已变化，请刷新后重试"),
+    "SCOPE_VIOLATION": (403, "工具调用超出本轮作用域"),
     "INVALID_CHANGE_TYPE": (422, "变更类型非法"),
     "INFEASIBLE": (409, "当前约束下无可行方案，请调整条件后重试"),
     "INTERNAL": (500, "服务内部错误"),

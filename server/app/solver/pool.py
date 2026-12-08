@@ -1,10 +1,10 @@
 """求解进程池（§13 并发保护）：独立进程、并发=1、Redis 互斥锁 lock:solve。
 
-Redis 不可用时降级为进程内互斥；排队超限返回排队提示。
+Redis 不可用时降级为进程内互斥。**锁被占用时抛 `SolveBusy`**，由调用方转成
+HTTP 429 `RATE_LIMITED`——不再返回 None 让上层静默绕过互斥直解。
 """
 from __future__ import annotations
 
-import os
 from concurrent.futures import ProcessPoolExecutor
 from typing import Any
 
@@ -12,6 +12,10 @@ from app.core.config import get_settings
 
 _pool: ProcessPoolExecutor | None = None
 MAX_QUEUE = 10
+
+
+class SolveBusy(Exception):
+    """求解互斥锁被占用（同一时刻只允许一个求解）。调用方应转 429 RATE_LIMITED。"""
 
 
 def _get_pool() -> ProcessPoolExecutor:
@@ -65,17 +69,17 @@ def solve_isolated(payload: dict[str, Any]) -> dict[str, Any]:
     return {"feasible": outcome.feasible, "reason": outcome.reason, "plan": outcome.plan, "stats": outcome.stats}
 
 
-def solve_queued(payload: dict[str, Any]) -> dict[str, Any] | None:
-    """带互斥与排队上限的求解入口；排队超限返回 None（HTTP 层转 RATE_LIMITED）。"""
+def solve_queued(payload: dict[str, Any]) -> dict[str, Any]:
+    """带互斥的求解入口。
+
+    锁被占用 → 抛 `SolveBusy`（调用方转 429 RATE_LIMITED）；
+    池故障/超时 → 原样抛出，由调用方按部署档位决定是否降级直解。
+    """
     lock = _RedisLock()
     if not lock.acquire():
-        return None
+        raise SolveBusy("solve lock is held by another request")
     try:
         future = _get_pool().submit(solve_isolated, payload)
         return future.result(timeout=get_settings().solver_timeout * 4)
     finally:
         lock.release()
-
-
-def _worker_index() -> int:
-    return int(os.environ.get("WORKER_INDEX", "0"))

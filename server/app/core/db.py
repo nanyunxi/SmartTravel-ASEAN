@@ -1,7 +1,8 @@
 """SQLAlchemy 引擎与会话。Redis 不做唯一数据源（§2.3 硬规则 6 层约束）。"""
 from __future__ import annotations
 
-from collections.abc import Generator
+from collections.abc import Generator, Iterator
+from contextlib import contextmanager
 
 from sqlalchemy import create_engine
 from sqlalchemy.orm import Session, sessionmaker
@@ -50,3 +51,25 @@ def new_session() -> Session:
     get_engine()
     assert _session_factory is not None
     return _session_factory()
+
+
+@contextmanager
+def session_scope() -> Iterator[Session]:
+    """非请求上下文（调度器 / 后台脚本）专用。
+
+    `get_db` 是 FastAPI 依赖风格生成器：yield 之后的 commit/rollback/close 只在生成器被
+    耗尽或关闭时才执行，`next(get_db())` 会令生成器永久挂起——后台任务永不 commit、
+    Session 永不 close，导致写入随连接回收被回滚、连接池耗尽挂死。这里用 `with` 保证
+    退出时 commit、异常时 rollback 并向上抛，始终关闭连接。
+    """
+    get_engine()
+    assert _session_factory is not None
+    db = _session_factory()
+    try:
+        yield db
+        db.commit()
+    except Exception:
+        db.rollback()
+        raise
+    finally:
+        db.close()

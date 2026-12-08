@@ -6,11 +6,13 @@ CONFLICT / PLAN_READY → EXPLAIN → PERSIST → DONE；失败走 FAIL_SOFT。
 编排器不排序、不产出数字：排序/时间/价格由 solver 与 fact_records 给出，解释文本由
 受控模板 + 槽位渲染（§2.3 铁律 2）。LLM 不可用时走规则抽取兜底（§5.7）。
 规约：async 编排层内禁止直接调用同步 DB/求解函数；必须经 anyio.to_thread.run_sync 移出事件循环。
+滚动摘要（CompressionService）为后续项（蓝图 §9.3）：本迭代不实例化，启用时在 EXTRACT 上下文组装处接入。
 """
 from __future__ import annotations
 
 import functools
 import re
+import time
 from contextvars import ContextVar
 from dataclasses import dataclass
 from typing import Any, AsyncIterator
@@ -22,8 +24,7 @@ from sqlalchemy.orm import Session
 from app.agent import locale as locale_mod
 from app.agent.intent_router import IntentRouter
 from app.agent.memory import MemoryService
-from app.agent.compression import CompressionService
-from app.agent.runner import Runner
+from app.agent.runner import Runner, ToolResult
 from app.agent.prompts import templates
 from app.agent.prompts.schema import EXTRACT_PROMPT, ExtractOut
 from app.agent.tools import get_poi, render_explanation
@@ -249,7 +250,6 @@ class AgentFSM:
         # 智能体落地模块（落地设计 §4/§6/§9）：全部防御性接线，配置关闭时不改变现有行为
         self.runner = Runner()                      # 执行预算 / trace
         self.memory = MemoryService()               # 长期记忆召回
-        self.compression = CompressionService()     # 滚动摘要（默认关闭）
         self.scope_guard = ScopeGuard()             # 作用域守卫
         self._scope = self._build_scope()
 
@@ -424,6 +424,11 @@ class AgentFSM:
         async for ev in self._continue_after_slots():
             yield ev
 
+    def _budget_warning(self) -> dict:
+        """执行预算耗尽的 warning（非错误，不入 ERROR_CATALOG）。"""
+        return self._ev("warning", {"code": "BUDGET_EXHAUSTED",
+                                    "message": "执行预算不足，已跳过剩余步骤", "refs": []})
+
     async def _continue_after_slots(self) -> AsyncIterator[dict]:
         raw = self.conv.slots
         slots = SlotsIn(**raw) if isinstance(raw, dict) else (raw or SlotsIn(locale=self.locale))
@@ -433,8 +438,41 @@ class AgentFSM:
             yield self._ev("done", {"message_id": 0, "latency_ms": 0, "awaiting_user": True, "await": "origin"})
             return
 
+        # ---- RETRIEVE：真实执行 search_facts，恒 ok 占位事件已删除 ----
+        if self.runner.budget.budget_exhausted():
+            yield self._budget_warning()
+            yield self._state_ev("PERSIST")
+            yield self._ev("done", {"message_id": 0, "latency_ms": 0, "awaiting_user": False})
+            return
+
         yield self._state_ev("RETRIEVE")
-        yield self._ev("tool", {"name": "search_facts", "status": "ok", "ms": 0})
+        # 作用域守卫：先把工具调用交给 ScopeGuard；拒绝则只 yield rejected 事件，不执行工具
+        guard = self.scope_guard.check_tool_call(
+            "search_facts", {"keywords": " ".join(list(slots.interests or []) + list(slots.diet or []))}, self._scope
+        )
+        if not guard.allowed:
+            yield self._ev("tool", {"name": "search_facts", "status": "rejected", "code": guard.code})
+        elif self.db is None:
+            # 测试/无 DB 场景：不能声称检索成功（禁止恒 ok 占位），如实标记 skipped
+            yield self._ev("tool", {"name": "search_facts", "status": "skipped", "code": "NO_DB"})
+        else:
+            from app.agent.tools import search_facts as _search_facts
+
+            # 真实工具执行含 DB 查询：与 P0-1 同口径，经 to_thread 移出事件循环
+            t0 = time.monotonic()
+            rows = await anyio.to_thread.run_sync(
+                functools.partial(_search_facts, self.db, keywords=" ".join(slots.interests or []))
+            )
+            ms = int((time.monotonic() - t0) * 1000)
+            self.runner.trace.record_tool(ToolResult(name="search_facts", status="ok", data=len(rows)))
+            yield self._ev("tool", {"name": "search_facts", "status": "ok", "ms": ms, "count": len(rows)})
+
+        # ---- SOLVE ----
+        if self.runner.budget.budget_exhausted():
+            yield self._budget_warning()
+            yield self._state_ev("PERSIST")
+            yield self._ev("done", {"message_id": 0, "latency_ms": 0, "awaiting_user": False})
+            return
         yield self._state_ev("SOLVE")
 
         itinerary, detail = await self._solve(slots)
@@ -461,6 +499,12 @@ class AgentFSM:
         yield self._state_ev("PLAN_READY")
         yield self._ev("plan", {"itinerary_id": itinerary.id, "plan": itinerary.plan_json})
 
+        # ---- EXPLAIN ----
+        if self.runner.budget.budget_exhausted():
+            yield self._budget_warning()
+            yield self._state_ev("PERSIST")
+            yield self._ev("done", {"message_id": 0, "latency_ms": 0, "awaiting_user": False})
+            return
         yield self._state_ev("EXPLAIN")
         # render_explanation 含 DB 查询（事实/中文名），属同步重活。
         # SQLAlchemy Session 非线程安全：这里只把对该 Session 的使用串行移到工作线程，
