@@ -161,7 +161,20 @@ def ticket_for(facts: list[FactRecord], party: dict[str, int]) -> Ticket:
 
 # ---------------- 台账读取 ----------------
 
-def load_facts(db: Session, poi_ids: set[int] | None = None, statuses: set[str] | None = None) -> dict[int, list[FactRecord]]:
+_ACTIVE: frozenset[str] = frozenset({"active"})
+
+
+def load_facts(
+    db: Session,
+    poi_ids: set[int] | None = None,
+    statuses: set[str] | None = _ACTIVE,  # type: ignore[assignment]
+) -> dict[int, list[FactRecord]]:
+    """按 POI 分组加载事实。
+
+    FIX-17：默认只取 status="active"（行程生成链路只关心可用事实）。
+    显式传 `statuses=None` 才表示"全量"（管理端统计/校验等场景）。
+    此前默认全量，fact_records 增长后每次行程生成都全表扫。
+    """
     q = db.query(FactRecord)
     if poi_ids is not None:
         if not poi_ids:

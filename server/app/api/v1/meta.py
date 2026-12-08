@@ -5,9 +5,8 @@ from fastapi import APIRouter, Depends, Request
 from sqlalchemy import text
 from sqlalchemy.orm import Session
 
-from app.api.deps import get_guest_id
 from app.core.config import get_settings
-from app.core.db import get_db, get_engine
+from app.core.db import get_db
 from app.core.security import new_device_id, sign_guest_token
 
 router = APIRouter(tags=["meta"])
@@ -56,16 +55,11 @@ def health(db: Session = Depends(get_db)) -> dict:
     return {"status": "ok" if pg_ok and redis_ok else "degraded", "pg": pg_ok, "redis": redis_ok}
 
 
-@router.get("/db-ping")
-def db_ping() -> dict:
-    """引擎连通性（不含会话依赖），供部署自检。"""
-    try:
-        with get_engine().connect() as conn:
-            conn.execute(text("SELECT 1"))
-        return {"ok": True}
-    except Exception as exc:
-        return {"ok": False, "error": type(exc).__name__}
+@router.get("/healthz")
+def healthz() -> dict:
+    """存活探针（FIX-18）：只做进程级检查，不碰 DB/Redis。
 
-
-def guest_id_dep() -> dict:
-    return Depends(get_guest_id)
+    部署自检请用 /health（含 pg/redis 连通性）。/db-ping 已删除：
+    它无鉴权地暴露内部错误类型，且与 /health 职责重复。
+    """
+    return {"ok": True}

@@ -465,6 +465,7 @@ export default {
     FACT_EXPIRED: 'Info may have changed — verify on site',
     TRANSLATION_UNAVAILABLE: 'Translation temporarily unavailable — showing Chinese original',
     VALIDATION_ERROR: 'Invalid input — please check',
+    EMAIL_TAKEN: 'This email is already registered — please sign in',
     INTERNAL: 'Internal error — please retry',
     NO_FIT: 'No insertable slot that day',
     POI_BLOCKED: 'Not schedulable yet (insufficient evidence or status pending)',

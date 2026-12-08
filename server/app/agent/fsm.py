@@ -27,7 +27,7 @@ from app.agent.intent_router import IntentRouter
 from app.agent.memory import MemoryService
 from app.agent.runner import Runner, ToolResult
 from app.agent.prompts import templates
-from app.agent.prompts.schema import EXTRACT_PROMPT, ExtractOut
+from app.agent.prompts.schema import ExtractOut
 from app.agent.tools import get_poi, render_explanation
 from app.agent.tools.scope_guard import ScopeGuard, TravelScope
 from app.core import clock
@@ -599,7 +599,8 @@ class AgentFSM:
             title=svc.default_title(slots), request_json=slots.model_dump(), plan_json=plan, status=status,
             solver_stats={"feasible": True, "optimal": False, "solve_ms": 0, "dropped": [],
                           "relaxations": opt.get("stats", {}).get("relaxations", [])},
-            validator_report=report, facts_snapshot=svc.fact_ids_of(plan), share_token=svc._new_share_token(), version=1,
+            # FIX-14：与 svc.generate_itinerary 一致，创建时不签发分享令牌
+            validator_report=report, facts_snapshot=svc.fact_ids_of(plan), share_token=None, version=1,
         )
         self.db.add(it)
         self.db.flush()

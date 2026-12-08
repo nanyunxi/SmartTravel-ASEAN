@@ -14,6 +14,8 @@ services:
     env_file: .env
     expose: ["8000"]
     # Redis 横切落地前必须单 worker；FIX-06/08 完成后可恢复多 worker（同步修改此处）
+    # --limit-concurrency 200：SSE 长连接会长期占用 worker 并发额度，
+    # 设上限可避免突发连接打满内存；超出直接返回 503，由 nginx 重试。
     command: uvicorn app.main:app --host 0.0.0.0 --port 8000 --workers 1 --limit-concurrency 200
     depends_on: [pg, redis]
     mem_limit: 512m
@@ -23,13 +25,16 @@ services:
     env_file: .env
     depends_on: [pg, redis]
     command: python -m app.scheduler.main
-    mem_limit: 64m
+    # FIX-18：64m 对 APScheduler + SQLAlchemy + jieba 偏紧，易被 OOM kill；提到 128m
+    mem_limit: 128m
 
   pg:
     image: postgres:16-alpine
     environment:
       POSTGRES_USER: zy
-      POSTGRES_PASSWORD: ${PG_PASSWORD:-changeme}
+      # FIX-18：无默认值。缺失 PG_PASSWORD 时 compose 直接报错启动，
+      # 避免用 changeme 这种弱口令把生产库暴露出去。
+      POSTGRES_PASSWORD: ${PG_PASSWORD:?err: PG_PASSWORD 未设置（见 deploy/.env.example）}
       POSTGRES_DB: zhiyou
     command: postgres -c shared_buffers=256MB -c work_mem=8MB
     volumes:

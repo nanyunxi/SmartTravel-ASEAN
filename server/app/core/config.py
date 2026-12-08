@@ -23,6 +23,9 @@ class Settings:
             raise RuntimeError(f"缺少必填环境变量: {', '.join(missing)}（见 deploy/.env.example）")
 
         self.app_env: str = os.environ.get("APP_ENV", "prod")
+        # CORS（FIX-18）：逗号分隔的来源白名单；留空=关闭跨域。
+        # 非 prod 且留空时，main.create_app 会放行 http://localhost:5173（Vite 开发服务器）。
+        self.cors_origins: str = os.environ.get("CORS_ORIGINS", "")
         self.app_secret: str = os.environ["APP_SECRET"]
         self._check_secret()
         self.database_url: str = os.environ["DATABASE_URL"]

@@ -121,6 +121,61 @@ def build_deepseek_model() -> OpenAIChatModel:
     return OpenAIChatModel(model_name=s.deepseek_model, provider=provider)
 
 
+# FIX-16：模型对象复用。OpenAIChatModel/Provider 内部持有 httpx 连接池，
+# 每次调用新建等于每请求新建连接池（无连接复用、TLS 握手开销、fd 泄漏风险）。
+# 这里按"配置指纹"缓存，配置变更（换 key/base_url/model）时自动重建。
+_model_cache: dict[str, Any] = {}
+
+
+def _cache_key(*parts: Any) -> str:
+    return "|".join(str(p) for p in parts)
+
+
+def get_deepseek_model() -> OpenAIChatModel:
+    """复用 DeepSeek 模型实例（连接池级复用）。"""
+    s = get_settings()
+    key = _cache_key("ds", s.deepseek_base_url, s.deepseek_model, s.deepseek_api_key[:8])
+    hit = _model_cache.get(key)
+    if hit is None:
+        hit = build_deepseek_model()
+        _model_cache[key] = hit
+    return hit
+
+
+def get_litellm_model() -> OpenAIChatModel:
+    """复用 LiteLLM 兼容端点模型实例。"""
+    s = get_settings()
+    key = _cache_key("lite", s.litellm_model, s.llm1_base_url or s.deepseek_base_url,
+                     (s.llm1_api_key or s.deepseek_api_key)[:8])
+    hit = _model_cache.get(key)
+    if hit is None:
+        hit = build_litellm_model()
+        _model_cache[key] = hit
+    return hit
+
+
+def reset_models() -> None:
+    """测试用：清空模型缓存（配置变更后也应由调用方触发）。"""
+    _model_cache.clear()
+
+
+async def aclose() -> None:
+    """关闭缓存的模型客户端连接池（app/main.py lifespan shutdown 调用）。
+
+    pydantic-ai 的 OpenAIProvider 内部持有 AsyncOpenAI → httpx.AsyncClient；
+    进程退出前主动关闭，避免 "Unclosed client session" 告警与 fd 泄漏。
+    """
+    for model in list(_model_cache.values()):
+        client = getattr(getattr(model, "client", None), "_client", None)
+        closer = getattr(client, "close", None)
+        if callable(closer):
+            try:
+                await closer()
+            except Exception:
+                pass
+    _model_cache.clear()
+
+
 def build_litellm_model() -> OpenAIChatModel:
     """LiteLLM 兼容端点（同 OpenAI 协议）。未配置 base_url 时复用 LLM_1_BASE_URL。"""
     s = get_settings()
@@ -297,7 +352,8 @@ async def complete(
     channels: list[Any] = []
     deepseek_err: Exception | None = None
     try:
-        channels.append(build_deepseek_model())
+        # 复用缓存的模型实例（连接池级复用，FIX-16）
+        channels.append(get_deepseek_model())
     except Exception as exc:  # 未配置 key 等
         deepseek_err = exc
 
@@ -315,7 +371,7 @@ async def complete(
     # 多渠道 fallback：仅当配置了 litellm
     if s.litellm_model:
         try:
-            lite = build_litellm_model()
+            lite = get_litellm_model()
             return await _complete_once(lite, messages, json_mode=json_mode,
                                         temperature=temperature, max_tokens=max_tokens)
         except Exception as exc:

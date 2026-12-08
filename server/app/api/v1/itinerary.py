@@ -24,10 +24,9 @@ from app.core import kv
 from app.core.errors import ApiError
 from app.core.net import client_ip
 from app.core.quota import check_anon_quota
-from app.core.security import new_share_token
+from app.schemas.admin import LockIn
 from app.models import Itinerary, User
 from app.schemas.itinerary import ItineraryCreate, ReplanIn
-from app.schemas.slots import SlotsIn
 from app.services import itinerary as svc
 
 router = APIRouter(prefix="/itineraries", tags=["itinerary"])
@@ -270,13 +269,14 @@ def _replan_diff(before: dict, after: dict) -> dict:
 @router.post("/{itinerary_id}/locks")
 def lock_poi(
     itinerary_id: int,
-    body: dict,
+    body: LockIn,
     db: Session = Depends(get_db),
     user: User = Depends(get_current_user),
 ) -> dict[str, Any]:
     it = _load_owned(db, itinerary_id, user)
-    poi_id = int(body.get("poi_id"))
-    day_index = int(body.get("day_index") or 1)
+    # poi_id/day_index 的类型与范围已由 LockIn 保证
+    poi_id = body.poi_id
+    day_index = body.day_index
     change = {"type": "lock", "poi_id": poi_id, "day_index": day_index}
     from app.solver.replan import apply_lock_change, check_locked_day
 

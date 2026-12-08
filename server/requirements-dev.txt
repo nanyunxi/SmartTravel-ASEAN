@@ -1,0 +1,6 @@
+# 开发/测试依赖（运行时依赖见 requirements.txt）
+# 安装：pip install -r requirements.txt -r requirements-dev.txt
+pytest==8.3.4
+pytest-asyncio==0.25.0
+ruff==0.8.6
+mypy==1.14.1

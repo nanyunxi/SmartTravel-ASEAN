@@ -465,6 +465,7 @@ export default {
     FACT_EXPIRED: '信息可能已变更，请现场确认',
     TRANSLATION_UNAVAILABLE: '译文暂不可用，已显示中文原文',
     VALIDATION_ERROR: '输入有误，请检查',
+    EMAIL_TAKEN: '该邮箱已注册，请直接登录',
     INTERNAL: '内部错误，请重试',
     NO_FIT: '当天没有可插入的时段',
     POI_BLOCKED: '该点位暂不可排程（依据不足或状态待确认）',

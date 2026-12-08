@@ -20,6 +20,7 @@ from datetime import UTC, datetime
 import jwt
 from fastapi import APIRouter, Depends
 from pydantic import BaseModel, EmailStr, Field
+from sqlalchemy.exc import IntegrityError
 from sqlalchemy.orm import Session
 
 from app.api.deps import get_current_user
@@ -76,7 +77,13 @@ def register(body: RegisterIn, db: Session = Depends(get_db)) -> dict:
     user = User(email=body.email.lower(), password_hash=hash_password(body.password), role="user",
                 display_name=body.display_name or body.email.split("@")[0], locale=body.locale)
     db.add(user)
-    db.flush()
+    try:
+        db.flush()
+    except IntegrityError:
+        # 并发注册同一邮箱：上面的 ilike 预查存在 TOCTOU 窗口，唯一约束才是最终防线。
+        # 不捕获会变成 500（FIX-13）。
+        db.rollback()
+        raise ApiError("EMAIL_TAKEN", "该邮箱已注册") from None
     refresh, jti = issue_refresh_token(user.id)
     user.refresh_jti = jti
     return _session_payload(user, refresh)

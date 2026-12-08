@@ -465,6 +465,7 @@ export default {
     FACT_EXPIRED: 'Thông tin có thể đã đổi — hãy xác nhận tại chỗ',
     TRANSLATION_UNAVAILABLE: 'Bản dịch tạm thời không có — hiển thị nguyên văn tiếng Trung',
     VALIDATION_ERROR: 'Dữ liệu không hợp lệ — hãy kiểm tra',
+    EMAIL_TAKEN: 'Email này đã được đăng ký — vui lòng đăng nhập',
     INTERNAL: 'Lỗi nội bộ — hãy thử lại',
     NO_FIT: 'Ngày đó không còn chỗ chèn',
     POI_BLOCKED: 'Chưa thể xếp lịch (thiếu căn cứ hoặc chờ xác nhận)',

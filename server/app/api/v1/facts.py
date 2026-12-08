@@ -59,7 +59,7 @@ def list_facts(
     _user: object = Depends(get_current_user),
 ) -> list[dict[str, Any]]:
     if category is not None and category not in CATEGORIES:
-        raise ValueError("category 非法")  # 由全局校验处理为 500 前，先手动转
+        raise ApiError("VALIDATION_ERROR", "category 必须属于五类之一")
     q = db.query(FactRecord).filter(FactRecord.status == "active")
     if fact_key:
         q = q.filter(FactRecord.fact_key == fact_key)

@@ -23,8 +23,15 @@ from app.core import clock
 from app.core.db import get_db
 from app.core.errors import ApiError
 from app.core.logging import log, request_id_var, setup_logging  # noqa: F401
+from app.schemas.admin import (
+    EvalRunIn,
+    FactPatchIn,
+    FactReviewIn,
+    FeedbackReviewIn,
+    PoiPatchIn,
+)
 from app.models import (
-    AuditLog, EvalItem, EvalRun, FactFeedback, FactRecord, FactSource, ImportBatch, Poi, User,
+    AuditLog, EvalRun, FactFeedback, FactRecord, FactSource, ImportBatch, Poi,
 )
 
 router = APIRouter(prefix="/admin", tags=["admin"])
@@ -46,7 +53,11 @@ def _parse_date(value: str | None) -> date | None:
 @router.post("/imports")
 async def upload_import(file: UploadFile, db: Session = Depends(get_db), admin: object = Depends(get_admin)) -> dict:
     raw = await file.read()
-    text_data = raw.decode("utf-8-sig")
+    try:
+        text_data = raw.decode("utf-8-sig")
+    except UnicodeDecodeError:
+        # 非 UTF-8 文件原先会直接 500，这里转成可读的业务错误
+        raise ApiError("IMPORT_SCHEMA_ERROR", "文件编码必须是 UTF-8") from None
     filename = file.filename or "upload.csv"
     errors: list[dict] = []
     ok_rows: list[dict] = []
@@ -132,14 +143,28 @@ async def upload_import(file: UploadFile, db: Session = Depends(get_db), admin: 
         db.flush()  # 留痕但不落 facts
         return {"batch_id": batch.id, "ok": False, "ok_count": 0, "error_count": len(errors), "errors": errors[:20]}
 
+    # FIX-17：原实现每行 FactSource 单独 flush()，200 行 CSV 就是 200 次往返。
+    # 改为"批量 add → 一次 flush 拿 id → 批量 add 记录"，全程最多 2 次 flush。
+    srcs: list[FactSource] = []
     for r in ok_rows:
         src = FactSource(title=r["source_title"], publisher=r["publisher"] or None, url=r["source_url"] or None,
                          source_type="official", fetched_at=datetime.now(UTC))
         db.add(src)
-        db.flush()
-        poi = db.query(Poi).filter(Poi.amap_id == r["poi_amap_id"]).first() if r["poi_amap_id"] else None
+        srcs.append(src)
+    if srcs:
+        db.flush()  # 一次拿齐所有 src.id
+
+    # POI amap_id → id 映射：一次查询，避免逐行 query（原实现每行一次 SELECT）
+    amap_ids = {r["poi_amap_id"] for r in ok_rows if r["poi_amap_id"]}
+    poi_map: dict[str, int] = {}
+    if amap_ids:
+        for p in db.query(Poi).filter(Poi.amap_id.in_(amap_ids)).all():
+            poi_map[p.amap_id] = p.id
+
+    for r, src in zip(ok_rows, srcs):
+        poi_id = poi_map.get(r["poi_amap_id"]) if r["poi_amap_id"] else None
         rec = FactRecord(
-            fact_key=r["fact_key"], category=r["category"], poi_id=poi.id if poi else None,
+            fact_key=r["fact_key"], category=r["category"], poi_id=poi_id,
             question=r["question"], answer_value=json.loads(r["answer_value"]) if r["answer_value"] else None,
             answer_text=r["answer_text"], source_id=src.id, source_quote=r["source_quote"],
             locator=r["locator"] or None, fetched_at=datetime.combine(_parse_date(r["fetched_at"]), datetime.min.time(), tzinfo=UTC),
@@ -216,32 +241,29 @@ def list_facts(
     return {"items": [_fact_out(r, sources) for r in rows], "next_cursor": _cursor_encode(offset, limit, total)}
 
 
-class FactPatchBody:
-    pass
-
-
 @router.patch("/facts/{fact_id}")
 def patch_fact(
     fact_id: int,
-    body: dict,
+    body: FactPatchIn,
     db: Session = Depends(get_db),
     admin: object = Depends(get_admin),
 ) -> dict:
     rec = db.get(FactRecord, fact_id)
     if rec is None:
         raise ApiError("NOT_FOUND", "事实不存在")
-    if "answer_value" in body:
-        rec.answer_value = body["answer_value"]
-    if "answer_text" in body:
-        rec.answer_text = body["answer_text"]
-    if "source_quote" in body:
-        if len(body["source_quote"]) < 15:
-            raise ApiError("VALIDATION_ERROR", "source_quote 原文片段不足 15 字")
-        rec.source_quote = body["source_quote"]
-    if "valid_until" in body:
-        rec.valid_until = _parse_date(body["valid_until"])
-    if "review_due_at" in body:
-        rec.review_due_at = _parse_date(body["review_due_at"])
+    # exclude_unset：只改调用方显式传入的字段（保持原"in body"语义）
+    patch = body.model_dump(exclude_unset=True)
+    if "answer_value" in patch:
+        rec.answer_value = patch["answer_value"]
+    if "answer_text" in patch:
+        rec.answer_text = patch["answer_text"]
+    if "source_quote" in patch:
+        # 长度已由 FactPatchIn.source_quote 的 min_length=15 保证
+        rec.source_quote = patch["source_quote"]
+    if "valid_until" in patch:
+        rec.valid_until = _parse_date(patch["valid_until"])
+    if "review_due_at" in patch:
+        rec.review_due_at = _parse_date(patch["review_due_at"])
     db.add(AuditLog(actor_id=admin.id, action="fact_update", target_type="fact_records", target_id=str(fact_id), payload={}))
     db.flush()
     return _fact_out(rec)
@@ -250,19 +272,18 @@ def patch_fact(
 @router.post("/facts/{fact_id}/review")
 def review_fact(
     fact_id: int,
-    body: dict | None = None,
+    body: FactReviewIn | None = None,
     db: Session = Depends(get_db),
     admin: object = Depends(get_admin),
 ) -> dict:
     rec = db.get(FactRecord, fact_id)
     if rec is None:
         raise ApiError("NOT_FOUND", "事实不存在")
-    body = body or {}
-    if body.get("review_due_at"):
-        rec.review_due_at = _parse_date(body["review_due_at"])
+    if body is not None and body.review_due_at:
+        rec.review_due_at = _parse_date(body.review_due_at)
     else:
         rec.review_due_at = clock.today() + timedelta(days=180)
-    if body.get("refetched"):
+    if body is not None and body.refetched:
         rec.fetched_at = datetime.now(UTC)
     rec.status = "active"
     db.add(AuditLog(actor_id=admin.id, action="fact_review", target_type="fact_records", target_id=str(fact_id), payload={"review_due_at": str(rec.review_due_at)}))
@@ -312,30 +333,27 @@ def list_pois(
 @router.patch("/pois/{poi_id}")
 def patch_poi(
     poi_id: int,
-    body: dict,
+    body: PoiPatchIn,
     db: Session = Depends(get_db),
     admin: object = Depends(get_admin),
 ) -> dict:
     p = db.get(Poi, poi_id)
     if p is None:
         raise ApiError("NOT_FOUND", "POI 不存在")
-    if "name_vi" in body:
-        p.name_vi = body["name_vi"]
-    if "name_en" in body:
-        p.name_en = body["name_en"]
-    if "stay_minutes" in body:
-        p.stay_minutes = int(body["stay_minutes"])
-    if "walk_intensity" in body:
-        wi = int(body["walk_intensity"])
-        if not 1 <= wi <= 3:
-            raise ApiError("VALIDATION_ERROR", "walk_intensity 必须在 1–3")
-        p.walk_intensity = wi
-    if "lang_service" in body:
-        p.lang_service = bool(body["lang_service"])
-    if "status" in body:
-        if body["status"] not in ("active", "review", "offline"):
-            raise ApiError("VALIDATION_ERROR", "status 非法")
-        p.status = body["status"]
+    # 类型与范围（stay_minutes 1–600、walk_intensity 1–3、status 枚举）已由模型保证
+    patch = body.model_dump(exclude_unset=True)
+    if "name_vi" in patch:
+        p.name_vi = patch["name_vi"]
+    if "name_en" in patch:
+        p.name_en = patch["name_en"]
+    if "stay_minutes" in patch:
+        p.stay_minutes = patch["stay_minutes"]
+    if "walk_intensity" in patch:
+        p.walk_intensity = patch["walk_intensity"]
+    if "lang_service" in patch:
+        p.lang_service = patch["lang_service"]
+    if "status" in patch:
+        p.status = patch["status"]
     db.add(AuditLog(actor_id=admin.id, action="poi_update", target_type="pois", target_id=str(poi_id), payload={}))
     db.flush()
     return _poi_out(p)
@@ -370,7 +388,7 @@ def list_feedback(
 @router.patch("/feedback/{feedback_id}")
 def review_feedback(
     feedback_id: int,
-    body: dict,
+    body: FeedbackReviewIn,
     db: Session = Depends(get_db),
     admin: object = Depends(get_admin),
 ) -> dict:
@@ -378,9 +396,7 @@ def review_feedback(
     fb = db.get(FactFeedback, feedback_id)
     if fb is None:
         raise ApiError("NOT_FOUND", "反馈不存在")
-    action = body.get("action")
-    if action not in ("accept", "reject", "hold"):
-        raise ApiError("VALIDATION_ERROR", "action 必须为 accept/reject/hold")
+    action = body.action  # 枚举已由 FeedbackReviewIn 保证
     fb.status = {"accept": "accepted", "reject": "rejected", "hold": "held"}[action]
     fb.reviewed_by = admin.id
     fb.reviewed_at = datetime.now(UTC)
@@ -404,15 +420,13 @@ def review_feedback(
 
 @router.post("/eval/runs")
 def create_eval_run(
-    body: dict,
+    body: EvalRunIn,
     db: Session = Depends(get_db),
     admin: object = Depends(get_admin),
 ) -> dict:
-    tier = body.get("tier")
-    if tier not in ("bare", "rag", "validated"):
-        raise ApiError("VALIDATION_ERROR", "tier 必须为 bare/rag/validated")
+    tier = body.tier  # 枚举已由 EvalRunIn 保证
     run = EvalRun(
-        tier=tier, dataset_version=body.get("dataset_version", "v1"), started_at=datetime.now(UTC),
+        tier=tier, dataset_version=body.dataset_version or "v1", started_at=datetime.now(UTC),
         metrics=None, operator_id=admin.id,
     )
     db.add(run)

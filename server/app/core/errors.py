@@ -25,6 +25,7 @@ ERROR_CATALOG: dict[str, tuple[int, str]] = {
     "ANON_QUOTA_EXCEEDED": (429, "今日匿名生成次数已达上限，请登录后使用"),
     "ANON_BUDGET_EXHAUSTED": (503, "匿名通道今日额度已用完，请登录后使用"),
     "VALIDATION_ERROR": (422, "请求参数校验失败"),
+    "EMAIL_TAKEN": (409, "该邮箱已注册"),
     "RATE_LIMITED": (429, "请求过于频繁，请稍后重试"),
     "LLM_TIMEOUT": (504, "行程已生成，解释暂不可用"),
     "LLM_UNAVAILABLE": (503, "解释服务暂时不可用，行程已保留"),

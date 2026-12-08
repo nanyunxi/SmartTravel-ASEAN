@@ -1,0 +1,20 @@
+# ruff 最小可用配置（FIX-15）
+# 只做低争议检查：语法错误、未定义名、未用导入、import 排序。
+line-length = 110
+target-version = "py311"
+
+exclude = [
+    "alembic/versions",
+    ".venv",
+    "__pycache__",
+]
+
+[lint]
+select = ["E", "F", "W", "I"]
+ignore = [
+    "E501",  # 行宽由 line-length 控制，不重复报错
+]
+
+[lint.per-file-ignores]
+# 测试允许 assert 与长行
+"tests/**" = ["E501"]

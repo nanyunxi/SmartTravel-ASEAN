@@ -281,19 +281,16 @@ def generate_itinerary(
         solver_stats=result.get("stats"),
         validator_report=report,
         facts_snapshot=fact_ids_of(plan),
-        share_token=_new_share_token(),
+        # FIX-14：创建时不签发分享令牌（最小权限）。分享令牌只在
+        # POST /itineraries/{id}/share 时由 security.new_share_token() 生成，
+        # 与 share.py 的"所有者显式创建/换发、DELETE 撤销"语义一致。
+        share_token=None,
         version=1,
     )
     if persist:
         db.add(itinerary)
         db.flush()
     return itinerary, to_detail(itinerary, conflict_options=[])
-
-
-def _new_share_token() -> str:
-    import secrets
-
-    return secrets.token_urlsafe(12)[:16]
 
 
 def to_detail(itinerary: Itinerary, conflict_options: list[dict] | None = None) -> dict:

@@ -6,6 +6,7 @@
 """
 from __future__ import annotations
 
+import asyncio
 import json
 from typing import Any, AsyncIterator
 
@@ -168,26 +169,47 @@ async def send_message(
     replay_seq = int(last_event_id) if last_event_id and last_event_id.isdigit() else 0
 
     async def gen() -> AsyncIterator[str]:
+        """SSE 生成器（FIX-12 两段式提交语义）。
+
+        - 第一段（用户消息 + 槽位 + generation）已在 run_stream 开头提交，断开也保留；
+        - 第二段（assistant 内容）在本函数 finally 提交；
+        - 客户端中途断开（CancelledError/GeneratorExit）时只回滚第二段，
+          避免落库"用户消息在、assistant 残缺"的半轮状态。
+        """
         # 请求级会话在返回 StreamingResponse 后、响应体开始流式之前就已被 get_db 收尾
         # （commit + close，FastAPI 依赖收尾先于生成器执行）。流内必须自开会话，否则本轮的
         # 会话槽位 / 标题 / 消息写入会落在已关闭的会话上、无法落库。
         stream_db = new_session()
+        assistant_done = False
         try:
             conv_stream = chat_svc.get_conversation(stream_db, owner, conv_id)
             for ev in chat_svc.replay_events(conv_id, replay_seq):
                 yield _sse(ev["event"], ev["data"])
             try:
                 async for ev in chat_svc.run_stream(stream_db, conv_stream, input_dict, owner):
+                    if ev["event"] == "done":
+                        assistant_done = True
                     yield _sse(ev["event"], ev["data"], ev.get("id"))
             except ApiError as exc:
                 yield _sse("error", {"code": exc.code, "message": exc.message})
-            finally:
-                chat_svc.clear_stream_log(conv_id)
-                stream_db.commit()
+        except (asyncio.CancelledError, GeneratorExit):
+            # 客户端断开：只丢弃本轮 assistant 未完成部分（第一段已提交，用户输入保留）
+            stream_db.rollback()
+            chat_svc.clear_stream_log(conv_id)
+            raise
         except Exception:
             stream_db.rollback()
             raise
+        else:
+            # 正常走完：提交第二段（assistant 内容）
+            try:
+                stream_db.commit()
+            finally:
+                chat_svc.clear_stream_log(conv_id)
         finally:
+            # 断开/异常路径下也清理补发日志，避免残留 30 秒窗口数据
+            if not assistant_done:
+                chat_svc.clear_stream_log(conv_id)
             stream_db.close()
 
     return StreamingResponse(

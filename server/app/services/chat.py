@@ -11,6 +11,7 @@ import time
 from datetime import datetime, timezone
 from typing import Any, AsyncIterator
 
+from sqlalchemy.exc import OperationalError
 from sqlalchemy.orm import Session
 
 from app.agent.fsm import AgentFSM
@@ -207,18 +208,22 @@ async def run_stream(
 ) -> AsyncIterator[dict]:
     """执行一次对话轮，产出 SSE 事件（含递增 id）。
 
-    用户消息先落库；`done` 时把本轮 assistant 内容合并写入消息 content_json。
+    **两段式提交（FIX-12）**：
+    1. 第一段——本轮开始即提交"用户消息 + 槽位 + generation"，客户端中途断开也不会丢用户输入；
+    2. 第二段——`done` 后由调用方（api/v1/chat.py 的 gen）提交 assistant 内容。
+    断开时调用方只回滚第二段，用户消息保留。
     """
     anon = owner.get("user_id") is None
     fsm = AgentFSM(db, conv, anon=anon, user_id=owner.get("user_id"), guest_id=owner.get("guest_id"))
     sessions = SessionService()
 
     # 接受轮次：先落库用户消息与状态，再广播（落地设计 §3.3 / 蓝图 §2 accepted）。
-    # 防御性：老库未迁移新列时跳过，不影响既有对话链路。
+    # 防御性：仅在"老库未迁移新列"（OperationalError）时跳过；其他异常必须上抛，
+    # 否则真实故障会被静默吞掉（FIX-12）。
     try:
         sessions.accept(db, conv, {"text": input.get("text")})
-    except Exception:
-        pass
+    except OperationalError as exc:
+        log(logger, logging.WARNING, "session_state_legacy_skip", conv_id=conv.id, err=str(exc))
 
     text = input.get("text")
     if text:
@@ -231,6 +236,9 @@ async def run_stream(
     if conv.slots is None:
         conv.slots = SlotsIn(locale=(conv.slots or {}).get("locale") or "vi-VN").model_dump()
     db.flush()
+    # 第一段提交（FIX-12）：用户消息 + 槽位 + generation 立即落库。
+    # 之后客户端中途断开只回滚第二段（assistant），用户输入不丢。
+    db.commit()
 
     seq = 0
     assistant_content: dict[str, Any] = {}
@@ -264,8 +272,8 @@ async def run_stream(
                         db, conv, active_state="DONE" if not data.get("awaiting_user") else fsm._state,
                         slots=conv.slots, ask_round=conv.ask_round,
                     )
-                except Exception:
-                    pass
+                except OperationalError as exc:
+                    log(logger, logging.WARNING, "session_state_legacy_skip", conv_id=conv.id, err=str(exc))
                 # P1-9：trace 落库 + 完成轮次的偏好写入。写失败仅 log，不阻断响应。
                 try:
                     trace = fsm.runner.trace
