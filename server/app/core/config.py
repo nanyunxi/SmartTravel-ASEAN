@@ -68,6 +68,14 @@ class Settings:
         self.anon_ip_daily: int = int(os.environ.get("ANON_IP_DAILY", "5"))
         self.anon_llm_daily_budget: int = int(os.environ.get("ANON_LLM_DAILY_BUDGET", "200"))
 
+        # 登录用户 / 游客突发限流（FIX-08）
+        self.user_rate_per_min: int = int(os.environ.get("USER_RATE_PER_MIN", "10"))
+        self.user_daily: int = int(os.environ.get("USER_DAILY", "100"))
+        self.guest_burst_per_min: int = int(os.environ.get("GUEST_BURST_PER_MIN", "10"))
+        self.guest_session_per_hour: int = int(os.environ.get("GUEST_SESSION_PER_HOUR", "10"))
+        # 登录用户每日 LLM 预算（超限走规则兜底，不硬失败）
+        self.user_llm_daily_budget: int = int(os.environ.get("USER_LLM_DAILY_BUDGET", "50"))
+
         # 记忆保留
         self.memory_retention_days: int = int(os.environ.get("MEMORY_RETENTION_DAYS", "7"))
 

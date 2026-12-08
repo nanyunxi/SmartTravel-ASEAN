@@ -217,6 +217,37 @@ async def _complete_once(model: Any, messages: list[dict], *, json_mode: bool,
     return text, usage
 
 
+def llm_budget_exhausted(*, anon: bool, user_id: int | None) -> bool:
+    """LLM 日预算预检（FIX-08）。
+
+    - 匿名：全局匿名每日调用数 ≥ ANON_LLM_DAILY_BUDGET；
+    - 登录：该用户当日调用数 ≥ USER_LLM_DAILY_BUDGET。
+    超限时调用方返回 None 走规则兜底（不硬失败，保持行程可用）。
+    """
+    from app.core import clock
+    from app.core import quota as _q
+
+    s = get_settings()
+    if anon:
+        used = _q.daily_incr(f"anon:llm:{clock.today_iso()}", 0)
+        return used >= s.anon_llm_daily_budget
+    if user_id is not None:
+        used = _q.daily_incr(f"user:llm:{user_id}:{clock.today_iso()}", 0)
+        return used >= s.user_llm_daily_budget
+    return False
+
+
+def record_llm_call(*, anon: bool, user_id: int | None) -> None:
+    """真实 LLM 调用成功后计数（FIX-08：计费口径归位到调用点，而非消息入口）。"""
+    from app.core import clock
+    from app.core import quota as _q
+
+    if anon:
+        _q.daily_incr(f"anon:llm:{clock.today_iso()}")
+    elif user_id is not None:
+        _q.daily_incr(f"user:llm:{user_id}:{clock.today_iso()}")
+
+
 async def complete(
     messages: list[dict],
     *,

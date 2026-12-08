@@ -1,7 +1,7 @@
 """guest 与 meta 接口：游客令牌、配置、健康检查（§7.3）。"""
 from __future__ import annotations
 
-from fastapi import APIRouter, Depends
+from fastapi import APIRouter, Depends, Request
 from sqlalchemy import text
 from sqlalchemy.orm import Session
 
@@ -14,7 +14,15 @@ router = APIRouter(tags=["meta"])
 
 
 @router.post("/guest/session")
-def guest_session() -> dict:
+def guest_session(request: Request) -> dict:
+    # 限流（FIX-08）：按客户端 IP 每小时 10 次，防止刷游客令牌
+    from app.core import ratelimit as rl
+    from app.core.net import client_ip
+    from app.core.ratelimit import check_rate_limit
+
+    s = get_settings()
+    check_rate_limit(rl.ip_key(client_ip(request), "hour"), s.guest_session_per_hour, 3600)
+
     device_id = new_device_id()
     return {"guest_token": sign_guest_token(device_id), "device_id": device_id}
 

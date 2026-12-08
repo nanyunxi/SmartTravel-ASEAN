@@ -98,8 +98,10 @@ def check_anon_quota(device_id: str, ip: str) -> None:
         raise ApiError("ANON_QUOTA_EXCEEDED", "今日匿名生成次数已达上限，请登录后使用")
     if anon_ip_used(ip) > s.anon_ip_daily:
         raise ApiError("ANON_QUOTA_EXCEEDED", "当前网络匿名生成次数已达上限，请登录后使用")
-    if anon_llm_used() > s.anon_llm_daily_budget:
-        raise ApiError("ANON_BUDGET_EXHAUSTED", "匿名通道今日额度已用完，请登录后使用")
+    # 注意（FIX-08）：全局匿名 LLM 预算不在这里判断。
+    # 原实现按"每条游客消息"递增 anon_llm_used，纯规则轮次也计数，且 chat 与
+    # /itineraries/anonymous 同链路会双重计数。现改为在真实 LLM 调用点
+    # （app/llm/agent.py）计数与预检，语义为"全局匿名每日 DeepSeek 调用 ≤ 预算"。
 
 
 def reset_local_counters() -> None:

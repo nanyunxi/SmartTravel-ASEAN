@@ -209,6 +209,16 @@ async def _extract_with_llm(text: str, base: SlotsIn, locale: str) -> SlotsIn | 
     # 预算守卫：剩余预算不足一次有意义的 LLM 往返时跳过，不烧计费请求
     if fsm is not None and fsm.runner.budget.budget_exhausted():
         return None
+    # LLM 日预算预检（FIX-08）：超限直接走规则兜底，不硬失败
+    try:
+        from app.llm.agent import llm_budget_exhausted, record_llm_call
+
+        anon = bool(getattr(fsm, "anon", False)) if fsm is not None else False
+        uid = getattr(fsm, "user_id", None) if fsm is not None else None
+        if llm_budget_exhausted(anon=anon, user_id=uid):
+            return None
+    except Exception:
+        pass
     try:
         from app.llm.agent import get_extract_agent
 
@@ -221,6 +231,14 @@ async def _extract_with_llm(text: str, base: SlotsIn, locale: str) -> SlotsIn | 
         prompt_parts.append(text)
 
         result = await get_extract_agent().run("\n\n".join(prompt_parts))
+        # 计费口径归位：仅在真实 LLM 调用成功后计数（FIX-08）
+        try:
+            from app.llm.agent import record_llm_call
+
+            record_llm_call(anon=bool(getattr(fsm, "anon", False)) if fsm is not None else False,
+                            user_id=getattr(fsm, "user_id", None) if fsm is not None else None)
+        except Exception:
+            pass
         if fsm is not None:
             u = getattr(result, "usage", None)
             tokens = 0

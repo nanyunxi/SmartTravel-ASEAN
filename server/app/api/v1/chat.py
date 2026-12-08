@@ -17,8 +17,12 @@ from sqlalchemy.orm import Session
 from app.api.deps import get_current_user, get_owner
 from app.core.db import get_db, new_session
 from app.core.errors import ApiError
+from app.agent.session_service import ConversationSnapshot, SessionService
+from app.core import ratelimit as rl
+from app.core.config import get_settings
 from app.core.net import client_ip
 from app.core.quota import check_anon_quota
+from app.core.ratelimit import check_rate_limit
 from app.services import chat as chat_svc
 
 router = APIRouter(tags=["conversations"])
@@ -41,6 +45,9 @@ class MessageIn(BaseModel):
     conflict_choice: dict | None = None
     input_type: str = "text"
     locale: str | None = None
+    # 乐观并发（FIX-09）：前端可携带上次看到的 generation；不一致则 409。
+    # 不传（None）放行，保持向后兼容。
+    session_generation: int | None = None
 
 
 class SegmentPatch(BaseModel):
@@ -132,11 +139,24 @@ async def send_message(
 ) -> StreamingResponse:
     conv = chat_svc.get_conversation(db, owner, conv_id)
 
+    # 乐观并发校验（FIX-09）：用请求到达时的快照比对，之后 run_stream 内 accept 才 bump。
+    # 不传 generation 时放行（向后兼容）。
+    SessionService().check_generation(ConversationSnapshot.from_conversation(conv), body.session_generation)
+
     # 匿名护栏（§13）：游客的每条消息都计入设备/IP 配额，堵住"只给
     # /itineraries/anonymous 计数、对话路径不限量"的绕过口子。登录用户不受影响。
     guest_id = owner.get("guest_id")
     if guest_id:
         check_anon_quota(guest_id, client_ip(request))
+
+    # 限流（FIX-08）：登录用户此前零限流零预算，脚本可无限消耗 LLM 与求解资源。
+    s = get_settings()
+    user_id = owner.get("user_id")
+    if user_id is not None:
+        check_rate_limit(rl.user_key(user_id, "min"), s.user_rate_per_min, 60)
+        check_rate_limit(rl.user_key(user_id, "day"), s.user_daily, 86400)
+    elif guest_id:
+        check_rate_limit(rl.guest_key(guest_id, "min"), s.guest_burst_per_min, 60)
 
     if body.conflict_choice is not None:
         input_dict: dict[str, Any] = {"conflict_choice": body.conflict_choice}
