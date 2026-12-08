@@ -5,13 +5,17 @@ CONFLICT / PLAN_READY → EXPLAIN → PERSIST → DONE；失败走 FAIL_SOFT。
 
 编排器不排序、不产出数字：排序/时间/价格由 solver 与 fact_records 给出，解释文本由
 受控模板 + 槽位渲染（§2.3 铁律 2）。LLM 不可用时走规则抽取兜底（§5.7）。
+规约：async 编排层内禁止直接调用同步 DB/求解函数；必须经 anyio.to_thread.run_sync 移出事件循环。
 """
 from __future__ import annotations
 
+import functools
 import re
 from contextvars import ContextVar
 from dataclasses import dataclass
 from typing import Any, AsyncIterator
+
+import anyio
 
 from sqlalchemy.orm import Session
 
@@ -458,7 +462,12 @@ class AgentFSM:
         yield self._ev("plan", {"itinerary_id": itinerary.id, "plan": itinerary.plan_json})
 
         yield self._state_ev("EXPLAIN")
-        rendered = render_explanation(self.db, itinerary.plan_json, slots, slots.locale)
+        # render_explanation 含 DB 查询（事实/中文名），属同步重活。
+        # SQLAlchemy Session 非线程安全：这里只把对该 Session 的使用串行移到工作线程，
+        # await 期间事件循环不会并发使用同一 self.db（当前结构天然满足，勿改）。
+        rendered = await anyio.to_thread.run_sync(
+            functools.partial(render_explanation, self.db, itinerary.plan_json, slots, slots.locale)
+        )
         for chunk in _chunk(rendered["text"], 6):
             yield self._ev("explain_delta", {"text": chunk})
 
@@ -467,9 +476,14 @@ class AgentFSM:
 
     async def _solve(self, slots: SlotsIn) -> tuple[Any, dict]:
         owner = {"user_id": self.user_id, "guest_id": self.guest_id}
-        itinerary, detail = svc.generate_itinerary(
-            self.db, slots, slots.locale, owner=owner,
-            conversation_id=self.conv.id, persist=True,
+        # svc.generate_itinerary 是同步重活（台账全量查询 + 路径矩阵 + OR-Tools 求解 +
+        # 校验器复算，冲突方案最坏串行约 10 次求解），跑在事件循环上会阻塞整个 worker。
+        # 通过 anyio.to_thread.run_sync 移入工作线程执行。
+        # Session 非线程安全，此处只把该 Session 的使用整体移进工作线程串行执行，
+        # 事件循环期间不再使用该 Session（同一请求内不并发访问），勿拆散使用。
+        itinerary, detail = await anyio.to_thread.run_sync(
+            functools.partial(svc.generate_itinerary, self.db, slots, slots.locale,
+                              owner=owner, conversation_id=self.conv.id, persist=True)
         )
         if itinerary is None:
             return None, detail
@@ -485,7 +499,12 @@ class AgentFSM:
         yield self._state_ev("SOLVE")
         plan = opt.get("plan", {})
         slots = self._base_slots()
-        report = svc.run_validate(plan, slots, self.db)
+        # run_validate 是同步 DB 复算，移出事件循环。
+        # SQLAlchemy Session 非线程安全：这里只把对该 Session 的使用串行移到工作线程，
+        # await 期间事件循环侧不会并发使用 self.db（当前结构天然满足，保持）。
+        report = await anyio.to_thread.run_sync(
+            functools.partial(svc.run_validate, plan, slots, self.db)
+        )
         status = svc.status_from_report(report)
         from app.models import Itinerary
 
@@ -501,7 +520,11 @@ class AgentFSM:
         yield self._state_ev("PLAN_READY")
         yield self._ev("plan", {"itinerary_id": it.id, "plan": plan})
         yield self._state_ev("EXPLAIN")
-        rendered = render_explanation(self.db, plan, slots, slots.locale)
+        # render_explanation 含 DB 查询，线程安全口径同上：仅串行移入工作线程，
+        # await 期间事件循环侧不触碰 self.db。
+        rendered = await anyio.to_thread.run_sync(
+            functools.partial(render_explanation, self.db, plan, slots, slots.locale)
+        )
         for chunk in _chunk(rendered["text"], 6):
             yield self._ev("explain_delta", {"text": chunk})
         yield self._state_ev("PERSIST")
