@@ -108,7 +108,9 @@ def refresh(body: RefreshIn, db: Session = Depends(get_db)) -> dict:
     if user.refresh_jti != payload.get("jti"):
         # 盗用信号：该 token 已被新登录替换或已轮换。清空 jti 强制重新登录（不记录令牌内容）
         user.refresh_jti = None
-        db.flush()
+        # 必须 commit 而非 flush：get_db 在端点抛异常时会 rollback，
+        # flush 出来的撤销会被一起回滚，盗用检测等于没做。
+        db.commit()
         log(logger, logging.WARNING, "refresh_token_reuse", user_id=user.id)
         raise ApiError("AUTH_INVALID", "refresh token 无效或已过期")
 

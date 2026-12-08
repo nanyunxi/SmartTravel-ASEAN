@@ -11,6 +11,7 @@
 from __future__ import annotations
 
 import copy
+import time
 from typing import Any
 
 from fastapi import APIRouter, Depends, Header, Request
@@ -37,6 +38,7 @@ IDEMPOTENCY_TTL = 600  # 10 分钟，与 web/src/api/client.ts 一致
 # core/kv.py 降级为进程内存储。降级路径加"每进程最多 1000 条、超出淘汰最旧"上限，
 # 防止客户端用随机 Idempotency-Key 无界撑大内存。
 _IDEM_MAX_LOCAL = 1000
+_IDEM_TS_KEY = "idem:_local_ts"
 
 
 def _idem_key(user_id: int, key: str) -> str:
@@ -50,15 +52,31 @@ def _idem_get(user_id: int, key: str) -> dict[str, Any] | None:
 
 def _idem_put(user_id: int, key: str, value: dict[str, Any]) -> None:
     # nx=True：并发同 key 只保留第一个结果（其余请求仍各自算完，但缓存不被覆盖）
-    kv.set_ex(_idem_key(user_id, key), value, IDEMPOTENCY_TTL, nx=True)
+    full_key = _idem_key(user_id, key)
+    written = kv.set_ex(full_key, value, IDEMPOTENCY_TTL, nx=True)
+    # 降级路径需要自己维护淘汰用的时间戳索引（Redis 有 TTL，不需要）。
+    # 只在真正写入时登记，否则 stamps 永远为空、淘汰逻辑空转。
+    if written:
+        _record_local_idem(full_key)
     _trim_local_idem()
+
+
+def _record_local_idem(full_key: str) -> None:
+    """把新写入的幂等键登记进淘汰索引（仅进程内降级路径需要）。"""
+    if kv.available():
+        return
+    stamps = kv.get(_IDEM_TS_KEY)
+    if not isinstance(stamps, dict):
+        stamps = {}
+    stamps[full_key] = time.time()
+    kv.set_ex(_IDEM_TS_KEY, stamps, IDEMPOTENCY_TTL)
 
 
 def _trim_local_idem() -> None:
     """降级路径的内存上限保护（Redis 有 TTL 自动过期，进程内 dict 没有）。"""
     if kv.available():
         return
-    stamps = kv.get("idem:_local_ts")
+    stamps = kv.get(_IDEM_TS_KEY)
     if not isinstance(stamps, dict):
         stamps = {}
     if len(stamps) <= _IDEM_MAX_LOCAL:
@@ -68,7 +86,7 @@ def _trim_local_idem() -> None:
     for k, _ts in oldest:
         kv.delete(k)
         stamps.pop(k, None)
-    kv.set_ex("idem:_local_ts", stamps, IDEMPOTENCY_TTL)
+    kv.set_ex(_IDEM_TS_KEY, stamps, IDEMPOTENCY_TTL)
 
 
 # ---------------- 内部工具 ----------------

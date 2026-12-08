@@ -222,6 +222,32 @@ async def _complete_once(model: Any, messages: list[dict], *, json_mode: bool,
     return text, usage
 
 
+async def run_extract(prompt: str) -> Any:
+    """结构化抽取出口（Agent 路径）。
+
+    必须走本函数而不是直接用 get_extract_agent().run()：Agent 是 pydantic-ai 的对象，
+    不经过 complete() 的护栏，若调用方直接 run 就绕过了熔断与并发信号量
+    （坏 key/限流期间仍会持续打网络，等于护栏失效）。本函数把 Agent 调用
+    纳入同一套 LlmGate，语义与 complete() 对齐。
+    """
+    if _gate.circuit_open():
+        raise RuntimeError("LLM_UNAVAILABLE: circuit open")
+
+    try:
+        agent = get_extract_agent()
+    except Exception as exc:
+        raise RuntimeError(f"LLM_UNAVAILABLE: {exc}") from exc
+
+    try:
+        async with _gate._semaphore():
+            return await agent.run(prompt)
+    except Exception as exc:
+        # 只有"服务端侧问题"才熔断；schema 校验失败等属内容问题，不熔断
+        if _gate.should_break(exc):
+            _gate.open_break()
+        raise
+
+
 def llm_budget_exhausted(*, anon: bool, user_id: int | None) -> bool:
     """LLM 日预算预检（FIX-08）。
 

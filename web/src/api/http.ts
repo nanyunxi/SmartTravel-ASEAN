@@ -20,6 +20,25 @@ const BASE: string = import.meta.env.VITE_API_BASE ?? '/api/v1'
 const SESSION_KEY = 'zhiyou.v1.session'
 /* 游客令牌存储键：与 client.ts 共用（mock 模式下这里存的是 mock 令牌） */
 export const GUEST_KEY = 'zhiyou.v1.guest'
+/* 与游客令牌配套的 device_id（后端签发后返回，复用时一并带出） */
+export const GUEST_DEVICE_KEY = 'zhiyou.v1.guest.device'
+
+/** 判断 JWT 是否已过期（只读 exp，不验签；解析失败按"已过期"处理）。 */
+function isJwtExpired(token: string, skewSec = 30): boolean {
+  try {
+    const part = token.split('.')[1]
+    if (!part) return true
+    const b64 = part.replace(/-/g, '+').replace(/_/g, '/')
+    const padded = b64 + '='.repeat((4 - (b64.length % 4)) % 4)
+    const payload = JSON.parse(decodeURIComponent(
+      escape(atob(padded)),
+    )) as { exp?: number }
+    if (typeof payload.exp !== 'number') return false
+    return payload.exp * 1000 <= Date.now() + skewSec * 1000
+  } catch {
+    return true
+  }
+}
 
 export interface HttpSession {
   access_token: string
@@ -504,8 +523,16 @@ export const http = {
     return request<User>('/auth/me', { method: 'PATCH', body: JSON.stringify(patch) })
   },
   async guestSession(): Promise<{ guest_token: string; device_id: string }> {
+    // 已有未过期令牌则直接复用：后端 /guest/session 按 IP 限流（防刷），
+    // 而三个视图每次进入都会调本方法，无脑重取会把正常浏览打到 429。
+    const existing = localStorage.getItem(GUEST_KEY)
+    if (existing && !isJwtExpired(existing)) {
+      const dev = localStorage.getItem(GUEST_DEVICE_KEY) || ''
+      return { guest_token: existing, device_id: dev }
+    }
     const r = await request<{ guest_token: string; device_id: string }>('/guest/session', { method: 'POST' })
     localStorage.setItem(GUEST_KEY, r.guest_token)
+    if (r.device_id) localStorage.setItem(GUEST_DEVICE_KEY, r.device_id)
     return r
   },
   config(): Promise<{ locales: Locale[]; rhythm: Record<string, { poi_cap: number; walk_cap: number }>; anon: { device_daily: number; ip_daily: number }; demo: boolean }> {

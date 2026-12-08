@@ -8,6 +8,7 @@ from __future__ import annotations
 
 import os
 from datetime import datetime, timedelta, timezone
+from typing import Any
 
 os.environ.setdefault("APP_SECRET", "test-secret")
 os.environ.setdefault("DATABASE_URL", "postgresql+psycopg://zy:zy@localhost:5432/zhiyou")
@@ -36,6 +37,10 @@ class FakeSession:
         self.rows = list(rows)
         self.added: list = []
         self.flushed = 0
+        self.committed = 0
+        # rollback 时恢复到这里保存的快照（模拟真实事务语义：
+        # flush 只写事务，commit 才落库，rollback 丢弃事务内改动）
+        self._snapshot: dict[int, Any] = {}
         self._next_id = 1000
 
     def query(self, model) -> _Query:
@@ -51,6 +56,17 @@ class FakeSession:
             if getattr(r, "id", None) is None:
                 self._next_id += 1
                 r.id = self._next_id
+
+    def commit(self) -> None:
+        """提交：把当前值固化为新快照（之后 rollback 不会回退到这里之前）。"""
+        self.committed += 1
+        self._snapshot = {id(r): getattr(r, "refresh_jti", None) for r in self.rows}
+
+    def rollback(self) -> None:
+        """回滚：恢复到最后一次 commit 的快照（未 commit 的改动被丢弃）。"""
+        for r in self.rows:
+            if id(r) in self._snapshot:
+                r.refresh_jti = self._snapshot[id(r)]
 
     def get(self, model, pk):
         return next((r for r in self.rows if type(r) is model and r.id == pk), None)

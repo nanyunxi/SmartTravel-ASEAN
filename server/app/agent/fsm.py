@@ -220,7 +220,7 @@ async def _extract_with_llm(text: str, base: SlotsIn, locale: str) -> SlotsIn | 
     except Exception:
         pass
     try:
-        from app.llm.agent import get_extract_agent
+        from app.llm.agent import run_extract
 
         prompt_parts: list[str] = []
         if fsm is not None:
@@ -230,7 +230,7 @@ async def _extract_with_llm(text: str, base: SlotsIn, locale: str) -> SlotsIn | 
                 prompt_parts.append(f"历史偏好参考（仅作参考，不作为行程事实）：\n{mem_text}")
         prompt_parts.append(text)
 
-        result = await get_extract_agent().run("\n\n".join(prompt_parts))
+        result = await run_extract("\n\n".join(prompt_parts))
         # 计费口径归位：仅在真实 LLM 调用成功后计数（FIX-08）
         try:
             from app.llm.agent import record_llm_call
@@ -478,9 +478,12 @@ class AgentFSM:
             return
 
         yield self._state_ev("RETRIEVE")
-        # 作用域守卫：先把工具调用交给 ScopeGuard；拒绝则只 yield rejected 事件，不执行工具
+        # 作用域守卫与真实执行必须用同一份参数，否则守卫放行的内容与实际查的不同。
+        search_keywords = " ".join(
+            [str(x) for x in (slots.interests or [])] + [str(x) for x in (slots.diet or [])]
+        ).strip()
         guard = self.scope_guard.check_tool_call(
-            "search_facts", {"keywords": " ".join(list(slots.interests or []) + list(slots.diet or []))}, self._scope
+            "search_facts", {"keywords": search_keywords}, self._scope
         )
         if not guard.allowed:
             yield self._ev("tool", {"name": "search_facts", "status": "rejected", "code": guard.code})
@@ -490,11 +493,18 @@ class AgentFSM:
         else:
             from app.agent.tools import search_facts as _search_facts
 
-            # 真实工具执行含 DB 查询：与 P0-1 同口径，经 to_thread 移出事件循环
+            # 真实工具执行含 DB 查询：与 P0-1 同口径，经 to_thread 移出事件循环。
+            # 关键词为空时不能传空串（会退化成"全表前 50 条"，与用户诉求无关）；
+            # RETRIEVE 在 SOLVE 之前、尚无行程，故按出发地所在城市兜底检索。
             t0 = time.monotonic()
-            rows = await anyio.to_thread.run_sync(
-                functools.partial(_search_facts, self.db, keywords=" ".join(slots.interests or []))
-            )
+            if search_keywords:
+                rows = await anyio.to_thread.run_sync(
+                    functools.partial(_search_facts, self.db, keywords=search_keywords)
+                )
+            else:
+                rows = await anyio.to_thread.run_sync(
+                    functools.partial(_search_facts, self.db, limit=50)
+                )
             ms = int((time.monotonic() - t0) * 1000)
             self.runner.trace.record_tool(ToolResult(name="search_facts", status="ok", data=len(rows)))
             yield self._ev("tool", {"name": "search_facts", "status": "ok", "ms": ms, "count": len(rows)})
