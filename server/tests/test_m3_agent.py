@@ -17,7 +17,6 @@ from app.agent.fsm import AgentFSM, extract_slots_rules
 from app.agent.prompts import templates
 from app.schemas.slots import SlotsIn
 
-
 # ---------------- 模板 ----------------
 
 def test_templates_have_no_hardcoded_digits() -> None:

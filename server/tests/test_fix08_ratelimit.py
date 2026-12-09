@@ -9,7 +9,7 @@ os.environ.setdefault("REDIS_URL", "redis://localhost:6379/0")
 
 import pytest
 
-from app.core import kv, ratelimit as rl
+from app.core import ratelimit as rl
 from app.core.errors import ApiError
 
 

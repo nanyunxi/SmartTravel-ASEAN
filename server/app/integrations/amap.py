@@ -17,8 +17,7 @@ from typing import Any
 
 from sqlalchemy.orm import Session
 
-from app.core import clock
-from app.core import quota as _quota
+from app.core import clock, quota as _quota
 from app.core.config import get_settings
 from app.models import RouteCache
 from app.solver.model import haversine_m

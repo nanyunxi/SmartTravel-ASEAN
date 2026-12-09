@@ -15,10 +15,9 @@ from sqlalchemy.exc import OperationalError
 from sqlalchemy.orm import Session
 
 from app.agent.fsm import AgentFSM
-from app.agent.session_service import SessionService
 from app.agent.memory import MemoryService
-from app.core import clock
-from app.core import kv
+from app.agent.session_service import SessionService
+from app.core import clock, kv
 from app.core.errors import ApiError
 from app.core.logging import log
 from app.models import AuditLog, Conversation, Message, Segment
@@ -228,7 +227,7 @@ async def run_stream(
     text = input.get("text")
     if text:
         kind = "text" if not (input.get("choice") or input.get("conflict_choice")) else "choice"
-        user_msg = append_message(
+        append_message(
             db, conv, "user", {"text": text, "kind": kind}, locale=(conv.slots or {}).get("locale") or None,
         )
         if conv.title in (None, "", "新对话"):

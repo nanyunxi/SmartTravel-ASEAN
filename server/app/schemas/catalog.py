@@ -5,7 +5,6 @@ from typing import Literal
 
 from pydantic import BaseModel, Field
 
-
 # ---------------- POI / 事实 ----------------
 
 class PoiOut(BaseModel):

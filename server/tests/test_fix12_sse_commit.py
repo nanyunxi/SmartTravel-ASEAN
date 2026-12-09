@@ -11,7 +11,6 @@ os.environ.setdefault("REDIS_URL", "redis://localhost:6379/0")
 import pytest
 from sqlalchemy.exc import OperationalError
 
-
 # ---------------- 吞错收窄 ----------------
 
 def test_run_stream_only_swallows_operational_error() -> None:

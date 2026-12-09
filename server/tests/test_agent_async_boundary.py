@@ -6,7 +6,6 @@
 """
 from __future__ import annotations
 
-import asyncio
 import os
 import threading
 
@@ -55,7 +54,6 @@ def _slots() -> SlotsIn:
 @pytest.mark.asyncio
 async def test_generate_itinerary_runs_off_event_loop(monkeypatch) -> None:
     """SSE 主链路：generate_itinerary 的执行线程必须 != 事件循环线程。"""
-    from app.services import itinerary as svc
 
     loop_thread_id = threading.get_ident()
     seen_threads: list[int] = []

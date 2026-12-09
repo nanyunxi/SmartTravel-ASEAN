@@ -75,6 +75,5 @@ def new_device_id() -> str:
 
 def sign_guest_token(device_id: str) -> str:
     """游客令牌：sub=guest:<device_id>，24h 过期，不建账号（§7.1）。"""
-    s = get_settings()
     now = int(time.time())
     return _encode({"sub": f"guest:{device_id}", "role": "guest", "typ": "guest", "iat": now, "exp": now + 86400})

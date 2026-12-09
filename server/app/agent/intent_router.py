@@ -19,7 +19,6 @@ from typing import Any
 
 from app.core.config import get_settings
 
-
 INTENTS = ("itinerary_plan", "itinerary_adjust", "fact_query", "general_chat", "confirmation")
 
 # 拒绝词结算模式（对齐 dsa DECLINE_PATTERN，蓝图 §5）

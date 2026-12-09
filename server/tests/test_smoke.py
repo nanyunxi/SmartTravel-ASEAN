@@ -39,8 +39,32 @@ def _pg_available() -> bool:
 PG_REQUIRED = pytest.mark.skipif(not _pg_available(), reason="本地无可用 PostgreSQL，DB 依赖用例未验证")
 
 
+def _purge_smoke_users() -> None:
+    """清理冒烟账号，保证用例可重复运行。
+
+    这两个用例用固定邮箱注册，若不清库，第二次运行会因"邮箱已注册"返回 422
+    而误报失败（不是产品缺陷，是用例缺少前置复位）。
+    """
+    from sqlalchemy import create_engine, text
+
+    engine = create_engine(os.environ["DATABASE_URL"])
+    try:
+        with engine.begin() as conn:
+            conn.execute(text("DELETE FROM users WHERE email LIKE 'smoke%@example.com'"))
+    finally:
+        engine.dispose()
+
+
+@pytest.fixture()
+def clean_smoke_users():
+    """用例前后各清理一次，避免残留互相影响。"""
+    _purge_smoke_users()
+    yield
+    _purge_smoke_users()
+
+
 @PG_REQUIRED
-def test_register_login_refresh_me() -> None:
+def test_register_login_refresh_me(clean_smoke_users) -> None:
     """冒烟 1：注册→登录→刷新 token→/me 正确。"""
     email = "smoke1@example.com"
     r = client.post("/api/v1/auth/register", json={"email": email, "password": "123456", "locale": "vi-VN"})
@@ -57,7 +81,7 @@ def test_register_login_refresh_me() -> None:
 
 
 @PG_REQUIRED
-def test_import_bad_csv_rejected() -> None:
+def test_import_bad_csv_rejected(clean_smoke_users) -> None:
     """冒烟 8：admin 导入含错行 CSV → 返回行号与字段，事务回滚（不落 facts）。"""
     email = "smoke8@example.com"
     client.post("/api/v1/auth/register", json={"email": email, "password": "123456"})

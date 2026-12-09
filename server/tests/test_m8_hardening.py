@@ -21,8 +21,6 @@ from fastapi.testclient import TestClient
 from pydantic import ValidationError
 
 import app
-from tests.m8_fakes import ControllableClock, FakeSession
-
 from app.api.v1 import auth, share
 from app.core import clock, config, errors, seed
 from app.core.db import get_db
@@ -31,6 +29,7 @@ from app.core.logging import JsonFormatter, log
 from app.core.security import verify_password
 from app.integrations import amap
 from app.models import Itinerary, User
+from tests.m8_fakes import ControllableClock, FakeSession
 
 APP_ROOT = Path(app.__file__).parent
 OLD_TOKEN = "tok-ABCDEFGHIJKLMNOP"
@@ -117,8 +116,8 @@ def test_share_routes_registered() -> None:
 
 def test_http_share_lifecycle() -> None:
     """走完整 HTTP 栈：未登录 401 → 换发 → 旧链接 404 → 撤销 → 新链接也 404。"""
-    from app.main import app as fastapi_app
     from app.core.security import issue_access_token
+    from app.main import app as fastapi_app
 
     it = _itinerary()
     fastapi_app.dependency_overrides[get_db] = lambda: FakeSession(it, _user())

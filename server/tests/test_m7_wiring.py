@@ -13,9 +13,9 @@ os.environ.setdefault("REDIS_URL", "redis://localhost:6379/0")
 
 import pytest
 
-from app.agent.fsm import AgentFSM, _LightSnapshot, _fsm_context
-from app.agent.runner import Runner
+from app.agent.fsm import AgentFSM, _fsm_context
 from app.agent.memory import MemoryService
+from app.agent.runner import Runner
 from app.agent.tools.scope_guard import ScopeGuard, TravelScope
 
 
@@ -55,7 +55,7 @@ async def test_fsm_contextvar_set_during_run(monkeypatch) -> None:
         yield {"event": "done", "data": {"awaiting_user": False}}
 
     monkeypatch.setattr(AgentFSM, "_run_inner", fake_inner)
-    events = [e async for e in fsm.run({"text": "hi"})]
+    _ = [e async for e in fsm.run({"text": "hi"})]
     assert seen[0] is fsm
     assert _fsm_context.get() is None  # 结束后复位
 

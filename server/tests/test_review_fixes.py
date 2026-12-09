@@ -17,7 +17,6 @@ import pytest
 
 from app.llm import agent as llm_agent
 
-
 # ---------------- 1) extract_agent 必须走 gate ----------------
 
 @pytest.mark.asyncio
@@ -83,11 +82,15 @@ async def test_run_extract_validation_error_does_not_open_breaker() -> None:
 # ---------------- 2) 幂等降级淘汰索引 ----------------
 
 def test_idem_local_ts_registers_entries(monkeypatch) -> None:
-    """每次写入幂等条目都要登记时间戳，否则淘汰逻辑永远空转。"""
+    """每次写入幂等条目都要登记时间戳，否则淘汰逻辑永远空转。
+
+    注意：必须 patch `kv._client`（决定读写路径的底层），只 patch `available()`
+    会让 set_ex 仍然写进真实 Redis，导致本用例在有 Redis 时污染真实键并失败。
+    """
     from app.api.v1 import itinerary as itin
     from app.core import kv
 
-    monkeypatch.setattr(kv, "available", lambda: False)
+    monkeypatch.setattr(kv, "_client", lambda: None)
     kv.reset_local()
 
     itin._idem_put(1, "k1", {"v": 1})
@@ -104,7 +107,8 @@ def test_idem_trim_evicts_oldest(monkeypatch) -> None:
     from app.api.v1 import itinerary as itin
     from app.core import kv
 
-    monkeypatch.setattr(kv, "available", lambda: False)
+    # patch 底层客户端而非 available()：否则 set_ex 仍会写真实 Redis
+    monkeypatch.setattr(kv, "_client", lambda: None)
     monkeypatch.setattr(itin, "_IDEM_MAX_LOCAL", 2)
     kv.reset_local()
 

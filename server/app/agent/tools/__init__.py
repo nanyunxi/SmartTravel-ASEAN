@@ -7,12 +7,12 @@ from __future__ import annotations
 
 from sqlalchemy.orm import Session
 
-from app.facts import ledger, search, translate
+from app.agent.tools.scope_guard import GuardResult, ScopeGuard, TravelScope
+from app.facts import search, translate
 from app.integrations import amap
 from app.models import Poi, User, UserMemory
 from app.schemas.slots import SlotsIn
 from app.services import itinerary as svc
-from app.agent.tools.scope_guard import ScopeGuard, TravelScope, GuardResult
 
 __all__ = [
     "search_facts", "get_poi", "get_route_matrix", "solve_itinerary", "validate_itinerary",

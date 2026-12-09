@@ -8,7 +8,6 @@ os.environ.setdefault("APP_SECRET", "test-secret")
 os.environ.setdefault("DATABASE_URL", "postgresql+psycopg://zy:zy@localhost:5432/zhiyou")
 os.environ.setdefault("REDIS_URL", "redis://localhost:6379/0")
 
-import pytest
 
 
 # ---------------- 创建时不签发 ----------------

@@ -10,15 +10,7 @@ os.environ.setdefault("REDIS_URL", "redis://localhost:6379/0")
 import pytest
 from pydantic import ValidationError
 
-from app.schemas.admin import (
-    EvalRunIn,
-    FactPatchIn,
-    FactReviewIn,
-    FeedbackReviewIn,
-    LockIn,
-    PoiPatchIn,
-)
-
+from app.schemas.admin import EvalRunIn, FactPatchIn, FactReviewIn, FeedbackReviewIn, LockIn, PoiPatchIn
 
 # ---------------- 模型层校验 ----------------
 

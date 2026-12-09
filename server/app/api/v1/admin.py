@@ -23,16 +23,8 @@ from app.core import clock
 from app.core.db import get_db
 from app.core.errors import ApiError
 from app.core.logging import log, request_id_var, setup_logging  # noqa: F401
-from app.schemas.admin import (
-    EvalRunIn,
-    FactPatchIn,
-    FactReviewIn,
-    FeedbackReviewIn,
-    PoiPatchIn,
-)
-from app.models import (
-    AuditLog, EvalRun, FactFeedback, FactRecord, FactSource, ImportBatch, Poi,
-)
+from app.models import AuditLog, EvalRun, FactFeedback, FactRecord, FactSource, ImportBatch, Poi
+from app.schemas.admin import EvalRunIn, FactPatchIn, FactReviewIn, FeedbackReviewIn, PoiPatchIn
 
 router = APIRouter(prefix="/admin", tags=["admin"])
 
@@ -72,7 +64,9 @@ async def upload_import(file: UploadFile, db: Session = Depends(get_db), admin: 
 
     for idx, row in enumerate(reader, start=2):
         row_errors: list[dict] = []
-        get = lambda k: (row.get(k) or "").strip()
+
+        def get(k: str, _row=row) -> str:
+            return (_row.get(k) or "").strip()
 
         for must in ("fact_key", "category", "question", "answer_text", "source_title", "source_quote", "fetched_at"):
             if not get(must):

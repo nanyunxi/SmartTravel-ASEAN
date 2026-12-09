@@ -4,3 +4,7 @@ pytest==8.3.4
 pytest-asyncio==0.25.0
 ruff==0.8.6
 mypy==1.14.1
+
+# 本地 PostgreSQL 测试实例（自带二进制，无需管理员权限/Docker）
+# 用法见 README「本地测试依赖」与 scripts/dev_pg.py
+pgserver==0.1.4

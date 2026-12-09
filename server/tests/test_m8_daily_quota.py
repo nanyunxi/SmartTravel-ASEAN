@@ -9,11 +9,10 @@ from datetime import UTC, datetime, timedelta
 import pytest
 import redis as redis_lib
 
-from tests.m8_fakes import CST, ControllableClock, FakeRedis
-
 from app.core import clock, quota
 from app.core.errors import ApiError
 from app.integrations import amap
+from tests.m8_fakes import CST, ControllableClock, FakeRedis
 
 
 class _AnonSettings:

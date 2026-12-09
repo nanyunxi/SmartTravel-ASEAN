@@ -52,7 +52,6 @@ def _slots() -> SlotsIn:
 
 @pytest.mark.asyncio
 async def test_slow_solve_does_not_block_event_loop(monkeypatch) -> None:
-    from app.services import itinerary as svc
 
     async def fake_llm(text, base, locale):
         return _slots()
@@ -73,7 +72,6 @@ async def test_slow_solve_does_not_block_event_loop(monkeypatch) -> None:
     fsm = AgentFSM(None, _FakeConv(), anon=False, user_id=1)
 
     # 并发：SSE 求解（后台）与轻量并发任务（前台）
-    start = time.monotonic()
     solve_task = asyncio.create_task(_drain(fsm.run({"text": "阳朔一天"})))
     # 事件循环若被同步求解占满，这里等待 0.2s 的轻量任务会被拖到 ≥1s
     t0 = time.monotonic()

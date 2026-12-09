@@ -16,7 +16,6 @@ from pydantic_ai.models.test import TestModel
 
 from app.llm import agent as llm_agent
 
-
 VALID_SLOTS = {
     "days": 2,
     "origin": {"name": "阳朔县城", "name_zh": "阳朔县城", "lat": 24.776, "lng": 110.494, "poi_id": 13},

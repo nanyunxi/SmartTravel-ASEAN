@@ -11,7 +11,6 @@ os.environ.setdefault("APP_SECRET", "test-secret")
 os.environ.setdefault("DATABASE_URL", "postgresql+psycopg://zy:zy@localhost:5432/zhiyou")
 os.environ.setdefault("REDIS_URL", "redis://localhost:6379/0")
 
-import pytest
 
 
 # ---------------- 调度器清理 ----------------
@@ -230,9 +229,9 @@ def test_all_openapi_routes_registered() -> None:
 
 def test_sse_content_type_on_message_endpoint() -> None:
     """POST /conversations/{id}/messages 返回 SSE（§7.4）。"""
-    from app.api.v1.chat import send_message
-
     import inspect
+
+    from app.api.v1.chat import send_message
 
     src = inspect.getsource(send_message)
     assert "text/event-stream" in src

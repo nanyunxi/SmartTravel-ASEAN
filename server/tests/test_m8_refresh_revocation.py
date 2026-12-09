@@ -12,8 +12,6 @@ import sqlalchemy.exc
 from fastapi.security import HTTPAuthorizationCredentials
 from fastapi.testclient import TestClient
 
-from tests.m8_fakes import FakeSession
-
 from app.api import deps
 from app.api.v1 import auth
 from app.core.config import get_settings
@@ -21,6 +19,7 @@ from app.core.db import get_db
 from app.core.errors import ApiError
 from app.core.security import issue_access_token, issue_refresh_token, sign_guest_token
 from app.models import User
+from tests.m8_fakes import FakeSession
 
 _PASSWORD = "pw123456"
 _HASH = auth.hash_password(_PASSWORD)  # argon2 慢，整个模块只算一次
@@ -228,7 +227,6 @@ def test_get_owner_rejects_garbage_token() -> None:
 
 def test_optional_guest_id_ignores_expired_guest_token() -> None:
     """认领场景：游客令牌过期不应 500，按"没带游客身份"处理。"""
-    s = get_settings()
     now = int(time.time())
     expired = _token({"sub": "guest:device-1", "role": "guest", "typ": "guest", "iat": now - 90000, "exp": now - 10})
     assert deps.optional_guest_id(_bearer(expired)) is None

@@ -19,15 +19,14 @@ from dataclasses import dataclass
 from typing import Any, AsyncIterator
 
 import anyio
-
 from sqlalchemy.orm import Session
 
 from app.agent import locale as locale_mod
 from app.agent.intent_router import IntentRouter
 from app.agent.memory import MemoryService
-from app.agent.runner import Runner, ToolResult
 from app.agent.prompts import templates
 from app.agent.prompts.schema import ExtractOut
+from app.agent.runner import Runner, ToolResult
 from app.agent.tools import get_poi, render_explanation
 from app.agent.tools.scope_guard import ScopeGuard, TravelScope
 from app.core import clock
@@ -55,8 +54,12 @@ def _today_iso() -> str:
 def _extract_start_date(text: str) -> str | None:
     import datetime as _dt
 
-    fmt = lambda d: d.strftime("%Y-%m-%d")
-    add_days = lambda n: (clock.today() + _dt.timedelta(days=n)).strftime("%Y-%m-%d")
+    def fmt(d: _dt.date) -> str:
+        return d.strftime("%Y-%m-%d")
+
+    def add_days(n: int) -> str:
+        return (clock.today() + _dt.timedelta(days=n)).strftime("%Y-%m-%d")
+
     if re.search(r"大后天", text):
         return add_days(3)
     if re.search(r"后天|ngày mốt|มะรืนนี้", text):
@@ -464,7 +467,6 @@ class AgentFSM:
     async def _continue_after_slots(self) -> AsyncIterator[dict]:
         raw = self.conv.slots
         slots = SlotsIn(**raw) if isinstance(raw, dict) else (raw or SlotsIn(locale=self.locale))
-        missing = self._missing_slots(slots, "")
         if slots.origin is None:
             yield self._ev("slots", {"slots": slots.model_dump(), "missing": ["origin"]})
             yield self._ev("done", {"message_id": 0, "latency_ms": 0, "awaiting_user": True, "await": "origin"})

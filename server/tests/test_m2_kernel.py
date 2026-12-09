@@ -14,7 +14,7 @@ os.environ.setdefault("REDIS_URL", "redis://localhost:6379/0")
 import pytest
 
 from app.facts.ledger import poi_window, ticket_for
-from app.facts.translate import _numbers_match, _normalize_numbers
+from app.facts.translate import _normalize_numbers, _numbers_match
 from app.models import FactRecord
 from app.schemas.slots import SlotsIn
 from app.solver.model import PoiInput, SolveRequest, solve

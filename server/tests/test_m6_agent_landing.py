@@ -14,15 +14,14 @@ os.environ.setdefault("REDIS_URL", "redis://localhost:6379/0")
 
 import pytest
 
+from app.agent.compression import CompressionConfig, CompressionService
 from app.agent.intent_router import IntentRouter
 from app.agent.memory import MemoryService
+from app.agent.prompts import loader
 from app.agent.runner import RunBudget, Runner, RunTrace, ToolCall, ToolResult
 from app.agent.session_service import ConversationSnapshot, SessionService
-from app.agent.compression import CompressionConfig, CompressionService
-from app.agent.tools.scope_guard import GuardResult, ScopeGuard, TravelScope
-from app.agent.prompts import loader
+from app.agent.tools.scope_guard import ScopeGuard, TravelScope
 from app.llm import agent as llm_agent
-
 
 # ---------------- llm 统一出口（pydantic-ai） ----------------
 

@@ -10,11 +10,9 @@ os.environ.setdefault("APP_SECRET", "test-secret")
 os.environ.setdefault("DATABASE_URL", "postgresql+psycopg://zy:zy@localhost:5432/zhiyou")
 os.environ.setdefault("REDIS_URL", "redis://localhost:6379/0")
 
-from app.api.v1.itinerary import build_export_text, build_local_card
-from app.api.v1.itinerary import IDEMPOTENCY_TTL
-from app.core.errors import ApiError, ERROR_CATALOG
+from app.api.v1.itinerary import IDEMPOTENCY_TTL, build_export_text, build_local_card
+from app.core.errors import ERROR_CATALOG, ApiError
 from app.core.quota import reset_local_counters
-
 
 PLAN = {
     "days": [
@@ -203,8 +201,8 @@ def test_fact_ids_of() -> None:
 
 
 def test_default_title() -> None:
-    from app.services.itinerary import default_title
     from app.schemas.slots import SlotsIn
+    from app.services.itinerary import default_title
 
     s = SlotsIn(days=2, origin={"name": "桂林北站", "name_zh": "桂林北站", "lat": 25.286, "lng": 110.318, "poi_id": 11})
     assert default_title(s) == "桂林北站出发 · 2 天行程"
@@ -233,8 +231,9 @@ def test_replan_structural_blocked_poi(monkeypatch) -> None:
 
 
 def test_replan_swap_poi_exists() -> None:
-    from app.solver.replan import check_locked_day
     import pytest
+
+    from app.solver.replan import check_locked_day
 
     plan = {"days": [{"day_index": 1, "locked_day": False, "stops": [{"poi_id": 1}]}]}
     check_locked_day(plan, "swap_poi", 1)  # 不抛（未锁定）

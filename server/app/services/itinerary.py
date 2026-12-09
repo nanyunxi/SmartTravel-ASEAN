@@ -24,7 +24,7 @@ from app.facts import ledger
 from app.integrations import amap
 from app.models import Itinerary, Poi
 from app.schemas.slots import SlotsIn
-from app.solver.model import SolveOutcome, SolveRequest, PoiInput, solve
+from app.solver.model import PoiInput, SolveOutcome, SolveRequest, solve
 from app.solver.pool import SolveBusy, solve_queued
 from app.validator.checker import validate
 

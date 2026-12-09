@@ -1,4 +1,4 @@
-# ruff 最小可用配置（FIX-15）
+# ruff 配置（FIX-15）
 # 只做低争议检查：语法错误、未定义名、未用导入、import 排序。
 line-length = 110
 target-version = "py311"
@@ -18,3 +18,10 @@ ignore = [
 [lint.per-file-ignores]
 # 测试允许 assert 与长行
 "tests/**" = ["E501"]
+
+[lint.isort]
+# 保留 `from x import a, b, c` 的单行写法，不要拆成一行一个名字。
+# 否则首次格式化会产生大量纯排版 diff，review 成本高于收益。
+force-single-line = false
+combine-as-imports = true
+split-on-trailing-comma = false
