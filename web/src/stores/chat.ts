@@ -1,6 +1,6 @@
 import { defineStore } from 'pinia'
 import { ref, computed } from 'vue'
-import type { ChatMessage, ConflictOption, Conversation, Segment, SseEvent, SseEventWithId, TimelineNode } from '@/api/types'
+import type { ChatMessage, ConflictOption, Conversation, Locale, Segment, SseEvent, SseEventWithId, TimelineNode } from '@/api/types'
 import { USE_HTTP, api, errCode } from '@/api/client'
 import { useAuthStore } from './auth'
 import { useUiStore } from './ui'
@@ -309,6 +309,17 @@ export const useChatStore = defineStore('chat', () => {
           break
         case 'locale':
           if (ev.data.action === 'forced_declared') warnings.push({ code: 'LOCALE_MISMATCH', message: '', refs: [] })
+          else if (ev.data.action === 'auto_switch') {
+            /* 用户整句在用另一门语言 → 界面跟着切。
+               不切的话就是「我说中文、界面回越南语」，用户只会得出「它听不懂我」。
+               后端已把会话语种切过去（同一 event 的 action=auto_switch），这里只同步 UI。 */
+            const target = ev.data.detected as Locale
+            const auth = useAuthStore()
+            if (target && target !== auth.locale) {
+              auth.set(target)
+              ui.toastKey('chat.localeSwitched', 'text')
+            }
+          }
           break
         case 'done': {
           if (explainMsg) {

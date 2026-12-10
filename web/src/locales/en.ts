@@ -276,6 +276,7 @@ export default {
     placeholder: 'Describe your trip in your language, or tap an option above…',
     send: 'Send',
     thinking: 'Understanding…',
+    localeSwitched: 'Switched to English',
     states: {
       EXTRACT: 'Understanding',
       RETRIEVE: 'Retrieving facts',

@@ -276,6 +276,7 @@ export default {
     placeholder: '用母语说需求，或直接点上方的选项…',
     send: '发送',
     thinking: '正在理解…',
+    localeSwitched: '已切换为中文',
     states: {
       EXTRACT: '理解需求',
       RETRIEVE: '检索事实',

@@ -276,6 +276,7 @@ export default {
     placeholder: 'Nói nhu cầu bằng tiếng của bạn, hoặc chạm lựa chọn phía trên…',
     send: 'Gửi',
     thinking: 'Đang hiểu…',
+    localeSwitched: 'Đã chuyển sang tiếng Việt',
     states: {
       EXTRACT: 'Hiểu nhu cầu',
       RETRIEVE: 'Tra dữ kiện',

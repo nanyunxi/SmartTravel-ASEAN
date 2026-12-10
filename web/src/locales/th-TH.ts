@@ -395,6 +395,7 @@ export default {
     placeholder: 'บอกความต้องการด้วยภาษาของคุณ หรือแตะตัวเลือกด้านบน…',
     send: 'ส่ง',
     thinking: 'กำลังทำความเข้าใจ…',
+    localeSwitched: 'เปลี่ยนเป็นภาษาไทยแล้ว',
     states: {
       EXTRACT: 'ทำความเข้าใจ',
       RETRIEVE: 'ค้นข้อเท็จจริง',

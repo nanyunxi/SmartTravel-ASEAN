@@ -16,7 +16,7 @@ import re
 import time
 from contextvars import ContextVar
 from dataclasses import dataclass
-from typing import Any, AsyncIterator
+from typing import Any, AsyncIterator, cast
 
 import anyio
 from sqlalchemy.orm import Session
@@ -881,9 +881,23 @@ class AgentFSM:
         yield self._state_ev("EXTRACT")
         declared = self.locale
         detected, confidence = locale_mod.detect(text)
-        act = locale_mod.compare(detected, declared, confidence)
-        if act["action"] != "none":
-            yield self._ev("locale", {"detected": detected, "declared": declared, "action": act["action"]})
+        if locale_mod.should_auto_switch(detected, declared, confidence, text):
+            # 用户整句在用另一门语言说话 → **这个会话就切过去**，后续追问、确认卡、
+            # 解释文本都用他的语言。旧行为只发一个 retry_once 事件（没有消费方），
+            # 于是中文用户永远收到越南语追问——体感是「它听不懂我说话」。
+            yield self._ev("locale", {"detected": detected, "declared": declared,
+                                      "action": "auto_switch"})
+            if detected in _LOCALES:
+                self.locale = cast(Locale, detected)
+                raw = dict(getattr(self.conv, "slots", None) or {})
+                raw["locale"] = detected
+                self.conv.slots = raw
+            declared = self.locale
+        else:
+            act = locale_mod.compare(detected, declared, confidence)
+            if act["action"] != "none":
+                yield self._ev("locale", {"detected": detected, "declared": declared,
+                                          "action": act["action"]})
 
         # ---- 抽取：增量合并，绝不整体覆盖会话已有槽位 ----
         base = self._base_slots()
