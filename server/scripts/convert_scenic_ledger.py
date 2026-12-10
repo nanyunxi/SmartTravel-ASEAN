@@ -77,7 +77,7 @@ def wgs84_to_gcj02(lat: float, lng: float) -> tuple[float, float]:
     return lat + d_lat, lng + d_lng
 
 
-def parse_rows(src: Path) -> tuple[list[dict[str, str]], list[str]]:
+def parse_rows(src: Path) -> tuple[list[dict[str, str]], list[dict[str, str]]]:
     """解析台账 txt。
 
     不能用 csv.DictReader：地址列含未转义逗号（如「德峨镇三冲村,111.005555」），
@@ -86,9 +86,12 @@ def parse_rows(src: Path) -> tuple[list[dict[str, str]], list[str]]:
     2. 找到相邻两个「数值且在广西范围」的字段 → 经度,纬度（地址碎片里
        不会出现两个相邻浮点数，电话/日期/URL 也都不是广西范围内的浮点）；
     3. 前 5 个字段 = 城市/区县/景点名/级别/类别，中间 = 地址，后面 = 其余列。
+
+    返回 (有坐标的行, 缺坐标的行)。缺坐标的行**完整保留字段**——它们可由
+    scripts/geocode_missing_ledger.py 走高德反查坐标后入库，不直接丢弃。
     """
     rows: list[dict[str, str]] = []
-    skipped: list[str] = []
+    missing: list[dict[str, str]] = []
     with src.open(encoding="utf-8-sig") as fh:
         lines = fh.read().splitlines()
     start = next(i for i, ln in enumerate(lines) if ln.startswith("城市,区县"))
@@ -109,22 +112,24 @@ def parse_rows(src: Path) -> tuple[list[dict[str, str]], list[str]]:
                 break
         name = unicodedata.normalize("NFKC", f[2] if len(f) > 2 else "").strip()
         city = (f[0] if f else "").strip()
-        if coords is None:
-            if name and city.endswith("市"):
-                skipped.append(f"{city}/{name}: 缺坐标")
+        if not name or not city.endswith("市"):
             continue
-        i, j = coords
-        rows.append({
+        rec = {
             "城市": city,
             "区县": (f[1] or "").strip(),
             "景点名": name,
             "级别": (f[3] or "").strip(),
             "类别": (f[4] or "").strip(),
-            "地址": ",".join(f[5:i]).strip(),
-            "经度": f[i],
-            "纬度": f[j],
-        })
-    return rows, skipped
+        }
+        if coords is None:
+            missing.append(rec)
+            continue
+        i, j = coords
+        rec["地址"] = ",".join(f[5:i]).strip()
+        rec["经度"] = f[i]
+        rec["纬度"] = f[j]
+        rows.append(rec)
+    return rows, missing
 
 
 def to_import_rows(rows: list[dict[str, str]]) -> tuple[list[dict[str, str]], list[str]]:
@@ -172,10 +177,11 @@ def main() -> int:
     src = Path(sys.argv[sys.argv.index("--src") + 1]) if "--src" in sys.argv else DEFAULT_SRC
     if not src.is_file():
         raise SystemExit(f"台账不存在: {src}")
-    rows, skipped = parse_rows(src)
-    print(f"[convert] 解析到 {len(rows)} 条；缺坐标跳过 {len(skipped)} 条")
-    for s in skipped:
-        print("  ·", s)
+    rows, missing = parse_rows(src)
+    print(f"[convert] 解析到 {len(rows)} 条；缺坐标 {len(missing)} 条"
+          f"（由 scripts/geocode_missing_ledger.py 高德反查）")
+    for r in missing:
+        print("  ·", r["城市"], r["景点名"])
     out, errors = to_import_rows(rows)
     if errors:
         print("[convert] 异常行：", file=sys.stderr)
