@@ -138,3 +138,53 @@ def summarize(city: str, area: str | None = None, *, limit: int = TOP_N) -> dict
         "min_rating": MIN_RATING,
         "note": "仅推荐，不含价格与预订入口",
     }
+
+
+def locate(name: str, city: str | None = None) -> dict | None:
+    """按名字定位一家具体住宿 → `{name, lat, lng, district, address}`；查不到返回 None。
+
+    为什么要这个函数：用户说「定了象山酒店」时，**以用户为准**——把这家店
+    作为行程起点（而不是把他塞进某个抽象区域）。区域枚举只有 6 个，
+    任何具体酒店名都对不上，这也是「听不懂」的根源之一。
+
+    边界：只查一处、只取第一条，超时/无 key/无结果一律返回 None，
+    由调用方决定「追问」还是「降级为区域」，绝不编造坐标。
+    """
+    key = _amap_key()
+    nm = (name or "").strip()
+    if not key or not nm:
+        return None
+    params = {
+        "keywords": nm,
+        "offset": 5,
+        "extensions": "all",
+        "key": key,
+    }
+    if city:
+        params["city"] = city.replace("市", "")
+        params["citylimit"] = "true"
+    try:
+        with httpx.Client(timeout=8) as client:
+            data = client.get(PLACE_URL, params=params).json()
+    except Exception:
+        return None
+    if data.get("status") != "1":
+        return None
+    for p in data.get("pois") or []:
+        loc = str(p.get("location") or "")
+        if "," not in loc:
+            continue
+        try:
+            lng_s, lat_s = loc.split(",", 1)
+            lng, lat = float(lng_s), float(lat_s)
+        except (TypeError, ValueError):
+            continue
+        return {
+            "name": str(p.get("name") or nm).strip() or nm,
+            "lat": lat,
+            "lng": lng,
+            "district": str(p.get("adname") or "").strip(),
+            "city": str(p.get("cityname") or "").strip(),
+            "address": str(p.get("address") or "").strip(),
+        }
+    return None

@@ -51,5 +51,6 @@
   "clarify.trip.ambiguous": "Bạn đã nhắc đến nhiều thành phố — đi thành phố nào trước?",
   "clarify.trip.uncertain": "Xác nhận giúp tôi — bạn có muốn đi đó không?",
   "clarify.trip.unknownTarget": "Tôi không nhận ra địa điểm đó. Bạn nói tên thành phố được không?",
-  "clarify.trip.compare": "Bạn muốn đi nơi nào trước?"
+  "clarify.trip.compare": "Bạn muốn đi nơi nào trước?",
+  "warn.lodging": "Tôi chưa khớp được khu nghỉ — bạn có thể nói tên quận (thành phố Quế Lâm / Dương Sóc / Hưng Bình / sông Ngộ Long), tên khách sạn, hoặc \"không yêu cầu\"."
 }

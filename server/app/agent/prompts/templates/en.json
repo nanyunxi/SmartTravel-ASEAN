@@ -51,5 +51,6 @@
   "clarify.trip.ambiguous": "You mentioned more than one city — which one first?",
   "clarify.trip.uncertain": "Just to confirm — do you want to go there?",
   "clarify.trip.unknownTarget": "I don't recognise that place. Could you name the city?",
-  "clarify.trip.compare": "Which one would you like to visit first?"
+  "clarify.trip.compare": "Which one would you like to visit first?",
+  "warn.lodging": "I couldn't match that to a lodging area — you can say a district (Guilin city / Yangshuo / Xingping / Yulong River), a hotel name, or \"no preference\"."
 }

@@ -78,6 +78,22 @@ def _today_iso() -> str:
     return clock.today_iso()
 
 
+def _cn_int(raw: str) -> int | None:
+    """中文数字 → int（支持 1–31：「十二」「二十一」「三十一」）。"""
+    if raw.isdigit():
+        return int(raw)
+    digits = {"一": 1, "二": 2, "两": 2, "三": 3, "四": 4, "五": 5,
+              "六": 6, "七": 7, "八": 8, "九": 9}
+    if raw == "十":
+        return 10
+    if raw.startswith("十"):
+        return 10 + digits.get(raw[1:], 0)
+    if "十" in raw:
+        left, _, right = raw.partition("十")
+        return digits.get(left, 0) * 10 + (digits.get(right, 0) if right else 0)
+    return digits.get(raw)
+
+
 def _extract_start_date(text: str) -> str | None:
     import datetime as _dt
 
@@ -86,6 +102,25 @@ def _extract_start_date(text: str) -> str | None:
 
     def add_days(n: int) -> str:
         return (clock.today() + _dt.timedelta(days=n)).strftime("%Y-%m-%d")
+
+    def month_day(month: int, day: int, *, next_month: bool = False) -> str | None:
+        """「12月12号」→ ISO 日期。已过去的日期视为**明年**（用户不会订昨天的行程）。"""
+        today = clock.today()
+        year = today.year
+        if next_month:
+            month = today.month + 1
+            if month > 12:
+                month, year = 1, year + 1
+        try:
+            cand = _dt.date(year, month, day)
+        except ValueError:
+            return None
+        if cand < today:
+            try:
+                cand = _dt.date(year + 1, month, day)
+            except ValueError:
+                return None
+        return fmt(cand)
 
     if re.search(r"大后天", text):
         return add_days(3)
@@ -101,6 +136,26 @@ def _extract_start_date(text: str) -> str | None:
     m = re.search(r"(\d{4})-(\d{1,2})-(\d{1,2})", text)
     if m:
         return fmt(_dt.date(int(m.group(1)), int(m.group(2)), int(m.group(3))))
+
+    # 「12月12号」「十二月十二日」「12月12」（中文口语最常见的说法）。
+    # 缺这一段时，用户说了日期却被当成没说 → 摘要里仍显示「今天（默认）」。
+    m = re.search(r"(\d{1,2}|[一二三四五六七八九十]{1,3})\s*月\s*"
+                  r"(\d{1,2}|[一二三四五六七八九十]{1,3})\s*[日号]?", text)
+    if m:
+        mo, day = _cn_int(m.group(1)), _cn_int(m.group(2))
+        if mo and day:
+            hit = month_day(mo, day)
+            if hit:
+                return hit
+
+    # 「下月5号」「下个月5号」
+    m = re.search(r"下(?:个)?月\s*(\d{1,2}|[一二三四五六七八九十]{1,3})\s*[日号]", text)
+    if m:
+        day = _cn_int(m.group(1))
+        if day:
+            hit = month_day(0, day, next_month=True)
+            if hit:
+                return hit
     return None
 
 
@@ -604,6 +659,10 @@ class AgentFSM:
         # SlotsIn(locale=...)），不标注就会连锁产生 7 个 arg-type 噪声。
         self.locale: Locale = raw_locale if raw_locale in _LOCALES else "vi-VN"
         self._state = "EXTRACT"
+        #: 上一句说了住宿但没认出来 → 追问时把可选项摊开（不复读同一句）
+        self._lodging_unrecognised = False
+        #: 本轮已经在答住宿（pending=lodging_area）→ 不再走推荐分支
+        self._lodging_answered = False
 
         # 智能体落地模块（落地设计 §4/§6/§9）：全部防御性接线，配置关闭时不改变现有行为
         self.runner = Runner()                      # 执行预算 / trace
@@ -628,6 +687,78 @@ class AgentFSM:
         "lodging_area", "meal_pref", "max_cities",
         "_compare_targets", "_awaiting_ask",
     )
+
+    def _resolve_lodging(self, text: str, base: SlotsIn, pending: str | None) -> SlotsIn | None:
+        """把「住宿」这句话落进槽位；返回新的 base（未命中返回 None）。
+
+        用户定调的两条路径：
+        - **有具体酒店** → 以用户为准：查坐标，把这家店直接作为行程起点；
+        - **还没定** → 按目的地推荐一个区域（并标注，随时可改）。
+        认不出时**不做静默跳过**：置 `_lodging_unrecognised`，由追问把可选项摊开——
+        原样重放同一句是「它听不懂我说话」的最直接来源（实测连问两遍）。
+        """
+        from app.agent import lodging_resolve
+
+        intent = lodging_resolve.classify(text, pending)
+        if intent is None:
+            return None
+
+        confirmed = set(self._confirmed())
+
+        if intent.kind == "any":
+            # 用户明确说不限住宿：记成已确认，不再追问（值保持空 = 不限定）
+            confirmed.add("lodging_area")
+            self._save_confirmed(confirmed)
+            return base
+
+        if intent.kind == "undecided":
+            dest = (base.destination or [None])[0]
+            area = lodging_resolve.area_of_district(dest or "")
+            if not area:
+                return None
+            return self._locate_area(base, area, confirmed, reason="recommended")
+
+        if intent.kind == "area":
+            return self._locate_area(base, intent.area, confirmed, reason="stated")
+
+        if intent.kind == "named":
+            from app.services import lodging as lodging_svc
+
+            dest = (base.destination or [None])[0]
+            hit = lodging_svc.locate(intent.name, dest)
+            if hit:
+                area = (lodging_resolve.area_of_district(hit.get("district") or "", hit.get("city"))
+                        or lodging_resolve.area_of_place(intent.name))
+                update: dict = {"origin": OriginIn(
+                    name=intent.name, name_zh=intent.name,
+                    lat=hit["lat"], lng=hit["lng"], poi_id=None)}
+                if area:
+                    update["lodging_area"] = area
+                confirmed.update({"origin", "lodging_area"})
+                self._save_confirmed(confirmed)
+                return base.model_copy(update=update)
+            # 查不到这家店：退回「按名字推断区域」，仍以用户的说法为准
+            area = lodging_resolve.area_of_place(intent.name)
+            if area:
+                return self._locate_area(base, area, confirmed, reason="inferred")
+            self._lodging_unrecognised = True
+            return None
+
+        # unknown：明显在说住宿却认不出
+        self._lodging_unrecognised = True
+        return None
+
+    def _locate_area(self, base: SlotsIn, area: str, confirmed: set[str], *, reason: str) -> SlotsIn:
+        """把住宿区域写进槽位，并把行程起点挪到该片区中心。"""
+        update: dict = {"lodging_area": area}
+        center = slot_policy.lodging_area_origin(area)
+        if center is not None:
+            label, lat, lng = center
+            update["origin"] = OriginIn(name=label, name_zh=label, lat=lat, lng=lng, poi_id=None)
+            confirmed.add("origin")
+        confirmed.add("lodging_area")
+        self._save_confirmed(confirmed)
+        return base.model_copy(update=update)
 
     def _apply_origin_target(self, origin) -> None:  # noqa: ANN001 - TripMention
         """把「从 X 出发」的 X 写进 `slots.origin`（解析不到坐标就不写，不猜）。
@@ -775,6 +906,8 @@ class AgentFSM:
                 _fsm_context.set(None)
 
     async def _run_inner(self, input: dict) -> AsyncIterator[dict]:
+        self._lodging_unrecognised = False
+        self._lodging_answered = False
         if input.get("conflict_choice"):
             self._clear_awaiting_ask()
             async for ev in self._run_conflict_choice(input["conflict_choice"]):
@@ -806,6 +939,30 @@ class AgentFSM:
         # 注意：**这里只读不清**——清空要等抽取结束后再做，否则快速通道判断时
         # 已经读不到 pending 值（实测：清了之后每轮仍走 LLM，慢 10 秒）。
         self._last_ask_slot = self._pending_ask_slot()
+        # 确认卡的**文本**回答：点按钮走 choice，打字「就按这个生成」走这里。
+        # 旧实现只会把它当普通文本再抽一遍槽位 →「理解可能不准」+ 确认卡复读（实测）。
+        if self._pending_ask_slot() == "confirm":
+            if re.search(r"就按这个|按这个生成|直接生成|生成吧|开始生成|可以生成|就这么排|确定|确认|可以了|没问题", text):
+                self._clear_awaiting_ask()
+                async for ev in self._continue_after_slots(force=True):
+                    yield ev
+                return
+            if re.search(r"还要补充|还要加|再加|补充一下|先不加|我再想想|再改改|改一下|还要改", text):
+                self._clear_awaiting_ask()
+                yield self._ev("done", {"message_id": 0, "latency_ms": 0,
+                                        "awaiting_user": True, "await": "add_more"})
+                return
+
+        base = self._base_slots()
+
+        # 住宿：用户说了具体酒店 → 以用户为准（查坐标作为行程起点）；说「还没定」→ 按目的地
+        # 推荐一个区域；说不上来 → 标记，追问时把可选项摊开。必须在意图路由之前：
+        # ① 抽取只认 6 个封闭区域，具体酒店名永远对不上（实测「定了象山酒店」被反复追问）；
+        # ② 「你推荐」会命中推荐意图，把一句住宿回答带进推荐卡分支（实测）。
+        _lodging = self._resolve_lodging(text, base, self._pending_ask_slot())
+        if _lodging is not None:
+            base = _lodging
+            self._lodging_answered = True
 
         # 意图路由（落地设计 §5）：拒绝词结算优先，作废上轮待确认任务
         # ---- 行程对象决策（移植 DSA 子句级四态）----
@@ -873,7 +1030,7 @@ class AgentFSM:
         # 「推荐桂林必去景点」这类话也该走推荐而不是排程。
         # 此前 intent.intent 从未被读取——不管用户说「推荐景点」还是「帮我排行程」，
         # 走的都是同一条排程链路，点入口等于点「开始规划」。
-        if intent.intent == "recommend":
+        if intent.intent == "recommend" and not self._lodging_answered:
             async for ev in self._run_recommend(None, intent, text):
                 yield ev
             return
@@ -892,6 +1049,8 @@ class AgentFSM:
                 raw = dict(getattr(self.conv, "slots", None) or {})
                 raw["locale"] = detected
                 self.conv.slots = raw
+                # base 在本段之前创建：不跟着切的话，merge 会把旧语种写回去（实测 vi-VN 复活）
+                base = base.model_copy(update={"locale": detected})
             declared = self.locale
         else:
             act = locale_mod.compare(detected, declared, confidence)
@@ -900,7 +1059,8 @@ class AgentFSM:
                                           "action": act["action"]})
 
         # ---- 抽取：增量合并，绝不整体覆盖会话已有槽位 ----
-        base = self._base_slots()
+        # base 已在住宿解析处创建（可能已带上用户指定的酒店/区域），这里不再重读——
+        # 重读会把刚解析出的住宿结果丢掉（那时 conv.slots 只落了 _confirmed，没有槽位值）。
         # 「上一轮在等哪个槽位」必须在抽取**之前**读出来：`_clear_awaiting_ask()` 会清掉它。
         awaiting_slot = self._pending_ask_slot()
         slots, provided = await self._extract(text, base, declared)
@@ -910,7 +1070,8 @@ class AgentFSM:
         # 这不是"没听懂"，不该弹「理解可能不准」的警告（截图里那条黄条就是这么来的）。
         plain_agreement = slot_policy.is_agreement(text)
         if slots is None:
-            if not plain_agreement:
+            # 本轮已经在答住宿（并成功落定）→ 不算「没听懂」
+            if not plain_agreement and not self._lodging_answered:
                 yield self._ev("warning", {"code": "UNDERSTANDING_UNCERTAIN",
                                            "message": templates.render("warn.understanding", declared),
                                            "refs": []})
@@ -996,6 +1157,8 @@ class AgentFSM:
         即使用户之后随时可以再补充，这里也必须问一次——
         否则用户不知道「现在给的是完整的」，也不知道下一步会发生什么。
         """
+        # 持久化等待项：下一轮用户打字「就按这个生成」也能认出来（点按钮走 choice，打字走文本）
+        self._save_awaiting_ask("confirm")
         yield self._ev("ask", self._confirm_ask_payload())
         yield self._ev("done", {"message_id": 0, "latency_ms": 0,
                                 "awaiting_user": True, "await": "confirm"})
@@ -1234,6 +1397,11 @@ class AgentFSM:
             return
         self._ask_round_bump()
         self._ask_round_for_bump(slot)
+        # 住宿没认出来：先给一条明确的纠错提示，再把可选项摊在问句里（i18n key）
+        if slot == "lodging_area" and self._lodging_unrecognised:
+            yield self._ev("warning", {"code": "LODGING_NOT_RECOGNISED",
+                                       "message": templates.render("warn.lodging", self.locale),
+                                       "refs": []})
         summary = self._slot_summary(slots, assumed or []) if slots is not None else None
         ask = self._ask_payload(slot)
         if summary is not None:
