@@ -1,0 +1,979 @@
+{
+  "mode": "http",
+  "base": "http://127.0.0.1:5175",
+  "widths": [
+    320,
+    375,
+    390,
+    414,
+    520
+  ],
+  "locales": [
+    "zh-CN",
+    "en",
+    "vi-VN",
+    "th-TH"
+  ],
+  "layouts": {
+    "zh-CN-320": {
+      "viewport": 320,
+      "scrollWidth": 310,
+      "overflow": [],
+      "smallTargets": [],
+      "inputs": [
+        {
+          "id": "auth-email",
+          "fontSize": "16px",
+          "type": "email",
+          "autocomplete": "username"
+        },
+        {
+          "id": "auth-password",
+          "fontSize": "16px",
+          "type": "password",
+          "autocomplete": "current-password"
+        }
+      ],
+      "submit": {
+        "height": 45,
+        "disabled": false,
+        "ariaBusy": "false"
+      },
+      "alerts": [],
+      "toasts": 0,
+      "demo": {
+        "present": false,
+        "accounts": 0
+      },
+      "hasMain": true,
+      "labelsLinked": 2,
+      "inputsWithoutLabel": 0,
+      "fabVisible": false
+    },
+    "zh-CN-375": {
+      "viewport": 375,
+      "scrollWidth": 365,
+      "overflow": [],
+      "smallTargets": [],
+      "inputs": [
+        {
+          "id": "auth-email",
+          "fontSize": "16px",
+          "type": "email",
+          "autocomplete": "username"
+        },
+        {
+          "id": "auth-password",
+          "fontSize": "16px",
+          "type": "password",
+          "autocomplete": "current-password"
+        }
+      ],
+      "submit": {
+        "height": 45,
+        "disabled": false,
+        "ariaBusy": "false"
+      },
+      "alerts": [],
+      "toasts": 0,
+      "demo": {
+        "present": false,
+        "accounts": 0
+      },
+      "hasMain": true,
+      "labelsLinked": 2,
+      "inputsWithoutLabel": 0,
+      "fabVisible": false
+    },
+    "zh-CN-390": {
+      "viewport": 390,
+      "scrollWidth": 380,
+      "overflow": [],
+      "smallTargets": [],
+      "inputs": [
+        {
+          "id": "auth-email",
+          "fontSize": "16px",
+          "type": "email",
+          "autocomplete": "username"
+        },
+        {
+          "id": "auth-password",
+          "fontSize": "16px",
+          "type": "password",
+          "autocomplete": "current-password"
+        }
+      ],
+      "submit": {
+        "height": 45,
+        "disabled": false,
+        "ariaBusy": "false"
+      },
+      "alerts": [],
+      "toasts": 0,
+      "demo": {
+        "present": false,
+        "accounts": 0
+      },
+      "hasMain": true,
+      "labelsLinked": 2,
+      "inputsWithoutLabel": 0,
+      "fabVisible": false
+    },
+    "zh-CN-414": {
+      "viewport": 414,
+      "scrollWidth": 404,
+      "overflow": [],
+      "smallTargets": [],
+      "inputs": [
+        {
+          "id": "auth-email",
+          "fontSize": "16px",
+          "type": "email",
+          "autocomplete": "username"
+        },
+        {
+          "id": "auth-password",
+          "fontSize": "16px",
+          "type": "password",
+          "autocomplete": "current-password"
+        }
+      ],
+      "submit": {
+        "height": 45,
+        "disabled": false,
+        "ariaBusy": "false"
+      },
+      "alerts": [],
+      "toasts": 0,
+      "demo": {
+        "present": false,
+        "accounts": 0
+      },
+      "hasMain": true,
+      "labelsLinked": 2,
+      "inputsWithoutLabel": 0,
+      "fabVisible": false
+    },
+    "zh-CN-520": {
+      "viewport": 520,
+      "scrollWidth": 510,
+      "overflow": [],
+      "smallTargets": [],
+      "inputs": [
+        {
+          "id": "auth-email",
+          "fontSize": "16px",
+          "type": "email",
+          "autocomplete": "username"
+        },
+        {
+          "id": "auth-password",
+          "fontSize": "16px",
+          "type": "password",
+          "autocomplete": "current-password"
+        }
+      ],
+      "submit": {
+        "height": 45,
+        "disabled": false,
+        "ariaBusy": "false"
+      },
+      "alerts": [],
+      "toasts": 0,
+      "demo": {
+        "present": false,
+        "accounts": 0
+      },
+      "hasMain": true,
+      "labelsLinked": 2,
+      "inputsWithoutLabel": 0,
+      "fabVisible": false
+    },
+    "en-320": {
+      "viewport": 320,
+      "scrollWidth": 310,
+      "overflow": [],
+      "smallTargets": [],
+      "inputs": [
+        {
+          "id": "auth-email",
+          "fontSize": "16px",
+          "type": "email",
+          "autocomplete": "username"
+        },
+        {
+          "id": "auth-password",
+          "fontSize": "16px",
+          "type": "password",
+          "autocomplete": "current-password"
+        }
+      ],
+      "submit": {
+        "height": 45,
+        "disabled": false,
+        "ariaBusy": "false"
+      },
+      "alerts": [],
+      "toasts": 0,
+      "demo": {
+        "present": false,
+        "accounts": 0
+      },
+      "hasMain": true,
+      "labelsLinked": 2,
+      "inputsWithoutLabel": 0,
+      "fabVisible": false
+    },
+    "en-375": {
+      "viewport": 375,
+      "scrollWidth": 365,
+      "overflow": [],
+      "smallTargets": [],
+      "inputs": [
+        {
+          "id": "auth-email",
+          "fontSize": "16px",
+          "type": "email",
+          "autocomplete": "username"
+        },
+        {
+          "id": "auth-password",
+          "fontSize": "16px",
+          "type": "password",
+          "autocomplete": "current-password"
+        }
+      ],
+      "submit": {
+        "height": 45,
+        "disabled": false,
+        "ariaBusy": "false"
+      },
+      "alerts": [],
+      "toasts": 0,
+      "demo": {
+        "present": false,
+        "accounts": 0
+      },
+      "hasMain": true,
+      "labelsLinked": 2,
+      "inputsWithoutLabel": 0,
+      "fabVisible": false
+    },
+    "en-390": {
+      "viewport": 390,
+      "scrollWidth": 380,
+      "overflow": [],
+      "smallTargets": [],
+      "inputs": [
+        {
+          "id": "auth-email",
+          "fontSize": "16px",
+          "type": "email",
+          "autocomplete": "username"
+        },
+        {
+          "id": "auth-password",
+          "fontSize": "16px",
+          "type": "password",
+          "autocomplete": "current-password"
+        }
+      ],
+      "submit": {
+        "height": 45,
+        "disabled": false,
+        "ariaBusy": "false"
+      },
+      "alerts": [],
+      "toasts": 0,
+      "demo": {
+        "present": false,
+        "accounts": 0
+      },
+      "hasMain": true,
+      "labelsLinked": 2,
+      "inputsWithoutLabel": 0,
+      "fabVisible": false
+    },
+    "en-414": {
+      "viewport": 414,
+      "scrollWidth": 404,
+      "overflow": [],
+      "smallTargets": [],
+      "inputs": [
+        {
+          "id": "auth-email",
+          "fontSize": "16px",
+          "type": "email",
+          "autocomplete": "username"
+        },
+        {
+          "id": "auth-password",
+          "fontSize": "16px",
+          "type": "password",
+          "autocomplete": "current-password"
+        }
+      ],
+      "submit": {
+        "height": 45,
+        "disabled": false,
+        "ariaBusy": "false"
+      },
+      "alerts": [],
+      "toasts": 0,
+      "demo": {
+        "present": false,
+        "accounts": 0
+      },
+      "hasMain": true,
+      "labelsLinked": 2,
+      "inputsWithoutLabel": 0,
+      "fabVisible": false
+    },
+    "en-520": {
+      "viewport": 520,
+      "scrollWidth": 510,
+      "overflow": [],
+      "smallTargets": [],
+      "inputs": [
+        {
+          "id": "auth-email",
+          "fontSize": "16px",
+          "type": "email",
+          "autocomplete": "username"
+        },
+        {
+          "id": "auth-password",
+          "fontSize": "16px",
+          "type": "password",
+          "autocomplete": "current-password"
+        }
+      ],
+      "submit": {
+        "height": 45,
+        "disabled": false,
+        "ariaBusy": "false"
+      },
+      "alerts": [],
+      "toasts": 0,
+      "demo": {
+        "present": false,
+        "accounts": 0
+      },
+      "hasMain": true,
+      "labelsLinked": 2,
+      "inputsWithoutLabel": 0,
+      "fabVisible": false
+    },
+    "vi-VN-320": {
+      "viewport": 320,
+      "scrollWidth": 310,
+      "overflow": [],
+      "smallTargets": [],
+      "inputs": [
+        {
+          "id": "auth-email",
+          "fontSize": "16px",
+          "type": "email",
+          "autocomplete": "username"
+        },
+        {
+          "id": "auth-password",
+          "fontSize": "16px",
+          "type": "password",
+          "autocomplete": "current-password"
+        }
+      ],
+      "submit": {
+        "height": 45,
+        "disabled": false,
+        "ariaBusy": "false"
+      },
+      "alerts": [],
+      "toasts": 0,
+      "demo": {
+        "present": false,
+        "accounts": 0
+      },
+      "hasMain": true,
+      "labelsLinked": 2,
+      "inputsWithoutLabel": 0,
+      "fabVisible": false
+    },
+    "vi-VN-375": {
+      "viewport": 375,
+      "scrollWidth": 365,
+      "overflow": [],
+      "smallTargets": [],
+      "inputs": [
+        {
+          "id": "auth-email",
+          "fontSize": "16px",
+          "type": "email",
+          "autocomplete": "username"
+        },
+        {
+          "id": "auth-password",
+          "fontSize": "16px",
+          "type": "password",
+          "autocomplete": "current-password"
+        }
+      ],
+      "submit": {
+        "height": 45,
+        "disabled": false,
+        "ariaBusy": "false"
+      },
+      "alerts": [],
+      "toasts": 0,
+      "demo": {
+        "present": false,
+        "accounts": 0
+      },
+      "hasMain": true,
+      "labelsLinked": 2,
+      "inputsWithoutLabel": 0,
+      "fabVisible": false
+    },
+    "vi-VN-390": {
+      "viewport": 390,
+      "scrollWidth": 380,
+      "overflow": [],
+      "smallTargets": [],
+      "inputs": [
+        {
+          "id": "auth-email",
+          "fontSize": "16px",
+          "type": "email",
+          "autocomplete": "username"
+        },
+        {
+          "id": "auth-password",
+          "fontSize": "16px",
+          "type": "password",
+          "autocomplete": "current-password"
+        }
+      ],
+      "submit": {
+        "height": 45,
+        "disabled": false,
+        "ariaBusy": "false"
+      },
+      "alerts": [],
+      "toasts": 0,
+      "demo": {
+        "present": false,
+        "accounts": 0
+      },
+      "hasMain": true,
+      "labelsLinked": 2,
+      "inputsWithoutLabel": 0,
+      "fabVisible": false
+    },
+    "vi-VN-414": {
+      "viewport": 414,
+      "scrollWidth": 404,
+      "overflow": [],
+      "smallTargets": [],
+      "inputs": [
+        {
+          "id": "auth-email",
+          "fontSize": "16px",
+          "type": "email",
+          "autocomplete": "username"
+        },
+        {
+          "id": "auth-password",
+          "fontSize": "16px",
+          "type": "password",
+          "autocomplete": "current-password"
+        }
+      ],
+      "submit": {
+        "height": 45,
+        "disabled": false,
+        "ariaBusy": "false"
+      },
+      "alerts": [],
+      "toasts": 0,
+      "demo": {
+        "present": false,
+        "accounts": 0
+      },
+      "hasMain": true,
+      "labelsLinked": 2,
+      "inputsWithoutLabel": 0,
+      "fabVisible": false
+    },
+    "vi-VN-520": {
+      "viewport": 520,
+      "scrollWidth": 510,
+      "overflow": [],
+      "smallTargets": [],
+      "inputs": [
+        {
+          "id": "auth-email",
+          "fontSize": "16px",
+          "type": "email",
+          "autocomplete": "username"
+        },
+        {
+          "id": "auth-password",
+          "fontSize": "16px",
+          "type": "password",
+          "autocomplete": "current-password"
+        }
+      ],
+      "submit": {
+        "height": 45,
+        "disabled": false,
+        "ariaBusy": "false"
+      },
+      "alerts": [],
+      "toasts": 0,
+      "demo": {
+        "present": false,
+        "accounts": 0
+      },
+      "hasMain": true,
+      "labelsLinked": 2,
+      "inputsWithoutLabel": 0,
+      "fabVisible": false
+    },
+    "th-TH-320": {
+      "viewport": 320,
+      "scrollWidth": 310,
+      "overflow": [],
+      "smallTargets": [],
+      "inputs": [
+        {
+          "id": "auth-email",
+          "fontSize": "16px",
+          "type": "email",
+          "autocomplete": "username"
+        },
+        {
+          "id": "auth-password",
+          "fontSize": "16px",
+          "type": "password",
+          "autocomplete": "current-password"
+        }
+      ],
+      "submit": {
+        "height": 45,
+        "disabled": false,
+        "ariaBusy": "false"
+      },
+      "alerts": [],
+      "toasts": 0,
+      "demo": {
+        "present": false,
+        "accounts": 0
+      },
+      "hasMain": true,
+      "labelsLinked": 2,
+      "inputsWithoutLabel": 0,
+      "fabVisible": false
+    },
+    "th-TH-375": {
+      "viewport": 375,
+      "scrollWidth": 365,
+      "overflow": [],
+      "smallTargets": [],
+      "inputs": [
+        {
+          "id": "auth-email",
+          "fontSize": "16px",
+          "type": "email",
+          "autocomplete": "username"
+        },
+        {
+          "id": "auth-password",
+          "fontSize": "16px",
+          "type": "password",
+          "autocomplete": "current-password"
+        }
+      ],
+      "submit": {
+        "height": 45,
+        "disabled": false,
+        "ariaBusy": "false"
+      },
+      "alerts": [],
+      "toasts": 0,
+      "demo": {
+        "present": false,
+        "accounts": 0
+      },
+      "hasMain": true,
+      "labelsLinked": 2,
+      "inputsWithoutLabel": 0,
+      "fabVisible": false
+    },
+    "th-TH-390": {
+      "viewport": 390,
+      "scrollWidth": 380,
+      "overflow": [],
+      "smallTargets": [],
+      "inputs": [
+        {
+          "id": "auth-email",
+          "fontSize": "16px",
+          "type": "email",
+          "autocomplete": "username"
+        },
+        {
+          "id": "auth-password",
+          "fontSize": "16px",
+          "type": "password",
+          "autocomplete": "current-password"
+        }
+      ],
+      "submit": {
+        "height": 45,
+        "disabled": false,
+        "ariaBusy": "false"
+      },
+      "alerts": [],
+      "toasts": 0,
+      "demo": {
+        "present": false,
+        "accounts": 0
+      },
+      "hasMain": true,
+      "labelsLinked": 2,
+      "inputsWithoutLabel": 0,
+      "fabVisible": false
+    },
+    "th-TH-414": {
+      "viewport": 414,
+      "scrollWidth": 404,
+      "overflow": [],
+      "smallTargets": [],
+      "inputs": [
+        {
+          "id": "auth-email",
+          "fontSize": "16px",
+          "type": "email",
+          "autocomplete": "username"
+        },
+        {
+          "id": "auth-password",
+          "fontSize": "16px",
+          "type": "password",
+          "autocomplete": "current-password"
+        }
+      ],
+      "submit": {
+        "height": 45,
+        "disabled": false,
+        "ariaBusy": "false"
+      },
+      "alerts": [],
+      "toasts": 0,
+      "demo": {
+        "present": false,
+        "accounts": 0
+      },
+      "hasMain": true,
+      "labelsLinked": 2,
+      "inputsWithoutLabel": 0,
+      "fabVisible": false
+    },
+    "th-TH-520": {
+      "viewport": 520,
+      "scrollWidth": 510,
+      "overflow": [],
+      "smallTargets": [],
+      "inputs": [
+        {
+          "id": "auth-email",
+          "fontSize": "16px",
+          "type": "email",
+          "autocomplete": "username"
+        },
+        {
+          "id": "auth-password",
+          "fontSize": "16px",
+          "type": "password",
+          "autocomplete": "current-password"
+        }
+      ],
+      "submit": {
+        "height": 45,
+        "disabled": false,
+        "ariaBusy": "false"
+      },
+      "alerts": [],
+      "toasts": 0,
+      "demo": {
+        "present": false,
+        "accounts": 0
+      },
+      "hasMain": true,
+      "labelsLinked": 2,
+      "inputsWithoutLabel": 0,
+      "fabVisible": false
+    }
+  },
+  "behavior": {
+    "submitDisabledOnEmpty": false,
+    "emptySubmit": {
+      "alerts": [
+        "Enter your email",
+        "Enter your password"
+      ],
+      "toasts": 0,
+      "focused": "auth-email",
+      "emailInvalid": "true",
+      "emailDescribedby": "auth-email-error"
+    },
+    "clearOnInput": {
+      "alerts": 1,
+      "emailInvalid": null
+    },
+    "invalidCredentials": {
+      "alerts": [
+        "Email or password is incorrect — please check and try again"
+      ],
+      "toasts": 0,
+      "hasErrorRole": true
+    },
+    "errorAfterLocaleSwitch": {
+      "en": "Email or password is incorrect — please check and try again",
+      "vi": "Email hoặc mật khẩu không đúng — vui lòng kiểm tra lại"
+    },
+    "localeAfterReload": {
+      "html": "vi-VN",
+      "stored": "vi-VN"
+    },
+    "passwordToggle": {
+      "typeAfterClick": "text"
+    },
+    "next": {
+      "//evil.com": {
+        "pathname": "/",
+        "href": "http://127.0.0.1:5175/",
+        "origin": "http://127.0.0.1:5175"
+      },
+      "https://evil.com": {
+        "pathname": "/",
+        "href": "http://127.0.0.1:5175/",
+        "origin": "http://127.0.0.1:5175"
+      },
+      "http://evil.com": {
+        "pathname": "/",
+        "href": "http://127.0.0.1:5175/",
+        "origin": "http://127.0.0.1:5175"
+      },
+      "/\\evil.com": {
+        "pathname": "/",
+        "href": "http://127.0.0.1:5175/",
+        "origin": "http://127.0.0.1:5175"
+      },
+      "/%2F%2Fevil.com": {
+        "pathname": "/",
+        "href": "http://127.0.0.1:5175/",
+        "origin": "http://127.0.0.1:5175"
+      },
+      "/login": {
+        "pathname": "/",
+        "href": "http://127.0.0.1:5175/",
+        "origin": "http://127.0.0.1:5175"
+      },
+      "/register": {
+        "pathname": "/",
+        "href": "http://127.0.0.1:5175/",
+        "origin": "http://127.0.0.1:5175"
+      },
+      "/welcome": {
+        "pathname": "/",
+        "href": "http://127.0.0.1:5175/",
+        "origin": "http://127.0.0.1:5175"
+      },
+      "/trips": {
+        "pathname": "/trips",
+        "href": "http://127.0.0.1:5175/trips",
+        "origin": "http://127.0.0.1:5175"
+      }
+    },
+    "backToSource": "/trips",
+    "registerWhenLoggedIn": "/",
+    "loginWhenLoggedIn": "/",
+    "httpErrors": {
+      "RATE_LIMITED": {
+        "alerts": [
+          "Too many requests — try again shortly"
+        ],
+        "toasts": 0
+      },
+      "BACKEND_UNAVAILABLE": {
+        "alerts": [
+          "Dịch vụ backend không khả dụng — vui lòng thử lại sau"
+        ],
+        "toasts": 0
+      }
+    },
+    "submitting": {
+      "ariaBusy": "true",
+      "disabled": true,
+      "emailReadonly": true,
+      "spinner": true
+    },
+    "radioTabindex": [
+      {
+        "t": "中文",
+        "tabindex": "-1",
+        "checked": "false"
+      },
+      {
+        "t": "English",
+        "tabindex": "0",
+        "checked": "true"
+      },
+      {
+        "t": "Tiếng Việt",
+        "tabindex": "-1",
+        "checked": "false"
+      },
+      {
+        "t": "ภาษาไทย",
+        "tabindex": "-1",
+        "checked": "false"
+      }
+    ],
+    "radioArrow": {
+      "before": "en",
+      "after": "vi-VN"
+    }
+  },
+  "source": [
+    {
+      "name": "LoginView: <template> ≤60 行",
+      "ok": true,
+      "detail": "28 行"
+    },
+    {
+      "name": "LoginView: 模板无硬编码中英文案",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "LoginView: 不重复引入 hero / 语言切换组件",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "LoginView: scoped CSS 不再定义 hero",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "RegisterView: <template> ≤60 行",
+      "ok": true,
+      "detail": "12 行"
+    },
+    {
+      "name": "RegisterView: 模板无硬编码中英文案",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "RegisterView: 不重复引入 hero / 语言切换组件",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "RegisterView: scoped CSS 不再定义 hero",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "WelcomeView: <template> ≤60 行",
+      "ok": true,
+      "detail": "22 行"
+    },
+    {
+      "name": "WelcomeView: 模板无硬编码中英文案",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "WelcomeView: 不重复引入 hero / 语言切换组件",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "WelcomeView: scoped CSS 不再定义 hero",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "AuthLayout: 底部避让安全区",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "AuthLayout: <form> + label[for] + role=alert + <main>",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "AuthLayout: 输入 16px（.field--lg）",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "base.css: 共享 .field--lg",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "index.html: theme-color = #1467e6",
+      "ok": true,
+      "detail": "#1467e6"
+    },
+    {
+      "name": "router: /register 纳入已登录跳走",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "router: next 走 safeNext",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "LoginView: demo 区块仅 mock 模式",
+      "ok": true,
+      "detail": ""
+    }
+  ],
+  "dist": {
+    "hits": [
+      {
+        "file": "index-Cjd0KQQp.js",
+        "pattern": "123456",
+        "count": 3
+      },
+      {
+        "file": "index-Cjd0KQQp.js",
+        "pattern": "demo.zhiyou",
+        "count": 3
+      }
+    ],
+    "inScope": [],
+    "note": "mock 种子库（src/api/mock/seed.ts）仍被 client.ts 静态引入主包，见报告 E3"
+  },
+  "errors": [],
+  "summary": {
+    "layouts": 20,
+    "horizontalOverflow": 0,
+    "smallTargets": 0,
+    "inputsBelow16px": 0,
+    "demoPresent": 0,
+    "sourceChecksFailed": 0,
+    "distInScopeHits": 0,
+    "errors": 0
+  }
+}
