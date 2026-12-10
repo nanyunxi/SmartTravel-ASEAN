@@ -41,3 +41,12 @@ class SlotsIn(BaseModel):
     opt_in: list[str] = Field(default_factory=list)
     strength: Strength | None = None
     budget_per_day_cny: float | None = None
+    # ---- 多城支持（新增，全部可选、有默认值，不破坏既有契约） ----
+    #: 目标城市列表（中文城市名，如 ["桂林市", "南宁市"]）。空列表 = 由 origin 所在城市决定。
+    destination: list[str] = Field(default_factory=list)
+    #: 最多去几个城市。1 = 单城（向后兼容默认值）；2-3 为多城。
+    max_cities: int = Field(default=1, ge=1, le=3)
+    #: 住宿区域偏好（决策：只做区域级建议，不做具体酒店预订）。
+    lodging_area: str | None = None
+    #: 用餐偏好（决策 B：只问偏好，不问具体饭店）。
+    meal_pref: list[str] = Field(default_factory=list)

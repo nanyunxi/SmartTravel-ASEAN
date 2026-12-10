@@ -47,6 +47,9 @@ ERROR_CATALOG: dict[str, tuple[int, str]] = {
     "INVALID_CHANGE_TYPE": (422, "变更类型非法"),
     "INFEASIBLE": (409, "当前约束下无可行方案，请调整条件后重试"),
     "INTERNAL": (500, "服务内部错误"),
+    # 求解阶段的未预期异常。与 INTERNAL 分开是为了让前端能给"可重试"的专属文案，
+    # 而不是笼统的"生成中断"——用户至少知道这是求解器出错、可以再试一次。
+    "SOLVER_ERROR": (500, "行程求解出错，请重试"),
 }
 
 

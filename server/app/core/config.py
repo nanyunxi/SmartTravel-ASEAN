@@ -4,8 +4,46 @@ from __future__ import annotations
 import os
 import re
 import sys
+from pathlib import Path
 
 REQUIRED = ["APP_SECRET", "DATABASE_URL", "REDIS_URL"]
+
+# 本地开发的 .env 文件（按优先级从低到高，后者覆盖前者）。
+# 只在"环境变量尚未提供该键"时填入，绝不覆盖已显式设置的环境变量——
+# 这样 `$env:DEEPSEEK_API_KEY=...` 这类临时覆盖仍然优先生效。
+# 这些文件都在 .gitignore 里（`.env` / `.env.*`），不会入库。
+_LOCAL_ENV_FILES = (".env", ".env.local")
+
+
+def _load_local_env() -> None:
+    """把 server/.env 与 server/.env.local 读进 os.environ（不覆盖已有值）。
+
+    为什么需要这个函数：app/ 原本**只读 os.environ**，从不加载 .env 文件
+    （python-dotenv 只是 pydantic 的间接依赖，项目并未使用）。也就是说
+    放一个 .env.local 在 server/ 下**不会自动生效**，必须显式加载。
+    这里在 Settings 构造前调用，让本地开发可以用文件配置，生产仍走真实环境变量。
+    """
+    try:
+        from dotenv import dotenv_values
+    except ImportError:  # 未装 python-dotenv 时静默跳过，保持原有行为
+        return
+
+    root = Path(__file__).resolve().parents[2]  # server/
+    for name in _LOCAL_ENV_FILES:
+        path = root / name
+        if not path.is_file():
+            continue
+        try:
+            values = dotenv_values(path)
+        except Exception:  # 解析失败不应阻断启动（生产不依赖该文件）
+            continue
+        for key, value in values.items():
+            if value is None:
+                continue
+            os.environ.setdefault(key, value)
+
+
+_load_local_env()
 
 # APP_SECRET 占位符：deploy/.env.example 的模板值及常见写法（比较前去掉大小写与分隔符差异）。
 # 生产环境出现即拒绝启动——占位符可被任何人用来签发 admin token。
@@ -34,6 +72,11 @@ class Settings:
         # 鉴权
         self.access_ttl: int = int(os.environ.get("ACCESS_TTL", "7200"))          # 2h
         self.refresh_ttl: int = int(os.environ.get("REFRESH_TTL", "604800"))      # 7d
+        # 「记住我」勾选时的 refresh 有效期（决策 D5-A）：默认 30 天。
+        # 不勾选时仍用上面的 refresh_ttl（7d），且前端存 sessionStorage。
+        self.refresh_ttl_remember: int = int(
+            os.environ.get("REFRESH_TTL_REMEMBER", "2592000")
+        )  # 30d
 
         # 模型
         self.deepseek_api_key: str = os.environ.get("DEEPSEEK_API_KEY", "")
@@ -98,8 +141,16 @@ class Settings:
         self.memory_enabled_agent: bool = os.environ.get("TRAVEL_MEMORY_ENABLED", "true") == "true"
         self.memory_recall_limit: int = int(os.environ.get("TRAVEL_MEMORY_RECALL_LIMIT", "5"))
         self.conversation_retention_days: int = int(os.environ.get("TRAVEL_CONVERSATION_RETENTION_DAYS", "7"))
+        # 抽取上下文限定（app/agent/context_builder.py）：
+        # 只给必要状态、按 P0→P6 确定性裁剪，不启用 CompressionService（那要再调一次 LLM）。
+        # 默认值保守：2500 字符 / 2 条记忆 / 1 轮短答。
+        self.extract_context_max_chars: int = int(os.environ.get("TRAVEL_EXTRACT_CONTEXT_MAX_CHARS", "2500"))
+        self.extract_memory_max_items: int = int(os.environ.get("TRAVEL_EXTRACT_MEMORY_MAX_ITEMS", "2"))
+        self.extract_previous_turns: int = int(os.environ.get("TRAVEL_EXTRACT_PREVIOUS_TURNS", "1"))
         # 语种重试置信度阈值
         self.locale_retry_confidence: float = float(os.environ.get("TRAVEL_LOCALE_RETRY_CONFIDENCE", "0.7"))
+        # 槽位抽取置信度阈值（设计 §5.4：低于该值不静默采用，转追问）
+        self.slot_confidence_threshold: float = float(os.environ.get("TRAVEL_SLOT_CONFIDENCE", "0.6"))
         # 多渠道 LLM（可选，蓝图 §13.1；缺省仅 DeepSeek 单渠道）
         self.litellm_model: str = os.environ.get("LITELLM_MODEL", "")
         self.llm1_provider: str = os.environ.get("LLM_1_PROVIDER", "")

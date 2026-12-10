@@ -41,7 +41,11 @@ async def lifespan(app: FastAPI) -> AsyncIterator[None]:
 def create_app() -> FastAPI:
     settings = get_settings()
     app = FastAPI(title="智游东盟 API", version="1.0.0", default_response_class=ORJSONResponse, lifespan=lifespan)
-    app.add_exception_handler(ApiError, api_error_handler)
+    # FIX-20：Starlette 的 add_exception_handler 声明为 Callable[[Request, Exception], ...]，
+    # 而 api_error_handler 精确收窄到 ApiError（运行时按注册类型分发，收窄是安全的、
+    # 也是本意：只有 ApiError 才走这条分支）。这里的 type: ignore 只针对该协变差异，
+    # 不掩盖其他类型问题——签名改宽会丢失 ApiError 的字段访问，故不改签名。
+    app.add_exception_handler(ApiError, api_error_handler)  # type: ignore[arg-type]
     app.add_exception_handler(Exception, unhandled_error_handler)
 
     # CORS（FIX-18）：默认关闭；CORS_ORIGINS 逗号分隔显式放行。

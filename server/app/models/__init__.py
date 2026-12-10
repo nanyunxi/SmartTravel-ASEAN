@@ -130,6 +130,22 @@ class Poi(Base):
     lat: Mapped[float] = mapped_column(Numeric(9, 6), nullable=False)
     lng: Mapped[float] = mapped_column(Numeric(9, 6), nullable=False)
     address_zh: Mapped[str | None] = mapped_column(Text)
+    # 多城支持：城市维度用于候选集地理过滤（此前候选集是全库扫描）。
+    # city 存中文城市名（如「桂林市」），与前端 destinations.ts / scenic/*.json 一致。
+    city: Mapped[str | None] = mapped_column(String(32), index=True)
+    district: Mapped[str | None] = mapped_column(String(32))
+    # 公开评分（高德 biz_ext.rating）。只用于「推荐排序」，不参与排程可行性。
+    rating: Mapped[float | None] = mapped_column(Numeric(3, 1))
+    # 台账主题（自然山水 / 历史人文 / 主题乐园 / 红色 / 工业 / 乡村 / 其他）。
+    # **不要与 category 混用**：category 是排程类别（scenic/market/food），
+    # theme 是台账分类，首页「文化」入口按它过滤历史人文。
+    theme: Mapped[str | None] = mapped_column(String(16))
+    # A 级景区等级（5A / 4A / 3A / 2A）。只用于推荐卡徽章展示，不参与排程。
+    level: Mapped[str | None] = mapped_column(String(8))
+    # 前端台账 id（`web/src/data/scenic/index.ts` 的 getScenicId 产物，
+    # 形如 `guilin-xiufeng-0i7igkw`）。`scenic-details/<id>.json` 就是按它命名的，
+    # 门票/营业时间的导入靠它精确关联（地址精确匹配命中率只有 ~10%）。
+    scenic_id: Mapped[str | None] = mapped_column(String(64), unique=True)
     open_windows: Mapped[dict[str, Any] | None] = mapped_column(JSONB)
     ticket: Mapped[dict[str, Any] | None] = mapped_column(JSONB)
     stay_minutes: Mapped[int] = mapped_column(Integer, nullable=False, default=60)
