@@ -38,7 +38,12 @@ def test_duplicate_token_helper_removed() -> None:
 
 
 def test_only_security_issues_tokens() -> None:
-    """全项目只有 core/security.py 定义签发函数。"""
+    """全项目只有 core/security.py 定义签发函数。
+
+    只断言**文件**、不断言行号：原先写死 `core/security.py:67`，
+    任何在该函数上方增删代码的改动都会让它失败（阶段 1 加 refresh TTL 参数即踩到）。
+    行号对"唯一性"这个意图没有价值，文件路径才是要守的东西。
+    """
     import pathlib
 
     root = pathlib.Path(__file__).resolve().parents[1] / "app"
@@ -48,7 +53,8 @@ def test_only_security_issues_tokens() -> None:
             if line.strip().startswith("def new_share_token") or \
                line.strip().startswith("def _new_share_token"):
                 defs.append(f"{p.relative_to(root).as_posix()}:{i}")
-    assert defs == ["core/security.py:67"], defs
+    assert len(defs) == 1, f"分享令牌签发函数应只有一处定义，实际: {defs}"
+    assert defs[0].split(":")[0] == "core/security.py", defs
 
 
 # ---------------- 分享状态兼容 None ----------------

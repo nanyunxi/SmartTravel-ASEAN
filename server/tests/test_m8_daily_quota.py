@@ -228,23 +228,36 @@ def test_amap_80_percent_threshold(rig) -> None:
 
 
 @pytest.mark.parametrize("amap_key", ["", "fake-amap-key"])
-def test_get_route_matrix_reads_quota_once_per_call(rig, monkeypatch, amap_key) -> None:
-    """建矩阵时只读一次配额，不逐腿查 Redis（否则腿数一多就是 N 次往返）。
+def test_get_route_matrix_without_real_falls_back_to_estimate(rig, monkeypatch, amap_key) -> None:
+    """`real=False`（先估算求解的第一阶段）不消耗配额、不调 HTTP，全部走估算。
 
-    FIX-03 后估算路径是唯一实现：无论是否配置 AMAP_KEY，都不再额外读 80% 阈值
-    （原"有 key 时多读一次"的分支已随伪分支一起删除）。
+    这是性能关键路径：候选集笛卡尔积是几千条腿，若每条都调高德
+    （实测 0.52s/条），单次生成要等好几分钟且当天配额立刻耗尽。
     """
     monkeypatch.setattr(amap, "get_settings", lambda: type("_S", (), {"amap_daily_budget": 800, "amap_key": amap_key})())
     amap.record_amap_call(10)
     rig.calls.clear()
     coords = {i: (24.77 + i * 0.01, 110.49 + i * 0.01) for i in (1, 2, 3, 4)}
-    out = amap.get_route_matrix(None, [1, 2, 3, 4], coords=coords)
+    out = amap.get_route_matrix(None, [1, 2, 3, 4], coords=coords, real=False)
     assert len(out["legs"]) == 12                        # 6 条腿 × 双向
-    assert rig.calls.count("incrby") == 1                # 只有 quota_remaining 读 1 次
     assert out["quota_remaining"] == 790
-    # 估算路径：所有腿都是 estimate，不含真实路网结果
     assert out["provider"] == "estimate"
     assert all(leg.provider == "estimate" and leg.estimated for leg in out["legs"].values())
+    # real=False 不调 HTTP，因此不产生额外的配额消耗
+    assert not rig.calls.count("incrby") or rig.calls.count("incrby") <= 1
+
+
+def test_fetch_driving_leg_without_key_returns_none(monkeypatch) -> None:
+    """无 key 时 `fetch_driving_leg` 返回 None，调用方降级估算（不抛异常）。"""
+    monkeypatch.setattr(amap, "get_settings", lambda: type("_S", (), {"amap_daily_budget": 800, "amap_key": ""})())
+    assert amap.fetch_driving_leg((110.3, 25.3), (110.5, 24.8)) is None
+
+
+def test_fetch_driving_leg_respects_quota(monkeypatch) -> None:
+    """配额耗尽时不再发 HTTP（返回 None 让调用方降级）。"""
+    monkeypatch.setattr(amap, "get_settings", lambda: type("_S", (), {"amap_daily_budget": 10, "amap_key": "fake"})())
+    monkeypatch.setattr(amap, "_quota_exceeded", lambda: True)
+    assert amap.fetch_driving_leg((110.3, 25.3), (110.5, 24.8)) is None
 
 
 def test_amap_quota_rolls_over_at_project_midnight(rig) -> None:

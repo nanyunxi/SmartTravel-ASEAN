@@ -17,6 +17,7 @@ import pytest
 
 from app.agent.fsm import AgentFSM
 from app.schemas.slots import SlotsIn
+from tests.fsm_helpers import confirm_and_run, find_ask, run_to_confirm
 
 
 class _FakeConv:
@@ -37,6 +38,9 @@ class _FakeItinerary:
     def __init__(self, plan):
         self.id = 42
         self.plan_json = plan
+        # EXPLAIN 阶段要把行程状态传给 render_explanation（口径与 status_from_report 一致），
+        # 桩件必须带这个属性，否则会在真实调用点 AttributeError。
+        self.status = "validated"
 
 
 def _plan() -> dict:
@@ -75,7 +79,12 @@ async def test_generate_itinerary_runs_off_event_loop(monkeypatch) -> None:
     monkeypatch.setattr("app.agent.fsm.svc.generate_itinerary", fake_generate)
 
     fsm = AgentFSM(None, _FakeConv(), anon=False, user_id=1)
-    events = [ev async for ev in fsm.run({"text": "阳朔一天"})]
+    # 信息齐备后先出确认卡；点「就按这个生成」才真正求解。
+    # 用 fsm_helpers 跳过全部附加追问（start_time / destination / lodging_area / meal_pref）。
+    first, _asks = await run_to_confirm(fsm, "阳朔一天，9点出发")
+    assert [e["event"] for e in first][-1] == "done"
+    assert find_ask(first, "confirm") is not None, "应停在确认卡"
+    events = await confirm_and_run(fsm)
 
     assert [e["event"] for e in events][-1] == "done"
     assert seen_threads, "generate_itinerary 未被调用"
@@ -101,7 +110,7 @@ async def test_render_explanation_runs_off_event_loop(monkeypatch) -> None:
             "solver_stats": {"feasible": True}, "status": "validated", "warnings": [],
         }
 
-    def fake_render(db, plan, slots, locale):
+    def fake_render(db, plan, slots, locale, status=None):
         seen_threads.append(threading.get_ident())
         return {"text": "解释文本"}
 
@@ -110,7 +119,9 @@ async def test_render_explanation_runs_off_event_loop(monkeypatch) -> None:
     monkeypatch.setattr("app.agent.fsm.render_explanation", fake_render)
 
     fsm = AgentFSM(None, _FakeConv(), anon=False, user_id=1)
-    events = [ev async for ev in fsm.run({"text": "阳朔一天"})]
+    first, _asks = await run_to_confirm(fsm, "阳朔一天，9点出发")
+    assert find_ask(first, "confirm") is not None, "应停在确认卡"
+    events = await confirm_and_run(fsm)
 
     assert any(e["event"] == "explain_delta" for e in events)
     assert seen_threads, "render_explanation 未被调用"

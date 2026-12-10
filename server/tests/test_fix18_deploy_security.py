@@ -24,17 +24,31 @@ def test_pg_password_has_no_default() -> None:
 
 
 def test_scheduler_memory_raised() -> None:
-    text = (ROOT / "deploy" / "docker-compose.yml").read_text(encoding="utf-8")
-    i = text.find("scheduler:")
-    seg = text[i:i + 400]
-    assert "mem_limit: 128m" in seg
-    assert "mem_limit: 64m" not in seg
+    """scheduler 内存上限必须是 128m（64m 会被 OOM kill）。
+
+    用 YAML 解析而不是字符窗口：配置项会因注释/顺序变化而移位，
+    固定 `text[i:i+400]` 的写法会随无关改动误报。
+    """
+    import yaml
+
+    data = yaml.safe_load((ROOT / "deploy" / "docker-compose.yml").read_text(encoding="utf-8"))
+    svc = data["services"]["scheduler"]
+    assert svc["mem_limit"] == "128m", f"scheduler mem_limit 应为 128m，实际 {svc.get('mem_limit')}"
 
 
 def test_limit_concurrency_documented() -> None:
-    text = (ROOT / "deploy" / "docker-compose.yml").read_text(encoding="utf-8")
-    assert "--limit-concurrency" in text
-    assert "SSE" in text
+    """SSE 并发上限必须真实生效。
+
+    FIX-18 时该参数写在 compose 的 command 里；现在启动命令收敛到
+    scripts/entrypoint.py（compose 只传 --role），因此两处都要认：
+    参数在入口脚本里、且 compose 确实调用了该入口。
+    """
+    compose = (ROOT / "deploy" / "docker-compose.yml").read_text(encoding="utf-8")
+    entry = (ROOT / "server" / "scripts" / "entrypoint.py").read_text(encoding="utf-8")
+
+    assert "scripts.entrypoint" in compose, "compose 未调用统一入口脚本"
+    assert "--limit-concurrency" in entry, "入口脚本缺 --limit-concurrency（SSE 会打满内存）"
+    assert "SSE" in entry, "入口脚本应说明该参数的用途"
 
 
 def test_env_example_documents_pg_password() -> None:

@@ -1,6 +1,14 @@
 """pydantic-ai 统一出口单测：extract_agent 合法/非法输出、LlmGate 熔断细分、complete 降级。
 
 用 TestModel/FunctionModel 驱动，不依赖真实 key/网络。
+
+**真实模型已验证（通过）**，见 `docs/design/FIX-23_真实LLM链路验证记录.md`。
+本文件的用例验证"框架接线正确"；真实模型的端到端验证由
+`scripts/verify_extract_llm.py` 负责（需要真实 key，不进 CI）。
+
+实测结论：修正 `EXTRACT_PROMPT` 后，智谱 `glm-4-flash` 上 `run_extract()` **5/5 通过**。
+修正前的失败根因是提示词未描述 `ExtractOut` 的 `slots` 外层包装，
+且未禁用 `null` 值——不是模型能力问题。复现：`python scripts/verify_extract_llm.py`。
 """
 from __future__ import annotations
 

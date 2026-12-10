@@ -163,14 +163,26 @@ def test_refresh_reuse_uses_commit(monkeypatch) -> None:
 # ---------------- 4) search_facts 参数一致性 ----------------
 
 def test_search_keywords_same_for_guard_and_exec() -> None:
-    """守卫与真实执行必须用同一份关键词（修复前守卫含 diet、执行只传 interests）。"""
-    import inspect
+    """守卫与真实执行必须用同一份关键词（修复前守卫含 diet、执行只传 interests）。
 
-    from app.agent import fsm
+    用**读文件**而不是 `inspect.getsource`：全量跑时其他测试会 monkeypatch
+    `AgentFSM` 的方法（如 `test_m7_wiring` 替换 `_run_inner`），
+    而 `inspect.getsource` 依赖 `__code__.co_firstlineno`，
+    在模块被 patch/reload 后可能取到相邻方法的源码，导致这条断言假失败
+    （实测：单独跑通过、全量跑失败）。读文件是稳定的。
+    """
+    import pathlib
 
-    src = inspect.getsource(fsm.AgentFSM._continue_after_slots)
-    assert "search_keywords" in src, "应抽出统一的关键词变量"
+    src = (pathlib.Path(__file__).resolve().parents[1] / "app" / "agent" / "fsm.py").read_text(
+        encoding="utf-8"
+    )
+    start = src.index("async def _continue_after_slots(")
+    # 截到下一个同级方法定义为止
+    nxt = src.index("\n    def ", start + 10)
+    body = src[start:nxt]
+
+    assert "search_keywords" in body, "应抽出统一的关键词变量"
     # 守卫与执行都引用同一变量
-    assert src.count("search_keywords") >= 3
+    assert body.count("search_keywords") >= 3
     # 不应再出现"守卫含 diet、执行只传 interests"的不一致写法
-    assert 'keywords=" ".join(slots.interests or [])' not in src
+    assert 'keywords=" ".join(slots.interests or [])' not in body

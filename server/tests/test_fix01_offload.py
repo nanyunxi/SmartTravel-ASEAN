@@ -38,6 +38,8 @@ class _FakeItinerary:
     def __init__(self, plan):
         self.id = 42
         self.plan_json = plan
+        # EXPLAIN 阶段要把行程状态传给 render_explanation，桩件必须带这个属性
+        self.status = "validated"
 
 
 def _plan() -> dict:
