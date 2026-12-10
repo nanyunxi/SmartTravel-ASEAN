@@ -324,7 +324,11 @@ export default {
     choiceGeneric: 'Đã xác nhận'
   },
   clarify: {
-    trip: {
+    chat: {
+      identity: 'Tôi là trợ lý lập kế hoạch du lịch SmartTravel ASEAN, chuyên về du lịch Quảng Tây. Quay lại câu hỏi vừa nãy — trả lời trực tiếp là tiếp tục được.',
+      plan_chitchat: 'Câu này tôi chưa có nguồn tin đáng tin cậy nên không đoán bừa. Việc lập kế hoạch (số ngày / chỗ ở / tuyến đường) hỏi tôi bất cứ lúc nào.',
+      off_topic: 'Cái này hơi ngoài chuyên môn của tôi — nhưng du lịch thì tôi khá. Quay lại câu hỏi, trả lời trực tiếp là tiếp tục được.'
+    },    trip: {
       notSpecified: 'Bạn muốn đi đâu? Cứ nói tự nhiên, ví dụ "Quế Lâm 2 ngày" hoặc "đi Dương Sóc cùng bố mẹ".',
       ambiguous: 'Bạn nhắc đến nhiều nơi — tôi có thể xếp lịch cho tất cả. Đi nơi nào trước?',
       uncertain: 'Xác nhận giúp tôi — bạn có muốn đi đó không? Chỉ cần nói "đi Quế Lâm" là tôi làm tiếp.',
@@ -336,7 +340,15 @@ export default {
     destination: 'Bạn muốn đi thành phố nào?',
     lodging_area: 'Bạn muốn ở đâu? Cứ nói: quận (thành phố Quế Lâm / Dương Sóc / Hưng Bình / sông Ngộ Long), khách sạn (vd "đặt khách sạn Tượng Sơn"), hoặc "chưa quyết định".',
     meal_pref: 'Bạn có sở thích ăn uống gì?',
-    city: {
+    retry: {
+      origin: 'Bạn chưa nói xuất phát từ đâu — gõ tên thành phố hoặc bến, ví dụ "Quế Lâm Bắc".',
+      days: 'Đi mấy ngày? Trả lời một số là được, ví dụ "3".',
+      party: 'Mấy người đi? Nói thẳng, ví dụ "2 người lớn 1 trẻ em".',
+      destination: 'Muốn đi thành phố nào? Quế Lâm, Nam Ninh, Bắc Hải đều được.',
+      start_time: 'Mấy giờ xuất phát? Nói sơ sơ cũng được (ví dụ "9 giờ sáng"); hoặc trả lời "dùng mặc định".',
+      lodging_area: 'Mình chưa bắt được câu trả lời… bạn có thể trả lời: một khu (trung tâm Quế Lâm / Dương Sóc / Hưng Bình / sông Ngộ Long), tên khách sạn hoặc địa danh (vd "gần Núi Voi có City Comfort"), "chưa quyết định" để mình gợi ý, hoặc trả lời "bỏ qua".',
+      meal_pref: 'Bạn có thể trả lời: nhẹ / thích cay / địa phương / hợp trẻ em / nhanh; hoặc trả lời "bỏ qua".'
+    },    city: {
       opt: {
         guilin: 'Quế Lâm',
         nanning: 'Nam Ninh',
@@ -370,6 +382,7 @@ export default {
       opt: {
         local: 'Món địa phương',
         light: 'Ăn nhẹ',
+        spicy: 'Thích cay',
         kids_friendly: 'Phù hợp trẻ em',
         quick: 'Không muốn xếp hàng',
         skip: 'Không có yêu cầu đặc biệt'
@@ -476,6 +489,7 @@ export default {
     party: 'Người đi',
     budget: 'Ngân sách',
     diet: 'Kiêng ăn',
+    meal: 'Sở thích ăn uống',
     interests: 'Sở thích',
     rhythm: 'Nhịp độ',
     start_date: 'Ngày đi',
@@ -490,7 +504,27 @@ export default {
     dietVals: {
       no_spicy: 'Không ăn cay',
       halal: 'Halal',
-      vegetarian: 'Ăn chay'
+      vegetarian: 'Ăn chay',
+      no_dongbei: 'món Đông Bắc',
+      no_sichuan: 'món Tứ Xuyên',
+      no_hunan: 'món Hồ Nam',
+      no_cantonese: 'món Quảng Đông',
+      no_western: 'món Âu',
+      no_japanese: 'món Nhật',
+      no_hotpot: 'lẩu',
+      no_seafood: 'hải sản',
+      no_offal: 'nội tạng',
+      no_lamb: 'thịt cừu',
+      no_cold: 'đồ sống lạnh',
+      no_greasy: 'đồ mỡ',
+      no_cilantro: 'rau mùi',
+    },
+    mealVals: {
+      local: 'Đặc sản địa phương',
+      spicy: 'Cay',
+      light: 'Nhẹ',
+      kids_friendly: 'Thân thiện trẻ em',
+      quick: 'Ăn nhanh'
     },
     interestVals: {
       nature: 'Phong cảnh',
@@ -1007,7 +1041,21 @@ export default {
     select: 'Chọn điểm đường đi',
     limit: 'Chọn tối đa {n} điểm tham quan',
     added: 'Đã thêm {n} điểm đường đi',
-    removed: 'Đã xóa điểm đường đi'
+    removed: 'Đã xóa điểm đường đi',
+    notCataloged: '{n} điểm chưa có trong danh mục backend — đã lưu yêu thích nhưng chưa thể xếp vào lịch trình',
+    placementTitle: 'Thêm điểm đường đi vào ngày nào?',
+    placementSub: 'Chọn ngày và buổi sáng / trưa / tối; không chắc? Dùng gợi ý của AI',
+    placementLoading: 'AI đang cân nhắc vị trí phù hợp…',
+    placementConfirm: 'Thêm vào lịch trình',
+    useRecommendation: 'Dùng gợi ý của AI',
+    placing: 'Đang sắp xếp lại lịch trình…',
+    dayPrev: 'Ngày trước',
+    dayNext: 'Ngày sau',
+    slotMorning: 'Buổi sáng',
+    slotNoon: 'Buổi trưa',
+    slotEvening: 'Buổi tối',
+    slotAny: 'Không giới hạn — để AI sắp xếp',
+    slotFallback: 'Khung giờ đã chọn không vừa — điểm được xếp ở thời điểm khác trong ngày'
   },
   currency: {
     estimate: 'Ước theo nội tệ',

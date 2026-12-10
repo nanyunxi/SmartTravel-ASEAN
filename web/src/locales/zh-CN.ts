@@ -324,7 +324,11 @@ export default {
     choiceGeneric: '已确认'
   },
   clarify: {
-    trip: {
+    chat: {
+      identity: '我是智游东盟的行程规划助手，专注广西旅行规划。回到刚才的问题，直接回答就能继续。',
+      plan_chitchat: '这个问题我暂时没有可靠的资料口径，先不瞎说。行程规划上的事（天数 / 住宿 / 路线）随时问我。',
+      off_topic: '这个我不太懂，不过行程上的事我都在行。回到刚才的问题，直接回答就能继续。'
+    },    trip: {
       notSpecified: '你想去哪个城市？直接说就行，比如「桂林两天」或「带老人去阳朔」。',
       ambiguous: '你说了几个地方，我按多目的地安排，先去哪一个？',
       uncertain: '你是说想去那里吗？直接说「就去桂林」我就往下排。',
@@ -336,7 +340,15 @@ export default {
     destination: '想去哪个城市？',
     lodging_area: '想住在哪个区域？直接说就行：区域（桂林市区 / 阳朔县 / 兴坪镇 / 遇龙河）、酒店名（如「定了象山酒店」），或「还没定」。',
     meal_pref: '用餐上有什么偏好？',
-    city: {
+    retry: {
+      origin: '还没说从哪出发呢——直接打城市或站名就行，比如「桂林北站」。',
+      days: '玩几天呢？回个数字就行，比如「3」。',
+      party: '几个人出行？直接说就行，比如「2 大 1 小」。',
+      destination: '想去哪个城市？桂林、南宁、北海都可以。',
+      start_time: '几点出发？说个大概就行（如「上午 9 点」）；说不清就回「先用默认」。',
+      lodging_area: '没接住你的回答……住宿这样答都行：区域（桂林市区 / 阳朔县 / 兴坪镇 / 遇龙河）、酒店或地标名（如「象鼻山附近的城市便捷」）、「还没定」让我推荐；也可以回「跳过」。',
+      meal_pref: '用餐偏好这样答都行：清淡 / 爱吃辣 / 本地特色 / 适合孩子 / 不想排队；或回「跳过」。'
+    },    city: {
       opt: {
         guilin: '桂林',
         nanning: '南宁',
@@ -370,6 +382,7 @@ export default {
       opt: {
         local: '想吃本地菜',
         light: '清淡为主',
+        spicy: '爱吃辣',
         kids_friendly: '适合带孩子',
         quick: '不想排队',
         skip: '没有特别偏好'
@@ -476,6 +489,7 @@ export default {
     party: '同行人',
     budget: '预算',
     diet: '忌口',
+    meal: '用餐偏好',
     interests: '兴趣',
     rhythm: '节奏',
     start_date: '出发日期',
@@ -490,7 +504,27 @@ export default {
     dietVals: {
       no_spicy: '不吃辣',
       halal: '清真',
-      vegetarian: '素食'
+      vegetarian: '素食',
+      no_dongbei: '东北菜',
+      no_sichuan: '川菜',
+      no_hunan: '湘菜',
+      no_cantonese: '粤菜',
+      no_western: '西餐',
+      no_japanese: '日料',
+      no_hotpot: '火锅',
+      no_seafood: '海鲜',
+      no_offal: '内脏',
+      no_lamb: '羊肉',
+      no_cold: '生冷',
+      no_greasy: '油腻',
+      no_cilantro: '香菜',
+    },
+    mealVals: {
+      local: '本地特色',
+      spicy: '偏辣',
+      light: '清淡',
+      kids_friendly: '亲子友好',
+      quick: '快速简餐'
     },
     interestVals: {
       nature: '山水自然',
@@ -1007,7 +1041,21 @@ export default {
     select: '选择途径地',
     limit: '最多选择 {n} 个景区',
     added: '已加入 {n} 个途径地',
-    removed: '已移除途径地'
+    removed: '已移除途径地',
+    notCataloged: '有 {n} 个景点未接入后端点位库，已收藏但暂不能排入行程',
+    placementTitle: '把途径地加到哪天？',
+    placementSub: '选择加入哪一天的上午 / 中午 / 晚上；不确定就按 AI 推荐来',
+    placementLoading: 'AI 正在考虑放在哪儿…',
+    placementConfirm: '加入行程',
+    useRecommendation: '按 AI 推荐来',
+    placing: '正在重排行程…',
+    dayPrev: '前一天',
+    dayNext: '后一天',
+    slotMorning: '上午',
+    slotNoon: '中午',
+    slotEvening: '晚上',
+    slotAny: '时段不限，交给 AI 安排',
+    slotFallback: '所选时段排不下，已按当天其他时间安排该点'
   },
   currency: {
     estimate: '本币估算',

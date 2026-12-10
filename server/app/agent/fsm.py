@@ -55,6 +55,17 @@ _CN_MONEY = {"一百": 100, "两百": 200, "三百": 300, "四百": 400, "五百
 _EN_NUM = {"one": 1, "two": 2, "three": 3, "four": 4, "five": 5}
 _VI_NUM = {"một": 1, "hai": 2, "ba": 3, "bốn": 4, "năm": 5}
 
+#: 菜系/口味 → diet 排除码（与前端 slot.dietVals.* 的 i18n 键一一对应）。
+#: 触发词是「不喜欢/不吃/别推荐/避开… + 菜系词」（见 extract_slots_rules）；
+#: 「辣」不在此表——不吃辣有专门分支（no_spicy），避免两个正则抢同一句。
+_CUISINE_DIET: tuple[tuple[str, str], ...] = (
+    ("东北", "no_dongbei"), ("川菜", "no_sichuan"), ("湘菜", "no_hunan"),
+    ("粤菜", "no_cantonese"), ("西餐", "no_western"), ("日料", "no_japanese"),
+    ("火锅", "no_hotpot"), ("海鲜", "no_seafood"), ("内脏", "no_offal"),
+    ("羊肉", "no_lamb"), ("生冷", "no_cold"), ("油腻", "no_greasy"),
+    ("香菜", "no_cilantro"),
+)
+
 # FIX-20：locale 白名单，用于把 conv.slots 里的任意值收窄成 Locale。
 # 与 app.schemas.slots.Locale 的 Literal 取值保持一致（新增语种时两处同步）。
 _LOCALES: tuple[Locale, ...] = ("zh-CN", "en", "vi-VN", "th-TH")
@@ -336,10 +347,19 @@ def extract_slots_rules(text: str, base: SlotsIn, db: Session) -> tuple[SlotsIn,
             s.party.adults = n
             understood = True
 
-    if re.search(r"不吃辣|不要辣|no spicy|không ăn cay|ไม่เผ็ด|ไม่กินเผ็ด", t):
+    if re.search(r"不吃辣|不喜欢吃辣|不喜欢辣|怕辣|忌辣|不要辣|no spicy|không ăn cay|ไม่เผ็ด|ไม่กินเผ็ด", t):
         if "no_spicy" not in s.diet:
             s.diet.append("no_spicy")
         understood = True
+    # 菜系/口味排除：「不喜欢东北口味」「不吃羊肉」。正面偏好（meal_pref）与
+    # 排除（diet）相互独立；**只有排除也算回答**——否则问用餐偏好时用户只说
+    # 排除词会被再问一遍，第 3 次静默跳过、答案直接丢（实测「不喜欢东北口味」）。
+    for word, code in _CUISINE_DIET:
+        # [^，。,]{0,2}：容忍「不喜欢**吃**羊肉」这类中间垫字
+        if re.search(rf"(?:不喜欢|不想吃|不吃|别推荐|不要|避开|避免|排除)[^，。,]{{0,2}}{word}", t):
+            if code not in s.diet:
+                s.diet.append(code)
+            understood = True
     if re.search(r"清真|halal", t):
         if "halal" not in s.diet:
             s.diet.append("halal")

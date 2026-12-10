@@ -324,7 +324,11 @@ export default {
     choiceGeneric: 'Confirmed'
   },
   clarify: {
-    trip: {
+    chat: {
+      identity: "I'm the SmartTravel ASEAN trip-planning assistant, focused on Guangxi travel. Back to the question — just answer it and we'll continue.",
+      plan_chitchat: "I don't have a reliable source for that yet, so I won't guess. For trip planning (days / lodging / routes), ask me anytime.",
+      off_topic: "That's a bit outside my lane — but trips are my thing. Back to the question, just answer it and we'll continue."
+    },    trip: {
       notSpecified: 'Where would you like to go? Just say it — e.g. "Guilin for two days" or "Yangshuo with my parents".',
       ambiguous: 'You mentioned several places — I can plan them all. Which one first?',
       uncertain: 'Just to confirm — do you want to go there? Say "yes, Guilin" and I\'ll go ahead.',
@@ -336,7 +340,15 @@ export default {
     destination: 'Which city do you want to visit?',
     lodging_area: 'Where would you like to stay? Just say it: a district (Guilin city / Yangshuo / Xingping / Yulong River), a hotel (e.g. "booked Xiangshan Hotel"), or "not decided yet".',
     meal_pref: 'Any dining preferences?',
-    city: {
+    retry: {
+      origin: "You haven't said where you're starting from — just type a city or station, e.g. \"Guilin North\".",
+      days: 'How many days? Just reply with a number, e.g. "3".',
+      party: 'How many travellers? Just say it, e.g. "2 adults 1 child".',
+      destination: 'Which city? Guilin, Nanning, Beihai — all work.',
+      start_time: 'What time do you set off? A rough time is fine (e.g. "9am"); or reply "use default".',
+      lodging_area: "I didn't catch that… you can answer with: an area (Guilin city / Yangshuo / Xingping / Yulong River), a hotel or landmark (e.g. \"City Comfort near Elephant Trunk Hill\"), \"not decided\" and I'll suggest, or reply \"skip\".",
+      meal_pref: 'You can answer with: light / spicy / local / kid-friendly / quick; or reply "skip".'
+    },    city: {
       opt: {
         guilin: 'Guilin',
         nanning: 'Nanning',
@@ -370,6 +382,7 @@ export default {
       opt: {
         local: 'Local cuisine',
         light: 'Light meals',
+        spicy: 'Spicy food lover',
         kids_friendly: 'Kid friendly',
         quick: 'No long queues',
         skip: 'No particular preference'
@@ -476,6 +489,7 @@ export default {
     party: 'Party',
     budget: 'Budget',
     diet: 'Diet',
+    meal: 'Meal preference',
     interests: 'Interests',
     rhythm: 'Pace',
     start_date: 'Start date',
@@ -490,7 +504,27 @@ export default {
     dietVals: {
       no_spicy: 'No spicy',
       halal: 'Halal',
-      vegetarian: 'Vegetarian'
+      vegetarian: 'Vegetarian',
+      no_dongbei: 'Dongbei food',
+      no_sichuan: 'Sichuan food',
+      no_hunan: 'Hunan food',
+      no_cantonese: 'Cantonese food',
+      no_western: 'Western food',
+      no_japanese: 'Japanese food',
+      no_hotpot: 'Hotpot',
+      no_seafood: 'Seafood',
+      no_offal: 'Offal',
+      no_lamb: 'Lamb',
+      no_cold: 'Cold raw food',
+      no_greasy: 'Greasy food',
+      no_cilantro: 'Cilantro',
+    },
+    mealVals: {
+      local: 'Local specialties',
+      spicy: 'Spicy',
+      light: 'Light',
+      kids_friendly: 'Kid-friendly',
+      quick: 'Quick bites'
     },
     interestVals: {
       nature: 'Nature',
@@ -1007,7 +1041,21 @@ export default {
     select: 'Select waypoint',
     limit: 'Select up to {n} attractions',
     added: '{n} waypoints added',
-    removed: 'Waypoint removed'
+    removed: 'Waypoint removed',
+    notCataloged: '{n} attraction(s) not yet in the backend catalog — saved to favorites but cannot be scheduled yet',
+    placementTitle: 'When should this waypoint be added?',
+    placementSub: 'Pick a day and morning / noon / evening; not sure? Just use the AI suggestion',
+    placementLoading: 'AI is thinking where to place it…',
+    placementConfirm: 'Add to itinerary',
+    useRecommendation: 'Use AI suggestion',
+    placing: 'Replanning…',
+    dayPrev: 'Previous day',
+    dayNext: 'Next day',
+    slotMorning: 'Morning',
+    slotNoon: 'Noon',
+    slotEvening: 'Evening',
+    slotAny: 'Any time — let the AI decide',
+    slotFallback: "That time slot didn't fit — the stop was placed elsewhere in the day"
   },
   currency: {
     estimate: 'Local currency est.',

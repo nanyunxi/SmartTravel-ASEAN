@@ -21,6 +21,9 @@ const rows = computed(() => {
     { key: 'slot.budget', val: s.budget_cny != null ? `¥${s.budget_cny}` : '—', miss: false, assumed: assumed.value.includes('budget_cny') },
     { key: 'slot.rhythm', val: s.rhythm, miss: false, isRhythm: true, assumed: assumed.value.includes('rhythm') },
     { key: 'slot.diet', val: s.diet.length ? s.diet.join(',') : '—', miss: false, isDiet: true, assumed: false },
+    /* 用餐偏好单独一行：此前没有这一行，用户答了「喜欢吃辣」卡片上完全
+       看不见，看起来像被系统跳过（实测）。 */
+    { key: 'slot.meal', val: (s.meal_pref ?? []).length ? (s.meal_pref ?? []).join(',') : '—', miss: false, isMeal: true, assumed: false },
     { key: 'slot.interests', val: s.interests.length ? s.interests.join(',') : '—', miss: false, isInterest: true, assumed: false },
     /* 日期与出发时间**分开两行**：任务要求「出发时间 09:00（默认）」能逐项看见，
        合在一行会让用户无法判断到底是日期被默认了还是时间被默认了。 */
@@ -44,6 +47,7 @@ const rows = computed(() => {
         <span class="slots__v">
           <template v-if="r.isRhythm">{{ $t(`slot.rhythmVals.${r.val}`) }}</template>
           <template v-else-if="r.isDiet">{{ r.val === '—' ? $t('slot.none') : r.val.split(',').map(d => $t(`slot.dietVals.${d}`)).join(' · ') }}</template>
+          <template v-else-if="r.isMeal">{{ r.val === '—' ? $t('slot.none') : r.val.split(',').map(m => $t(`slot.mealVals.${m}`)).join(' · ') }}</template>
           <template v-else-if="r.isInterest">{{ r.val === '—' ? $t('slot.none') : r.val.split(',').map(d => $t(`slot.interestVals.${d}`)).join(' · ') }}</template>
           <template v-else>{{ r.val }}</template>
         </span>
