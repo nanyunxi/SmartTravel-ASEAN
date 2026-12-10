@@ -626,6 +626,7 @@ export default {
     stayM: 'Ở lại {m} phút',
     km: 'km',
     emptyDaysNote: 'Không đủ điểm cho ngày {n} — rút ngắn số ngày hoặc thêm điểm rồi tạo lại.',
+    daysShortfall: 'Không đủ điểm cho {n} ngày — hiển thị {m} ngày khả dụng. Rút ngắn số ngày hoặc thêm điểm.',
     located: 'Đã định vị',
     notLocated: 'Chưa định vị',
     more: 'Thao tác khác',

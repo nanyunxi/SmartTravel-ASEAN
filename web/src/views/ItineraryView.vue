@@ -57,6 +57,12 @@ const isEmptyTrip = computed(() => !days.value.length || days.value.every(d => !
 
 /* 「校验未通过」里最常见的一类：候选景点不足导致某天没有站点（EMPTY_DAY）。
    这不是系统算错，不该用「校验未通过」吓用户——单独给一句可操作的解释。 */
+const daysShortfall = computed(() => {
+  const pj = it.value?.plan_json
+  const req = Number(pj?.days_requested ?? 0)
+  const filled = Number(pj?.days_filled ?? 0)
+  return req > 0 && filled > 0 && filled < req ? { req, filled } : null
+})
 const emptyDayNote = computed(() => {
   const rep = it.value?.validator_report
   if (!rep || it.value?.status !== 'failed') return ''
@@ -397,6 +403,9 @@ function backToChat() {
           <div class="itin__trustrow">
             <TrustBadge :status="it.status" />
             <LangSwitch compact />
+          </div>
+          <div v-if="daysShortfall" class="itin__trustitem">
+            <span class="tag tag--warn">{{ $t('itinerary.daysShortfall', { n: daysShortfall.req, m: daysShortfall.filled }) }}</span>
           </div>
           <div v-if="emptyDayNote" class="itin__trustitem">
             <span class="tag tag--warn">{{ $t('itinerary.emptyDaysNote', { n: emptyDayNote }) }}</span>

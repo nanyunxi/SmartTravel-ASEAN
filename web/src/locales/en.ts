@@ -626,6 +626,7 @@ export default {
     stayM: '{m} min stay',
     km: 'km',
     emptyDaysNote: 'Not enough sights to fill day {n} — shorten the trip or add more sights, then regenerate.',
+    daysShortfall: 'Not enough sights for {n} days — showing the {m} days we could fill. Shorten the trip or add more sights.',
     located: 'Located',
     notLocated: 'Not located',
     more: 'More actions',

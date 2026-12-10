@@ -163,6 +163,11 @@ export interface Plan {
   days: DayPlan[]
   /* 新增可选字段：「移出当天」的点位暂存于此，不进入任何一天的日程 */
   unplanned?: Stop[]
+  /* C1 降级标记：候选景点不足以排满用户请求的天数时，
+     后端只输出排得满的天（days_filled），并记录用户原请求（days_requested）。
+     前端据此给出「景点不足」的解释，而不是让用户对着空天疑惑。 */
+  days_requested?: number
+  days_filled?: number
 }
 
 /* 住宿推荐项：只有名称/区域/评分/地址，**没有价格与预订链接**（项目不做交易） */

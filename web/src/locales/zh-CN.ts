@@ -626,6 +626,7 @@ export default {
     stayM: '停留 {m} 分钟',
     km: '公里',
     emptyDaysNote: '可用景点不足，第 {n} 天没有安排——可减少天数，或补充更多景点后再生成。',
+    daysShortfall: '可用景点不足以排满 {n} 天，以下为实际可成的 {m} 天行程；可减少天数或补充更多景点。',
     located: '已定位',
     notLocated: '未定位',
     more: '更多操作',
