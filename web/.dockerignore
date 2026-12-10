@@ -1,0 +1,14 @@
+# web 镜像构建上下文排除清单（构建时 context 用仓库根目录，故排除 node_modules 等大目录）
+node_modules/
+dist/
+dist-*/
+.env
+.env.*
+!.env.example
+*.log
+.i18n-work/
+.city-photo-work/
+.scenic-image-work/
+.scenic-intro-work/
+.vite/
+coverage/
