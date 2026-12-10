@@ -52,5 +52,18 @@
   "clarify.trip.uncertain": "Xác nhận giúp tôi — bạn có muốn đi đó không?",
   "clarify.trip.unknownTarget": "Tôi không nhận ra địa điểm đó. Bạn nói tên thành phố được không?",
   "clarify.trip.compare": "Bạn muốn đi nơi nào trước?",
-  "warn.lodging": "Tôi chưa khớp được khu nghỉ — bạn có thể nói tên quận (thành phố Quế Lâm / Dương Sóc / Hưng Bình / sông Ngộ Long), tên khách sạn, hoặc \"không yêu cầu\"."
+  "warn.lodging": "Tôi chưa khớp được khu nghỉ — bạn có thể nói tên quận (thành phố Quế Lâm / Dương Sóc / Hưng Bình / sông Ngộ Long), tên khách sạn, hoặc \"không yêu cầu\".",
+  "ask.lodging_area": "Bạn muốn ở khu nào? Nêu khu (quận trung tâm Quế Lâm / huyện Dương朔 / trấn Hưng Bình / sông Ngộ Long), tên khách sạn (ví dụ \"tôi đã đặt khách sạn Tượng Sơn\"), hoặc \"chưa quyết định\".",
+  "ask.meal_pref": "Bạn có sở thích về ăn uống không?",
+  "lodging.mapped": "Đã ghi — \"{raw}\" được quy về {area}. Có thể đổi bất cứ lúc nào.",
+  "lodging.accepted": "Đã ghi — chỗ ở \"{raw}\" giữ nguyên như bạn nói. Có thể đổi bất cứ lúc nào.",
+  "lodging.inferred": "Không tìm thấy \"{raw}\" — tạm thời xuất phát từ {area}. Có thể đổi bất cứ lúc nào.",
+  "lodging.reco.head": "Bạn chưa quyết định, tham khảo vài phương án nhé:\n",
+  "lodging.reco.item": "{n}. {label} — {reason}\n",
+  "lodging.reco.footer": "Chưa chắc? Trả lời \"theo gợi ý của bạn\" và tôi sẽ dùng phương án đầu tiên.",
+  "lodging.reco.none": "Tạm thời chưa có gợi ý chỗ ở phù hợp — bạn có thể nói một khu (trung tâm Quế Lâm / Dương朔 / Hưng Bình / sông Ngộ Long).",
+  "lodging.reco.adopted": "Xong — ở theo gợi ý: {raw}. Có thể đổi bất cứ lúc nào.",
+  "confirm.addMore.hint": "Được — cứ nói điểm bạn muốn thêm (vd \"tôi cũng muốn đi động Ngũ Sắc\"), hoặc trả lời \"tạo luôn\".",
+  "confirm.supplement.ok": "Đã thêm {names} vào danh sách nhất định đi. Kế hoạch cập nhật ở thẻ dưới — xác nhận để tạo.",
+  "confirm.supplement.unknown": "Tôi chưa khớp được điểm đó. Hãy nói tên danh thắng (vd \"động Ngũ Sắc\"), hoặc trả lời \"tạo luôn\"."
 }

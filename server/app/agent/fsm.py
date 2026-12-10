@@ -198,6 +198,70 @@ def _extract_hour(text: str) -> tuple[int, int] | None:
     return h, minute
 
 
+#: 「还要补充」语境下切开用户句子的分隔符（意愿词也算切分点）
+_SUPPLEMENT_SPLIT = re.compile(
+    r"我还?想(?:去|加|看)|想(?:去|加|看)|再去|加个|顺便|再去|和|跟|还有|、|，|。|！|\s"
+)
+
+#: 地名里通用、不能当检索词的尾巴（「芦笛景区」→「芦笛」）——
+#: 不剥的话「景区」两个字会命中库里所有景点，全被锁成必去。
+_SUPPLEMENT_SUFFIXES = ("风景名胜区", "风景旅游区", "生态旅游区", "旅游度假区", "风景区", "旅游区", "景区")
+
+
+def _find_supplement_pois(db: Any, text: str, cities: list[str] | None) -> list[tuple[int, str]]:
+    """确认卡补充语境下，从用户句子里认出库内景点 → [(poi_id, 简名)]。
+
+    为什么不用 LLM：这是「补充想去的景点」，关键词命中即正确，LLM 反而
+    会把整句意译丢掉细节；也不需要坐标——锁 id 就够了。
+
+    匹配策略：目的地城市的 active 景点做**包含匹配**（台账全名如
+    「桂林市芦笛景区」，用户说「芦笛景区」/「芦笛」都该命中）。
+    检索词剥掉通用后缀防止「景区」全库命中。命中数截断 5，防整句
+    误匹配把半个城市的景点都锁进去。db 为 None（部分单测桩）返回空。
+    """
+    if db is None:
+        return []
+    tokens: list[str] = []
+    _stripped_tokens: list[str] = []
+    for tok in _SUPPLEMENT_SPLIT.split(text or ""):
+        tok = tok.strip()
+        if len(tok) < 2 or re.fullmatch(r"[了的话吧呢啊哦呦]+", tok):
+            continue
+        for suf in _SUPPLEMENT_SUFFIXES:
+            if tok.endswith(suf) and len(tok) - len(suf) >= 2:
+                if tok[: -len(suf)] not in _stripped_tokens:
+                    _stripped_tokens.append(tok[: -len(suf)])
+                break
+        if tok and tok not in tokens:
+            tokens.append(tok)
+    if not tokens:
+        return []
+    # 两级匹配：先按**带后缀的原词**精确匹配（「芦笛景区」不会误中「芦笛岩」），
+    # 一条都没中再降级用剥后缀的短词（「芦笛」）——避免「景区」通配全库。
+    from app.models import Poi
+
+    q = db.query(Poi).filter(Poi.category == "scenic", Poi.status == "active")
+    if cities:
+        q = q.filter(Poi.city.in_(cities))
+    pois = q.all()
+
+    def _scan(cands: list[str]) -> list[tuple[int, str]]:
+        out: list[tuple[int, str]] = []
+        for p in pois:
+            nm = p.name_zh or ""
+            if any(tok in nm for tok in cands):
+                out.append((int(p.id), nm))
+                if len(out) >= 5:
+                    break
+        return out
+
+    hits = _scan(tokens)
+    if hits:
+        return hits
+    stripped_tokens = [tok for tok in _stripped_tokens]
+    return _scan(stripped_tokens) if stripped_tokens else []
+
+
 def extract_slots_rules(text: str, base: SlotsIn, db: Session) -> tuple[SlotsIn, bool]:
     """规则抽取（正则 + 词典），作为 LLM 结构化输出失败时的兜底（§5.7）。"""
     s = base.model_copy(deep=True)
@@ -407,13 +471,18 @@ def extract_slots_rules(text: str, base: SlotsIn, db: Session) -> tuple[SlotsIn,
                 break
 
     # 用餐偏好：用户答「想吃本地菜」「清淡点」「带孩子」等，映射到合法枚举。
+    # 维护纪律（语义归一层 §④）：正反语义必须**成对登记**——
+    # 「不吃辣」登记了而「喜欢吃辣」没登记，就是下一个死循环（实测：爱吃辣连问两遍）。
     if not s.meal_pref:
         _MEAL_HINTS: tuple[tuple[str, str], ...] = (
             ("本地|特色|当地|招牌", "local"),
+            # 偏好侧（辣）与忌口侧（不辣）语义相反，模式必须互不重叠：
+            # 「不吃辣」含「辣」字，spicy 模式不能裸写「辣」，要写完整偏好短语。
+            ("喜欢吃辣|爱吃辣|无辣不欢|能吃辣|嗜辣|辣一点|重口|偏辣", "spicy"),
             # 「不吃辣」是问用餐偏好时最常见的回答，但它同时落在 diet（忌口）里——
             # 不映射进 meal_pref 的话，用户答了照样再问一遍（实测死循环）。
-            ("不吃辣|不要辣|不辣|忌口|微辣", "light"),
-            ("清淡|少油|简单", "light"),
+            ("不吃辣|不要辣|不辣|忌口|微辣|清汤", "light"),
+            ("清淡|少油|简单|素净", "light"),
             ("孩子|小孩|儿童|亲子", "kids_friendly"),
             ("快|不排队|不想排队|排队|随便吃|赶时间", "quick"),
         )
@@ -694,11 +763,13 @@ class AgentFSM:
     def _resolve_lodging(self, text: str, base: SlotsIn, pending: str | None) -> SlotsIn | None:
         """把「住宿」这句话落进槽位；返回新的 base（未命中返回 None）。
 
-        用户定调的两条路径：
-        - **有具体酒店** → 以用户为准：查坐标，把这家店直接作为行程起点；
-        - **还没定** → 按目的地推荐一个区域（并标注，随时可改）。
-        认不出时**不做静默跳过**：置 `_lodging_unrecognised`，由追问把可选项摊开——
-        原样重放同一句是「它听不懂我说话」的最直接来源（实测连问两遍）。
+        语义归一层（§③ 值域三态）落地：
+        - enum_hit / semantic_map → 写枚举值（必要时回显）；
+        - unmappable（说了具体住处但映射不出）→ **带保留的接受**：原文写入
+          `lodging_area`（自由文本），回显说明，继续推进——绝不报错重问；
+          下游只需要坐标或区域：自由文本走高德搜索兜底，搜不到降级区域中心。
+        - 「还没定 / 你推荐」→ 真推荐：给 2-3 个带理由的候选，**不写槽位**，
+          用户表态（按你推荐的/第一个/随便）后才落第一个（见 `_pending_lodging_reco`）。
         """
         from app.agent import lodging_resolve
 
@@ -715,11 +786,15 @@ class AgentFSM:
             return base
 
         if intent.kind == "undecided":
-            dest = (base.destination or [None])[0]
-            area = lodging_resolve.area_of_district(dest or "")
-            if not area:
+            # 本轮刚完成推荐表态（_maybe_adopt_lodging_reco 已采纳第一个候选）→
+            # 不再发新一轮推荐：「按你推荐的来」含「你推荐」，会再命中 undecided，
+            # 不挡的话采纳结果会被丢弃、候选列表无限循环（实测）。
+            if self._lodging_answered:
                 return None
-            return self._locate_area(base, area, confirmed, reason="recommended")
+            # 规范 A：不再静默代选。置推荐待发标记，由主循环发真实候选列表。
+            # 槽位只在用户表态后写（本轮不写，也不标 confirmed）。
+            self._lodging_reco_pending = True
+            return None
 
         if intent.kind == "area":
             return self._locate_area(base, intent.area, confirmed, reason="stated")
@@ -729,27 +804,286 @@ class AgentFSM:
 
             dest = (base.destination or [None])[0]
             hit = lodging_svc.locate(intent.name, dest)
+            if not hit and intent.anchor:
+                # 名称搜不到 → 按锚点搜（「象鼻山」高德可查）：以锚点坐标为起点，
+                # 区域按锚点归一（象鼻山 → 桂林市区）。
+                hit = lodging_svc.locate(intent.anchor, dest)
             if hit:
                 area = (lodging_resolve.area_of_district(hit.get("district") or "", hit.get("city"))
-                        or lodging_resolve.area_of_place(intent.name))
+                        or lodging_resolve.area_of_place(intent.name)
+                        or lodging_resolve.anchor_area(intent.anchor))
+                # 起点标签用高德返回的规范店名（「城市便捷酒店(桂林象山店)」），
+                # 而不是用户的口语碎片（「象鼻山附近的城市便捷」）；查不到时才用原话
+                label = (hit.get("name") or "").strip() or intent.name
                 update: dict = {"origin": OriginIn(
-                    name=intent.name, name_zh=intent.name,
+                    name=label, name_zh=label,
                     lat=hit["lat"], lng=hit["lng"], poi_id=None)}
                 if area:
                     update["lodging_area"] = area
-                confirmed.update({"origin", "lodging_area"})
+                    self._lodging_echo = templates.render("lodging.mapped", self.locale,
+                                                          raw=intent.name, area=area)
+                else:
+                    self._lodging_echo = templates.render("lodging.accepted", self.locale,
+                                                          raw=label)
+                confirmed.update({"origin", "lodging_area"} if area else {"origin"})
                 self._save_confirmed(confirmed)
                 return base.model_copy(update=update)
-            # 查不到这家店：退回「按名字推断区域」，仍以用户的说法为准
-            area = lodging_resolve.area_of_place(intent.name)
+            # 店搜不到 → 先按名字/锚点推断区域（仍以用户的说法为准）
+            area = lodging_resolve.area_of_place(intent.name) or lodging_resolve.anchor_area(intent.anchor)
             if area:
+                self._lodging_echo = templates.render("lodging.inferred", self.locale,
+                                                      raw=intent.name, area=area)
                 return self._locate_area(base, area, confirmed, reason="inferred")
-            self._lodging_unrecognised = True
-            return None
+            # unmappable：说了具体住处但映射不出 → 保留原文继续推进（§③ 带保留的接受）
+            return self._accept_lodging_free_text(base, confirmed, intent.name)
 
-        # unknown：明显在说住宿却认不出
-        self._lodging_unrecognised = True
+        # unknown：明显在说住宿但规则认不出 → 先试 LLM 归一（§5 骨架），
+        # LLM 不可用/失败时按「认真的回答」处理：保留原文继续推进。
+        norm = self._normalize_slot_with_llm(
+            text, "lodging_area",
+            question_key="ask.lodging_area",
+            enum_values=list(slot_policy.LODGING_AREAS),
+        )
+        if norm is not None:
+            status = norm.get("status")
+            if status == "mapped" and norm.get("value") in slot_policy.LODGING_AREAS:
+                confirmed = set(self._confirmed())
+                self._lodging_echo = templates.render("lodging.mapped", self.locale,
+                                                      raw=text, area=str(norm["value"]))
+                return self._locate_area(base, str(norm["value"]), confirmed, reason="stated")
+            if status == "free":
+                return self._accept_lodging_free_text(base, set(self._confirmed()),
+                                                      str(norm.get("value") or text),
+                                                      note=str(norm.get("note") or ""))
+            # off_topic / ask：不当住宿处理，交给主流程（意图路由/闲聊口径）
+            if status == "off_topic":
+                return None
+
+        return self._accept_lodging_free_text(base, set(self._confirmed()), text)
+
+    def _accept_lodging_free_text(self, base: SlotsIn, confirmed: set[str], raw: str,
+                                  *, note: str = "") -> SlotsIn:
+        """§③ unmappable → 带保留的接受：原文写入 lodging_area，回显，继续推进。
+
+        为什么天塌不下来：lodging_area 在下游只用于住宿推荐的搜索关键词与摘要展示，
+        行程起点走 origin（未指定时由用户/区域中心兜底），求解器不消费这个字段。
+        """
+        value = (raw or "").strip()
+        if not value:
+            return base
+        self._lodging_echo = templates.render("lodging.accepted", self.locale, raw=value) + note
+        confirmed = set(confirmed)
+        confirmed.add("lodging_area")
+        self._save_confirmed(confirmed)
+        return base.model_copy(update={"lodging_area": value})
+
+    # ---------------- 规范 A：住宿真推荐（候选 + 理由 + 表态后写槽） ----------------
+
+    #: 目的地城市 → 区域级候选（静态中心点，绝不编造具体酒店）。排序即推荐顺序。
+    _CITY_AREA_CANDIDATES: dict[str, tuple[tuple[str, str], ...]] = {
+        "桂林市": (
+            ("桂林市区", "市中心，交通与餐饮选择多，离象鼻山、两江四湖近"),
+            ("阳朔县", "西街夜生活与遇龙河骑行的大本营，适合住两晚"),
+            ("兴坪镇", "漓江精华段（兴坪码头）就在门口，适合看日出"),
+        ),
+        "南宁市": (("南宁市区", "市中心，中山路夜市与高铁枢纽都方便"),),
+        "北海市": (
+            ("北海市区", "银滩与老街都在半小时圈内"),
+            ("北海市区", "侨港片区，海鲜排档集中"),
+        ),
+        "阳朔县": (("阳朔县", "西街周边，吃喝与接驳最方便"),),
+    }
+
+    def _lodging_reco_candidates(self) -> list[dict]:
+        raw = getattr(self.conv, "slots", None)
+        if isinstance(raw, dict):
+            cands = raw.get("_lodging_reco")
+            if isinstance(cands, list) and cands:
+                return [c for c in cands if isinstance(c, dict)]
+        return []
+
+    def _save_lodging_reco(self, candidates: list[dict]) -> None:
+        raw = getattr(self.conv, "slots", None)
+        raw = dict(raw) if isinstance(raw, dict) else {}
+        raw["_lodging_reco"] = candidates
+        self.conv.slots = raw
+
+    def _clear_lodging_reco(self) -> None:
+        raw = getattr(self.conv, "slots", None)
+        if isinstance(raw, dict) and "_lodging_reco" in raw:
+            raw = dict(raw)
+            raw.pop("_lodging_reco", None)
+            self.conv.slots = raw
+
+    _ADOPT_RECO_RE = re.compile(
+        r"按你推荐|按推荐|第一个|第1个|随便|就按你|听你的|你决定|都可以|都行|还没定|没想好|无所谓"
+    )
+
+    def _maybe_adopt_lodging_reco(self, text: str, base: SlotsIn) -> SlotsIn | None:
+        """上一轮推荐待表态 + 这轮是表态话术 → 采纳第一个候选（此刻才写槽位）。"""
+        cands = self._lodging_reco_candidates()
+        if not cands or not self._ADOPT_RECO_RE.search(text or ""):
+            return None
+        c = cands[0]
+        confirmed = set(self._confirmed())
+        dest = (base.destination or [None])[0]
+        area = str(c.get("area") or "")
+        label = str(c.get("label") or "")
+
+        # 具体酒店候选优先：定位写起点（查不到就退回区域中心）
+        if label:
+            from app.agent import lodging_resolve
+            from app.services import lodging as lodging_svc
+
+            hit = lodging_svc.locate(label, dest)
+            if hit:
+                hotel_label = (hit.get("name") or "").strip() or label
+                hit_area = lodging_resolve.area_of_district(hit.get("district") or "",
+                                                            hit.get("city")) or area
+                update: dict = {"origin": OriginIn(name=hotel_label, name_zh=hotel_label,
+                                                   lat=hit["lat"], lng=hit["lng"], poi_id=None)}
+                confirmed.add("origin")
+                if hit_area and hit_area in slot_policy.LODGING_AREAS:
+                    update["lodging_area"] = hit_area
+                    confirmed.add("lodging_area")
+                self._save_confirmed(confirmed)
+                self._clear_lodging_reco()
+                self._lodging_echo = templates.render("lodging.reco.adopted", self.locale,
+                                                      raw=hotel_label)
+                return base.model_copy(update=update)
+            area = ""  # 定位失败：只按区域走；连区域都没有就放弃本次推荐
+
+        # 区域级候选：走 _locate_area（区域中心点作为行程起点）
+        if area and area in slot_policy.LODGING_AREAS:
+            updated = self._locate_area(base, area, confirmed, reason="recommended")
+            self._clear_lodging_reco()
+            self._lodging_echo = templates.render("lodging.reco.adopted", self.locale, raw=area)
+            return updated
+
+        self._clear_lodging_reco()
         return None
+
+    def _lodging_candidates(self, dest: str) -> list[dict]:
+        """规范 A 第 4 点：候选来自 services/lodging 的真实数据，不临时编造。
+
+        优先高德真实酒店（评分降序）；高德不可用/结果不足时退回区域级候选
+        （静态中心点 + 一句理由）。候选里带 `area`（归一后的住宿区域，
+        表态时写 lodging_area 用）。
+        """
+        from app.agent import lodging_resolve
+        from app.services import lodging as lodging_svc
+
+        out: list[dict] = []
+        if lodging_svc.available() and dest:
+            try:
+                for h in lodging_svc.recommend(dest, limit=3):
+                    area = (lodging_resolve.area_of_district(h.area) or
+                            lodging_resolve.area_of_district("", h.area))
+                    out.append({
+                        "label": h.name, "area": area or "",
+                        "reason": f"公开评分 {h.rating:g}，{(h.address or h.area or '').strip()}",
+                    })
+            except Exception:
+                out = []
+        if len(out) >= 2:
+            return out[:3]
+        # 区域级候选：按目的地给 2-3 个片区（有 amap 结果时补足到 3 个）
+        for city, areas in self._CITY_AREA_CANDIDATES.items():
+            if not dest or city[:2] != dest[:2]:
+                continue
+            for a, reason in areas:
+                if any(c.get("area") == a for c in out):
+                    continue
+                out.append({"label": "", "area": a, "reason": reason})
+                if len(out) >= 3:
+                    break
+            break
+        return out[:3]
+
+    async def _send_lodging_recommendations(self, base: SlotsIn) -> AsyncIterator[dict]:
+        """规范 A：输出 2-3 个带理由的候选 + 兜底话术；本轮不写槽位、不进抽取。"""
+        dest = (base.destination or [None])[0] or ""
+        candidates = self._lodging_candidates(dest)
+        self._save_awaiting_ask("lodging_area")
+        if not candidates:
+            yield self._ev("explain_delta", {
+                "text": templates.render("lodging.reco.none", self.locale)
+            })
+            yield self._ev("done", {"message_id": 0, "latency_ms": 0, "awaiting_user": True})
+            return
+        self._save_lodging_reco(candidates)
+        yield self._ev("explain_delta", {
+            "text": templates.render("lodging.reco.head", self.locale)
+        })
+        for i, c in enumerate(candidates, 1):
+            label = str(c.get("label") or c.get("area") or "")
+            yield self._ev("explain_delta", {
+                "text": templates.render("lodging.reco.item", self.locale,
+                                         n=str(i), label=label, reason=str(c.get("reason") or ""))
+            })
+        yield self._ev("explain_delta", {
+            "text": templates.render("lodging.reco.footer", self.locale)
+        })
+        yield self._ev("done", {"message_id": 0, "latency_ms": 0, "awaiting_user": True})
+
+    # ---------------- 语义归一层 §⑤：LLM 归一化（规则失败后的 fallback） ----------------
+
+    def _normalize_slot_with_llm(self, text: str, slot: str, *,
+                                 question_key: str,
+                                 enum_values: list[str]) -> dict | None:
+        """按提示词 §5 骨架调 LLM 把用户原话归一到值域；失败返回 None（走规则兜底）。
+
+        temperature=0、JSON 输出；三态：mapped（写枚举+回显）/ free（保留原文）/
+        off_topic（不当本槽位回答）。LLM 任何失败都静默降级——归一层是增强，
+        不能成为新的故障点。
+        """
+        raw = getattr(self.conv, "slots", None)
+        confirmed_slots = {k: v for k, v in (raw or {}).items()
+                           if isinstance(k, str) and not k.startswith("_")} if isinstance(raw, dict) else {}
+        prompt = (
+            "你是旅行规划助手的槽位归一器。用户正在回答我们的提问，把他的话归一"
+            "到给定的值域。不要聊天，只输出 JSON。\n"
+            f"当前问题：{templates.render(question_key, self.locale)}\n"
+            f"值域（封闭枚举）：{enum_values}\n"
+            f"用户原话：{text}\n"
+            f"已确认槽位：{confirmed_slots}\n"
+            "规则：\n"
+            "1. 先剥离修饰词（定了/住在/附近的X/旁边），只归一实义名称；\n"
+            '2. 能映射到枚举值 → {"status":"mapped","value":"<枚举值>","display":"<回显语>"}\n'
+            '3. 映射不出但确实是认真回答 → {"status":"free","value":"<原文实义部分>",'
+            '"note":"<一句话说明将如何使用>"}\n'
+            '4. 是闲聊/拒绝/跑题 → {"status":"off_topic"}\n'
+            "5. 禁止编造不存在的酒店/地名；禁止输出枚举之外的 mapped 值；\n"
+            '6. 地标归属不确定时用 {"status":"mapped","value":null,"ask":"<需要澄清的一点>"}'
+        )
+        import asyncio as _asyncio
+
+        async def _call() -> str:
+            from app.llm.agent import complete
+
+            txt, _u = await complete([{"role": "user", "content": prompt}],
+                                     json_mode=True, temperature=0.0, max_tokens=300)
+            return txt
+
+        try:
+            import concurrent.futures as _cf
+            import json as _json
+
+            # _resolve_lodging 是同步方法，LLM 出口是异步：放到独立线程里跑
+            # 独立事件循环（外层循环正在跑 SSE 生成器，不能 run_until_complete）。
+            def _run() -> str:
+                return _asyncio.run(_call())
+
+            with _cf.ThreadPoolExecutor(max_workers=1) as _pool:
+                body = _pool.submit(_run).result(timeout=15)
+            body = body.strip()
+            if body.startswith("```"):
+                body = body.strip("`")
+                body = body[body.find("{"):body.rfind("}") + 1]
+            data = _json.loads(body)
+            return data if isinstance(data, dict) else None
+        except Exception:
+            return None
 
     def _locate_area(self, base: SlotsIn, area: str, confirmed: set[str], *, reason: str) -> SlotsIn:
         """把住宿区域写进槽位，并把行程起点挪到该片区中心。"""
@@ -911,6 +1245,9 @@ class AgentFSM:
     async def _run_inner(self, input: dict) -> AsyncIterator[dict]:
         self._lodging_unrecognised = False
         self._lodging_answered = False
+        # 语义归一层：住宿回显（映射命中的说明）与「还没定」真推荐的待发标记
+        self._lodging_echo = ""
+        self._lodging_reco_pending = False
         if input.get("conflict_choice"):
             self._clear_awaiting_ask()
             async for ev in self._run_conflict_choice(input["conflict_choice"]):
@@ -944,28 +1281,76 @@ class AgentFSM:
         self._last_ask_slot = self._pending_ask_slot()
         # 确认卡的**文本**回答：点按钮走 choice，打字「就按这个生成」走这里。
         # 旧实现只会把它当普通文本再抽一遍槽位 →「理解可能不准」+ 确认卡复读（实测）。
-        if self._pending_ask_slot() == "confirm":
+        if self._pending_ask_slot() in ("confirm", "add_more"):
             if re.search(r"就按这个|按这个生成|直接生成|生成吧|开始生成|可以生成|就这么排|确定|确认|可以了|没问题", text):
                 self._clear_awaiting_ask()
                 async for ev in self._continue_after_slots(force=True):
                     yield ev
                 return
-            if re.search(r"还要补充|还要加|再加|补充一下|先不加|我再想想|再改改|改一下|还要改", text):
+            if re.search(r"还要补充|还要加|再加|补充一下|先不加|我再想想|再改改|改一下|还要改", text) \
+                    and self._pending_ask_slot() == "confirm":
+                # 点「还要补充」按钮后回到这里的话术由 choice 分支发；纯文本也要同样接住
+                self._save_awaiting_ask("add_more")
+                yield self._ev("explain_delta", {"text": templates.render("confirm.addMore.hint", self.locale)})
+                yield self._ev("done", {"message_id": 0, "latency_ms": 0,
+                                        "awaiting_user": True, "await": "add_more"})
+                return
+            # 补充内容：把认得出的景点锁进 must_visit，再重出**更新后**的确认卡。
+            # 旧实现把「我还想去芦笛景区」当普通文本抽取 → 什么都没写 → 原卡
+            # 原样重弹（用户看起来是死循环，实测）。
+            _dest = (self._base_slots().destination or [])
+            supplement = _find_supplement_pois(self.db, text, cities=_dest)
+            if supplement:
+                base = self._base_slots()
+                merged = sorted(set(base.must_visit) | {pid for pid, _nm in supplement})
+                self._save_slots(base.model_copy(update={"must_visit": merged}))
+                self._save_confirmed(self._confirmed() | {"must_visit"})
                 self._clear_awaiting_ask()
+                yield self._ev("explain_delta", {
+                    "text": templates.render(
+                        "confirm.supplement.ok", self.locale,
+                        names="、".join(nm for _pid, nm in supplement)),
+                })
+                async for ev in self._continue_after_slots():
+                    yield ev
+                return
+            if re.search(r"想去|想加|还想|加个|顺便|再去", text):
+                # 有补充意图但没认出点位 → 引导，而不是静默重弹同一张卡
+                self._save_awaiting_ask("add_more")
+                yield self._ev("explain_delta", {"text": templates.render("confirm.supplement.unknown", self.locale)})
                 yield self._ev("done", {"message_id": 0, "latency_ms": 0,
                                         "awaiting_user": True, "await": "add_more"})
                 return
 
         base = self._base_slots()
 
-        # 住宿：用户说了具体酒店 → 以用户为准（查坐标作为行程起点）；说「还没定」→ 按目的地
-        # 推荐一个区域；说不上来 → 标记，追问时把可选项摊开。必须在意图路由之前：
+        # 住宿推荐表态（规范 A 第 3 点）：上一轮给了候选，这轮「按你推荐的/第一个/随便」
+        # → 采纳第一个候选并回显；槽位此刻才写。必须在 _resolve_lodging 之前：
+        # 「随便/你推荐」会被 classify 判成 undecided → 又发一轮推荐（死循环）。
+        _adopted = self._maybe_adopt_lodging_reco(text, base)
+        if _adopted is not None:
+            base = _adopted
+            self._lodging_answered = True
+
+        # 住宿：用户说了具体酒店 → 以用户为准（查坐标作为行程起点）；说「还没定」→
+        # 给真实推荐候选（不写槽位）；说不上来 → 保留原文继续推进（三态 unmappable）。
+        # 必须在意图路由之前：
         # ① 抽取只认 6 个封闭区域，具体酒店名永远对不上（实测「定了象山酒店」被反复追问）；
         # ② 「你推荐」会命中推荐意图，把一句住宿回答带进推荐卡分支（实测）。
         _lodging = self._resolve_lodging(text, base, self._pending_ask_slot())
         if _lodging is not None:
             base = _lodging
             self._lodging_answered = True
+        # 语义归一层 §④：映射/归一命中要回显，让用户知道系统理解成了什么
+        if self._lodging_echo:
+            yield self._ev("explain_delta", {"text": self._lodging_echo})
+            self._lodging_echo = ""
+        # 规范 A：还没定 → 发真实推荐列表，本轮不写槽位、不进抽取、不计追问轮次
+        if self._lodging_reco_pending:
+            self._lodging_reco_pending = False
+            async for ev in self._send_lodging_recommendations(base):
+                yield ev
+            return
 
         # 意图路由（落地设计 §5）：拒绝词结算优先，作废上轮待确认任务
         # ---- 行程对象决策（移植 DSA 子句级四态）----
@@ -1024,6 +1409,24 @@ class AgentFSM:
             yield self._ev("done", {"message_id": 0, "latency_ms": 0,
                                     "awaiting_user": False, "settled": "declined"})
             return
+
+        # 话题边界（语义归一层 规范 B）：三类跑题短路返回。
+        # 不走抽取、不走 _ask_or_wait 的轮次计数、不动 slots——否则问一句
+        # 「你是什么模型」就会触发「理解可能不准」并消耗住宿追问的轮次（规范 B 实测缺陷）。
+        # 口径（i18n 四语在前端 clarify.chat.*）：
+        # - identity：统一口径，不透露内部实现，答完拉回；
+        # - plan_chitchat：没有可靠资料口径就明说，不编造；
+        # - off_topic：一句婉拒 + 拉回。
+        # 拉回不重发问句：上一轮的 ask 卡仍挂在会话里（awaiting），用户直接回答即可接上。
+        chat_kind = str(intent.payload.get("kind") or "")
+        if intent.intent == "general_chat" and chat_kind and not self._lodging_answered:
+            yield self._ev("done", {
+                "message_id": 0, "latency_ms": 0, "awaiting_user": True,
+                "clarification": True,
+                "clarification_key": f"clarify.chat.{chat_kind}",
+            })
+            return
+
         if intent.needs_clarify:
             yield self._ev("warning", {"code": "INTENT_UNCERTAIN",
                                        "message": templates.render("warn.understanding", self.locale),
@@ -1353,6 +1756,8 @@ class AgentFSM:
     _RESERVED_KEYS: tuple[str, ...] = (
         "_confirmed", "_assumed", "_awaiting_ask", "_ask_counts",
         "_last_task", "_trip_decision", "_active_trip",
+        # 语义归一层（规范 A）：待用户表态的住宿推荐候选
+        "_lodging_reco",
     )
 
     def _save_slots(self, slots: SlotsIn) -> None:
@@ -1400,13 +1805,20 @@ class AgentFSM:
             return
         self._ask_round_bump()
         self._ask_round_for_bump(slot)
-        # 住宿没认出来：先给一条明确的纠错提示，再把可选项摊在问句里（i18n key）
-        if slot == "lodging_area" and self._lodging_unrecognised:
+        # 追问纪律（语义归一层 §⑤）：同一槽位**逐字原句最多出现一次**。
+        # 第 2 问必须换策略：换问句（摊开可选项 + 明确说可直接打字/可跳过），
+        # 且**不再发任何警告条**——「没认出 + 原句复读」在用户眼里就是一次纯否定。
+        # 复读的判定不是「内容相同」而是「用户没有获得任何新信息」。
+        is_retry = self._ask_round_for(slot) >= 2  # 刚 bump 过：首问=1，第 2 问=2
+        if slot == "lodging_area" and self._lodging_unrecognised and not is_retry:
             yield self._ev("warning", {"code": "LODGING_NOT_RECOGNISED",
                                        "message": templates.render("warn.lodging", self.locale),
                                        "refs": []})
         summary = self._slot_summary(slots, assumed or []) if slots is not None else None
         ask = self._ask_payload(slot)
+        if is_retry:
+            # 前端 i18n 键空间：ask.<slot> 是字符串，retry 文案放 ask.retry.<slot>（避免同键冲突）
+            ask["question_key"] = f"ask.retry.{slot}"
         if summary is not None:
             ask["summary"] = summary
         # 记下"正在等哪个槽位"：下一轮用户短答时据此走规则快速通道（省 11-13 秒）
@@ -1524,7 +1936,12 @@ class AgentFSM:
                     yield ev
                 return
             # 「还要补充」：不出行程，回到对话继续等用户输入。
+            # 旧实现只发一个 done（前端对 await:add_more 无渲染）→ 看起来卡死；
+            # 且不清等待项 → 下一句补充文本被当成确认卡的答案再抽一遍。
+            # 现在显式切换到 add_more 等待态 + 给出引导话术。
             if isinstance(value, dict) and value.get("__add_more__"):
+                self._save_awaiting_ask("add_more")
+                yield self._ev("explain_delta", {"text": templates.render("confirm.addMore.hint", self.locale)})
                 yield self._ev("done", {"message_id": 0, "latency_ms": 0,
                                         "awaiting_user": True, "await": "add_more"})
                 return

@@ -52,5 +52,18 @@
   "clarify.trip.uncertain": "Just to confirm — do you want to go there?",
   "clarify.trip.unknownTarget": "I don't recognise that place. Could you name the city?",
   "clarify.trip.compare": "Which one would you like to visit first?",
-  "warn.lodging": "I couldn't match that to a lodging area — you can say a district (Guilin city / Yangshuo / Xingping / Yulong River), a hotel name, or \"no preference\"."
+  "warn.lodging": "I couldn't match that to a lodging area — you can say a district (Guilin city / Yangshuo / Xingping / Yulong River), a hotel name, or \"no preference\".",
+  "ask.lodging_area": "Where would you like to stay? Say an area (Guilin downtown / Yangshuo / Xingping / Yulong River), a hotel name (e.g. \"I booked the Xishan Hotel\"), or \"not decided yet\".",
+  "ask.meal_pref": "Any dining preferences?",
+  "lodging.mapped": "Noted — \"{raw}\" is mapped to {area}. You can change it anytime.",
+  "lodging.accepted": "Noted — your stay \"{raw}\" is kept as you said. You can change it anytime.",
+  "lodging.inferred": "Couldn't find \"{raw}\" — for now the trip starts from {area}. You can change it anytime.",
+  "lodging.reco.head": "Since you haven't decided yet, here are some options:/n",
+  "lodging.reco.item": "{n}. {label} — {reason}\n",
+  "lodging.reco.footer": "Not sure? Just reply \"go with your suggestion\" and I'll take the first one.",
+  "lodging.reco.none": "No lodging recommendation is available right now — you can simply say an area (Guilin downtown / Yangshuo / Xingping / Yulong River).",
+  "lodging.reco.adopted": "Done — staying as suggested: {raw}. You can change it anytime.",
+  "confirm.addMore.hint": "Sure — just tell me what to add (e.g. \"I also want to visit Reed Flute Cave\"), or reply \"generate as is\".",
+  "confirm.supplement.ok": "Added {names} to your must-visit list. The updated plan is in the card below — confirm to generate.",
+  "confirm.supplement.unknown": "I couldn't match that spot. Try a sight name (e.g. \"Reed Flute Cave\"), or reply \"generate as is\"."
 }

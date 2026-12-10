@@ -154,6 +154,22 @@ def _round_up30(m: int) -> int:
     return ((m + 29) // 30) * 30
 
 
+def _food_arrive_in_meal_window(arrive: int, p: PoiInput) -> int | None:
+    """把餐饮点的到达时刻对齐到用餐窗（午 11:30-13:30 / 晚 17:30-19:30）。
+
+    为什么必须对齐：原来只保证"每天有 1 个 food"，不保证它落在饭点——
+    餐厅可能被排在 15:00，而 12:00-13:00 用户还在景区里赶路（实测反馈）。
+    规则：到达不早于窗开就等到窗开（提前到店休息是合理语义）；
+    「到达 + 停留」放不进任何餐窗时返回 None（由调用方丢弃该点）。
+    """
+    latest_leave = min(p.entry_cutoff_min, p.close_min)
+    for w_open, w_close in PARAMS.meal_windows:
+        a = max(arrive, w_open, p.open_min)
+        if a + p.stay_minutes <= min(latest_leave, w_close):
+            return a
+    return None
+
+
 #: 站内游览步行分钟（**不含**景点之间的接驳步行，接驳由 travel_minutes 单独计）。
 #: 语义是「在这个景点里大概要走多久」，不是「这个景点有多累」。
 #:
@@ -350,6 +366,13 @@ def _route_one_day(req: SolveRequest, subset: list[PoiInput], day_index: int, wa
                 continue
             t, m, _e = travel_minutes(req, prev, p)
             arrive = cur_min + t
+            if p.category == "food":
+                # 餐饮点对齐餐窗：放不进午/晚窗的餐厅不如不排（排了也只是"12 点还在景区"）
+                aligned = _food_arrive_in_meal_window(arrive, p)
+                if aligned is None:
+                    dropped.append(p.id)
+                    continue
+                arrive = aligned
             leave = _round_up30(arrive + p.stay_minutes)
             if leave > min(p.entry_cutoff_min, p.close_min) or arrive < p.open_min:
                 dropped.append(p.id)
@@ -392,6 +415,20 @@ def _route_one_day(req: SolveRequest, subset: list[PoiInput], day_index: int, wa
         time_dim.CumulVar(index).SetRange(
             poi.open_min - start_min, arrive_upper - start_min
         )
+        if poi.category == "food":
+            # 餐窗锚定：餐饮点的到达时刻必须落在午/晚餐窗内（与 _build_plan 的
+            # _food_arrive_in_meal_window 同口径）。没有这条约束，餐厅会被排到
+            # 任意时刻，出现"12:00-13:00 还在景区、没给用户吃饭时间"。
+            # 注意必须先验证与当前域有交集：餐饮店营业时间若与餐窗完全不重叠，
+            # SetValues 一个空交集会把域掏空、当日直接不可行——这种情况退回不约束。
+            allowed: list[int] = []
+            for w_open, w_close in PARAMS.meal_windows:
+                lo = max(poi.open_min, w_open, start_min)
+                hi = min(arrive_upper, w_close)
+                if lo <= hi:
+                    allowed.extend(range(lo - start_min, hi - start_min + 1))
+            if allowed:
+                time_dim.CumulVar(index).SetValues(allowed)
 
     walk_index = routing.RegisterTransitCallback(walk_cb)
     routing.AddDimensionWithVehicleCapacity(walk_index, 0, [walk_cap], True, "Walk")
@@ -467,16 +504,30 @@ def _build_plan(req: SolveRequest, daily: list[list[PoiInput]], start_day_iso: s
     #: 因时间窗在顺序推算时不满足而被跳过的点位（供 solve() 并入 stats["dropped"]）
     _build_plan_dropped: list[int] = []
     for d_index, bucket in enumerate(daily, start=1):
+        # 必去点排当天最前：顺序推算从起点出发，锁定点靠前几乎必然满足时间窗；
+        # 混在后面的锁定点会因累计时间违反窗口被下面的检查**静默丢掉**——
+        # 而 _global_check 检查的是丢掉之前的桶，挡不住（实测：芦笛景区
+        # 被丢 → 校验器 LOCK_MISSING → 整份行程 failed）。
+        # 代价是当天步行/车程可能略次优——换来「用户明确说必去就一定在」。
+        stops_input = [p for p in bucket if p.locked] + [p for p in bucket if not p.locked]
         stops: list[dict] = []
         cur = to_min(req.start_time)
         walk_total = 0
         prev: PoiInput | None = None
         day_cost = 0.0
-        for seq, p in enumerate(bucket, start=1):
+        for seq, p in enumerate(stops_input, start=1):
             t, mode, estimated = travel_minutes(req, prev, p)
             la_lat, la_lng = (req.origin_lat, req.origin_lng) if prev is None else (prev.lat, prev.lng)
             distance_m = haversine_m(la_lat, la_lng, p.lat, p.lng)
             arrive = cur + t
+            if p.category == "food":
+                # 餐窗对齐（与求解器约束同口径）：宁可早到店休息，也不把午饭排到 15:00。
+                # 放不进任何餐窗就丢弃该点（不计入 stops），与时间窗违规同一条路径。
+                aligned = _food_arrive_in_meal_window(arrive, p)
+                if aligned is None:
+                    _build_plan_dropped.append(p.id)
+                    continue
+                arrive = aligned
             leave = _round_up30(arrive + p.stay_minutes)
             # 时间窗兜底：本函数按顺序重新推算时刻（不读求解器的 CumulVar），
             # 因此必须自己再判一次「到达不早于开放、离开不晚于停止入场」。
