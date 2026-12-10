@@ -139,7 +139,9 @@ export const api = {
     return {
       locales: ['zh-CN', 'en', 'vi-VN', 'th-TH'],
       rhythm: { relaxed: { poi_cap: 5, walk_cap: 120 }, intensive: { poi_cap: 8, walk_cap: 240 } },
-      anon: { device_daily: 2, ip_daily: 5 },
+      /* 与后端 config.py 默认值保持一致：一轮完整规划要 5 条消息，
+         2 会让访客走不到生成行程（真机实测）。 */
+      anon: { device_daily: 10, ip_daily: 30 },
       demo: true
     }
   },

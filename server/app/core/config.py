@@ -110,8 +110,12 @@ class Settings:
 
         # 匿名试用护栏（§13）
         self.anon_enabled: bool = os.environ.get("ANON_ENABLED", "true") == "true"
-        self.anon_device_daily: int = int(os.environ.get("ANON_DEVICE_DAILY", "2"))
-        self.anon_ip_daily: int = int(os.environ.get("ANON_IP_DAILY", "5"))
+        # 每设备每日生成次数。默认 10：一轮完整规划要 5 条（同行人/时间/住宿/
+        # 用餐/确认），旧默认 2 意味着访客第 3 句就被 429，永远走不到生成行程
+        # （真机实测：前端按设计回滚乐观气泡，用户看到的是「发了消息没反应」）。
+        self.anon_device_daily: int = int(os.environ.get("ANON_DEVICE_DAILY", "10"))
+        # 每 IP 每日上限随设备额度一起放宽，否则同一出口 IP 的第 3 个访客就被拦。
+        self.anon_ip_daily: int = int(os.environ.get("ANON_IP_DAILY", "30"))
         self.anon_llm_daily_budget: int = int(os.environ.get("ANON_LLM_DAILY_BUDGET", "200"))
 
         # 登录用户 / 游客突发限流（FIX-08）
