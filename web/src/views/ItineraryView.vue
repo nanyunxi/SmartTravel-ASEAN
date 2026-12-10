@@ -54,6 +54,17 @@ const isAnon = computed(() => !!it.value?.guest_id && !it.value?.user_id)
 const excludeIds = computed(() => days.value.flatMap(d => d.stops.map(s => s.poi_id)))
 const diffNote = computed(() => plan.diff ? plan.diff.note[auth.locale] ?? plan.diff.note.en : '')
 const isEmptyTrip = computed(() => !days.value.length || days.value.every(d => !d.stops.length))
+
+/* 「校验未通过」里最常见的一类：候选景点不足导致某天没有站点（EMPTY_DAY）。
+   这不是系统算错，不该用「校验未通过」吓用户——单独给一句可操作的解释。 */
+const emptyDayNote = computed(() => {
+  const rep = it.value?.validator_report
+  if (!rep || it.value?.status !== 'failed') return ''
+  const errs = (rep.errors ?? []).filter(e => e.code === 'EMPTY_DAY')
+  if (!errs.length || errs.length !== (rep.errors ?? []).length) return ''
+  const days = errs.map(e => (e.message ?? '').match(/第\s*(\S+?)\s*天/)?.[1]).filter(Boolean)
+  return days.join('、')
+})
 const missingOriginDay = computed(() => days.value.find(d => !d.origin)?.day_index ?? null)
 const unplannedCount = computed(() => it.value?.plan_json.unplanned?.length ?? 0)
 
@@ -386,6 +397,9 @@ function backToChat() {
           <div class="itin__trustrow">
             <TrustBadge :status="it.status" />
             <LangSwitch compact />
+          </div>
+          <div v-if="emptyDayNote" class="itin__trustitem">
+            <span class="tag tag--warn">{{ $t('itinerary.emptyDaysNote', { n: emptyDayNote }) }}</span>
           </div>
           <button class="itin__trustdetail" @click="showTrustDetail = !showTrustDetail">
             <Icon name="eye" :size="13" />

@@ -277,6 +277,8 @@ export default {
     send: '发送',
     thinking: '正在理解…',
     localeSwitched: '已切换为中文',
+    lodgingUnrecognised: '没认出这个住处。可以说区域（桂林市区 / 阳朔县 / 兴坪镇 / 遇龙河）、酒店名，或「还没定」。',
+    emptyDayWarn: '有天数没有排上：可用景点不足。可减少天数或补充景点后重新生成（详见行程页说明）。',
     states: {
       EXTRACT: '理解需求',
       RETRIEVE: '检索事实',
@@ -332,7 +334,7 @@ export default {
   },
   ask: {
     destination: '想去哪个城市？',
-    lodging_area: '想住在哪个区域？',
+    lodging_area: '想住在哪个区域？直接说就行：区域（桂林市区 / 阳朔县 / 兴坪镇 / 遇龙河）、酒店名（如「定了象山酒店」），或「还没定」。',
     meal_pref: '用餐上有什么偏好？',
     city: {
       opt: {
@@ -622,6 +624,8 @@ export default {
     stayHM: '停留 {h} 小时 {m} 分',
     stayH: '停留 {h} 小时',
     stayM: '停留 {m} 分钟',
+    km: '公里',
+    emptyDaysNote: '可用景点不足，第 {n} 天没有安排——可减少天数，或补充更多景点后再生成。',
     located: '已定位',
     notLocated: '未定位',
     more: '更多操作',
@@ -1135,7 +1139,6 @@ export default {
     back: '返回',
     more: '更多',
     ok: '好',
-    km: '公里',
     min: '分钟',
     search: '搜索',
     reset: '重置',

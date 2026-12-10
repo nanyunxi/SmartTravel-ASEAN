@@ -42,6 +42,16 @@ const ticketText = computed(() => {
   return props.stop.ticket_cny === 0 ? t('itinerary.free') : `¥${props.stop.ticket_cny}`
 })
 
+/* 交通腿（怎么去 / 多久 / 多远）：数据来自求解后的 amap 路径，estimated 标「估算」 */
+const legIcon = computed(() => props.stop.travel?.mode === 'walking' ? 'walk' : props.stop.travel?.mode === 'transit' ? 'bus' : 'taxi')
+const legMode = computed(() => props.stop.travel?.mode === 'walking' ? 'itinerary.walkMode' : props.stop.travel?.mode === 'transit' ? 'itinerary.transitMode' : 'itinerary.drivingMode')
+const legKm = computed(() => {
+  const m = props.stop.travel?.distance_m
+  if (!m) return ''
+  const km = m / 1000
+  return km >= 10 ? String(Math.round(km)) : km.toFixed(1)
+})
+
 /* 跳转地图导航：有经纬度走坐标点位，没有就降级为「名称 + 城市」关键字搜索 */
 const mapLinks = computed(() => {
   const poi = poiOf(props.stop.poi_id)
@@ -93,6 +103,16 @@ function splitCity(address: string): string | undefined {
       >
         <Icon name="dots" :size="17" />
       </button>
+    </div>
+
+    <div v-if="stop.travel" class="tile__leg" :class="{ 'tile__leg--est': stop.travel.estimated }">
+      <Icon :name="legIcon" :size="12" />
+      <span class="tile__legtext">
+        {{ $t('itinerary.from') }}「{{ stop.travel.from_zh }}」{{ $t(legMode) }}
+        <b class="num">{{ stop.travel.minutes }}</b>{{ $t('common.minutes') }}
+        <template v-if="legKm"> · <b class="num">{{ legKm }}</b>{{ $t('itinerary.km') }}</template>
+      </span>
+      <span v-if="stop.travel.estimated" class="tag tag--ghost">{{ $t('itinerary.estimated') }}</span>
     </div>
 
     <div v-if="stayText || ticketText" class="tile__meta">
@@ -171,4 +191,13 @@ function splitCity(address: string): string | undefined {
 .tile__loc { flex: none; font-size: 11px; white-space: nowrap; }
 .tile__loc--on { color: var(--ok); }
 .tile__loc--off { color: var(--text-3); }
+
+.tile__leg {
+  display: flex; align-items: center; gap: 5px;
+  margin-bottom: 7px; padding: 5px 9px;
+  font-size: 12px; color: var(--text-2);
+  background: var(--muted); border-radius: 8px;
+}
+.tile__leg--est { color: var(--text-3); border: 1px dashed var(--border); background: transparent; }
+.tile__legtext { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 </style>

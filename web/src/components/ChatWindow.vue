@@ -133,6 +133,8 @@ const WARN_KEYS: Record<string, string> = {
   LLM_TIMEOUT: 'chat.llmTimeout',
   MEAL_UNCOVERED: 'chat.mealUncovered',
   FACT_EXPIRED: 'chat.factExpiredWarn',
+  LODGING_NOT_RECOGNISED: 'chat.lodgingUnrecognised',
+  EMPTY_DAY: 'chat.emptyDayWarn',
   MAP_QUOTA_EXCEEDED: 'itinerary.estimatedNote'
 }
 function segmentOf(msgId: number) {

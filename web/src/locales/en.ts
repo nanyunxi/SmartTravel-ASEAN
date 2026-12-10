@@ -277,6 +277,8 @@ export default {
     send: 'Send',
     thinking: 'Understanding…',
     localeSwitched: 'Switched to English',
+    lodgingUnrecognised: 'I could not match that lodging. Try a district (Guilin city / Yangshuo / Xingping / Yulong River), a hotel name, or "not decided yet".',
+    emptyDayWarn: 'Some days could not be filled: not enough sights available. Shorten the trip or add more sights (see the itinerary page).',
     states: {
       EXTRACT: 'Understanding',
       RETRIEVE: 'Retrieving facts',
@@ -332,7 +334,7 @@ export default {
   },
   ask: {
     destination: 'Which city do you want to visit?',
-    lodging_area: 'Which area would you like to stay in?',
+    lodging_area: 'Where would you like to stay? Just say it: a district (Guilin city / Yangshuo / Xingping / Yulong River), a hotel (e.g. "booked Xiangshan Hotel"), or "not decided yet".',
     meal_pref: 'Any dining preferences?',
     city: {
       opt: {
@@ -622,6 +624,8 @@ export default {
     stayHM: '{h} h {m} min stay',
     stayH: '{h} h stay',
     stayM: '{m} min stay',
+    km: 'km',
+    emptyDaysNote: 'Not enough sights to fill day {n} — shorten the trip or add more sights, then regenerate.',
     located: 'Located',
     notLocated: 'Not located',
     more: 'More actions',
@@ -1135,7 +1139,6 @@ export default {
     back: 'Back',
     more: 'More',
     ok: 'OK',
-    km: 'km',
     min: 'min',
     search: 'Search',
     reset: 'Reset',

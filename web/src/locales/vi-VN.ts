@@ -277,6 +277,8 @@ export default {
     send: 'Gửi',
     thinking: 'Đang hiểu…',
     localeSwitched: 'Đã chuyển sang tiếng Việt',
+    lodgingUnrecognised: 'Tôi chưa khớp được chỗ nghỉ. Hãy nói tên quận (thành phố Quế Lâm / Dương Sóc / Hưng Bình / sông Ngộ Long), khách sạn, hoặc "chưa quyết định".',
+    emptyDayWarn: 'Có ngày không điền được: không đủ điểm tham quan. Rút ngắn số ngày hoặc thêm điểm (xem trang hành trình).',
     states: {
       EXTRACT: 'Hiểu nhu cầu',
       RETRIEVE: 'Tra dữ kiện',
@@ -332,7 +334,7 @@ export default {
   },
   ask: {
     destination: 'Bạn muốn đi thành phố nào?',
-    lodging_area: 'Bạn muốn ở khu vực nào?',
+    lodging_area: 'Bạn muốn ở đâu? Cứ nói: quận (thành phố Quế Lâm / Dương Sóc / Hưng Bình / sông Ngộ Long), khách sạn (vd "đặt khách sạn Tượng Sơn"), hoặc "chưa quyết định".',
     meal_pref: 'Bạn có sở thích ăn uống gì?',
     city: {
       opt: {
@@ -622,6 +624,8 @@ export default {
     stayHM: 'Ở lại {h} giờ {m} phút',
     stayH: 'Ở lại {h} giờ',
     stayM: 'Ở lại {m} phút',
+    km: 'km',
+    emptyDaysNote: 'Không đủ điểm cho ngày {n} — rút ngắn số ngày hoặc thêm điểm rồi tạo lại.',
     located: 'Đã định vị',
     notLocated: 'Chưa định vị',
     more: 'Thao tác khác',
@@ -1135,7 +1139,6 @@ export default {
     back: 'Quay lại',
     more: 'Thêm',
     ok: 'OK',
-    km: 'km',
     min: 'phút',
     search: 'Tìm',
     reset: 'Đặt lại',
