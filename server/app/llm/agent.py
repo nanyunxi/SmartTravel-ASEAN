@@ -203,14 +203,31 @@ def _settings_dict(*, json_mode: bool = False, temperature: float | None = None,
 # ---------------- 结构化抽取（①） ----------------
 
 def build_extract_agent(model: Any = None) -> Agent:
-    """构造抽取 Agent。model 可注入（测试用 TestModel/FunctionModel）。"""
-    from app.agent.prompts.schema import EXTRACT_PROMPT, ExtractOut
+    """构造抽取 Agent。model 可注入（测试用 TestModel/FunctionModel）。
+
+    **提示词来源**：`app/agent/prompts/extract.txt`（经 `loader.load_prompt("extract")`
+    读取，即 `schema.SYSTEM_PROMPT_EXTRACT`）。
+
+    FIX-23 之前这里用的是 `schema.EXTRACT_PROMPT`（1335 字符的精简版），
+    而 6200+ 字符的 `extract.txt` 写了却从未被引用——属于"写了没接"的悬空资源。
+    现已接入完整版：它包含角色边界、四阶段流程、8 条硬规则、枚举硬约束表和多组示例，
+    实测抽取质量明显更好（LLM 不再把已识别的字段误报进 missing）。
+
+    注意：完整版提示词更长，`glm-4-flash` 在极短输入（如"我想去阳朔"）上偶发
+    输出自然语言而非 JSON，因此 `retries` 从 1 提到 2——第一次失败后框架会带着
+    校验错误重试，实测可消除该抖动。
+    """
+    from app.agent.prompts.schema import SYSTEM_PROMPT_EXTRACT, ExtractOut
 
     return Agent(
         model if model is not None else build_deepseek_model(),
-        output_type=ExtractOut,
-        system_prompt=EXTRACT_PROMPT,
-        retries=1,
+        # FIX-20：pydantic-ai 的 Agent 是泛型 Agent[AgentDepsT, OutputDataT]，
+        # 且 model 形参是超长 Literal 联合；传 Any 型 model + 结构化 output_type 时
+        # mypy 无法选中重载（运行时完全正常，TestModel/FunctionModel 与真实模型都验证过）。
+        # 这是第三方库的重载签名限制，不是本项目类型缺陷。
+        output_type=ExtractOut,  # type: ignore[arg-type]
+        system_prompt=SYSTEM_PROMPT_EXTRACT,
+        retries=2,
     )
 
 
@@ -264,7 +281,8 @@ def _usage_of(result: Any) -> Usage | None:
 async def _complete_once(model: Any, messages: list[dict], *, json_mode: bool,
                          temperature: float | None, max_tokens: int | None) -> tuple[str, Usage]:
     """单渠道一次调用（含信号量）。失败原样抛出，由 complete() 决定熔断/回退。"""
-    agent = Agent(
+    agent = Agent(  # type: ignore[call-overload]
+        # FIX-20：同上——model 为 Any 时无法匹配 pydantic-ai 的重载。
         model,
         output_type=str,
         retries=0,

@@ -73,6 +73,37 @@ def _extract_open_close(answer_value: dict[str, Any] | None) -> tuple[str | None
     return open_v, close_v, v.get("entry_cutoff")
 
 
+def window_from_poi(poi: Poi) -> Window | None:
+    """从 `Poi.open_windows` 字段构造时间窗（多城批量导入的营业时间走这条路）。
+
+    为什么需要它：`poi_window` 只认 `fact_records` 里的 `hours` 类事实。
+    688 条 A 级景区的营业时间来自高德 POI 详情，批量写进 `fact_records` 成本很高
+    （每城每点位都要造一条事实 + 来源），所以先落在 `Poi.open_windows` 上。
+    这里把它读成同一个 `Window` 结构，让求解器不必区分数据来源。
+
+    `open_windows` 形如 `{"open_min": 480, "close_min": 1080, "entry_cutoff_min": 1020}`。
+    缺失或非法时返回 None（该点位不进候选），**不猜**。
+    """
+    raw = getattr(poi, "open_windows", None)
+    if not isinstance(raw, dict):
+        return None
+    try:
+        open_min = int(raw["open_min"])
+        close_min = int(raw["close_min"])
+    except (KeyError, TypeError, ValueError):
+        return None
+    if not (0 <= open_min < close_min <= ALL_DAY):
+        return None
+    cutoff = raw.get("entry_cutoff_min")
+    try:
+        cutoff_min = int(cutoff) if cutoff is not None else close_min
+    except (TypeError, ValueError):
+        cutoff_min = close_min
+    cutoff_min = max(open_min, min(cutoff_min, close_min))
+    # 高德营业时间不是官方公示，按 reference 处理（求解器会留缓冲）
+    return Window(open_min, close_min, cutoff_min, "reference", fact_ids=[], multi=False)
+
+
 def poi_window(facts: list[FactRecord], category: str, opt_in: list[str], poi_id: int) -> Window | None:
     """保守交集时间窗。无可用口径时：餐饮回退全天 reference，其余返回 None（不进候选）。"""
     usable = [
@@ -185,27 +216,46 @@ def load_facts(
     rows = q.all()
     grouped: dict[int, list[FactRecord]] = {}
     for r in rows:
+        # FIX-20：poi_id 可空（事实不一定挂在某个 POI 上）。原先直接 setdefault(r.poi_id, ...)
+        # 会把 None 键混进 dict[int, ...]，与返回类型声明不符。未绑定 POI 的事实本就不属于
+        # "按 POI 分组"的结果，跳过。
+        if r.poi_id is None:
+            continue
         grouped.setdefault(r.poi_id, []).append(r)
     return grouped
 
 
-def load_active_pois(db: Session, categories: set[str] | None = None) -> list[Poi]:
+def load_active_pois(db: Session, categories: set[str] | None = None,
+                     cities: list[str] | None = None) -> list[Poi]:
     q = db.query(Poi).filter(Poi.status == "active")
     if categories:
         q = q.filter(Poi.category.in_(categories))
+    if cities:
+        # 多城过滤：city 为空的旧数据（早期 8 条阳朔 POI 没写 city）
+        # 不能因为过滤而被静默丢弃——用 OR 兜住，保持向后兼容。
+        q = q.filter((Poi.city.in_(cities)) | (Poi.city.is_(None)))
     return q.order_by(Poi.id).all()
 
 
-def load_candidates(db: Session, opt_in: list[str], party: dict[str, int] | None = None) -> list[Candidate]:
-    """候选 POI：active 且（scenic/market/food）且有可用时间窗（blocked 事实导致无窗则排除）。"""
+def load_candidates(db: Session, opt_in: list[str], party: dict[str, int] | None = None,
+                    cities: list[str] | None = None) -> list[Candidate]:
+    """候选 POI：active 且（scenic/market/food）且有可用时间窗（blocked 事实导致无窗则排除）。
+
+    `cities`：多城过滤。为空时不限城市（单城/兼容路径）；
+    非空时只取这些城市的 POI（city 为 NULL 的旧数据仍保留，见 load_active_pois）。
+    """
     party = party or {"adults": 1, "elders": 0, "children": 0}
-    pois = load_active_pois(db, categories={"scenic", "market", "food"})
+    pois = load_active_pois(db, categories={"scenic", "market", "food"}, cities=cities)
     if not pois:
         return []
     facts = load_facts(db, poi_ids={p.id for p in pois})
     out: list[Candidate] = []
     for p in pois:
         win = poi_window(facts.get(p.id, []), p.category, opt_in, p.id)
+        if win is None:
+            # 没有 hours 事实时回退到 Poi.open_windows（批量导入的高德营业时间）。
+            # 优先级：fact_records 的官方公示 > Poi 上的第三方数据。
+            win = window_from_poi(p)
         if win is None:
             continue
         out.append(Candidate(poi=p, window=win, ticket=ticket_for(facts.get(p.id, []), party)))
@@ -231,8 +281,11 @@ def citation_payload(db: Session, facts: list[FactRecord], locale: str) -> list[
     """构造 `Citation`：原文恒为中文；非中文语种译文缺失时只显示原文并标 `missing`。"""
     if not facts:
         return []
-    ids = [f.id for f in facts]
-    sources = {s.id: s for s in db.query(FactSource).filter(FactSource.id.in_(ids)).all() if s}
+    # 取的是「事实引用的来源」，按 fact.source_id 过滤。
+    # 原先写成 `FactSource.id.in_(ids)`（ids 是 fact_id）——两套编号空间不同，
+    # 查到的来源与事实无关，命中不了就退化成「内部待核清单」占位，出处因此丢失。
+    source_ids = {f.source_id for f in facts if f.source_id}
+    sources = {s.id: s for s in db.query(FactSource).filter(FactSource.id.in_(source_ids)).all() if s} if source_ids else {}
     citations: list[dict] = []
     for f in facts:
         src = sources.get(f.source_id)
@@ -255,7 +308,7 @@ def citation_payload(db: Session, facts: list[FactRecord], locale: str) -> list[
             "show_original_default": locale == "zh-CN",
             "fetched_at": f.fetched_at.date().isoformat(),
             "published_at": src.fetched_at.date().isoformat() if src else None,
-            "url": src.url or "",
+            "url": (src.url if src else None) or "",
             "source_title": src.title if src else "内部待核清单",
             "publisher": src.publisher if src else "—",
             "locator": f.locator or "",
