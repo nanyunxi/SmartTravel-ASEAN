@@ -21,34 +21,66 @@ const activeNode = ref<number | string | undefined>(undefined)
 const conversations = computed(() => api.listConversations())
 
 /* 打开会话：mock 下各步同步完成；真实后端要等网络，失败由错误码中枢提示，不回退到 mock 数据。
-   路由归一（/chat/new → /chat/:id）会再次触发本函数：目标就是当前会话时不再重复加载，
-   避免与随后的待发送输入抢写消息列表；连续切换会话时只认最后一次 */
+   路由归一（/chat/new → /chat/:id）会再次触发本函数，因此有三道保护，缺一不可：
+   1) 目标就是当前会话时不重复 open()——重载会拿服务端快照覆盖刚乐观上屏的用户消息；
+   2) 正在流式中不重载——正在写的会话不能被 DB 快照冲掉；
+   3) 首页待发送输入只消费一次（pendingConsumed 锁）。 */
+const PENDING_KEY = 'zhiyou.pendingInput'
 let openSeq = 0
+let pendingConsumed = false
+
 async function openConv(id?: number) {
-  const seq = ++openSeq
   const raw = route.params.id as string
   const convId = id ?? (raw && raw !== 'new' ? Number(raw) : undefined)
+  // 流式中且目标就是当前会话：直接返回，不重载（否则消息列表被 DB 快照替换）
+  if (chat.streaming && convId != null && chat.conv?.id === convId) return
+  const seq = ++openSeq
   if (!(convId != null && chat.conv?.id === convId)) await chat.open(convId)
   if (seq !== openSeq) return
   if (chat.conv && router.currentRoute.value.params.id !== String(chat.conv.id)) {
     router.replace(`/chat/${chat.conv.id}`)
   }
-  // 首页带来的待发送输入（仅新会话）
-  const pending = sessionStorage.getItem('zhiyou.pendingInput')
-  if (pending && chat.conv && !chat.messages.length) {
-    sessionStorage.removeItem('zhiyou.pendingInput')
-    const p = JSON.parse(pending) as { text: string; rhythm: 'relaxed' | 'intensive' }
-    if (p.rhythm) {
-      chat.conv.slots.rhythm = p.rhythm
-      void Promise.resolve(api.saveConversation(chat.conv)).catch(() => { /* 节奏偏好回写失败不打断会话 */ })
-    }
-    if (p.text) {
-      await nextTick()
-      await chat.sendText(p.text)
-    }
+  await consumePendingInput()
+  await nextTick()
+  cwRef.value?.scrollBottom()
+}
+
+/* 首页带来的待发送输入：只消费一次。
+   旧实现用「新会话且 messages 为空」把关，但路由归一（或会话重载）会先把历史消息填进来，
+   首条待发内容就永远发不出去；而它若被重复消费，又会重复发送。改成纯一次性锁，
+   且发送前确认会话就绪、且不处于流式中。 */
+async function consumePendingInput() {
+  if (pendingConsumed) return
+  const raw = sessionStorage.getItem(PENDING_KEY)
+  if (!raw) return
+  if (!chat.conv) return            // 会话还没就绪：不置锁，留给下一次 openConv
+  pendingConsumed = true
+  sessionStorage.removeItem(PENDING_KEY)
+  /* action 可选：首页五个入口传结构化参数（intent/scope/city），老路径没有这个字段 */
+  const p = JSON.parse(raw) as { text: string; rhythm: 'relaxed' | 'intensive'; action?: { intent?: string; scope?: string; city?: string } }
+  if (p.rhythm) {
+    chat.conv.slots.rhythm = p.rhythm
+    void Promise.resolve(api.saveConversation(chat.conv)).catch(() => { /* 节奏偏好回写失败不打断会话 */ })
+  }
+  await waitIdle()
+  await nextTick()
+  if (p.action) {
+    /* 结构化入口：不发自然语言，直接把 action 交给后端推荐分支 */
+    await chat.sendAction(p.action)
+  } else if (p.text) {
+    await chat.sendText(p.text)
   }
   await nextTick()
   cwRef.value?.scrollBottom()
+}
+
+/* 等当前流结束：发送前必须等，否则第二条消息会被 streaming 守卫挡掉（用户点了没反应）。 */
+function waitIdle(): Promise<void> {
+  if (!chat.streaming) return Promise.resolve()
+  return new Promise<void>(resolve => {
+    const stop = watch(() => chat.streaming, v => { if (!v) { stop(); resolve() } })
+    if (!chat.streaming) { stop(); resolve() }   // 注册 watch 的瞬间可能已经结束了
+  })
 }
 
 onMounted(async () => {
@@ -58,9 +90,15 @@ onMounted(async () => {
   if (!auth.isLoggedIn && !api.hasGuestToken()) {
     await api.guestSession().catch(() => { /* 取令牌失败交由发送链路统一提示 */ })
   }
-  openConv()
+  void openConv()
 })
-watch(() => route.params.id, (v) => { if (v) openConv() })
+watch(() => route.params.id, (v) => {
+  if (!v) return
+  /* 路由归一（/chat/:id → 同一个 id）不再触发完整 open；流式中也不重载——
+     流式期间换会话会让本轮事件写进另一个会话的消息列表。 */
+  if (chat.streaming) return
+  void openConv()
+})
 
 function onScrollMsg(messageId: number) {
   const node = [...chat.timeline].reverse().find(n => n.message_id <= messageId)
@@ -72,8 +110,17 @@ function jumpTo(messageId: number) {
 }
 function newConv() {
   showConvList.value = false
-  router.push('/chat/new')
-  openConv()
+  /* 流式期间不换会话：本轮的 SSE 事件会用 conv.value.id 落库，
+     中途切走会把事件写进新会话（消息串台）。等这轮结束再点。 */
+  if (chat.streaming) return
+  const alreadyNew = route.params.id === 'new'
+  void router.push('/chat/new')
+  /* 已在 /chat/new 时 push 不变更路由，watch 不会触发，这里手动开；
+     否则交给 watch —— 两处都调用会创建两个会话（旧实现的真实缺陷）。 */
+  if (alreadyNew) {
+    pendingConsumed = false
+    void openConv()
+  }
 }
 function openOther(id: number) {
   showConvList.value = false

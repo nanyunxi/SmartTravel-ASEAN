@@ -12,7 +12,8 @@
     "i18n:check": "node tools/check-locales.mjs",
     "i18n:scan": "node tools/i18n/scan.mjs",
     "i18n:apply": "node tools/i18n/apply.mjs",
-    "i18n:sync": "node tools/i18n/translate.mjs"
+    "i18n:sync": "node tools/i18n/translate.mjs",
+    "check:contracts": "node tools/check-remember-me.cjs && node tools/check-origin-card.cjs && node tools/check-lodging.cjs && node tools/check-ask-summary.cjs && node tools/check-first-reply.cjs"
   },
   "dependencies": {
     "html2canvas": "^1.4.1",

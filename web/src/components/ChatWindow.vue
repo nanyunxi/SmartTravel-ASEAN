@@ -11,6 +11,7 @@ import Icon from './Icon.vue'
 import StateProgress from './StateProgress.vue'
 import SlotCard from './SlotCard.vue'
 import AskCard from './AskCard.vue'
+import RecommendCard from './RecommendCard.vue'
 import OriginPicker from './OriginPicker.vue'
 import ConflictCard from './ConflictCard.vue'
 import ContentLocaleNotice from './ContentLocaleNotice.vue'
@@ -190,9 +191,25 @@ defineExpose({ jumpTo, scrollBottom })
           </div>
 
           <!-- 助手卡片 -->
-          <SlotCard v-else-if="m.kind === 'slots' && m.slots" :slots="m.slots" :missing="m.missing ?? []" />
+          <!-- 固定澄清：对象不明确时后端给 key（零 LLM），这里渲染成一句提示 -->
+          <div v-else-if="m.clarificationKey" class="cw__clarify">
+            <Icon name="chat" :size="14" />
+            <span>{{ $t(m.clarificationKey) }}</span>
+          </div>
+          <!-- 流式首字节反馈：后端还没发出第一个实质事件时的占位气泡（流结束后自动移除） -->
+          <div v-else-if="m.role === 'assistant' && m.kind === 'text' && m.streaming && !m.text" class="cw__say cw__say--thinking">
+            <span class="cw__typing"><i /><i /><i /></span>
+            {{ $t('chat.thinking') }}
+          </div>
+          <!-- 助手的纯文本气泡 -->
+          <div v-else-if="m.role === 'assistant' && m.kind === 'text'" class="cw__say">{{ m.text }}</div>
+          <!-- 需求卡只在信息齐备、需要用户确认时出现；追问阶段只显示对话式选项卡，
+               避免每轮对话都弹一张卡打断用户（本次改造核心）。 -->
+          <SlotCard v-else-if="m.kind === 'slots' && m.slots && (m.missing ?? []).length === 0" :slots="m.slots" :missing="m.missing ?? []" :assumed="m.assumed ?? []" />
           <OriginPicker v-else-if="m.kind === 'origin' && chat.optionsVisible(m)" :active="chat.awaiting?.kind === 'origin' && chat.awaiting.messageId === m.id" @pick="pickOrigin" />
-          <AskCard v-else-if="m.kind === 'ask' && m.ask && chat.optionsVisible(m)" :slot="m.ask.slot" :question-key="m.ask.question_key" :options="m.ask.options" :active="chat.awaiting?.kind === 'ask' && chat.awaiting.messageId === m.id" @answer="answerAsk" />
+          <!-- 推荐卡：首页五入口点进来的结构化推荐（门票 / 营业时间只来自 fact_records） -->
+          <RecommendCard v-else-if="m.kind === 'recommend' && m.recommend" :recommend="m.recommend" :active="chat.optionsVisible(m)" />
+          <AskCard v-else-if="m.kind === 'ask' && m.ask && chat.optionsVisible(m)" :slot="m.ask.slot" :question-key="m.ask.question_key" :options="m.ask.options" :summary="m.ask.summary" :active="chat.awaiting?.kind === 'ask' && chat.awaiting.messageId === m.id" @answer="answerAsk" />
           <ConflictCard v-else-if="m.kind === 'conflict' && m.conflict && chat.optionsVisible(m)" :options="m.conflict.options" :reason-key="m.conflict.reason_key" :active="chat.awaiting?.kind === 'conflict' && chat.awaiting.messageId === m.id" @choose="chooseConflict" />
 
           <!-- 行程预览 -->
@@ -208,6 +225,25 @@ defineExpose({ jumpTo, scrollBottom })
             <button class="btn btn--primary btn--sm cw__planbtn" @click="viewItinerary(m)">
               <Icon name="doc" :size="14" /> {{ $t('chat.viewItinerary') }}
             </button>
+
+            <!-- 住宿推荐：只推荐、不下单（无价格、无预订入口） -->
+            <div v-if="m.lodging" class="cw__lodging">
+              <div class="cw__lodginghead">
+                <Icon name="bed" :size="13" /> {{ $t('chat.lodgingTitle') }}
+              </div>
+              <ul v-if="m.lodging.items.length" class="cw__lodginglist">
+                <li v-for="h in m.lodging.items" :key="h.name">
+                  <span class="cw__lodgingname">{{ h.name }}</span>
+                  <span class="cw__lodgingarea">{{ h.area }}</span>
+                  <span class="tag tag--gold num">{{ h.rating.toFixed(1) }}</span>
+                </li>
+              </ul>
+              <p v-else class="cw__lodgingempty">
+                {{ m.lodging.unavailable_reason === 'AMAP_KEY_NOT_CONFIGURED'
+                  ? $t('chat.lodgingNoKey')
+                  : $t('chat.lodgingNone') }}
+              </p>
+            </div>
           </div>
 
           <!-- 解释文本（逐块淡入） -->
@@ -317,6 +353,48 @@ defineExpose({ jumpTo, scrollBottom })
 .cw__planmeta { font-size: 12px; color: var(--text-2); font-weight: 700; }
 .cw__planpath { font-size: 12.5px; color: var(--text-3); margin: 4px 0 10px; }
 .cw__planbtn { width: 100%; }
+/* 固定澄清提示：轻量气泡，不用卡片（它不是可交互控件，只是把问题说清楚） */
+.cw__clarify {
+  display: flex; align-items: flex-start; gap: 7px;
+  padding: 10px 13px; font-size: 13.5px; line-height: 1.6;
+  color: var(--ink-800); background: var(--amber-050);
+  border: 1px solid var(--amber); border-radius: 14px 14px 14px 4px;
+}
+/* 助手纯文本气泡（含流式占位）：与解释块同族，但不带标题行 */
+.cw__say {
+  background: var(--surface); border: 1px solid var(--line-soft);
+  border-radius: 16px 16px 16px 4px;
+  padding: 11px 14px; font-size: 14px; line-height: 1.7; color: var(--text);
+  box-shadow: var(--shadow-1);
+}
+.cw__say--thinking {
+  display: flex; align-items: center; gap: 8px;
+  font-size: 13px; color: var(--text-3); box-shadow: none;
+}
+/* 三点跳动：不依赖 JS，纯 CSS 动画，prefers-reduced-motion 下自动停 */
+.cw__typing { display: inline-flex; align-items: center; gap: 3px; }
+.cw__typing i {
+  width: 5px; height: 5px; border-radius: 50%;
+  background: var(--jade-400); opacity: 0.5;
+  animation: cwTyping 1.2s ease-in-out infinite;
+}
+.cw__typing i:nth-child(2) { animation-delay: 0.15s; }
+.cw__typing i:nth-child(3) { animation-delay: 0.3s; }
+@keyframes cwTyping {
+  0%, 60%, 100% { opacity: 0.35; transform: translateY(0); }
+  30% { opacity: 1; transform: translateY(-3px); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .cw__typing i { animation: none; opacity: 0.7; }
+}
+/* 住宿推荐：只推荐、不下单（无价格、无预订入口） */
+.cw__lodging { margin-top: 10px; padding-top: 10px; border-top: 1px dashed var(--line-soft); }
+.cw__lodginghead { display: flex; align-items: center; gap: 6px; font-size: 12px; color: var(--text-2); margin-bottom: 6px; }
+.cw__lodginglist { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 5px; }
+.cw__lodginglist li { display: flex; align-items: center; gap: 8px; font-size: 12px; }
+.cw__lodgingname { flex: 1; color: var(--ink-900); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.cw__lodgingarea { color: var(--text-3); font-size: 11px; }
+.cw__lodgingempty { font-size: 12px; color: var(--text-3); margin: 0; }
 .cw__explain {
   background: var(--surface); border: 1px solid var(--line-soft);
   border-radius: 16px 16px 16px 4px;

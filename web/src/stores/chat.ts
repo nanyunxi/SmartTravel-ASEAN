@@ -60,12 +60,33 @@ export const useChatStore = defineStore('chat', () => {
         opened = await api.createConversation(auth.locale)
       }
       if (seq !== openSeq) return null
-      const msgs = await api.getMessages(opened.id)
-      const segs = await api.listSegments(opened.id)
-      const nodes = await api.listTimeline(opened.id)
+      /* 三个附属请求都容错：会话若在打开后立刻变得不可访问（换账号、会话被删），
+         任何一个抛异常都会让整个 open 失败，用户看到的是「无权访问」红字。
+         主数据 messages 拿不到可以空，segments/timeline 拿不到可以空——
+         它们都是可选装饰，不该阻断会话打开。 */
+      /* 用 Promise.resolve 包一层：mock 实现是同步返回数组（MaybePromise），
+         直接 .catch 在类型上不成立。 */
+      const [msgs, segs, nodes] = await Promise.all([
+        Promise.resolve(api.getMessages(opened.id)).catch(() => [] as ChatMessage[]),
+        Promise.resolve(api.listSegments(opened.id)).catch(() => [] as Segment[]),
+        Promise.resolve(api.listTimeline(opened.id)).catch(() => [] as TimelineNode[])
+      ])
       if (seq !== openSeq) return null
       conv.value = opened
-      messages.value = msgs
+      /* 乐观上屏的消息必须保住：首条消息刚落库有延迟（甚至落库失败但流已在跑），
+         这里若直接 `messages.value = msgs`，用户刚发的气泡会凭空消失，
+         表现为「发了消息没反应、刷新后才出现」。规则：服务端没有同 id、
+         且不是「最后一条同角色同文本」的乐观消息，追加到末尾（它们是本轮最新的）。 */
+      const optimistic = messages.value.filter(m => m.optimistic && m.conversation_id === opened.id)
+      if (optimistic.length) {
+        const tail = msgs.slice(-8)
+        const keep = optimistic.filter(m =>
+          !msgs.some(x => x.id === m.id) &&
+          !tail.some(x => x.role === m.role && x.text === m.text))
+        messages.value = keep.length ? [...msgs, ...keep] : msgs
+      } else {
+        messages.value = msgs
+      }
       segments.value = segs
       timeline.value = nodes
       awaiting.value = null
@@ -103,10 +124,18 @@ export const useChatStore = defineStore('chat', () => {
   function pushUser(text: string, kind: ChatMessage['kind'] = 'text') {
     const msg: ChatMessage = {
       id: api.newMessageId(), conversation_id: conv.value!.id, role: 'user', kind,
-      text, created_at: new Date().toISOString(), segment_id: null
+      text, created_at: new Date().toISOString(), segment_id: null,
+      /* 乐观上屏：服务端尚未返回这条消息。open() 重载会话时据此保留它，
+         避免「首页/路由归一触发的重新加载」把刚发的消息冲掉。 */
+      optimistic: true
     }
     messages.value.push(msg)
     return msg
+  }
+
+  /* 出发地候选卡是否仍处于可交互状态：只有最后一张 origin 卡且仍是当前等待项 */
+  function chat_originActive(m: ChatMessage): boolean {
+    return awaiting.value?.kind === 'origin' && awaiting.value.messageId === m.id
   }
 
   /* 选项卡渲染门槛：ask/conflict/origin 必须等 done{awaiting_user:true} 后才可交互；
@@ -129,16 +158,37 @@ export const useChatStore = defineStore('chat', () => {
     const startId = messages.value.length ? messages.value[messages.value.length - 1].id : 0
     let received = 0
 
+    /* 去重集合只对「同一条流」有效：服务端的 SSE id 是**每轮请求从 1 重新计数**的
+       （Last-Event-ID 续流也只在同一轮内使用）。跨轮沿用会把下一轮全部事件当成重复
+       丢弃——表现为「后台有输出、前端不刷新就看不到」。 */
+    seenEventIds.clear()
+
+    /* 首字节反馈：LLM 抽取实测 10 秒以上，这段时间后端一个事件都不发，
+       SSE 也没有「已连接」事件——前端无从区分「在生成」与「卡死了」。
+       先放一个空流式气泡，收到第一个实质性事件即移除（done/异常时兜底移除），
+       用户立刻看到「正在理解…」，不必刷新页面确认。 */
+    const placeholder: ChatMessage = {
+      id: api.newMessageId(), conversation_id: conv.value.id, role: 'assistant',
+      kind: 'text', text: '', streaming: true, created_at: new Date().toISOString(), segment_id: null
+    }
+    messages.value.push(placeholder)
+
     try {
       for await (const ev of gen) {
         if (seenEventIds.has(ev.id)) continue
         seenEventIds.add(ev.id)
         received += 1
+        /* 收到实质事件（ask/slots/plan/explain_delta/done/error…）就撤掉占位；
+           state/tool/locale/warning 只是过程标记，不影响占位是否还需要。 */
+        if (ev.event !== 'state' && ev.event !== 'tool' && ev.event !== 'locale' && ev.event !== 'warning') {
+          dropPlaceholder()
+        }
         applyEvent(ev)
         api.ackEvent(conv.value.id, ev.id)
       }
     } catch (e) {
       streamError.value = true
+      dropPlaceholder()
       if (received === 0 && opts.optimistic) {
         // 乐观上屏失败回滚，保留草稿；同步移除已落库的同 ID 消息
         api.removeMessage(opts.optimistic.id)
@@ -153,11 +203,31 @@ export const useChatStore = defineStore('chat', () => {
     } finally {
       streaming.value = false
       currentState.value = ''
+      dropPlaceholder()
+      /* 本轮已经收到事件 → 用户消息必然已落库（sendMessage 在开流前先保存），
+         乐观标记只用于「流还没跑起来」这段窗口。及时清掉，避免后续 open()
+         把已落库的消息按乐观规则再追加一遍造成重复气泡。 */
+      if (received > 0) {
+        for (const m of messages.value) if (m.optimistic) m.optimistic = false
+      }
       // db 返回同一原始对象，直接赋值不会触发 ref；复制后才能刷新标题与槽位渲染
       const fresh = api.currentConversation(conv.value.id)
       if (fresh) conv.value = JSON.parse(JSON.stringify(fresh)) as Conversation
+      else if (USE_HTTP) {
+        /* 真实后端下会话缓存可能还没建立（首轮 /chat/new 直接发送）：补拉一次，
+           保证标题与槽位是服务端最新值，下次进入不必等刷新。只补一次，失败即放弃。 */
+        const cid = conv.value.id
+        void Promise.resolve(api.getConversation(cid)).then(c => {
+          if (c && conv.value?.id === cid) conv.value = JSON.parse(JSON.stringify(c)) as Conversation
+        }).catch(() => { /* 补拉失败不影响本条消息，已经上屏了 */ })
+      }
     }
     return null
+
+    function dropPlaceholder() {
+      if (!messages.value.some(m => m.id === placeholder.id)) return
+      messages.value = messages.value.filter(m => m.id !== placeholder.id)
+    }
 
     function applyEvent(ev: SseEvent) {
       const cid = conv.value!.id
@@ -167,15 +237,45 @@ export const useChatStore = defineStore('chat', () => {
           currentState.value = ev.data.state
           break
         case 'slots': {
-          const m: ChatMessage = { ...base, id: api.newMessageId(), kind: 'slots', slots: ev.data.slots, missing: ev.data.missing }
-          messages.value.push(m); turnMessages.push(m); api.saveMessage(m)
+          /* 「我理解到的需求」在会话里只应有一张，且必须始终反映最新状态：
+             用户答完追问后，旧卡若停在「还缺：出发地」，会与已生成的行程直接矛盾
+             （测试报告 P2）。因此这里更新**最近一张**需求卡，而不是按轮追加。 */
+          const lastSlots = [...messages.value].reverse().find(x => x.kind === 'slots')
+          if (lastSlots) {
+            lastSlots.slots = ev.data.slots
+            lastSlots.missing = ev.data.missing
+            lastSlots.assumed = ev.data.assumed ?? []
+            api.saveMessage(lastSlots)
+          } else {
+            const m: ChatMessage = { ...base, id: api.newMessageId(), kind: 'slots', slots: ev.data.slots, missing: ev.data.missing, assumed: ev.data.assumed ?? [] }
+            messages.value.push(m); turnMessages.push(m); api.saveMessage(m)
+          }
+          /* 出发地候选卡：只在确实缺出发地、且当前没有可交互的候选卡时补一张 */
           if (ev.data.missing.includes('origin')) {
-            const om: ChatMessage = { ...base, id: api.newMessageId(), kind: 'origin' }
-            messages.value.push(om); turnMessages.push(om); api.saveMessage(om)
+            const pending = messages.value.some(x => x.kind === 'origin' && chat_originActive(x))
+            if (!pending) {
+              const om: ChatMessage = { ...base, id: api.newMessageId(), kind: 'origin' }
+              messages.value.push(om); turnMessages.push(om); api.saveMessage(om)
+            }
           }
           break
         }
         case 'ask': {
+          /* 推荐卡复用 ask 事件（不新增事件名）：slot='recommend' 时渲染成推荐卡，
+             其余 slot 仍是追问选项卡。两者会在一轮里同时出现，不能互相覆盖。 */
+          if (ev.data.slot === 'recommend') {
+            const rec: ChatMessage = {
+              ...base, id: api.newMessageId(), kind: 'recommend',
+              recommend: {
+                scope: String(ev.data.scope ?? 'sights'),
+                city: ev.data.city ?? null,
+                items: ev.data.items ?? [],
+                ...(ev.data.unavailable_reason ? { unavailable_reason: ev.data.unavailable_reason } : {})
+              }
+            }
+            messages.value.push(rec); turnMessages.push(rec); api.saveMessage(rec)
+            break
+          }
           const m: ChatMessage = { ...base, id: api.newMessageId(), kind: 'ask', ask: ev.data }
           messages.value.push(m); turnMessages.push(m); api.saveMessage(m)
           break
@@ -186,7 +286,12 @@ export const useChatStore = defineStore('chat', () => {
           break
         }
         case 'plan': {
-          const m: ChatMessage = { ...base, id: api.newMessageId(), kind: 'plan', itinerary_id: ev.data.itinerary_id, plan: ev.data.plan }
+          const m: ChatMessage = {
+            ...base, id: api.newMessageId(), kind: 'plan',
+            itinerary_id: ev.data.itinerary_id, plan: ev.data.plan,
+            /* 住宿推荐随 plan 一起下发；只推荐、不下单，前端只做展示 */
+            lodging: ev.data.lodging ?? null
+          }
           messages.value.push(m); turnMessages.push(m); api.saveMessage(m)
           planMsg = m
           break
@@ -231,6 +336,16 @@ export const useChatStore = defineStore('chat', () => {
               makeSegment(startId, planMsg.id)
             }
           }
+          /* 固定澄清：对象不明确时后端直接给 key（零 LLM、零工具）。
+             渲染成一条普通文本气泡，并把 clarificationKey 带上去，
+             由 ChatWindow 用 $t() 显示对应文案。 */
+          if (ev.data.clarification && ev.data.clarification_key) {
+            const cm: ChatMessage = {
+              ...base, id: api.newMessageId(), kind: 'text',
+              text: '', clarificationKey: ev.data.clarification_key
+            }
+            messages.value.push(cm); turnMessages.push(cm); api.saveMessage(cm)
+          }
           if (ev.data.awaiting_user) {
             const last = turnMessages[turnMessages.length - 1]
             if (ev.data.await === 'origin' && last) awaiting.value = { kind: 'origin', messageId: last.id }
@@ -274,6 +389,14 @@ export const useChatStore = defineStore('chat', () => {
     lastInput.value = { text }
     const optimistic = pushUser(text, 'text')
     return runStream(api.sendMessage(conv.value.id, { text }, optimistic.id), { optimistic, draft: text })
+  }
+  /* 结构化入口（首页五入口）：不发自然语言，直接带 action 走后端推荐分支。
+     上屏的用户消息用入口分类名（来自 i18n key），让用户看到自己点了什么。 */
+  function sendAction(action: { intent?: string; scope?: string; city?: string }, label = '') {
+    if (!conv.value) return Promise.resolve(null)
+    lastInput.value = { text: '', action }
+    const optimistic = pushUser(label || action.scope || 'recommend', 'text')
+    return runStream(api.sendMessage(conv.value.id, { text: '', action }, optimistic.id), { optimistic, draft: null })
   }
   function chooseOrigin(poiId: number, name: string) {
     if (!conv.value) return Promise.resolve(null)
@@ -322,7 +445,7 @@ export const useChatStore = defineStore('chat', () => {
 
   return {
     conv, messages, segments, timeline, streaming, currentState, awaiting, streamError, planCount,
-    open, sendText, chooseOrigin, answerAsk, chooseConflict, retryLast, optionsVisible,
+    open, sendText, sendAction, chooseOrigin, answerAsk, chooseConflict, retryLast, optionsVisible,
     renameSegment, toggleSegment, isCollapsed, addTimeline, loadSegmentsTimeline
   }
 })
