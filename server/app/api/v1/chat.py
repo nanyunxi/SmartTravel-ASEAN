@@ -8,7 +8,7 @@ from __future__ import annotations
 
 import asyncio
 import json
-from typing import Any, AsyncIterator
+from typing import Any, AsyncIterator, cast
 
 from fastapi import APIRouter, Depends, Header, Request
 from fastapi.responses import StreamingResponse
@@ -24,9 +24,13 @@ from app.core.errors import ApiError
 from app.core.net import client_ip
 from app.core.quota import check_anon_quota
 from app.core.ratelimit import check_rate_limit
+from app.schemas.slots import Locale
 from app.services import chat as chat_svc
 
 router = APIRouter(tags=["conversations"])
+
+# FIX-20：与 app.schemas.slots.Locale 的 Literal 取值保持一致（新增语种时同步）。
+_LOCALES = ("zh-CN", "en", "vi-VN", "th-TH")
 
 
 class ConversationIn(BaseModel):
@@ -46,6 +50,9 @@ class MessageIn(BaseModel):
     conflict_choice: dict | None = None
     input_type: str = "text"
     locale: str | None = None
+    # 结构化入口（首页五入口）：{intent, scope, city}。后端据此直接走推荐分支，
+    # 不再解析自然语言文本。不传（None）时行为与原先完全一致。
+    action: dict | None = None
     # 乐观并发（FIX-09）：前端可携带上次看到的 generation；不一致则 409。
     # 不传（None）放行，保持向后兼容。
     session_generation: int | None = None
@@ -83,11 +90,16 @@ def create_conversation(
     owner: dict = Depends(get_owner),
 ) -> dict:
     locale = body.locale or (owner.get("user") and owner["user"].locale) or "vi-VN"
-    if locale not in ("zh-CN", "en", "vi-VN", "th-TH"):
+    if locale not in _LOCALES:
         # SlotsIn.locale 是 Literal，非法值会抛 pydantic ValidationError（ValueError 子类）；
         # 在边界显式校验，返回 422 而不是让异常冒泡成 500。
         raise ApiError("VALIDATION_ERROR", "不支持的语种")
-    conv = chat_svc.new_conversation(db, {"user_id": owner.get("user_id"), "guest_id": owner.get("guest_id")}, locale, body.title)
+    # FIX-20：上一行的白名单校验已保证取值合法，但 mypy 不会据此收窄 str → Locale，
+    # 这里用 cast 把"已校验"这件事显式告诉类型检查器（不改变运行时行为）。
+    conv = chat_svc.new_conversation(
+        db, {"user_id": owner.get("user_id"), "guest_id": owner.get("guest_id")},
+        cast(Locale, locale), body.title,
+    )
     return _conv_out(conv)
 
 
@@ -165,6 +177,10 @@ async def send_message(
         input_dict = {"choice": body.choice}
     else:
         input_dict = {"text": (body.content or body.text or "").strip()}
+        # 结构化入口：首页五入口把 {intent, scope, city} 直接传给编排层，
+        # 避免后端去猜自然语言（点「景点」与点「开始规划」此前行为完全一样）。
+        if body.action is not None:
+            input_dict["action"] = body.action
 
     replay_seq = int(last_event_id) if last_event_id and last_event_id.isdigit() else 0
 

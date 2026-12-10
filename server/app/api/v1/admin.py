@@ -23,7 +23,7 @@ from app.core import clock
 from app.core.db import get_db
 from app.core.errors import ApiError
 from app.core.logging import log, request_id_var, setup_logging  # noqa: F401
-from app.models import AuditLog, EvalRun, FactFeedback, FactRecord, FactSource, ImportBatch, Poi
+from app.models import AuditLog, EvalRun, FactFeedback, FactRecord, FactSource, ImportBatch, Poi, User
 from app.schemas.admin import EvalRunIn, FactPatchIn, FactReviewIn, FeedbackReviewIn, PoiPatchIn
 
 router = APIRouter(prefix="/admin", tags=["admin"])
@@ -43,7 +43,7 @@ def _parse_date(value: str | None) -> date | None:
 # ---------------- 导入 ----------------
 
 @router.post("/imports")
-async def upload_import(file: UploadFile, db: Session = Depends(get_db), admin: object = Depends(get_admin)) -> dict:
+async def upload_import(file: UploadFile, db: Session = Depends(get_db), admin: User = Depends(get_admin)) -> dict:
     raw = await file.read()
     try:
         text_data = raw.decode("utf-8-sig")
@@ -153,15 +153,23 @@ async def upload_import(file: UploadFile, db: Session = Depends(get_db), admin: 
     poi_map: dict[str, int] = {}
     if amap_ids:
         for p in db.query(Poi).filter(Poi.amap_id.in_(amap_ids)).all():
+            # FIX-20：amap_id 可空（Poi.amap_id 是 nullable 列），None 键没有意义。
+            if p.amap_id is None:
+                continue
             poi_map[p.amap_id] = p.id
 
     for r, src in zip(ok_rows, srcs):
         poi_id = poi_map.get(r["poi_amap_id"]) if r["poi_amap_id"] else None
+        # FIX-20：_parse_date 返回 date | None。fetched_at 是 CSV 必填项（第 72 行已校验
+        # 非空、第 91 行已校验格式），所以走到这里的 ok_rows 一定解析得出日期；
+        # 这里显式兜底成今天，既满足类型也避免"必填项却可能为 None"的静默隐患。
+        fetched_date = _parse_date(r["fetched_at"]) or clock.today()
         rec = FactRecord(
             fact_key=r["fact_key"], category=r["category"], poi_id=poi_id,
             question=r["question"], answer_value=json.loads(r["answer_value"]) if r["answer_value"] else None,
             answer_text=r["answer_text"], source_id=src.id, source_quote=r["source_quote"],
-            locator=r["locator"] or None, fetched_at=datetime.combine(_parse_date(r["fetched_at"]), datetime.min.time(), tzinfo=UTC),
+            locator=r["locator"] or None,
+            fetched_at=datetime.combine(fetched_date, datetime.min.time(), tzinfo=UTC),
             valid_until=_parse_date(r["valid_until"]), review_due_at=_parse_date(r["review_due_at"]),
             verified_level=r["verified_level"], constraint_grade=r["constraint_grade"],
             conflict_group=r["conflict_group"] or (r["fact_key"] if r["fact_key"] in conflict_keys else None),
@@ -174,7 +182,7 @@ async def upload_import(file: UploadFile, db: Session = Depends(get_db), admin: 
 
 
 @router.get("/imports")
-def list_imports(db: Session = Depends(get_db), _admin: object = Depends(get_admin)) -> list[dict]:
+def list_imports(db: Session = Depends(get_db), _admin: User = Depends(get_admin)) -> list[dict]:
     rows = db.query(ImportBatch).order_by(ImportBatch.id.desc()).limit(50).all()
     return [{"id": b.id, "filename": b.filename, "kind": b.kind, "row_count": b.row_count, "ok_count": b.ok_count, "error_count": b.error_count, "created_at": str(b.created_at)} for b in rows]
 
@@ -219,7 +227,7 @@ def list_facts(
     cursor: str | None = Query(default=None),
     limit: int = Query(default=20, ge=1, le=100),
     db: Session = Depends(get_db),
-    _admin: object = Depends(get_admin),
+    _admin: User = Depends(get_admin),
 ) -> dict:
     offset = _cursor_decode(cursor)
     q_ = db.query(FactRecord)
@@ -240,7 +248,7 @@ def patch_fact(
     fact_id: int,
     body: FactPatchIn,
     db: Session = Depends(get_db),
-    admin: object = Depends(get_admin),
+    admin: User = Depends(get_admin),
 ) -> dict:
     rec = db.get(FactRecord, fact_id)
     if rec is None:
@@ -268,7 +276,7 @@ def review_fact(
     fact_id: int,
     body: FactReviewIn | None = None,
     db: Session = Depends(get_db),
-    admin: object = Depends(get_admin),
+    admin: User = Depends(get_admin),
 ) -> dict:
     rec = db.get(FactRecord, fact_id)
     if rec is None:
@@ -289,7 +297,7 @@ def review_fact(
 def offline_fact(
     fact_id: int,
     db: Session = Depends(get_db),
-    admin: object = Depends(get_admin),
+    admin: User = Depends(get_admin),
 ) -> dict:
     rec = db.get(FactRecord, fact_id)
     if rec is None:
@@ -316,7 +324,7 @@ def list_pois(
     q: str | None = Query(default=None),
     limit: int = Query(default=200, ge=1, le=500),
     db: Session = Depends(get_db),
-    _admin: object = Depends(get_admin),
+    _admin: User = Depends(get_admin),
 ) -> list[dict]:
     q_ = db.query(Poi)
     if q:
@@ -329,7 +337,7 @@ def patch_poi(
     poi_id: int,
     body: PoiPatchIn,
     db: Session = Depends(get_db),
-    admin: object = Depends(get_admin),
+    admin: User = Depends(get_admin),
 ) -> dict:
     p = db.get(Poi, poi_id)
     if p is None:
@@ -370,7 +378,7 @@ def list_feedback(
     status: str | None = Query(default=None),
     limit: int = Query(default=20, ge=1, le=100),
     db: Session = Depends(get_db),
-    _admin: object = Depends(get_admin),
+    _admin: User = Depends(get_admin),
 ) -> dict:
     q_ = db.query(FactFeedback)
     if status:
@@ -384,7 +392,7 @@ def review_feedback(
     feedback_id: int,
     body: FeedbackReviewIn,
     db: Session = Depends(get_db),
-    admin: object = Depends(get_admin),
+    admin: User = Depends(get_admin),
 ) -> dict:
     """采纳/驳回；采纳时回写 fact_records（§12.4）。user 来源最高 reference，不许直接升 hard。"""
     fb = db.get(FactFeedback, feedback_id)
@@ -416,7 +424,7 @@ def review_feedback(
 def create_eval_run(
     body: EvalRunIn,
     db: Session = Depends(get_db),
-    admin: object = Depends(get_admin),
+    admin: User = Depends(get_admin),
 ) -> dict:
     tier = body.tier  # 枚举已由 EvalRunIn 保证
     run = EvalRun(
@@ -434,7 +442,7 @@ def create_eval_run(
 def get_eval_run(
     run_id: int,
     db: Session = Depends(get_db),
-    _admin: object = Depends(get_admin),
+    _admin: User = Depends(get_admin),
 ) -> dict:
     run = db.get(EvalRun, run_id)
     if run is None:

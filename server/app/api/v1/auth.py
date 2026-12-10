@@ -28,7 +28,13 @@ from app.core.config import get_settings
 from app.core.db import get_db
 from app.core.errors import ApiError
 from app.core.logging import log
-from app.core.security import hash_password, issue_access_token, issue_refresh_token, verify_password
+from app.core.security import (
+    hash_password,
+    issue_access_token,
+    issue_refresh_token,
+    refresh_remember_me,
+    verify_password,
+)
 from app.models import User
 
 logger = logging.getLogger("zhiyou.auth")
@@ -38,23 +44,34 @@ _EMAIL_RE = re.compile(r"^[^@\s]+@[^@\s]+\.[^@\s]+$")
 LOCALES = {"zh-CN", "vi-VN", "en", "th-TH"}
 
 
+def _refresh_ttl_of(remember_me: bool) -> int:
+    """本次签发的 refresh 实际 TTL（秒），供响应体 `refresh_expires_in` 使用。"""
+    s = get_settings()
+    return s.refresh_ttl_remember if remember_me else s.refresh_ttl
+
+
 class RegisterIn(BaseModel):
     email: EmailStr
     password: str = Field(min_length=6)
     locale: str = "vi-VN"
     display_name: str = ""
+    # 「记住我」：可选、默认 False（决策 D7：安全默认）。
+    # 不传时行为与改造前完全一致（refresh_ttl = 7d），保证旧客户端不受影响。
+    remember_me: bool = False
 
 
 class LoginIn(BaseModel):
     email: EmailStr
     password: str
+    remember_me: bool = False
 
 
 class RefreshIn(BaseModel):
     refresh_token: str
 
 
-def _session_payload(user: User, refresh_token: str | None = None) -> dict:
+def _session_payload(user: User, refresh_token: str | None = None,
+                     refresh_ttl_s: int | None = None) -> dict:
     s = get_settings()
     data: dict = {
         "access_token": issue_access_token(user.id, user.role),
@@ -63,6 +80,9 @@ def _session_payload(user: User, refresh_token: str | None = None) -> dict:
     }
     if refresh_token:
         data["refresh_token"] = refresh_token
+        # 新增字段（可选，不破坏既有形状）：refresh 的实际有效期秒数，
+        # 供前端展示「保持登录 30 天」这类文案。
+        data["refresh_expires_in"] = refresh_ttl_s if refresh_ttl_s is not None else s.refresh_ttl
     return data
 
 
@@ -84,9 +104,9 @@ def register(body: RegisterIn, db: Session = Depends(get_db)) -> dict:
         # 不捕获会变成 500（FIX-13）。
         db.rollback()
         raise ApiError("EMAIL_TAKEN", "该邮箱已注册") from None
-    refresh, jti = issue_refresh_token(user.id)
+    refresh, jti = issue_refresh_token(user.id, remember_me=body.remember_me)
     user.refresh_jti = jti
-    return _session_payload(user, refresh)
+    return _session_payload(user, refresh, _refresh_ttl_of(body.remember_me))
 
 
 @router.post("/login")
@@ -95,9 +115,9 @@ def login(body: LoginIn, db: Session = Depends(get_db)) -> dict:
     if user is None or not verify_password(body.password, user.password_hash):
         raise ApiError("AUTH_INVALID", "邮箱或密码不正确")
     user.last_login_at = datetime.now(UTC)
-    refresh, jti = issue_refresh_token(user.id)
+    refresh, jti = issue_refresh_token(user.id, remember_me=body.remember_me)
     user.refresh_jti = jti
-    return _session_payload(user, refresh)
+    return _session_payload(user, refresh, _refresh_ttl_of(body.remember_me))
 
 
 @router.post("/refresh")
@@ -121,10 +141,13 @@ def refresh(body: RefreshIn, db: Session = Depends(get_db)) -> dict:
         log(logger, logging.WARNING, "refresh_token_reuse", user_id=user.id)
         raise ApiError("AUTH_INVALID", "refresh token 无效或已过期")
 
-    # 轮换：签发新 refresh token 并覆盖 jti，旧 token 立即失效
-    new_refresh, new_jti = issue_refresh_token(user.id)
+    # 轮换：签发新 refresh token 并覆盖 jti，旧 token 立即失效。
+    # **必须沿用原 token 的「记住我」语义**（决策 D5-A）：否则用户勾了 30 天，
+    # 一次 refresh 后就退回 7 天，等于「记住我」只生效到第一次刷新。
+    rmb = refresh_remember_me(body.refresh_token)
+    new_refresh, new_jti = issue_refresh_token(user.id, remember_me=rmb)
     user.refresh_jti = new_jti
-    return _session_payload(user, new_refresh)
+    return _session_payload(user, new_refresh, _refresh_ttl_of(rmb))
 
 
 @router.post("/logout")

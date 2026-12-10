@@ -277,11 +277,13 @@ def lock_poi(
     # poi_id/day_index 的类型与范围已由 LockIn 保证
     poi_id = body.poi_id
     day_index = body.day_index
-    change = {"type": "lock", "poi_id": poi_id, "day_index": day_index}
+    change: dict[str, Any] = {"type": "lock", "poi_id": poi_id, "day_index": day_index}
     from app.solver.replan import apply_lock_change, check_locked_day
 
     try:
-        check_locked_day(it.plan_json, change["type"], day_index)
+        # FIX-20：直接用字面量而非 change["type"]。change 是 dict[str, Any]，
+        # 取出来的值类型被擦成 object，与 check_locked_day 的 str 形参不符。
+        check_locked_day(it.plan_json, "lock", day_index)
         apply_lock_change(it.plan_json, change)
     except ValueError as exc:
         raise ApiError(_code(exc), _code(exc), {"business": True}) from exc

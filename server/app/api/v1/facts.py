@@ -15,7 +15,7 @@ from sqlalchemy.orm import Session
 from app.api.deps import get_current_user
 from app.core.db import get_db
 from app.core.errors import ApiError
-from app.models import FactFeedback, FactRecord, Poi
+from app.models import FactFeedback, FactRecord, Poi, User
 from app.schemas.catalog import FeedbackIn
 
 router = APIRouter(tags=["catalog"])
@@ -56,7 +56,7 @@ def list_facts(
     target_locale: str | None = Query(default=None, description="返回该语种译文；不传则只返回中文原文。th-TH 回退 en"),
     poi_id: int | None = Query(default=None),
     db: Session = Depends(get_db),
-    _user: object = Depends(get_current_user),
+    _user: User = Depends(get_current_user),
 ) -> list[dict[str, Any]]:
     if category is not None and category not in CATEGORIES:
         raise ApiError("VALIDATION_ERROR", "category 必须属于五类之一")
@@ -81,7 +81,7 @@ def list_pois(
     category: str | None = Query(default=None),
     keyword: str | None = Query(default=None),
     db: Session = Depends(get_db),
-    _user: object = Depends(get_current_user),
+    _user: User = Depends(get_current_user),
 ) -> list[dict[str, Any]]:
     q = db.query(Poi).filter(Poi.status == "active")
     if category:
@@ -105,7 +105,7 @@ def submit_feedback(
     fact_id: int,
     body: FeedbackIn,
     db: Session = Depends(get_db),
-    user: object = Depends(get_current_user),
+    user: User = Depends(get_current_user),
 ) -> dict[str, Any]:
     """用户纠错 / 现场求证回填（§12.4）。提交后本地标注"已反馈，待核对"，不改写当前行程结论。"""
     fact = db.get(FactRecord, fact_id)
