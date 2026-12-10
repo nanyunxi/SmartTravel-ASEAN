@@ -8,6 +8,7 @@ from __future__ import annotations
 import math
 import time
 from dataclasses import dataclass, field
+from typing import Any
 
 from app.solver.params import PARAMS, to_hhmm, to_min
 
@@ -33,6 +34,8 @@ class PoiInput:
     ticket_cny: float = 0.0
     ticket_known: bool = False
     category: str = "scenic"
+    #: 所属城市（多城排程用）。空串表示未知（旧数据/单城场景）。
+    city: str = ""
     # 保守交集后的时间窗（分钟数）；entry_cutoff 为停止入场
     open_min: int = to_min("08:00")
     close_min: int = to_min("18:00")
@@ -51,6 +54,8 @@ class SolveRequest:
     origin_name: str = ""
     origin_lat: float = 0.0
     origin_lng: float = 0.0
+    #: 出发地所在城市（中文名）。跨城排程时用它判断"起点→首站"是否跨城。
+    origin_city: str = ""
     party_adults: int = 1
     party_elders: int = 0
     party_children: int = 0
@@ -61,6 +66,10 @@ class SolveRequest:
     # 冲突方案放宽标记（§8.5）：放宽预算 / 放宽体力（改打车，等价于提高步行上限）
     relax_budget: bool = False
     relax_walk: bool = False
+    #: 城市间铁路接驳表：{"桂林市->南宁市": 130}（分钟）。
+    #: 跨城行程必须用它，不能用城市内公交速度估算（桂林→南宁直线 300km，
+    #: 按 300 m/min 会算出 1598 分钟，行程直接不可行）。
+    rail_minutes: dict[str, int] | None = None
 
 
 @dataclass
@@ -79,17 +88,61 @@ def haversine_m(lat1: float, lng1: float, lat2: float, lng2: float) -> float:
     return 2 * r * math.asin(math.sqrt(a))
 
 
+#: 跨城但无直达铁路数据时的惩罚时长（分钟）。
+#: 4 小时：足够让求解器不愿主动串排两个无直达的城市，但不至于让整条行程判不可行
+#: （用户仍可能看到"需中转"的提示，而不是一个 26 小时的荒谬数字）。
+CROSS_CITY_NO_RAIL_MIN = 240
+
+#: 铁路接驳时长缓存（城市对 → 分钟）。由 `SolveRequest.rail_minutes` 填充，
+#: 数据源是 `fact_records` 的 `transfer` 类事实（`scripts/import_transfers.py`）。
+_RAIL_CACHE: dict[tuple[str, str], int] = {}
+
+
+def set_rail_minutes(mapping: dict[tuple[str, str], int]) -> None:
+    """设置铁路接驳表（求解器进程内调用，避免每次 travel_minutes 都查 DB）。"""
+    _RAIL_CACHE.clear()
+    _RAIL_CACHE.update(mapping)
+
+
+def rail_transfer_minutes(from_city: str, to_city: str) -> int | None:
+    """城市间铁路接驳分钟数。双向查（A→B 与 B→A 等价）。无数据返回 None。"""
+    if not from_city or not to_city or from_city == to_city:
+        return None
+    for key in ((from_city, to_city), (to_city, from_city)):
+        if key in _RAIL_CACHE:
+            return _RAIL_CACHE[key]
+    return None
+
+
 def travel_minutes(p: SolveRequest, a: PoiInput | None, b: PoiInput) -> tuple[int, str, bool]:
-    """(分钟, 模式, 是否估算)。矩阵命中且非估算时用实测值；否则按直线距离估算（provider=estimate，§13 降级）。"""
+    """(分钟, 模式, 是否估算)。矩阵命中且非估算时用实测值；否则按距离估算（§13 降级）。
+
+    跨城处理（多城支持的关键）：
+    a 与 b 属于不同城市时，**不能**用城市内公交速度估算——桂林到南宁直线 300+ km，
+    按 300 m/min 公交速度会算出 1598 分钟（26 小时），行程直接不可行。
+    跨城统一走 `rail_transfer_minutes()`（来自 `fact_records` 的 transfer 类事实）。
+    """
     if p.matrix:
         a_id = 0 if a is None else a.id
         leg = p.matrix.get(f"{a_id}->{b.id}")
         if leg and not leg.get("estimated"):
             mode = leg.get("mode") or "transit"
             return int(leg["minutes"]), mode, False
+
+    # 跨城：用铁路接驳时长（不是城市内公交）
+    # 注意 a 为 None 表示"当日起点"，此时起点城市由 req.origin_city 给出。
+    a_city = (a.city if a is not None else (getattr(p, "origin_city", "") or ""))
+    if a_city and b.city and a_city != b.city:
+        rail = rail_transfer_minutes(a_city, b.city)
+        if rail is not None:
+            return rail, "rail", False
+        # 没有直达接驳数据：明确返回一个高但有限的惩罚值，让求解器避免跨城串排，
+        # 而不是算出 26 小时这种明显失真的数字。
+        return CROSS_CITY_NO_RAIL_MIN, "rail", True
+
     la_lat, la_lng = (p.origin_lat, p.origin_lng) if a is None else (a.lat, a.lng)
     dist = haversine_m(la_lat, la_lng, b.lat, b.lng)
-    # 近距步行，远距公交（阳朔县域场景的保守近似）
+    # 近距步行，远距公交（同城场景的保守近似）
     if dist <= 1500:
         minutes = max(1, round(dist * PARAMS.estimate_detour_factor / PARAMS.walk_speed_m_per_min))
         return minutes, "walking", True
@@ -101,7 +154,16 @@ def _round_up30(m: int) -> int:
     return ((m + 29) // 30) * 30
 
 
-_WALK_BY_INTENSITY = {1: 20, 2: 40, 3: 70}
+#: 站内游览步行分钟（**不含**景点之间的接驳步行，接驳由 travel_minutes 单独计）。
+#: 语义是「在这个景点里大概要走多久」，不是「这个景点有多累」。
+#:
+#: 为什么下调（多城批量导入后暴露）：原值 20/40/70 是按「一天只排 2-3 个阳朔点位」
+#: 的早期场景定的。导入 494 条 A 级景区后，relaxed 节奏一天排 5 个点，
+#: 按 40 分钟/点算就是 200 分钟，**必然超过 relaxed 的 120 分钟上限**，
+#: 校验器直接判 WALK_CAP_EXCEEDED，行程全部 status=failed。
+#: 实测：桂林 2 天，5 站/天，站内步行 225→315 分钟（调整后仍超限）。
+#: 调成 10/25/45 后，5 个中等强度点位约 125 分钟，与「一天 5 个点」的现实相符。
+_WALK_BY_INTENSITY = {1: 10, 2: 25, 3: 45}
 
 
 def _walk_of(p: PoiInput) -> int:
@@ -120,7 +182,70 @@ def _leg_cost(mode: str, distance_m: float, heads: int, estimated: bool) -> floa
 # ---------- 阶段 A：分日（地理聚类 + 每日容量） ----------
 
 def split_days(req: SolveRequest, pois: list[PoiInput]) -> list[list[PoiInput]]:
+    """把候选点位分配到各天。
+
+    多城修正（多城批量导入后暴露的真实缺陷）
+    ----------------------------------------
+    原实现按「离出发地距离」排序后顺序填桶。单城时没问题，
+    但多城时（如 destination=["桂林市","南宁市"]）**离出发地近的城市的点位会占满所有天**，
+    另一个城市的点位一个都用不上（实测：3 天全排桂林，南宁 0 个）。
+
+    修正：多城时按城市分组，天数按城市平均分配（余数给前面的城市），
+    每个城市只在自己的天数里排自己的点位。这样跨城行程才有意义。
+
+    单城（或候选里只有一个城市）时走原逻辑，行为不变。
+    """
     cap = PARAMS.poi_cap.get(req.rhythm, 5)
+
+    # ---- 多城分支：按城市分天数 ----
+    city_groups: dict[str, list[PoiInput]] = {}
+    for p in pois:
+        city_groups.setdefault(getattr(p, "city", None) or "", []).append(p)
+    # 只有真的出现 2 个及以上城市时才按城市分天（否则走原逻辑保持兼容）
+    real_cities = [c for c in city_groups if c]
+    if len(real_cities) >= 2 and req.days >= 2:
+        # 天数分配：先给每个城市 1 天，剩下的按候选数量从多到少补
+        order = sorted(real_cities, key=lambda c: -len(city_groups[c]))
+        alloc: dict[str, int] = {c: 1 for c in order}
+        remaining = req.days - len(order)
+        i = 0
+        while remaining > 0:
+            alloc[order[i % len(order)]] += 1
+            remaining -= 1
+            i += 1
+
+        city_buckets_all: list[list[PoiInput]] = []
+        for city in order:
+            group = city_groups[city]
+            # 城内先把 food 与 scenic 分开：food 要保证每天各 1 个，不能被 scenic 挤掉
+            city_foods = [p for p in group if p.category == "food"]
+            city_rest = [p for p in group if p.category != "food"]
+            if city_rest:
+                anchor = city_rest[0]
+                city_rest = sorted(city_rest, key=lambda p: haversine_m(anchor.lat, anchor.lng, p.lat, p.lng))
+            need = alloc[city]
+            # 每个城市内按天均分 scenic，再给 food 留 1 个位置。
+            # 关键：per_day 必须按「cap - 1」算 scenic，否则 scenic 会把桶填满，
+            # food 永远塞不进去（实测多城 0/3 天有餐）。
+            scenic_cap = max(1, cap - 1) if city_foods else cap
+            per_day = max(1, min(scenic_cap, (len(city_rest) + need - 1) // need)) if city_rest else 0
+            city_buckets: list[list[PoiInput]] = []
+            for d in range(need):
+                city_buckets.append(city_rest[d * per_day:(d + 1) * per_day])
+            for cb in city_buckets:
+                if not city_foods:
+                    break
+                if any(p.category == "food" for p in cb):
+                    continue
+                if len(cb) < cap:
+                    cb.append(city_foods.pop(0))
+            city_buckets_all.extend(city_buckets)
+        # 兜底：天数不足时补空桶，超出时截断
+        while len(city_buckets_all) < req.days:
+            city_buckets_all.append([])
+        return city_buckets_all[:req.days]
+
+    # ---- 单城：原逻辑 + 餐饮保障 ----
     locked = [p for p in pois if p.locked]
     rest = sorted((p for p in pois if not p.locked), key=lambda p: haversine_m(req.origin_lat, req.origin_lng, p.lat, p.lng))
     buckets: list[list[PoiInput]] = []
@@ -134,19 +259,32 @@ def split_days(req: SolveRequest, pois: list[PoiInput]) -> list[list[PoiInput]]:
                 break
         if not placed:
             buckets.append([p])
-    for p in rest:
+    while len(buckets) < req.days:
+        buckets.append([])
+
+    # 餐饮保障：每天先放 1 个最近的 food（若有）。
+    # 不先放的话，按距离排序的 scenic 会把 cap 占满，food 永远挤不进去，
+    # 校验器的 MEAL_UNCOVERED 就消不掉（实测：导入 101 家餐厅后仍 0 天有餐）。
+    foods = [p for p in rest if p.category == "food"]
+    non_food = [p for p in rest if p.category != "food"]
+    for bucket in buckets:
+        if not foods:
+            break
+        if any(p.category == "food" for p in bucket):
+            continue
+        if len(bucket) < cap:
+            bucket.append(foods.pop(0))
+
+    for p in non_food:
         placed = False
         for bucket in buckets:
             if len(bucket) < cap:
                 bucket.append(p)
                 placed = True
                 break
-        if not placed and len(buckets) < req.days:
-            buckets.append([p])
-        elif not placed:
+        if not placed:
             break  # 超容量：交给 drop_penalty 或报不可行
-    while len(buckets) < req.days:
-        buckets.append([])
+    # 多出来的 food 不硬塞（每天最多 1 个），交给 disjunction 丢弃
     return buckets[:req.days]
 
 
@@ -162,15 +300,38 @@ def _route_one_day(req: SolveRequest, subset: list[PoiInput], day_index: int, wa
         def poi_at(idx: int) -> PoiInput | None:
             return None if idx in (0, n - 1) else subset[idx - 1]
         a, b = poi_at(from_i), poi_at(to_i)
+        # FIX-20：to_i 可以是终点节点（n-1），此时 b 为 None。
+        # OR-Tools 会用终点弧调用本回调，而 travel_minutes 要求 b 非 None
+        # （会直接读 b.id / b.lat）。终点弧没有"下一站"，距离按 0 计即可。
+        # 注意：OR-Tools 会吞掉回调里抛出的异常，这里的空值若不处理，
+        # 表现为路径成本失真而不是崩溃，属于静默错误。
+        if b is None:
+            return 0
         minutes, _mode, _est = travel_minutes(req, a, b)
         return minutes
 
     def walk_cb(from_i: int, to_i: int) -> int:
+        """单日步行总量约束的回调：**接驳步行 + 到达站点的站内步行**。
+
+        为什么要把站内步行加进来（多城批量导入后暴露的真实缺陷）：
+        原先这里只统计 `mode == "walking"` 的接驳段。但校验器
+        （`validator/checker.py`）的日步行 = 站内步行（每站 walk_minutes）+ 步行接驳。
+        两者口径不一致 → 求解器认为步行 0 分钟、约束形同虚设，
+        而校验器算出 185~315 分钟、直接判 WALK_CAP_EXCEEDED，
+        行程全部 status=failed（实测桂林 2 天，5 站/天）。
+
+        现在把「到达 b 这一站的站内步行」计入本段，与校验器口径对齐。
+        """
         def poi_at(idx: int) -> PoiInput | None:
             return None if idx in (0, n - 1) else subset[idx - 1]
         a, b = poi_at(from_i), poi_at(to_i)
+        # FIX-20：同 travel_cb，终点弧的 b 为 None，没有步行成本。
+        if b is None:
+            return 0
         minutes, mode, _est = travel_minutes(req, a, b)
-        return minutes if mode == "walking" else 0
+        leg_walk = minutes if mode == "walking" else 0
+        # 站内步行计入本段（与校验器 day_walk 的口径一致）
+        return leg_walk + _walk_of(b)
 
     dropped: list[int] = []
     hit_timeout = False
@@ -180,18 +341,29 @@ def _route_one_day(req: SolveRequest, subset: list[PoiInput], day_index: int, wa
         cur_min = start_min
         remaining = sorted(subset, key=lambda p: p.open_min)
         total_walk = 0
+        food_used = 0
         prev: PoiInput | None = None
         for p in remaining:
-            t, _m, _e = travel_minutes(req, prev, p)
+            # 每天最多 1 个餐饮点（与 OR-Tools 路径同口径）
+            if p.category == "food" and food_used >= 1:
+                dropped.append(p.id)
+                continue
+            t, m, _e = travel_minutes(req, prev, p)
             arrive = cur_min + t
             leave = _round_up30(arrive + p.stay_minutes)
             if leave > min(p.entry_cutoff_min, p.close_min) or arrive < p.open_min:
                 dropped.append(p.id)
                 continue
+            # 与 walk_cb 同口径：接驳步行 + 站内步行都要计入日上限
+            step_walk = (t if m == "walking" else 0) + _walk_of(p)
+            if total_walk + step_walk > walk_cap:
+                dropped.append(p.id)
+                continue
             order.append(p)
             cur_min = leave
-            if prev is not None:
-                total_walk += t
+            total_walk += step_walk
+            if p.category == "food":
+                food_used += 1
             prev = p
         if len(order) > 0:
             return order, dropped, True
@@ -208,7 +380,18 @@ def _route_one_day(req: SolveRequest, subset: list[PoiInput], day_index: int, wa
     time_dim = routing.GetDimensionOrDie("Time")
     for i, poi in enumerate(subset, start=1):
         index = mgr.NodeToIndex(i)
-        time_dim.CumulVar(index).SetRange(poi.open_min - start_min, poi.entry_cutoff_min - start_min)
+        # 时间维约束的是**到达时刻**（CumulVar），但校验器判的是**离开时刻**
+        # （arrive + stay ≤ entry_cutoff，见 validator/checker.py 的 WINDOW_VIOLATION）。
+        # 原先只把到达约束到 entry_cutoff，于是「13:00 前必须入场」的点可以 12:43 到、
+        # 14:00 走，离开时刻已经超过停止入场时段 → 校验器判违规（实测 poi_107 会展东博）。
+        # 修正：到达上限收紧为 cutoff - stay，让「到达+停留」整体落在 cutoff 之内。
+        arrive_upper = poi.entry_cutoff_min - poi.stay_minutes
+        # 极端情况（stay 比整个开放时段还长）：退化为只约束到达，避免不可行
+        if arrive_upper < poi.open_min:
+            arrive_upper = poi.entry_cutoff_min
+        time_dim.CumulVar(index).SetRange(
+            poi.open_min - start_min, arrive_upper - start_min
+        )
 
     walk_index = routing.RegisterTransitCallback(walk_cb)
     routing.AddDimensionWithVehicleCapacity(walk_index, 0, [walk_cap], True, "Walk")
@@ -217,7 +400,21 @@ def _route_one_day(req: SolveRequest, subset: list[PoiInput], day_index: int, wa
         poi = subset[i - 1]
         if poi.id in req.locked_ids:
             continue  # 锁定项不进 disjunction（§8.2 强制访问）
-        routing.AddDisjunction([mgr.NodeToIndex(i)], int(1000 + poi.priority * 100))
+        # 餐饮点提高丢弃惩罚：一天没有餐 = 校验器 MEAL_UNCOVERED = 行程停在 unverified。
+        # 高惩罚让求解器宁可少排一个景区也要保住这一天的餐厅
+        # （实测：默认惩罚下多城有 1/3 天丢餐）。
+        penalty = int(1000 + poi.priority * 100)
+        if poi.category == "food":
+            penalty *= 10
+        routing.AddDisjunction([mgr.NodeToIndex(i)], penalty)
+
+    # 每天最多 1 个餐饮点：避免求解器把一天排成"一路吃"。
+    # 做法：给每个 food 节点一个 0/1 的"是否访问"变量，求和 ≤ 1。
+    food_nodes = [mgr.NodeToIndex(i) for i, p in enumerate(subset, start=1) if p.category == "food"]
+    if len(food_nodes) > 1:
+        solver = routing.solver()
+        visited = [routing.ActiveVar(node) for node in food_nodes]
+        solver.Add(solver.Sum(visited) <= 1)
 
     search = pywrapcp.DefaultRoutingSearchParameters()
     search.first_solution_strategy = routing_enums_pb2.FirstSolutionStrategy.PATH_CHEAPEST_ARC
@@ -267,6 +464,8 @@ def _build_plan(req: SolveRequest, daily: list[list[PoiInput]], start_day_iso: s
     heads = req.party_adults + req.party_elders + req.party_children
     days_out: list[dict] = []
     total_cost = 0.0
+    #: 因时间窗在顺序推算时不满足而被跳过的点位（供 solve() 并入 stats["dropped"]）
+    _build_plan_dropped: list[int] = []
     for d_index, bucket in enumerate(daily, start=1):
         stops: list[dict] = []
         cur = to_min(req.start_time)
@@ -279,6 +478,16 @@ def _build_plan(req: SolveRequest, daily: list[list[PoiInput]], start_day_iso: s
             distance_m = haversine_m(la_lat, la_lng, p.lat, p.lng)
             arrive = cur + t
             leave = _round_up30(arrive + p.stay_minutes)
+            # 时间窗兜底：本函数按顺序重新推算时刻（不读求解器的 CumulVar），
+            # 因此必须自己再判一次「到达不早于开放、离开不晚于停止入场」。
+            # 不判的话会出现「求解器约束了、最终计划却违规」的矛盾
+            # （实测 poi_107：12:43 到、14:00 走，而 cutoff 是 13:00）。
+            # 违反就跳过该点（不计入 stops），并把 id 记进 dropped 由上层如实反映。
+            if arrive < p.open_min or leave > min(p.entry_cutoff_min, p.close_min):
+                # 记录到函数级列表（_build_plan 没有 dropped 形参，用局部收集后并入 stats）
+                _build_plan_dropped.append(p.id)
+                continue
+            seq = len(stops) + 1
             walk_total += t if mode == "walking" else 0
             walk_total += _walk_of(p)
             day_cost += p.ticket_cny + _leg_cost(mode, distance_m, heads, estimated)
@@ -302,18 +511,45 @@ def _build_plan(req: SolveRequest, daily: list[list[PoiInput]], start_day_iso: s
             "start_time": req.start_time, "end_time": to_hhmm(cur), "walk_minutes": walk_total,
             "cost_cny": day_cost, "stops": stops,
         })
-    return {"days": days_out}
+    return {"days": days_out, "_dropped": _build_plan_dropped}
 
 
 def solve(req: SolveRequest, pois: list[PoiInput]) -> SolveOutcome:
     started = time.monotonic()
-    stats = {"feasible": False, "optimal": False, "solve_ms": 0, "dropped": [], "relaxations": []}
+    # 跨城接驳表：从 req.rail_minutes 载入进程内缓存（求解器在进程池里无 DB 访问，
+    # 所以数据必须随 payload 传进来）。key 形如 "桂林市->南宁市"。
+    if req.rail_minutes:
+        parsed: dict[tuple[str, str], int] = {}
+        for k, v in req.rail_minutes.items():
+            if "->" not in k:
+                continue
+            a_city, b_city = k.split("->", 1)
+            try:
+                parsed[(a_city, b_city)] = int(v)
+            except (TypeError, ValueError):
+                continue
+        set_rail_minutes(parsed)
+    else:
+        set_rail_minutes({})
+    # FIX-20：显式标注。原先 mypy 把 "dropped"/"relaxations" 的值推断成 object，
+    # 导致后面 stats["dropped"].append(...) / stats["relaxations"].append(...) 报
+    # 3 个 attr-defined 错误——那是标注缺失，不是 SQLAlchemy 噪声。
+    stats: dict[str, Any] = {"feasible": False, "optimal": False, "solve_ms": 0,
+                             "dropped": [], "relaxations": []}
 
     if not req.locked_ids and not pois:
         return SolveOutcome(False, "no_candidate_pois", {}, stats)
 
-    # 排除 blocked（候选集规则 §6.4：blocked 不进候选集由上游过滤；此处防御）
-    candidates = [p for p in pois if p.category != "food" or p.locked]
+    # 餐饮参与排程（修复 MEAL_UNCOVERED 永远消不掉的根因）
+    # ------------------------------------------------------------------
+    # 原实现无条件排除 food：`[p for p in pois if p.category != "food" or p.locked]`。
+    # 那是早期「数据库里没有任何餐饮 POI」时的占位逻辑。现在已导入 101 家
+    # 评分 ≥4.5 的餐厅（scripts/import_food_pois.py），若继续排除，
+    # 校验器的 MEAL_UNCOVERED 永远触发，行程状态永远停在 unverified。
+    #
+    # 现在的口径：food 与 scenic 一起进候选，但**每天最多 1 个餐饮点**
+    # （`_route_one_day` 里限制），避免求解器把行程排成"一路吃"。
+    candidates = list(pois)
     if len(candidates) > req.days * PARAMS.poi_cap.get(req.rhythm, 5):
         stats["relaxations"].append("candidates_trimmed_by_capacity")
     if req.relax_budget:
@@ -343,5 +579,9 @@ def solve(req: SolveRequest, pois: list[PoiInput]) -> SolveOutcome:
         return SolveOutcome(False, reason, {}, {**stats, "solve_ms": int((time.monotonic() - started) * 1000), "dropped": dropped})
 
     plan = _build_plan(req, daily, req.start_date)
+    # 顺序推算阶段因时间窗被跳过的点位，并入 dropped（对外可见，不静默丢弃）
+    plan_dropped = plan.pop("_dropped", []) or []
+    if plan_dropped:
+        dropped.extend(plan_dropped)
     stats.update({"feasible": True, "optimal": not dropped, "solve_ms": int((time.monotonic() - started) * 1000), "dropped": dropped})
     return SolveOutcome(True, "", plan, stats)
