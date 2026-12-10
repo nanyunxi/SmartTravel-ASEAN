@@ -489,8 +489,15 @@ export function validate(plan: Plan, slots: Slots, opts: { relaxWalk?: boolean; 
   const unverified: ValidatorReport['unverified_segments'] = []
   const referenceStops: number[] = []
   const walkLimit = (slots.rhythm === 'relaxed' ? 120 : 240) * (slots.party.elders > 0 ? 0.6 : 1) * (slots.strength === 'weak' ? 0.7 : 1)
+  const stopCount = plan.days.reduce((s, d) => s + d.stops.length, 0)
 
   for (const day of plan.days) {
+    /* 空天：没有任何站点可校验。必须记 error，否则下面各项检查零次执行、
+       errors 为空会被判成"全部有官方硬依据"（与后端 checker.py 同构）。 */
+    if (!day.stops.length) {
+      errors.push({ code: 'EMPTY_DAY', message: `第 ${day.day_index} 天没有任何站点` })
+      continue
+    }
     /* 当天出发地优先，和卡片上显示的出发地保持一致 */
     const originId = day.origin?.poi_id ?? slots.origin?.poi_id ?? 13
     let prevLeave = toMin(day.start_time)
@@ -551,13 +558,18 @@ export function validate(plan: Plan, slots: Slots, opts: { relaxWalk?: boolean; 
     const present = plan.days.some(dd => dd.stops.some(s => s.poi_id === mid))
     if (!present && poiById(mid)?.grade !== 'blocked') errors.push({ code: 'LOCK_MISSING', message: `锁定点位 ${poiById(mid)?.name_zh ?? mid} 缺失` })
   }
+  /* 整份行程一个站点都没有：比 EMPTY_DAY 更明确的一条（与后端 checker.py 同构） */
+  if (plan.days.length && stopCount === 0) {
+    errors.push({ code: 'EMPTY_PLAN', message: '行程没有任何站点，不能视为可行方案' })
+  }
   const passed = errors.length === 0 && unverified.length === 0 && referenceStops.length === 0
   return {
     passed, verified: passed,
     errors,
     warnings: dedupeWarnings(warnings),
     unverified_segments: unverified,
-    reference_based_stops: [...new Set(referenceStops)]
+    reference_based_stops: [...new Set(referenceStops)],
+    stop_count: stopCount
   }
 }
 
@@ -573,6 +585,8 @@ function dedupeWarnings(w: ValidatorReport['warnings']): ValidatorReport['warnin
 
 export function statusOf(report: ValidatorReport): Itinerary['status'] {
   if (report.errors.length) return 'failed'
+  /* 0 站行程没有"时段"可校验：与后端 status_from_report 同一口径 */
+  if (report.stop_count === 0) return 'failed'
   if (report.unverified_segments.length) return 'unverified'
   if (report.reference_based_stops.length) return 'reference_based'
   return 'validated'
@@ -589,8 +603,10 @@ export function explainText(plan: Plan, slots: Slots, status: Itinerary['status'
       : locale === 'vi-VN' ? `Ngày ${d.day_index}: ${names.join(' → ')} (${d.stops.length} điểm)`
         : `Day ${d.day_index}: ${names.join(' → ')} (${d.stops.length} stops)`
   })
-  const trust = status === 'validated'
-    ? { zh: '所有时段均有官方硬依据。', vi: 'Mọi khung giờ đều có căn cứ chính thức.', en: 'All time windows have official hard evidence.' }
+  /* 0 站行程不出任何信任背书：没有任何"时段"可依据（与后端 render_explanation 同构） */
+  const trust = stops === 0
+    ? { zh: '当前约束下排不进任何站点，请放宽预算、步行上限或日期范围。', vi: 'Không xếp được điểm nào trong các ràng buộc hiện tại. Hãy nới ngân sách, giới hạn đi bộ hoặc khoảng ngày.', en: 'No stops could be scheduled within your constraints. Please relax the budget, the walking limit, or the date range.' }
+    : status === 'validated'    ? { zh: '所有时段均有官方硬依据。', vi: 'Mọi khung giờ đều có căn cứ chính thức.', en: 'All time windows have official hard evidence.' }
     : status === 'unverified'
       ? { zh: '含估算路段，已在对应位置标注，请现场确认。', vi: 'Có đoạn ước tính, đã đánh dấu tại chỗ, hãy xác nhận tại hiện trường.', en: 'Some legs are estimates, marked inline — please verify on site.' }
       : { zh: '部分时段为多口径保守值，建议现场确认。', vi: 'Một số khung giờ là giá trị bảo thủ từ nhiều nguồn, nên xác nhận tại chỗ.', en: 'Some windows are conservative values from multiple sources — verify on site.' }

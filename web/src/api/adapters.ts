@@ -2,7 +2,7 @@
    供 http.ts 在 VITE_USE_MOCK=false 时使用；mock 模式不经过这里。 */
 import type {
   ChatMessage, Citation, ConflictOption, ConstraintGrade, Conversation, DayOrigin, DayPlan, EvalRun, FactRecord, Feedback, ImportBatch,
-  Itinerary, ItineraryStatus, Locale, Plan, Poi, PoiCategory, ReplanChange, ReplanDiff, Segment, Slots, Stop,
+  Itinerary, ItineraryStatus, Locale, Plan, Poi, PoiCategory, RecommendItem, ReplanChange, ReplanDiff, Segment, Slots, Stop,
   TimelineNode, ValidatorReport, WireConflictOption, WireConversation, WireEvalRun, WireFact, WireFeedback, WireImportBatch,
   WireItineraryDetail, WireMessage, WirePoi, WireReplanResult, WireSegment, WireTimelineNode
 } from './types'
@@ -176,12 +176,16 @@ export function normalizeReport(raw: unknown): ValidatorReport {
     errors: arr(r.errors).map(e => (isObj(e) ? { code: String(e.code ?? ''), message: String(e.message ?? '') } : { code: String(e), message: '' })),
     warnings: arr(r.warnings).map(w => (isObj(w) ? { code: String(w.code ?? ''), refs: arr(w.refs).map(String) } : { code: String(w), refs: [] as string[] })),
     unverified_segments: arr(r.unverified_segments).map(s => (isObj(s) ? { from: String(s.from ?? ''), to: String(s.to ?? ''), reason: String(s.reason ?? '') } : { from: '', to: '', reason: String(s) })),
-    reference_based_stops: arr(r.reference_based_stops).map(Number).filter(Number.isFinite)
+    reference_based_stops: arr(r.reference_based_stops).map(Number).filter(Number.isFinite),
+    ...(typeof r.stop_count === 'number' ? { stop_count: r.stop_count } : {})
   }
 }
 
+/* 与后端 status_from_report 同一口径：0 站行程没有"时段"可校验，必须判 failed。
+   与后端一致地只认显式的 stop_count === 0（老报告缺字段时按原口径，不猜）。 */
 function statusOfReport(report: ValidatorReport): ItineraryStatus {
   if (report.errors.length) return 'failed'
+  if (report.stop_count === 0) return 'failed'
   if (report.unverified_segments.length) return 'unverified'
   if (report.reference_based_stops.length) return 'reference_based'
   return 'validated'
@@ -238,11 +242,14 @@ export function conversationFromWire(w: WireConversation, me: { userId: number |
 /* 后端 ask / conflict 里的 *_key 词表与前端语言包不一致，这里映射到前端 key：
    - 天数选项三个共用 ask.days.opt，按 value 展开成 ask.daysOpts.<n>
    - ask.party.opt.<x> → ask.partyOpts.<x>
+   - ask.date.opt.<x> / ask.budget.opt.<x> → ask.dateOpts.<x> / ask.budgetOpts.<x>
    - explain.conflict.reason.<x> → conflict.reason.<x>
    语言包里仍不存在的 key 退到通用文案，避免 dev 环境缺 key 直接抛错 */
 function optionLabelKey(key: unknown, value: unknown): string {
   if (key === 'ask.days.opt' && [1, 2, 3].includes(Number(value))) return `ask.daysOpts.${Number(value)}`
   if (typeof key === 'string' && key.startsWith('ask.party.opt.')) return `ask.partyOpts.${key.slice('ask.party.opt.'.length)}`
+  if (typeof key === 'string' && key.startsWith('ask.date.opt.')) return `ask.dateOpts.${key.slice('ask.date.opt.'.length)}`
+  if (typeof key === 'string' && key.startsWith('ask.budget.opt.')) return `ask.budgetOpts.${key.slice('ask.budget.opt.'.length)}`
   if (hasKey(key)) return key
   return 'chat.choiceGeneric'
 }
@@ -256,10 +263,72 @@ function conflictKeyOf(key: unknown, fallback: string): string {
 
 export function normalizeAsk(raw: unknown): NonNullable<ChatMessage['ask']> {
   const a = isObj(raw) ? raw : {}
-  return {
+  const out: NonNullable<ChatMessage['ask']> = {
     slot: String(a.slot ?? ''),
     question_key: hasKey(a.question_key) ? a.question_key : 'ask.party',
     options: arr(a.options).map((o): { label_key: string; value: unknown } => (isObj(o) ? { label_key: optionLabelKey(o.label_key, o.value), value: o.value } : { label_key: 'chat.choiceGeneric', value: o }))
+  }
+  /* summary 原样透传：它是「已了解」回显的数据，字段由后端决定，
+     前端只负责展示，不做二次解释（避免两边口径漂移）。 */
+  if (isObj(a.summary)) out.summary = a.summary as NonNullable<ChatMessage['ask']>['summary']
+  return out
+}
+
+/* null 与空串统一成 null：推荐卡里「没有值」必须能被区分出来（显示「暂无公开数据」） */
+function nullableStr(x: unknown): string | null {
+  return x == null || x === '' ? null : String(x)
+}
+
+/* 推荐卡：后端 ask{slot:'recommend'} 里的 items 拆成独立的 kind='recommend' 消息。
+   事实字段缺失一律归一成 null —— 前端显示「暂无公开数据」，绝不填占位值冒充事实。 */
+export function normalizeRecommend(raw: unknown): NonNullable<ChatMessage['recommend']> {
+  const a = isObj(raw) ? raw : {}
+  const items: RecommendItem[] = arr(a.items).map((v): RecommendItem => {
+    const it = isObj(v) ? v : {}
+    const str = nullableStr
+    return {
+      poi_id: Number(it.poi_id ?? 0),
+      name: String(it.name ?? ''),
+      name_en: str(it.name_en),
+      name_vi: str(it.name_vi),
+      level: str(it.level),
+      theme: str(it.theme),
+      rating: typeof it.rating === 'number' ? it.rating : (it.rating == null ? null : Number(it.rating) || null),
+      category: str(it.category),
+      address: str(it.address),
+      city: str(it.city),
+      open_hours: str(it.open_hours),
+      open_at: str(it.open_at),
+      close_at: str(it.close_at),
+      ticket: str(it.ticket),
+      citations: arr(it.citations).map((c): Citation => {
+        const x = isObj(c) ? c : {}
+        return {
+          fact_id: Number(x.fact_id ?? 0),
+          fact_key: String(x.fact_key ?? ''),
+          original_text: String(x.original_text ?? ''),
+          original_lang: String(x.original_lang ?? 'zh-CN'),
+          translated_text: String(x.translated_text ?? x.original_text ?? ''),
+          translation_status: (x.translation_status === 'reviewed' || x.translation_status === 'machine' || x.translation_status === 'missing') ? x.translation_status : 'pending',
+          show_original_default: x.show_original_default === true,
+          fetched_at: String(x.fetched_at ?? ''),
+          published_at: str(x.published_at),
+          url: String(x.url ?? ''),
+          source_title: String(x.source_title ?? ''),
+          publisher: String(x.publisher ?? ''),
+          locator: String(x.locator ?? ''),
+          answer_text: String(x.answer_text ?? ''),
+          constraint_grade: String(x.constraint_grade ?? 'reference')
+        } as Citation
+      })
+    }
+  })
+  const reason = nullableStr(a.unavailable_reason)
+  return {
+    scope: String(a.scope ?? 'sights'),
+    city: nullableStr(a.city),
+    items,
+    ...(reason ? { unavailable_reason: reason } : {})
   }
 }
 
@@ -307,6 +376,9 @@ export function messagesFromWire(raw: WireMessage[], conversationId: number): Ch
         push({ role: 'assistant', kind: 'slots', slots: normalizeSlots(c.slots, asLocale(c.slots.locale)), missing: arr(c.missing).map(String) })
         if (arr(c.missing).map(String).includes('origin')) push({ role: 'assistant', kind: 'origin' })
       }
+      /* 推荐卡单独存在 content_json.recommend（后端 chat.py 分开持久化），
+         刷新后仍能与追问城市的 ask 卡共存 */
+      if (isObj(c.recommend)) push({ role: 'assistant', kind: 'recommend', recommend: normalizeRecommend(c.recommend) })
       if (isObj(c.ask)) push({ role: 'assistant', kind: 'ask', ask: normalizeAsk(c.ask) })
       if (isObj(c.conflict)) push({ role: 'assistant', kind: 'conflict', conflict: normalizeConflict(c.conflict) })
       if (isObj(c.plan) || c.itinerary_id != null) push({ role: 'assistant', kind: 'plan', itinerary_id: Number(c.itinerary_id ?? 0), plan: normalizePlan(c.plan) })

@@ -4,7 +4,7 @@
    ui.ts 的 errCode() 错误码中枢无需改动（§7.2）。 */
 import type {
   ApiError, ChatMessage, Citation, Conversation, EvalRun, FactRecord, Feedback, ImportBatch, Itinerary, Locale, Poi,
-  ReplanChange, ReplanDiff, Segment, SseEvent, SseEventWithId, Slots, StreamInput, StreamState, TimelineNode, User,
+  RecommendItem, ReplanChange, ReplanDiff, Segment, SseEvent, SseEventWithId, Slots, StreamInput, StreamState, TimelineNode, User,
   WireConversation, WireConversationDetail, WireEvalRun, WireFact, WireFeedback, WireImportBatch, WireItineraryDetail,
   WireMessage, WireOfflineSnapshot, WirePoi, WireReplanResult, WireSegment, WireShareStatus, WireTimelineNode
 } from './types'
@@ -61,16 +61,59 @@ export class ApiHttpError extends Error {
   }
 }
 
-export function loadSession(): HttpSession | null {
+/* 阶段 1 · 记住我（决策 D5-A）：
+   - 勾选「记住我」→ 会话存 localStorage，关浏览器仍登录（30 天 refresh）；
+   - 不勾选       → 会话存 sessionStorage，关标签页即失效（7 天 refresh）。
+
+   为什么用两处存储而不是一个「过期时间字段」：sessionStorage 的生命周期由浏览器
+   在关标签页时管理，这正是「不勾选」想要的效果，比自己在 localStorage 里判过期更可靠
+   （用户直接关掉浏览器时，我们没有任何 JS 能执行）。 */
+
+/** 会话当前存在哪一处：'local' = 记住我；'session' = 仅本标签页；null = 未登录。 */
+export function sessionStorageKind(): 'local' | 'session' | null {
   try {
-    const raw = localStorage.getItem(SESSION_KEY)
-    return raw ? (JSON.parse(raw) as HttpSession) : null
+    if (localStorage.getItem(SESSION_KEY)) return 'local'
+    if (sessionStorage.getItem(SESSION_KEY)) return 'session'
+    return null
   } catch { return null }
 }
 
-export function saveSession(s: HttpSession | null) {
-  if (s) localStorage.setItem(SESSION_KEY, JSON.stringify(s))
-  else localStorage.removeItem(SESSION_KEY)
+export function loadSession(): HttpSession | null {
+  try {
+    /* localStorage 优先：两处都有时以长期会话为准，并清掉另一处避免双份漂移。 */
+    const local = localStorage.getItem(SESSION_KEY)
+    if (local) {
+      try { sessionStorage.removeItem(SESSION_KEY) } catch { /* 忽略 */ }
+      return JSON.parse(local) as HttpSession
+    }
+    const sess = sessionStorage.getItem(SESSION_KEY)
+    return sess ? (JSON.parse(sess) as HttpSession) : null
+  } catch { return null }
+}
+
+/**
+ * 写入会话。
+ * `remember` 省略时**沿用当前会话已有的存储位置**（refresh 轮换、patch_me 等场景
+ * 不应把 sessionStorage 的会话意外提升成 localStorage）。未登录过则默认不记住（D7 安全默认）。
+ */
+export function saveSession(s: HttpSession | null, remember?: boolean) {
+  const kind: 'local' | 'session' =
+    remember === true ? 'local' : remember === false ? 'session' : (sessionStorageKind() ?? 'session')
+  try {
+    if (!s) {
+      localStorage.removeItem(SESSION_KEY)
+      sessionStorage.removeItem(SESSION_KEY)
+      return
+    }
+    const raw = JSON.stringify(s)
+    if (kind === 'local') {
+      localStorage.setItem(SESSION_KEY, raw)
+      sessionStorage.removeItem(SESSION_KEY)
+    } else {
+      sessionStorage.setItem(SESSION_KEY, raw)
+      localStorage.removeItem(SESSION_KEY)
+    }
+  } catch { /* 隐私模式存储不可用：忽略，退化为本次会话内有效 */ }
 }
 
 export function guestToken(): string | null {
@@ -345,6 +388,8 @@ export interface StreamMessageBody {
   text?: string
   choice?: { slot: string; value: unknown }
   conflict_choice?: { key: string; options: unknown[]; reason_key?: string }
+  /* 结构化入口：首页五入口把 {intent, scope, city} 直接传给编排层 */
+  action?: { intent?: string; scope?: string; city?: string }
   input_type?: 'text' | 'voice'
   locale?: Locale
 }
@@ -359,8 +404,19 @@ function eventOf(convId: number, event: string, data: Record<string, unknown>): 
       if (conv) conv.slots = slots
       return { event, data: { slots, missing: Array.isArray(data.missing) ? data.missing.map(String) : [] } }
     }
-    case 'ask':
-      return { event, data: A.normalizeAsk(data) }
+    case 'ask': {
+      const ask = A.normalizeAsk(data)
+      /* 推荐卡复用 ask 事件：其余字段（items / scope / city / unavailable_reason）
+         原样透传，供前端拆成独立的 kind='recommend' 消息。 */
+      if (data.slot !== 'recommend') return { event, data: ask }
+      return { event, data: {
+        ...ask,
+        scope: String(data.scope ?? 'sights'),
+        city: data.city == null || data.city === '' ? undefined : String(data.city),
+        items: (Array.isArray(data.items) ? data.items : []) as RecommendItem[],
+        ...(data.unavailable_reason ? { unavailable_reason: String(data.unavailable_reason) } : {})
+      } }
+    }
     case 'conflict':
       return { event, data: A.normalizeConflict(data) }
     case 'plan': {
@@ -393,7 +449,11 @@ function bodyOf(convId: number, input: StreamInput): StreamMessageBody {
   const locale = conversationCache.get(convId)?.conv.slots.locale ?? loadSession()?.user.locale ?? 'vi-VN'
   if (input.conflictChoice) return { conflict_choice: { key: input.conflictChoice.key, options: input.conflictChoice.options, reason_key: input.conflictChoice.reason_key }, input_type: 'text', locale }
   if (input.choice) return { choice: { slot: input.choice.slot, value: input.choice.value }, input_type: 'text', locale }
-  return { content: input.text ?? '', input_type: 'text', locale }
+  return {
+    content: input.text ?? '',
+    ...(input.action ? { action: input.action } : {}),
+    input_type: 'text', locale
+  }
 }
 
 /* POST /conversations/{id}/messages 的 SSE 流（设计文档 §7.4）：
@@ -501,16 +561,16 @@ async function fetchItinerary(id: number): Promise<Itinerary> {
 
 export const http = {
   /* ---- auth / meta（M1 已有，语义不变） ---- */
-  async register(email: string, password: string, locale: Locale, displayName: string): Promise<HttpSession> {
-    const data = await request<HttpSession>('/auth/register', { method: 'POST', body: JSON.stringify({ email, password, locale, display_name: displayName }) })
+  async register(email: string, password: string, locale: Locale, displayName: string, remember = false): Promise<HttpSession> {
+    const data = await request<HttpSession>('/auth/register', { method: 'POST', body: JSON.stringify({ email, password, locale, display_name: displayName, remember_me: remember }) })
     resetMirrors(true)
-    saveSession(data)
+    saveSession(data, remember)
     return data
   },
-  async login(email: string, password: string): Promise<HttpSession> {
-    const data = await request<HttpSession>('/auth/login', { method: 'POST', body: JSON.stringify({ email, password }) })
+  async login(email: string, password: string, remember = false): Promise<HttpSession> {
+    const data = await request<HttpSession>('/auth/login', { method: 'POST', body: JSON.stringify({ email, password, remember_me: remember }) })
     resetMirrors(true)
-    saveSession(data)
+    saveSession(data, remember)
     return data
   },
   logout(): void {
@@ -584,7 +644,26 @@ export const http = {
   },
   async listMessages(convId: number): Promise<ChatMessage[]> {
     const hit = detailMessages.get(convId)
-    const msgs = hit ?? A.messagesFromWire([...asArray(await request<WireMessage[]>(`/conversations/${convId}/messages?limit=50`))].reverse(), convId)
+    let msgs = hit
+    if (!msgs) {
+      try {
+        const raw = await request<WireMessage[]>(`/conversations/${convId}/messages?limit=50`)
+        msgs = A.messagesFromWire([...asArray(raw)].reverse(), convId)
+      } catch (e) {
+        /* 会话不属于当前用户（换账号 / 游客会话残留）时后端返回 403。
+           这里**必须容错成空列表**而不是往上抛：抛出去会经错误码中枢
+           显示成「无权访问」，用户看到的是一个红字报错，而不是"这个会话没了"。
+           `getConversation` 早已对 403 返回 null（进而新建会话），
+           但 listMessages 之前没跟上，导致同一个 403 在两条路径上表现不一致。
+           顺带覆盖 404：会话被删也按空处理。 */
+        const code = (e as ApiHttpError)?.envelope?.error?.code
+        if (code === 'AUTH_FORBIDDEN' || code === 'NOT_FOUND') {
+          msgs = []
+        } else {
+          throw e
+        }
+      }
+    }
     detailMessages.delete(convId)
     localMessages.set(convId, msgs)
     return msgs

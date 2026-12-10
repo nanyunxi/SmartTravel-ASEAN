@@ -32,13 +32,38 @@ export interface Session { access_token: string; refresh_token?: string; user: U
 export function getSession(): Session | null {
   if (USE_HTTP) return loadSession()
   try {
-    const raw = localStorage.getItem(SESSION_KEY)
-    return raw ? (JSON.parse(raw) as Session) : null
+    /* 与真实后端模式一致：localStorage（记住我）优先，其次 sessionStorage */
+    const local = localStorage.getItem(SESSION_KEY)
+    if (local) {
+      try { sessionStorage.removeItem(SESSION_KEY) } catch { /* 忽略 */ }
+      return JSON.parse(local) as Session
+    }
+    const sess = sessionStorage.getItem(SESSION_KEY)
+    return sess ? (JSON.parse(sess) as Session) : null
   } catch { return null }
 }
-function setSession(s: Session | null) {
-  if (s) localStorage.setItem(SESSION_KEY, JSON.stringify(s))
-  else localStorage.removeItem(SESSION_KEY)
+/* 阶段 1 · 记住我：remember=true → localStorage（长期）；false → sessionStorage（关标签页失效）。
+   省略时沿用当前存储位置，避免 mock 模式下的会话被意外提升成长期。 */
+function setSession(s: Session | null, remember?: boolean) {
+  try {
+    if (!s) {
+      localStorage.removeItem(SESSION_KEY)
+      sessionStorage.removeItem(SESSION_KEY)
+      return
+    }
+    const raw = JSON.stringify(s)
+    const kind: 'local' | 'session' =
+      remember === true ? 'local'
+        : remember === false ? 'session'
+          : (localStorage.getItem(SESSION_KEY) ? 'local' : 'session')
+    if (kind === 'local') {
+      localStorage.setItem(SESSION_KEY, raw)
+      sessionStorage.removeItem(SESSION_KEY)
+    } else {
+      sessionStorage.setItem(SESSION_KEY, raw)
+      localStorage.removeItem(SESSION_KEY)
+    }
+  } catch { /* 存储不可用：忽略 */ }
 }
 function mockToken(sub: string, role: string): string {
   return 'mock.' + btoa(unescape(encodeURIComponent(JSON.stringify({ sub, role, exp: Date.now() + 7200_000 }))))
@@ -58,8 +83,8 @@ export const CSV_HEADER = ['fact_key', 'category', 'poi_amap_id', 'question', 'a
 
 export const api = {
   /* ---- auth ---- */
-  async register(email: string, password: string, locale: Locale, displayName: string): Promise<Session> {
-    if (USE_HTTP) return httpApi.register(email, password, locale, displayName)
+  async register(email: string, password: string, locale: Locale, displayName: string, remember = false): Promise<Session> {
+    if (USE_HTTP) return httpApi.register(email, password, locale, displayName, remember)
     const d = db()
     if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) throw err('VALIDATION_ERROR', '邮箱格式不正确')
     if (password.length < 6) throw err('VALIDATION_ERROR', '密码至少 6 位')
@@ -68,15 +93,15 @@ export const api = {
     d.users.push(user)
     persist()
     const session = { access_token: mockToken(String(user.id), user.role), user: { ...user, password: undefined } as unknown as User }
-    setSession(session)
+    setSession(session, remember)
     return session
   },
-  async login(email: string, password: string): Promise<Session> {
-    if (USE_HTTP) return httpApi.login(email, password)
+  async login(email: string, password: string, remember = false): Promise<Session> {
+    if (USE_HTTP) return httpApi.login(email, password, remember)
     const u = db().users.find(x => x.email.toLowerCase() === email.toLowerCase() && x.password === password)
     if (!u) throw err('AUTH_INVALID', '邮箱或密码不正确')
     const session = { access_token: mockToken(String(u.id), u.role), user: { id: u.id, email: u.email, role: u.role, display_name: u.display_name, locale: u.locale, memory_enabled: u.memory_enabled } }
-    setSession(session)
+    setSession(session, remember)
     return session
   },
   logout() {
