@@ -28,8 +28,8 @@ export const useAuthStore = defineStore('auth', () => {
     }
   }
 
-  async function login(email: string, password: string) {
-    const s = await api.login(email, password)
+  async function login(email: string, password: string, remember = false) {
+    const s = await api.login(email, password, remember)
     user.value = s.user
     token.value = s.access_token
     set(s.user.locale)
@@ -39,8 +39,8 @@ export const useAuthStore = defineStore('auth', () => {
     }
     return s.user
   }
-  async function register(email: string, password: string, loc: Locale, displayName: string) {
-    const s = await api.register(email, password, loc, displayName)
+  async function register(email: string, password: string, loc: Locale, displayName: string, remember = false) {
+    const s = await api.register(email, password, loc, displayName, remember)
     user.value = s.user
     token.value = s.access_token
     set(loc)

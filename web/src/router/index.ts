@@ -2,6 +2,10 @@ import { createRouter, createWebHistory } from 'vue-router'
 import { getSession } from '@/api/client'
 import { useNavigationStore } from '@/stores/navigation'
 import { hasSeenWelcome } from '@/utils/firstVisit'
+import { safeNext } from '@/utils/safeNext'
+
+/* 鉴权页：首访引导 / 登录 / 注册。三者共用同一套「已登录跳走」与 next 白名单规则 */
+const AUTH_PATHS = ['/welcome', '/login', '/register']
 
 const router = createRouter({
   history: createWebHistory(),
@@ -71,10 +75,17 @@ router.beforeEach((to, from) => {
   /* 首次进入引导：新用户第一次打开站点先到登录页。
      - 已登录 / 已走过欢迎流程（含点「先逛逛」）/ 正在登录注册流程内 → 一律放行；
      - 仅拦首页级入口，深链（分享、离线、行程）保留直达，避免破坏分享与回访。 */
-  const inAuthFlow = ['/welcome', '/login', '/register'].includes(to.path)
+  const inAuthFlow = AUTH_PATHS.includes(to.path)
   const deepLink = /^\/(share|offline|itinerary|destinations)/.test(to.path)
   if (!inAuthFlow && !deepLink && !getSession() && !hasSeenWelcome()) {
     return { path: '/welcome', query: { next: to.fullPath } }
+  }
+  /* 已登录用户不该再看到欢迎 / 登录 / 注册页：直接送去目标页（或首页）。
+     否则登录成功后若被任何路径带回 /welcome，会停在登录表单上，看起来像"没登录成功"；
+     已登录还能进 /register 则会再建一个账号。
+     next 一律过 safeNext：只接受站内路径，鉴权页自指（防死循环）与外站一律落首页。 */
+  if (AUTH_PATHS.includes(to.path) && getSession()) {
+    return safeNext(to.query.next)
   }
   return true
 })
