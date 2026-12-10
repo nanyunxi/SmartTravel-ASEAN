@@ -35,7 +35,6 @@ import os
 import re
 import sys
 import time
-from pathlib import Path
 
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
@@ -153,11 +152,42 @@ def _clean_name(name: str, city: str) -> str:
     return s.strip() or name
 
 
+#: 景区通用后缀（长后缀优先），用于构造更短的搜索关键词变体
+_SUFFIXES = ("风景旅游区", "生态旅游区", "文化旅游区", "旅游度假区", "旅游区", "风景区", "景区", "度假区", "公园")
+
+
+def _variants(name: str, city: str, district: str | None) -> list[str]:
+    """搜索关键词变体，按优先级排列（每条 POI 最多消耗 len(variants) 次请求）。
+
+    官方全名（「广西壮族自治区南宁市青秀区南宁青秀山风景旅游区」）在高德
+    关键词搜索里命中率低——高德库里叫「青秀山」或「青秀山风景区」。
+    变体越搜越短，命中即停。
+    """
+    v1 = _clean_name(name, city)
+    out = [v1]
+    if district:
+        v2 = v1.replace(district, "", 1).strip()
+        if v2 and v2 != v1:
+            out.append(v2)
+    v = out[-1]
+    for suf in _SUFFIXES:
+        if v.endswith(suf) and len(v) - len(suf) >= 2:
+            v = v[: -len(suf)]
+            break
+    if v != out[-1] and len(v) >= 2:
+        out.append(v)
+    # 去重保序
+    seen: set[str] = set()
+    return [x for x in out if not (x in seen or seen.add(x))]
+
+
 def main() -> int:
     parser = argparse.ArgumentParser(description="高德补全 POI 坐标/营业时间/评分")
     parser.add_argument("--dry-run", action="store_true")
     parser.add_argument("--limit", type=int, default=0, help="最多处理多少条（0=全部）")
     parser.add_argument("--city", default="", help="只处理该城市（如 桂林市）")
+    parser.add_argument("--status", default="review",
+                        help="处理哪个状态的 POI（默认 review；active=补全已入库的台账行）")
     parser.add_argument("--sleep", type=float, default=0.12, help="每次请求间隔秒")
     parser.add_argument("--key", default="", help="高德 key（默认读 AMAP_KEY）")
     args = parser.parse_args()
@@ -174,7 +204,7 @@ def main() -> int:
     engine = get_engine()
     db = Session(engine)
     try:
-        q = db.query(Poi).filter(Poi.status == "review")
+        q = db.query(Poi).filter(Poi.status == args.status)
         if args.city:
             q = q.filter(Poi.city == args.city)
         todo = q.order_by(Poi.city, Poi.id).all()
@@ -198,9 +228,13 @@ def main() -> int:
         }
         with httpx.Client(timeout=20) as client:
             for i, p in enumerate(todo, start=1):
-                name = _clean_name(p.name_zh, p.city or "")
-                raw = search_place(client, key, name, p.city or "")
-                time.sleep(args.sleep)
+                # 多级关键词变体：官方长全名命中率低，越短越好命中，命中即停
+                raw = None
+                for v in _variants(p.name_zh, p.city or "", p.district):
+                    raw = search_place(client, key, v, p.city or "")
+                    time.sleep(args.sleep)
+                    if raw is not None:
+                        break
                 if raw is None:
                     failed += 1
                     continue
@@ -234,16 +268,23 @@ def main() -> int:
                 except (TypeError, ValueError):
                     rating = None
 
-                p.lat, p.lng = lat, lng
+                # 台账行（active）已有官方坐标（WGS84 已纠偏 GCJ-02），不覆盖；
+                # 只有无坐标的行才落高德坐标。
+                has_coord = p.lat is not None and p.lng is not None
+                if not has_coord:
+                    p.lat, p.lng = lat, lng
                 if amap_id:
                     p.amap_id = amap_id
                     used_amap.add(amap_id)
-                p.address_zh = str(raw.get("address") or p.address_zh or "") or None
+                if not p.address_zh:
+                    p.address_zh = str(raw.get("address") or "") or None
                 if rating is not None and 0 < rating <= 5:
                     p.rating = rating
 
                 if win is None:
-                    # 有坐标但没营业时间：仍然不能排程（时间窗是求解前提），保持 review
+                    # 有坐标但没营业时间：不能从这里拿时间窗。
+                    # review 行保持 review（不进候选）；active 台账行保持 active，
+                    # 运行时走 reference 缺省窗（08:30–17:30）兜底。
                     no_window += 1
                 else:
                     p.open_windows = {
@@ -253,7 +294,8 @@ def main() -> int:
                     }
                     # 按景区类型估步行强度，避免全部按 40 分钟计导致步行超限
                     p.walk_intensity = guess_walk_intensity(p.name_zh)
-                    p.status = "active"
+                    if p.status == "review":
+                        p.status = "active"
                     ok += 1
 
                 if i % 50 == 0:

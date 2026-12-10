@@ -256,6 +256,13 @@ def load_candidates(db: Session, opt_in: list[str], party: dict[str, int] | None
             # 没有 hours 事实时回退到 Poi.open_windows（批量导入的高德营业时间）。
             # 优先级：fact_records 的官方公示 > Poi 上的第三方数据。
             win = window_from_poi(p)
+        if win is None and p.category == "scenic":
+            # 广西 A 级景区台账（688 条官方导出）的营业时间官方库未提供——
+            # 按纪律留空后，667 条会因「无窗」全部落选，台账等于白导。
+            # 与餐饮的「无口径回退全天 reference」同思路：给 reference 级缺省窗
+            # 08:30–17:30（entry 16:30），宁可在候选里标 reference，也不能整库不可用。
+            # 有 blocked 事实的点位在 poi_window 里已先被排除，不会走到这里。
+            win = Window(510, 1050, 990, "reference", fact_ids=[], multi=False)
         if win is None:
             continue
         out.append(Candidate(poi=p, window=win, ticket=ticket_for(facts.get(p.id, []), party)))

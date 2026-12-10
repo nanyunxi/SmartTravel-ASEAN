@@ -30,7 +30,12 @@ sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 DEFAULT_CSV = Path(__file__).resolve().parents[1] / "data" / "pois" / "pois_v1.csv"
 
 REQUIRED_COLUMNS = {"amap_id", "name_zh", "category", "lat", "lng"}
-OPTIONAL_COLUMNS = {"name_en", "address_zh", "status"}
+OPTIONAL_COLUMNS = {
+    "name_en", "address_zh", "status",
+    # 广西 A 级景区台账（convert_scenic_ledger.py 产出）的扩展列：
+    # city 是候选池地理过滤的键，district/level/theme 供推荐卡与主题筛选。
+    "city", "district", "level", "theme",
+}
 VALID_STATUS = {"active", "review", "blocked", "offline"}
 
 
@@ -92,7 +97,7 @@ def main() -> int:
     from app.models import Poi
 
     engine = get_engine()
-    created = updated = 0
+    created = updated = merged = 0
     with Session(engine) as db:
         for r in rows:
             amap_id = r["amap_id"].strip()
@@ -105,8 +110,26 @@ def main() -> int:
                 "lng": float(r["lng"]),
                 "address_zh": (r.get("address_zh") or "").strip() or None,
                 "status": (r.get("status") or "active").strip(),
+                "city": (r.get("city") or "").strip() or None,
+                "district": (r.get("district") or "").strip() or None,
+                "level": (r.get("level") or "").strip() or None,
+                "theme": (r.get("theme") or "").strip() or None,
             }
             if poi is None:
+                # 同名去重：台账与 v1 种子（真实高德 ID）可能收录同一景点
+                # （西街/兴坪古镇等）。按归一化名称合并——已有行补齐缺失字段，
+                # 不产生重复候选（重复会让求解器把同一个景点排两次）。
+                twin = (
+                    db.query(Poi)
+                    .filter(Poi.name_zh == payload["name_zh"])
+                    .first()
+                )
+                if twin is not None:
+                    for k, v in payload.items():
+                        if getattr(twin, k, None) in (None, "") and v is not None:
+                            setattr(twin, k, v)
+                    merged += 1
+                    continue
                 db.add(Poi(amap_id=amap_id, **payload))
                 created += 1
             else:
@@ -120,7 +143,7 @@ def main() -> int:
         for p in db.query(Poi).all():
             by_status[p.status] = by_status.get(p.status, 0) + 1
 
-    print(f"[import_pois] 新增 {created}，更新 {updated}；pois 表共 {total} 行")
+    print(f"[import_pois] 新增 {created}，更新 {updated}，同名合并 {merged}；pois 表共 {total} 行")
     print(f"[import_pois] 按状态: {by_status}")
     return 0
 
