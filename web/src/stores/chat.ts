@@ -349,11 +349,13 @@ export const useChatStore = defineStore('chat', () => {
           }
           /* 固定澄清：对象不明确时后端直接给 key（零 LLM、零工具）。
              渲染成一条普通文本气泡，并把 clarificationKey 带上去，
-             由 ChatWindow 用 $t() 显示对应文案。 */
+             由 ChatWindow 用 $t() 显示对应文案。
+             clarification_params：归一回显等场景需要带动态值（原话/归一结果）。 */
           if (ev.data.clarification && ev.data.clarification_key) {
             const cm: ChatMessage = {
               ...base, id: api.newMessageId(), kind: 'text',
-              text: '', clarificationKey: ev.data.clarification_key
+              text: '', clarificationKey: ev.data.clarification_key,
+              clarificationParams: (ev.data.clarification_params as Record<string, string> | undefined) ?? undefined
             }
             messages.value.push(cm); turnMessages.push(cm); api.saveMessage(cm)
           }

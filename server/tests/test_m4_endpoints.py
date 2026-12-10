@@ -230,6 +230,42 @@ def test_replan_structural_blocked_poi(monkeypatch) -> None:
     assert reason == "POI_BLOCKED"
 
 
+def test_replan_allows_poi_without_hours_facts(monkeypatch) -> None:
+    """无 hours 事实 ≠ 拒绝添加（实测回归：「添加途径地没有可用时间窗」）。
+
+    自动规划"没数据就不排"的纪律不变；但用户点名要加的途径点改为
+    保守参考窗兜底（grade=reference），blocked 点位仍被拒绝。"""
+    from app.facts import ledger
+    from app.models import Poi
+    from app.schemas.slots import SlotsIn
+    from app.services.itinerary import _candidates_for_ids, _poi_block_reason
+
+    poi = Poi(id=99, name_zh="某未登记小景点", category="scenic", lat=24.7, lng=110.4, address_zh="x",
+              stay_minutes=60, walk_intensity=2, lang_service=False, status="active",
+              open_windows=None, ticket=None, amap_id="X1")
+    monkeypatch.setattr(ledger, "load_facts", lambda db, poi_ids=None, statuses=None: {99: []})
+    assert _poi_block_reason(object(), poi, []) is None, "无事实不应再返回 NO_WINDOW"
+
+    class _Q:
+        def filter(self, *a, **k):
+            return self
+
+        def order_by(self, *a, **k):
+            return self
+
+        def all(self):
+            return [poi]
+
+    class _DB:
+        def query(self, *a, **k):
+            return _Q()
+
+    cands = _candidates_for_ids(_DB(), SlotsIn(locale="zh-CN"), {99})
+    assert len(cands) == 1, "无事实点位应进入候选（参考窗兜底）"
+    assert cands[0].window.grade == "reference"
+    assert cands[0].window.open < cands[0].window.entry_cutoff
+
+
 def test_replan_swap_poi_exists() -> None:
     import pytest
 

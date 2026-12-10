@@ -1,17 +1,18 @@
 import { defineStore } from 'pinia'
 import { ref } from 'vue'
-import type { DayOrigin, Itinerary, MaybePromise, ReplanDiff } from '@/api/types'
+import type { DayOrigin, Itinerary, MaybePromise, ReplanChange, ReplanDiff } from '@/api/types'
 import { USE_HTTP, api, errCode } from '@/api/client'
 import { saveSnapshot } from '@/sw/snapshot'
 import { useUiStore } from './ui'
-
-type ReplanChange = { type: 'add_poi' | 'remove_poi' | 'lock' | 'unlock'; poi_id: number; day_index?: number }
 
 export const usePlanStore = defineStore('plan', () => {
   const current = ref<Itinerary | null>(null)
   const diff = ref<ReplanDiff | null>(null)
   const loading = ref(false)
   const error = ref<string | null>(null)
+  /* 最近一次重排失败的错误码（成功后清空）：调用方（途径点添加）据此决定
+     是否走「放宽单日上限」重试——NO_FIT=当天满，放宽才有意义。 */
+  const lastErrorCode = ref<string | null>(null)
   let actionSeq = 0
   let lastKey: string | null = null
   let lastChange: ReplanChange | null = null
@@ -53,7 +54,8 @@ export const usePlanStore = defineStore('plan', () => {
     else current.value = pending
   }
   /* 重排必带 Idempotency-Key；同 key 10 分钟内返回同一结果。
-     mock 同步完成；真实后端要等服务端重排，调用方须 await。 */
+     mock 同步完成；真实后端要等服务端重排，调用方须 await。
+     change 类型用 api/types 的 ReplanChange（add_poi 支持可选 slot 时段偏好）。 */
   function replan(change: ReplanChange) {
     if (!current.value) return Promise.resolve(null)
     actionSeq += 1
@@ -72,6 +74,7 @@ export const usePlanStore = defineStore('plan', () => {
       const r = await api.replan(current.value!.id, change, key)
       current.value = r.itinerary
       diff.value = r.diff
+      lastErrorCode.value = null
       void saveSnapshot(r.itinerary)
       const convId = r.itinerary.conversation_id
       if (convId) {
@@ -81,6 +84,7 @@ export const usePlanStore = defineStore('plan', () => {
       return r
     } catch (e) {
       ui.handleApiError(e)
+      lastErrorCode.value = errCode(e) ?? 'INTERNAL'
       return null
     }
   }
@@ -131,7 +135,7 @@ export const usePlanStore = defineStore('plan', () => {
   }
 
   return {
-    current, diff, loading, error, load, loadByToken, reload, replan, retryLastReplan, claim, saveOffline,
+    current, diff, loading, error, lastErrorCode, load, loadByToken, reload, replan, retryLastReplan, claim, saveOffline,
     setDayOrigin, moveStop, removeStop, deleteStop, clearUnplanned
   }
 })

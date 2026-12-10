@@ -26,7 +26,7 @@ from app.core.net import client_ip
 from app.core.quota import check_anon_quota
 from app.models import Itinerary, User
 from app.schemas.admin import LockIn
-from app.schemas.itinerary import ItineraryCreate, ReplanIn
+from app.schemas.itinerary import ItineraryCreate, ReplanIn, SuggestPlacementIn
 from app.services import itinerary as svc
 
 router = APIRouter(prefix="/itineraries", tags=["itinerary"])
@@ -233,7 +233,11 @@ def replan(
     if note_key is None:
         result = svc.replan_structural(db, it, change, day_index)
         if "error" in result:
-            raise ApiError(result["error"], result["error"], {"business": True})
+            details: dict[str, Any] = {"business": True}
+            if result.get("errors"):
+                # 校验失败的具体原因（WINDOW_VIOLATION 等）：前端可逐条展示为什么不行
+                details["errors"] = result["errors"]
+            raise ApiError(result["error"], result["error"], details)
         before = result["before"]
         it.plan_json = result["plan"]
         it.version += 1
@@ -262,6 +266,23 @@ def _replan_diff(before: dict, after: dict) -> dict:
     from app.solver.replan import replan_diff
 
     return replan_diff(before=before, after=after)
+
+
+# ---------------- 途经点放置建议 ----------------
+
+@router.post("/{itinerary_id}/suggest-placement")
+async def suggest_placement(
+    itinerary_id: int,
+    body: SuggestPlacementIn,
+    db: Session = Depends(get_db),
+    user: User = Depends(get_current_user),
+) -> dict[str, Any]:
+    """AI 推荐「加到哪一天 + 上午/中午/晚上」。LLM 失败走规则兜底，永远返回可执行建议。"""
+    it = _load_owned(db, itinerary_id, user)
+    poi_ids = sorted({int(x) for x in body.poi_ids if int(x) > 0})
+    if not poi_ids:
+        return {"placements": [], "source": "heuristic"}
+    return await svc.suggest_placements(db, it, poi_ids)
 
 
 # ---------------- 锁定 ----------------

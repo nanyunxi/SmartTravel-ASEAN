@@ -63,3 +63,72 @@ def test_positive_cuisine_mention_not_excluded() -> None:
 def test_no_spicy_still_works_with_new_trigger() -> None:
     s, _u = _rules("不喜欢吃辣")
     assert "no_spicy" in s.diet
+
+
+# ---------------- 话题边界：纯问候（规范 B 补充件） ----------------
+
+
+def test_greeting_short_circuits() -> None:
+    """「你好」是问候，不掉进槽位抽取、不触发「理解可能不准」。"""
+    from app.agent.intent_router import IntentRouter
+
+    r = IntentRouter().resolve("你好")
+    assert r.intent == "general_chat"
+    assert r.payload.get("kind") == "greeting"
+
+
+def test_greeting_with_plan_request_is_not_greeting() -> None:
+    """「你好，帮我规划桂林三天」是规划请求，问候分支不能吃掉它。"""
+    from app.agent.intent_router import IntentRouter
+
+    r = IntentRouter().resolve("你好，帮我规划桂林三天")
+    assert r.intent != "general_chat" or r.payload.get("kind") != "greeting"
+
+
+# ---------------- 求解器：晚出发 + 早闭园不再 CP Solver fail ----------------
+
+
+def _solver_req(**over):
+    from app.solver.model import SolveRequest
+
+    base = dict(
+        days=1, start_date="2026-12-12", start_time="18:00", rhythm="relaxed",
+        budget_cny=None, origin_name="桂林市中心", origin_lat=25.28, origin_lng=110.29,
+        origin_city="桂林市", party_adults=1, party_elders=0, party_children=0,
+        locked_ids=[], matrix={}, relax_budget=False, relax_walk=False,
+    )
+    base.update(over)
+    return SolveRequest(**base)
+
+
+def _solver_poi(pid: int, **over):
+    from app.solver.model import PoiInput
+
+    base = dict(id=pid, name_zh=f"桂林市景点{pid}", lat=25.28, lng=110.29,
+                open_min=510, close_min=1050, entry_cutoff_min=990,
+                stay_minutes=60, walk_intensity=2, category="scenic")
+    base.update(over)
+    return PoiInput(**base)
+
+
+def test_late_start_drops_unschedulable_pois_instead_of_crash() -> None:
+    """实测复现：出发时间 18:00、景区 16:30 停止入场 → 旧代码 CP Solver fail
+    整个生成中断；现在普通点进 dropped，行程体面输出。"""
+    from app.solver.model import solve
+
+    req = _solver_req()
+    pois = [_solver_poi(1), _solver_poi(2), _solver_poi(3, category="food", open_min=600, close_min=1320, entry_cutoff_min=1320)]
+    outcome = solve(req, pois)
+    assert outcome.feasible, f"不应崩溃：{outcome.reason}"
+    assert 1 in outcome.stats.get("dropped", []) and 2 in outcome.stats.get("dropped", [])
+
+
+def test_late_start_locked_unschedulable_gives_no_fit_not_crash() -> None:
+    """锁定的点排不进当天 → infeasible（NO_FIT 冲突方案），绝不 CP Solver fail。"""
+    from app.solver.model import solve
+
+    req = _solver_req(locked_ids=[7])
+    pois = [_solver_poi(7, locked=True), _solver_poi(8)]
+    outcome = solve(req, pois)
+    assert not outcome.feasible, "锁定点排不进必须如实不可行"
+    assert "CP Solver fail" not in outcome.reason

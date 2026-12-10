@@ -8,6 +8,7 @@ import { USE_HTTP } from '@/api/client'
 import { httpMirror } from '@/api/httpMirror'
 import TabBar from '@/components/TabBar.vue'
 import AssistantFab from '@/components/AssistantFab.vue'
+import WaypointPlacementSheet from '@/components/WaypointPlacementSheet.vue'
 
 const route = useRoute()
 const ui = useUiStore()
@@ -47,6 +48,8 @@ function restoreScroll() {
     </router-view>
     <TabBar v-if="showTabbar" />
     <AssistantFab />
+    <!-- 途经点放置询问（AI 推荐哪一天/哪个时段）：由 waypoints store 的 pending 触发 -->
+    <WaypointPlacementSheet />
   </div>
 </template>
 

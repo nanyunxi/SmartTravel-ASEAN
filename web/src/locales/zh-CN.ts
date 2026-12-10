@@ -326,6 +326,7 @@ export default {
   clarify: {
     chat: {
       identity: '我是智游东盟的行程规划助手，专注广西旅行规划。回到刚才的问题，直接回答就能继续。',
+      greeting: '你好呀！我是行程规划助手，行程上的事（天数 / 住宿 / 路线）直接说就行。',
       plan_chitchat: '这个问题我暂时没有可靠的资料口径，先不瞎说。行程规划上的事（天数 / 住宿 / 路线）随时问我。',
       off_topic: '这个我不太懂，不过行程上的事我都在行。回到刚才的问题，直接回答就能继续。'
     },    trip: {
@@ -1055,7 +1056,10 @@ export default {
     slotNoon: '中午',
     slotEvening: '晚上',
     slotAny: '时段不限，交给 AI 安排',
-    slotFallback: '所选时段排不下，已按当天其他时间安排该点'
+    slotFallback: '所选时段排不下，已按当天其他时间安排该点',
+    capRelaxed: '当天景点较多，已放宽单日上限后加入',
+    addedTo: '已排入第 {day} 天 {arrive}-{leave}，可去行程查看',
+    cityMismatch: '有 {n} 个景点不在行程游玩的城市，未加入（可切换城市后再选）'
   },
   currency: {
     estimate: '本币估算',

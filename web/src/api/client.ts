@@ -1,4 +1,4 @@
-import type { ApiError, ChatMessage, Citation, Conversation, DayOrigin, EvalRun, FactRecord, Feedback, ImportBatch, ImportRowResult, Itinerary, Locale, ReplanChange, ReplanDiff, Segment, SseEventWithId, StreamState, TimelineNode, User, WireShareStatus } from './types'
+import type { ApiError, ChatMessage, Citation, Conversation, DayOrigin, EvalRun, FactRecord, Feedback, ImportBatch, ImportRowResult, Itinerary, Locale, PlacementSuggestionResult, ReplanChange, ReplanDiff, Segment, SseEventWithId, StreamState, TimelineNode, User, WireShareStatus } from './types'
 import type { MaybePromise, StreamInput } from './types'
 import { db, EVAL_CASES, getGuestCtx, nextId, persist, resetDb, setGuestCtx } from './mock/db'
 import { ORIGIN_CANDIDATES, SEED_POIS } from './mock/seed'
@@ -454,6 +454,21 @@ export const api = {
     return r
   },
   sampleItinerary(): Itinerary { return ensureSampleItinerary() },
+
+  /* AI 放置建议：为待添加途经点推荐「哪一天 + 上午/中午/晚上」。
+     真实后端由 LLM 推荐并带规则兜底；mock 模式无 LLM，直接本地规则兜底。 */
+  suggestPlacement(id: number, poiIds: number[]): MaybePromise<PlacementSuggestionResult> {
+    if (USE_HTTP) return httpApi.suggestPlacement(id, poiIds)
+    const it = this.getItinerary(id) as Itinerary
+    const days = it.plan_json?.days ?? []
+    const placements = poiIds.map(pid => {
+      const day = days.length ? days.reduce((a, b) => (b.stops.length < a.stops.length ? b : a)) : null
+      const poi = poiById(pid)
+      const slot = poi?.category === 'food' ? 'noon' as const : 'morning' as const
+      return { poi_id: pid, day_index: day?.day_index ?? 1, slot, reason: '' }
+    })
+    return { placements, source: 'heuristic' }
+  },
 
   /* 分享页「一键复制为我的行程」：深拷贝分享快照，生成新行程归属当前用户。
      每次调用生成新副本（新 id / 新 share_token），不覆盖已有行程；未登录抛 AUTH_INVALID。

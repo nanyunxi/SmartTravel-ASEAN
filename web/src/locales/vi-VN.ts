@@ -326,6 +326,7 @@ export default {
   clarify: {
     chat: {
       identity: 'Tôi là trợ lý lập kế hoạch du lịch SmartTravel ASEAN, chuyên về du lịch Quảng Tây. Quay lại câu hỏi vừa nãy — trả lời trực tiếp là tiếp tục được.',
+      greeting: "Chào bạn! Tôi là trợ lý lập kế hoạch — cứ nói nhu cầu của bạn (số ngày / chỗ ở / tuyến đường).",
       plan_chitchat: 'Câu này tôi chưa có nguồn tin đáng tin cậy nên không đoán bừa. Việc lập kế hoạch (số ngày / chỗ ở / tuyến đường) hỏi tôi bất cứ lúc nào.',
       off_topic: 'Cái này hơi ngoài chuyên môn của tôi — nhưng du lịch thì tôi khá. Quay lại câu hỏi, trả lời trực tiếp là tiếp tục được.'
     },    trip: {
@@ -1055,7 +1056,10 @@ export default {
     slotNoon: 'Buổi trưa',
     slotEvening: 'Buổi tối',
     slotAny: 'Không giới hạn — để AI sắp xếp',
-    slotFallback: 'Khung giờ đã chọn không vừa — điểm được xếp ở thời điểm khác trong ngày'
+    slotFallback: 'Khung giờ đã chọn không vừa — điểm được xếp ở thời điểm khác trong ngày',
+    capRelaxed: 'Ngày đó đã khá nhiều điểm — đã nới giới hạn trong ngày để thêm vào',
+    addedTo: 'Đã xếp vào ngày {day}, {arrive}-{leave} — mở lịch trình để xem',
+    cityMismatch: '{n} điểm không nằm trong thành phố của lịch trình nên chưa thêm (hãy chuyển thành phố rồi chọn lại)'
   },
   currency: {
     estimate: 'Ước theo nội tệ',

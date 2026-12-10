@@ -12,7 +12,9 @@ const { t } = useI18n()
 const tabs = computed(() => [
   { key: 'home', path: '/', icon: 'home', label: t('nav.home') },
   { key: 'destinations', path: '/destinations', icon: 'destination', label: t('nav.destinations') },
-  { key: 'plan', path: '/trips', icon: 'plan', label: t('nav.plan') },
+  // plan 标签固定回行程主页 /trips：不再用 lastPath 跳到最近浏览的 /itinerary/:id
+  //（旧逻辑让"点行程"直接落进最近生成的行程表，行程主页反而进不去，返回栈也乱）
+  { key: 'plan', path: '/trips', icon: 'plan', label: t('nav.plan'), alwaysRoot: true },
   { key: 'me', path: '/me', icon: 'me', label: t('nav.me') }
 ])
 const active = computed(() => {
@@ -30,9 +32,11 @@ const iconPaths: Record<string, string> = {
   me: 'M12 4a4 4 0 1 1 0 8 4 4 0 0 1 0-8Zm0 10c4.4 0 8 2.2 8 5v1H4v-1c0-2.8 3.6-5 8-5Z'
 }
 
-function openTab(tab: { key: string; path: string }) {
+function openTab(tab: { key: string; path: string; alwaysRoot?: boolean }) {
   const key = tab.key as TabKey
-  const target = active.value === key ? tab.path : navigation.lastPath(key)
+  // alwaysRoot 的标签（行程）一律回标签根；其余标签保留"从哪离开回哪去"的记忆行为
+  // （home 标签的 lastPath 让「首页」可回到上次对话，见 router 内注释）。
+  const target = tab.alwaysRoot || active.value === key ? tab.path : navigation.lastPath(key)
   void router.push(target)
 }
 </script>

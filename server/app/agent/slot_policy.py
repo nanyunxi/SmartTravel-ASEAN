@@ -80,9 +80,12 @@ SLOT_FIELDS: tuple[str, ...] = (
 )
 
 #: 餐饮偏好的合法取值（决策 B：只问偏好，不问具体饭店）
+#: 维护纪律（语义归一层 §④）：每加一个值，同时登记它的正反口语映射
+#- 到 fsm._MEAL_HINTS——只加枚举不映射，用户答了照样再问一遍（实测死循环）。
 MEAL_PREFS: tuple[str, ...] = (
     "local",        # 想吃本地菜
     "light",        # 清淡为主
+    "spicy",        # 爱吃辣（「喜欢吃辣/无辣不欢」归一到这里）
     "kids_friendly",  # 适合带孩子
     "quick",        # 不想花时间排队
 )
@@ -319,11 +322,13 @@ def has_any_slot_signal(text: str) -> bool:
 #: 有 start_time → 同一个问题被再问一遍 → 死循环。这不是模型笨，是缺这条判据。
 _AGREE_PATTERNS: tuple[str, ...] = (
     # 中文
+    # 「没有」是附加追问最常见的否定回答（问用餐偏好答「没有」实测被当成
+    # 「没听懂」再问一遍）——与「没有了/不用了」同属"不用补充"，一并接受。
     r"^(是|是的|对|对的|嗯|恩|好|好的|行|可以|成|没问题|就这样|就这样吧|按这个|按默认|"
-    r"用默认|先用默认|默认|随便|都行|你定|听你的|不补充|没有了|没了|不用了?|不需要|不加了?)$",
+    r"用默认|先用默认|默认|随便|都行|你定|听你的|不补充|没有了|没了|没有|没啥|暂无|不用了?|不需要|不加了?)$",
     # 英文
     r"^(yes|yeah|yep|ok|okay|sure|fine|correct|right|default|use default|"
-    r"no|nope|nothing|that'?s? all|all good|go ahead|proceed)$",
+    r"no|nope|nothing|none|that'?s? all|all good|go ahead|proceed)$",
     # 越南语
     r"^(vâng|đúng|đúng rồi|ừ|ừm|được|ok được|không|không có|mặc định|"
     r"dùng mặc định|thế là đủ|đủ rồi|không cần)$",

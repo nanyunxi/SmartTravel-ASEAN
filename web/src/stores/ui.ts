@@ -10,8 +10,8 @@ export const useUiStore = defineStore('ui', () => {
   window.addEventListener('online', () => { online.value = true })
   window.addEventListener('offline', () => { online.value = false })
 
-  function toast(msg: string, type: 'success' | 'fail' | 'text' = 'text') {
-    showToast({ message: msg, type: type === 'text' ? undefined : type, duration: 2200 })
+  function toast(msg: string, type: 'success' | 'fail' | 'text' = 'text', duration = 2200) {
+    showToast({ message: msg, type: type === 'text' ? undefined : type, duration })
   }
   function toastKey(key: string, type: 'success' | 'fail' | 'text' = 'text') {
     toast(i18n.global.t(key), type)

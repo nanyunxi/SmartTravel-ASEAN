@@ -196,7 +196,7 @@ defineExpose({ jumpTo, scrollBottom })
           <!-- 固定澄清：对象不明确时后端给 key（零 LLM），这里渲染成一句提示 -->
           <div v-else-if="m.clarificationKey" class="cw__clarify">
             <Icon name="chat" :size="14" />
-            <span>{{ $t(m.clarificationKey) }}</span>
+            <span>{{ $t(m.clarificationKey, m.clarificationParams ?? {}) }}</span>
           </div>
           <!-- 流式首字节反馈：后端还没发出第一个实质事件时的占位气泡（流结束后自动移除） -->
           <div v-else-if="m.role === 'assistant' && m.kind === 'text' && m.streaming && !m.text" class="cw__say cw__say--thinking">

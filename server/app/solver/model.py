@@ -70,6 +70,10 @@ class SolveRequest:
     #: 跨城行程必须用它，不能用城市内公交速度估算（桂林→南宁直线 300km，
     #: 按 300 m/min 会算出 1598 分钟，行程直接不可行）。
     rail_minutes: dict[str, int] | None = None
+    #: 单日 POI 上限覆盖（PARAMS.poi_cap 按 rhythm 的默认值之外）。
+    #: 用途：局部重排加途径点时，用户显式要求把点塞进已满的一天——
+    #: 上限 +2 后仍放不下才报 NO_FIT（"当天景点较多"比"放不下"更诚实可用）。
+    poi_cap_override: int | None = None
 
 
 @dataclass
@@ -164,8 +168,11 @@ def _food_arrive_in_meal_window(arrive: int, p: PoiInput) -> int | None:
     """
     latest_leave = min(p.entry_cutoff_min, p.close_min)
     for w_open, w_close in PARAMS.meal_windows:
-        a = max(arrive, w_open, p.open_min)
-        if a + p.stay_minutes <= min(latest_leave, w_close):
+        # PARAMS.meal_windows 是 "HH:MM" 字符串——必须先转分钟，否则与 int
+        # 比较直接 TypeError（实测餐饮点一进当日子集就炸，生成中断）。
+        w_open_min, w_close_min = to_min(w_open), to_min(w_close)
+        a = max(arrive, w_open_min, p.open_min)
+        if a + p.stay_minutes <= min(latest_leave, w_close_min):
             return a
     return None
 
@@ -211,7 +218,7 @@ def split_days(req: SolveRequest, pois: list[PoiInput]) -> list[list[PoiInput]]:
 
     单城（或候选里只有一个城市）时走原逻辑，行为不变。
     """
-    cap = PARAMS.poi_cap.get(req.rhythm, 5)
+    cap = req.poi_cap_override or PARAMS.poi_cap.get(req.rhythm, 5)
 
     # ---- 多城分支：按城市分天数 ----
     city_groups: dict[str, list[PoiInput]] = {}
@@ -308,9 +315,28 @@ def split_days(req: SolveRequest, pois: list[PoiInput]) -> list[list[PoiInput]]:
 
 def _route_one_day(req: SolveRequest, subset: list[PoiInput], day_index: int, walk_cap: int) -> tuple[list[PoiInput] | None, list[int], bool]:
     """返回 (有序子集或 None, dropped_ids, hit_timeout)。无解时 None。"""
-    n = len(subset) + 2
+    dropped: list[int] = []
+    # 窗口预检：出发时间晚于「停止入场 - 停留」时，该点在本日没有任何可行到达
+    # 时刻，下面的 SetRange 会拿到空区间——OR-Tools 直接抛 CP Solver fail，
+    # 整个生成就地中断（实测：出发时间 18:00 + 景区 16:30 停止入场）。
+    # 处理：普通点剔除进 dropped；**锁定点当日不可行** → 返回 None → 上层
+    # 按 day_infeasible 走 NO_FIT 冲突方案，如实告知「锁定点排不进这一天」，
+    # 让用户选择放宽时间或解锁，而不是一场空的中断。
     start_min = to_min(req.start_time)
     day_span = to_min(PARAMS.day_end) - start_min
+    kept: list[PoiInput] = []
+    for p in subset:
+        arrive_upper = p.entry_cutoff_min - p.stay_minutes
+        if arrive_upper < p.open_min:
+            arrive_upper = p.entry_cutoff_min
+        if arrive_upper < start_min or p.open_min >= start_min + day_span:
+            if p.locked:
+                return None, dropped, False
+            dropped.append(p.id)
+            continue
+        kept.append(p)
+    subset = kept
+    n = len(subset) + 2
 
     def travel_cb(from_i: int, to_i: int) -> int:
         def poi_at(idx: int) -> PoiInput | None:
@@ -349,7 +375,6 @@ def _route_one_day(req: SolveRequest, subset: list[PoiInput], day_index: int, wa
         # 站内步行计入本段（与校验器 day_walk 的口径一致）
         return leg_walk + _walk_of(b)
 
-    dropped: list[int] = []
     hit_timeout = False
     if not HAS_ORTOOLS:
         # 无 ortools 时的确定性兜底：按时间窗贪心近邻（保持可运行，输出标注 optimal=False）
@@ -423,8 +448,10 @@ def _route_one_day(req: SolveRequest, subset: list[PoiInput], day_index: int, wa
             # SetValues 一个空交集会把域掏空、当日直接不可行——这种情况退回不约束。
             allowed: list[int] = []
             for w_open, w_close in PARAMS.meal_windows:
-                lo = max(poi.open_min, w_open, start_min)
-                hi = min(arrive_upper, w_close)
+                # 同 _food_arrive_in_meal_window：字符串必须先转分钟
+                w_open_min, w_close_min = to_min(w_open), to_min(w_close)
+                lo = max(poi.open_min, w_open_min, start_min)
+                hi = min(arrive_upper, w_close_min)
                 if lo <= hi:
                     allowed.extend(range(lo - start_min, hi - start_min + 1))
             if allowed:
@@ -601,7 +628,8 @@ def solve(req: SolveRequest, pois: list[PoiInput]) -> SolveOutcome:
     # 现在的口径：food 与 scenic 一起进候选，但**每天最多 1 个餐饮点**
     # （`_route_one_day` 里限制），避免求解器把行程排成"一路吃"。
     candidates = list(pois)
-    if len(candidates) > req.days * PARAMS.poi_cap.get(req.rhythm, 5):
+    day_cap = req.poi_cap_override or PARAMS.poi_cap.get(req.rhythm, 5)
+    if len(candidates) > req.days * day_cap:
         stats["relaxations"].append("candidates_trimmed_by_capacity")
     if req.relax_budget:
         stats["relaxations"].append("budget")

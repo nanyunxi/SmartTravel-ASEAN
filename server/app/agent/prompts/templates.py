@@ -19,7 +19,9 @@ _PLACEHOLDER_RE = re.compile(r"\{([a-zA-Z0-9_]+)\}")
 def _load(locale: str) -> dict[str, str]:
     if locale in _cache:
         return _cache[locale]
-    filename = {"en": "en.json", "vi-VN": "vi.json"}.get(locale, "en.json")
+    # zh-CN 有独立模板文件（语义归一层的回显/推荐文案必须说中文）；
+    # 文件里只包含新键，旧键缺失时由调用方按 code 走前端 i18n。
+    filename = {"en": "en.json", "vi-VN": "vi.json", "zh-CN": "zh-CN.json"}.get(locale, "en.json")
     path = _TEMPLATE_DIR / filename
     data = json.loads(path.read_text(encoding="utf-8"))
     _cache[locale] = data

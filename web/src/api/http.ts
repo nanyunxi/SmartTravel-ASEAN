@@ -4,9 +4,9 @@
    ui.ts 的 errCode() 错误码中枢无需改动（§7.2）。 */
 import type {
   ApiError, ChatMessage, Citation, Conversation, EvalRun, FactRecord, Feedback, ImportBatch, Itinerary, Locale, Poi,
-  RecommendItem, ReplanChange, ReplanDiff, Segment, SseEvent, SseEventWithId, Slots, StreamInput, StreamState, TimelineNode, User,
+  PlacementSuggestionResult, RecommendItem, ReplanChange, ReplanDiff, Segment, SseEvent, SseEventWithId, Slots, StreamInput, StreamState, TimelineNode, User,
   WireConversation, WireConversationDetail, WireEvalRun, WireFact, WireFeedback, WireImportBatch, WireItineraryDetail,
-  WireMessage, WireOfflineSnapshot, WirePoi, WireReplanResult, WireSegment, WireShareStatus, WireTimelineNode
+  WireMessage, WireOfflineSnapshot, WirePlacementSuggestionResult, WirePoi, WireReplanResult, WireSegment, WireShareStatus, WireTimelineNode
 } from './types'
 import * as A from './adapters'
 import {
@@ -777,6 +777,22 @@ export const http = {
     const out = A.replanFromWire(r, base, change)
     putPlan(out.itinerary)
     return { itinerary: JSON.parse(JSON.stringify(out.itinerary)) as Itinerary, diff: out.diff }
+  },
+  /* AI 放置建议：待添加途经点 → 「哪一天 + 上午/中午/晚上」（LLM 推荐，服务端带规则兜底） */
+  async suggestPlacement(id: number, poiIds: number[]): Promise<PlacementSuggestionResult> {
+    const r = await request<WirePlacementSuggestionResult>(`/itineraries/${id}/suggest-placement`, {
+      method: 'POST',
+      body: JSON.stringify({ poi_ids: poiIds })
+    })
+    return {
+      placements: (r?.placements ?? []).map(p => ({
+        poi_id: Number(p.poi_id),
+        day_index: Number(p.day_index),
+        slot: (p.slot === 'noon' || p.slot === 'evening') ? p.slot : 'morning',
+        reason: String(p.reason ?? '')
+      })),
+      source: r?.source === 'llm' ? 'llm' : 'heuristic'
+    }
   },
   async claim(id: number): Promise<Itinerary> {
     // 认领需要同时证明登录身份与游客归属：Authorization 带 access token，另以 X-Guest-Token 头带游客令牌

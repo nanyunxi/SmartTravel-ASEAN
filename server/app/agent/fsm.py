@@ -1249,7 +1249,7 @@ class AgentFSM:
         # 注入当前实例上下文（供模块级 _extract_with_llm 拿到预算/trace/记忆，测试 monkeypatch 不受影响）
         _ctx_token = _fsm_context.set(self)
         try:
-            async for ev in self._run_inner(input):
+            async for ev in self._safe_run(input):
                 yield ev
         finally:
             try:
@@ -1261,6 +1261,26 @@ class AgentFSM:
                 # "Task exception was never retrieved"。断开路径本就不需要精确还原 token，
                 # 直接置回默认值即可（ContextVar 是 per-Context 的，不会污染其他请求）。
                 _fsm_context.set(None)
+
+    async def _safe_run(self, input: dict) -> AsyncIterator[dict]:
+        """run 的全局兜底：任何未捕获异常都转成 error 事件 + done，不让 SSE 断流。
+
+        为什么必须有：SOLVE 阶段已有局部兜底，但**它之前的所有阶段**（RETRIEVE /
+        choice 处理 / 槽位合并……）一旦抛异常，SSE 直接断流，用户只看到
+        「生成中断，请重试」——既不知道原因，也不知道该重试还是该改需求（实测）。
+        """
+        try:
+            async for ev in self._run_inner(input):
+                yield ev
+        except Exception as exc:
+            from app.core.errors import ApiError as _ApiError
+
+            logger.exception("fsm_unhandled", extra={"extra_fields": {"conv_id": getattr(self.conv, "id", None)}})
+            if isinstance(exc, _ApiError):
+                yield self._ev("error", {"code": exc.code, "message": exc.message})
+            else:
+                yield self._ev("error", {"code": "INTERNAL", "message": "服务内部错误，请重试；若持续失败请重启后端"})
+            yield self._ev("done", {"message_id": 0, "latency_ms": 0, "awaiting_user": False})
 
     async def _run_inner(self, input: dict) -> AsyncIterator[dict]:
         self._lodging_unrecognised = False

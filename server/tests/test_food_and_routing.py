@@ -359,3 +359,18 @@ def test_parse_open_time_handles_food_formats(raw, expect) -> None:
     mod = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(mod)
     assert mod.parse_open_time(raw) == expect
+
+
+def test_split_days_respects_poi_cap_override() -> None:
+    """局部重排放宽单日上限（实测：NO_FIT 后用户要求放宽，cap+2 再排）。
+
+    relaxed 默认 cap=5：7 个点在默认上限下只排 5 个；override=7 时全排下。
+    """
+    req = _req(days=1)
+    pois = [_poi(i, "桂林市") for i in range(1, 8)]
+    buckets_default = split_days(req, pois)
+    assert sum(len(b) for b in buckets_default) == 5, "默认 relaxed 上限 5"
+
+    req_relaxed = _req(days=1, poi_cap_override=7)
+    buckets_relaxed = split_days(req_relaxed, pois)
+    assert sum(len(b) for b in buckets_relaxed) == 7, "override 后 7 个全进桶"

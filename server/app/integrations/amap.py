@@ -38,8 +38,14 @@ def _bucket(dt: datetime) -> str:
 
 
 def estimate_leg(origin: tuple[float, float], dest: tuple[float, float], mode: str = "driving") -> LegResult:
-    """无高德时的确定性估算：直线距离 × 1.4 系数（§13 降级）。"""
-    dist = haversine_m(*origin, *dest)
+    """无高德时的确定性估算：直线距离 × 1.4 系数（§13 降级）。
+
+    **入参顺序是 (lng, lat)**，与 `fetch_driving_leg` 和高德 API 一致。
+    `haversine_m` 的签名是 `(lat1, lng1, lat2, lng2)`，所以这里必须显式换序，
+    不能写 `haversine_m(*origin, *dest)`——那样会把经度当纬度传进去
+    （历史缺陷：估算路径同样算出几千公里，与实测路径一起导致 NO_FIT）。
+    """
+    dist = haversine_m(origin[1], origin[0], dest[1], dest[0])
     speed = PARAMS.transit_speed_m_per_min if mode == "transit" else PARAMS.walk_speed_m_per_min
     minutes = max(1, round(dist * PARAMS.estimate_detour_factor / speed))
     return LegResult(mode, minutes, int(dist), True, "estimate")
@@ -219,7 +225,16 @@ def get_route_matrix(
             key = cache_key(mode, coords.get(a, (0.0, 0.0)), coords.get(b, (0.0, 0.0)), depart_bucket or _bucket(clock.now()))
             row = db.get(RouteCache, key) if db is not None else None
             if row is not None and row.expires_at > datetime.now(timezone.utc) and row.mode == mode:
-                legs[f"{a}->{b}"] = LegResult(row.mode, int(row.duration_s or 0), int(row.distance_m or 0), False, row.provider)
+                # **单位**：`route_cache.duration_s` 存的是**秒**（见 `_store_leg`：
+                # duration_s = leg.minutes * 60），而 `LegResult.minutes` 要的是**分钟**。
+                # 原先直接把 duration_s 当 minutes 传进去，导致缓存命中后时长放大 60 倍
+                # （实测：67km 的桂林→阳朔显示 5040 分钟 = 84 小时），
+                # 求解器据此判定"当天放不下任何点"，表现为添加途径点永远 NO_FIT。
+                # 这是「修了 3 次都没好」的真因：第一次请求算对了，第二次命中缓存就被放大。
+                legs[f"{a}->{b}"] = LegResult(
+                    row.mode, max(1, round(int(row.duration_s or 0) / 60)),
+                    int(row.distance_m or 0), False, row.provider,
+                )
                 legs[f"{b}->{a}"] = legs[f"{a}->{b}"]
                 provider = row.provider
                 continue

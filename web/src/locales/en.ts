@@ -326,6 +326,7 @@ export default {
   clarify: {
     chat: {
       identity: "I'm the SmartTravel ASEAN trip-planning assistant, focused on Guangxi travel. Back to the question — just answer it and we'll continue.",
+      greeting: "Hi there! I'm the trip-planning assistant — just tell me what you need (days / lodging / route).",
       plan_chitchat: "I don't have a reliable source for that yet, so I won't guess. For trip planning (days / lodging / routes), ask me anytime.",
       off_topic: "That's a bit outside my lane — but trips are my thing. Back to the question, just answer it and we'll continue."
     },    trip: {
@@ -1055,7 +1056,10 @@ export default {
     slotNoon: 'Noon',
     slotEvening: 'Evening',
     slotAny: 'Any time — let the AI decide',
-    slotFallback: "That time slot didn't fit — the stop was placed elsewhere in the day"
+    slotFallback: "That time slot didn't fit — the stop was placed elsewhere in the day",
+    capRelaxed: 'That day was already full — the daily limit was raised to fit it in',
+    addedTo: 'Placed on day {day}, {arrive}-{leave} — open the itinerary to see it',
+    cityMismatch: '{n} attraction(s) are outside the itinerary cities and were not added (switch city and try again)'
   },
   currency: {
     estimate: 'Local currency est.',

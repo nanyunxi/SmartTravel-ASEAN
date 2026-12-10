@@ -56,6 +56,32 @@ RECOMMEND_SIGNALS = [
     r"必去", r"值得去", r"好玩吗", r"有什么.{0,4}好玩的",
 ]
 
+# 话题边界（语义归一层 规范 B）：三类跑题，三种口径，fsm 据此短路返回。
+# 纯正则细分，不新增依赖、不改事件契约。
+IDENTITY_SIGNALS = [
+    r"你是什么模型", r"什么模型", r"你是谁", r"谁开发", r"谁做的你", r"你叫什么",
+    r"用什么\s*(模型|ai|引擎|大模型)", r"是不是人", r"是真的人吗",
+    r"chatgpt|deepseek|gpt-?\d|claude|gemini|通义|文心|kimi|智谱", r"你的(底|底层)模型",
+]
+OFF_TOPIC_SIGNALS = [
+    r"写代码|编程|写程序|debug|修电脑",
+    r"(python|java|javascript|c\+\+|golang|rust|代码|算法|快排|排序|函数|脚本|sql|正则)",
+    r"讲(个|一)?(故事|笑话)|说个笑话|唱歌|画画",
+    r"写(作业|论文|作文|报告|周报)|做(表格|ppt)",
+    r"时事|政治|新闻联播|股票|基金|炒币|赌博|贷款",
+]
+# 规划相关闲聊：与规划有关、但当前回答不了（要走事实台账），答完拉回规划
+PLAN_CHITCHAT_SIGNALS = [
+    r"好玩吗|值得去吗|适合.{0,10}吗|冷不冷|热不热|天气怎么样|天气如何",
+    r"带老人|带小孩|带娃|亲子适合|老人能去",
+    r"(安全|危险)吗",
+]
+# 纯问候：「你好」「在吗」。**整句必须只是问候**（长度与锚点双卡）——
+# 「你好，帮我规划桂林三天」是规划请求，不能被问候分支吃掉。
+GREETING_SIGNALS = [
+    r"(?i)^(你好|您好|哈喽|嗨|在吗|在不在|hi|hello)[!！。？?~．\s]*$",
+]
+
 
 @dataclass
 class IntentResult:
@@ -118,8 +144,27 @@ class IntentRouter:
             except Exception:
                 pass
         if signals == 0:
-            return IntentResult("general_chat", 0.6)
-        return IntentResult("general_chat", 0.5, needs_clarify=True)
+            return IntentResult("general_chat", 0.6,
+                                payload={"kind": self._chat_kind(text)})
+        return IntentResult("general_chat", 0.5, needs_clarify=True,
+                            payload={"kind": self._chat_kind(text)})
+
+    def _chat_kind(self, text: str) -> str:
+        """general_chat 的细分（规范 B）：identity / plan_chitchat / off_topic / 空串。
+
+        fsm 收到非空 kind 时**短路返回**：不走抽取、不走追问轮次计数、不动 slots——
+        「你是什么模型」掉进槽位抽取会被当成「抽不出东西的文本」，触发
+        「理解可能不准」警告并消耗该槽位的追问次数（规范 B 指出的实测缺陷）。
+        """
+        if self._any(IDENTITY_SIGNALS, text):
+            return "identity"
+        if self._any(OFF_TOPIC_SIGNALS, text):
+            return "off_topic"
+        if self._any(PLAN_CHITCHAT_SIGNALS, text):
+            return "plan_chitchat"
+        if self._any(GREETING_SIGNALS, text):
+            return "greeting"
+        return ""
 
     # -- 规则辅助 --
 

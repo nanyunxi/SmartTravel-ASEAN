@@ -148,15 +148,38 @@ export interface DayPlan {
 
 /* 重排变更（C2 契约增补）：
    - add_poi / remove_poi / lock / unlock：poi_id 必填，day_index 可选（默认第 1 天）；
+     add_poi 还可带 slot（morning/noon/evening）：用户指定的「上午/中午/晚上」时段偏好，
+     服务端据此把新增点位的到达窗口收紧到该时段；时段放不下返回业务错误 SLOT_NO_FIT。
    - lock_day / unlock_day：仅 day_index；
    - swap_poi：poi_id（被换下的点）+ replacement_poi_id（换上的点）+ day_index。
    全部走 POST /itineraries/{id}/replan，仍强制 Idempotency-Key。 */
 export type ReplanChangeType = 'add_poi' | 'remove_poi' | 'lock' | 'unlock' | 'lock_day' | 'unlock_day' | 'swap_poi'
+export type PlacementSlot = 'morning' | 'noon' | 'evening'
 export interface ReplanChange {
   type: ReplanChangeType
   poi_id?: number
   day_index?: number
   replacement_poi_id?: number
+  slot?: PlacementSlot
+  /* add_poi 专用：当天已达单日景点上限时放宽（cap+2）再排。前端在 NO_FIT 后重试带此标记。 */
+  relax_poi_cap?: boolean
+}
+
+/* AI 放置建议（POST /itineraries/{id}/suggest-placement）：
+   为待添加途经点推荐「哪一天 + 哪个时段」，作为放置对话框的默认选项。 */
+export interface PlacementSuggestion {
+  poi_id: number
+  day_index: number
+  slot: PlacementSlot
+  reason: string
+}
+export interface PlacementSuggestionResult {
+  placements: PlacementSuggestion[]
+  source: 'llm' | 'heuristic'
+}
+export interface WirePlacementSuggestionResult {
+  placements?: { poi_id: number; day_index: number; slot: string; reason?: string }[]
+  source?: string
 }
 
 export interface Plan {
@@ -374,7 +397,7 @@ export type SseEvent =
   /* settled：后端意图路由「拒绝词结算」时带的扩展字段（无任何内容消息，直接结束本轮） */
   /* clarification：对象不明确时的固定澄清（零 LLM、零工具）。
      clarification_key 指向文案 key（如 clarify.trip.ambiguous），前端直接渲染。 */
-  | { event: 'done'; data: { message_id: number; latency_ms: number; awaiting_user: boolean; await?: string; settled?: string; clarification?: boolean; clarification_key?: string } }
+  | { event: 'done'; data: { message_id: number; latency_ms: number; awaiting_user: boolean; await?: string; settled?: string; clarification?: boolean; clarification_key?: string; clarification_params?: Record<string, string> } }
   | { event: 'error'; data: { code: string; message: string } }
 
 export type SseEventWithId = SseEvent & { id: number }
@@ -482,6 +505,8 @@ export interface ChatMessage {
   lodging?: LodgingAdvice | null
   /* 固定澄清文案 key：对象不明确时后端直接给 key，前端渲染成提示气泡 */
   clarificationKey?: string
+  /* 澄清/回显文案的插值参数（语义归一层回显：原话、归一结果等） */
+  clarificationParams?: Record<string, string>
   warnings?: { code: string; message: string; refs: string[] }[]
   streaming?: boolean
   /* 乐观上屏标记：本地先插入、服务端尚未落库（或落库有延迟）。
