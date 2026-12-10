@@ -6,10 +6,19 @@ defineProps<{ options: ConflictOption[]; reasonKey: string; active: boolean }>()
 const emit = defineEmits<{ choose: [key: 'less' | 'more'] }>()
 
 function cost(o: ConflictOption): number {
+  if (!selectable(o)) return 0
   return o.plan.days.reduce((s, d) => s + d.cost_cny, 0)
 }
 function stops(o: ConflictOption): number {
+  if (!selectable(o)) return 0
   return o.plan.days.reduce((s, d) => s + d.stops.length, 0)
+}
+/* 该项是否可点：后端在「两套放宽都不可行」时返回 plan=null 的说明项，
+   经 adapters.normalizePlan(null) 后变成 {days: [], unplanned: []}。
+   所以判据是 **days 为空**（而不是 plan 为 null）——点了空方案会生成一条空行程，
+   不如不给按钮，只做说明。 */
+function selectable(o: ConflictOption): boolean {
+  return !!o.plan && o.plan.days.length > 0
 }
 </script>
 
@@ -33,8 +42,10 @@ function stops(o: ConflictOption): number {
               : $t(o.desc_key) }}
         </div>
         <div class="conf__stats">
-          <span class="tag tag--jade">{{ $t('itinerary.stops', { n: stops(o) }) }}</span>
-          <span class="tag tag--gold num">¥{{ cost(o) }}</span>
+          <template v-if="selectable(o)">
+            <span class="tag tag--jade">{{ $t('itinerary.stops', { n: stops(o) }) }}</span>
+            <span class="tag tag--gold num">¥{{ cost(o) }}</span>
+          </template>
         </div>
         <div v-if="o.stats.dropped?.length" class="conf__dropped">
           {{ $t('conflict.dropped') }}：{{ o.stats.dropped.join('、') }}
@@ -42,7 +53,12 @@ function stops(o: ConflictOption): number {
         <div class="conf__relax">
           <span v-for="r in o.stats.relaxations" :key="r" class="tag tag--warn">{{ $t('conflict.relaxed') }}：{{ r }}</span>
         </div>
-        <button class="btn btn--sm conf__btn" :class="o.key === 'less' ? 'btn--primary' : 'btn--seal'" :disabled="!active" @click="emit('choose', o.key)">
+        <!-- 无可行方案时不给按钮：plan 为 null 的项只是说明，点了也不会有行程 -->
+        <button
+          v-if="selectable(o)"
+          class="btn btn--sm conf__btn" :class="o.key === 'less' ? 'btn--primary' : 'btn--seal'"
+          :disabled="!active" @click="emit('choose', o.key)"
+        >
           {{ $t('chat.conflictChoose') }}
         </button>
       </div>

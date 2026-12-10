@@ -1,4 +1,4 @@
-﻿<script setup lang="ts">
+<script setup lang="ts">
 import { computed, ref } from 'vue'
 import { useI18n } from 'vue-i18n'
 import { Popup as VanPopup } from 'vant'
@@ -11,6 +11,8 @@ defineOptions({ inheritAttrs: false })
 const localeStore = useAuthStore()
 const { t } = useI18n()
 const showSheet = ref(false)
+const chipList = ref<HTMLElement | null>(null)
+const sheetList = ref<HTMLElement | null>(null)
 const shortLabels: Record<Locale, string> = { 'zh-CN': '中', en: 'EN', 'vi-VN': 'VI', 'th-TH': 'TH' }
 const labelKeys: Record<Locale, string> = { 'zh-CN': 'lang.optionZh', en: 'lang.optionEn', 'vi-VN': 'lang.optionVi', 'th-TH': 'lang.optionTh' }
 const currentShort = computed(() => shortLabels[localeStore.locale] ?? 'VI')
@@ -24,6 +26,28 @@ function pick(l: Locale) {
   showSheet.value = false
 }
 defineExpose({ open: () => { showSheet.value = true } })
+
+/* radiogroup 的键盘模型：只有选中项在 tab 序里（roving tabindex），
+   左右/上下键在选项间移动并直接选中，Home / End 跳首尾。两种形态（chips / sheet）共用。 */
+function move(current: Locale, delta: number): Locale {
+  const i = LOCALES.indexOf(current)
+  return LOCALES[(i + delta + LOCALES.length) % LOCALES.length]
+}
+function onRadioKey(e: KeyboardEvent, l: Locale, group: HTMLElement | null) {
+  let target: Locale | null = null
+  if (e.key === 'ArrowRight' || e.key === 'ArrowDown') target = move(l, 1)
+  else if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') target = move(l, -1)
+  else if (e.key === 'Home') target = LOCALES[0]
+  else if (e.key === 'End') target = LOCALES[LOCALES.length - 1]
+  if (!target) return
+  e.preventDefault()
+  pick(target)
+  /* pick 后 DOM 重新渲染，等一帧再把焦点交给新选中的那一项 */
+  requestAnimationFrame(() => {
+    const el = group?.querySelector<HTMLElement>(`[data-locale="${target}"]`)
+    el?.focus()
+  })
+}
 </script>
 
 <template>
@@ -38,7 +62,7 @@ defineExpose({ open: () => { showSheet.value = true } })
       <section id="lang-sheet-panel" class="lang-sheet__panel" :aria-label="t('lang.chooseTitle')">
         <div class="lang-sheet__handle" aria-hidden="true"></div>
         <h2 class="lang-sheet__title">{{ t('lang.chooseTitle') }}</h2>
-        <div class="lang-sheet__list" role="radiogroup" :aria-label="t('lang.chooseTitle')">
+        <div ref="sheetList" class="lang-sheet__list" role="radiogroup" :aria-label="t('lang.chooseTitle')">
           <button
             v-for="l in LOCALES"
             :key="l"
@@ -46,8 +70,11 @@ defineExpose({ open: () => { showSheet.value = true } })
             class="lang-sheet__row"
             :class="{ 'lang-sheet__row--on': localeStore.locale === l }"
             role="radio"
+            :data-locale="l"
             :aria-checked="localeStore.locale === l"
+            :tabindex="localeStore.locale === l ? 0 : -1"
             @click="pick(l)"
+            @keydown="onRadioKey($event, l, sheetList)"
           >
             <span>{{ t(labelKeys[l]) }}</span>
             <svg v-if="localeStore.locale === l" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 4 4L19 6" /></svg>
@@ -57,15 +84,18 @@ defineExpose({ open: () => { showSheet.value = true } })
     </van-popup>
   </div>
 
-  <div v-else v-bind="$attrs" class="lang" :class="{ 'lang--dark': dark, 'lang--compact': compact, 'lang--chips': chips }" role="radiogroup" :aria-label="$t('lang.label')">
+  <div v-else v-bind="$attrs" ref="chipList" class="lang" :class="{ 'lang--dark': dark, 'lang--compact': compact, 'lang--chips': chips }" role="radiogroup" :aria-label="$t('lang.label')">
     <button
       v-for="l in LOCALES"
       :key="l"
       class="lang__chip"
       :class="{ 'lang__chip--on': localeStore.locale === l }"
       role="radio"
+      :data-locale="l"
       :aria-checked="localeStore.locale === l"
+      :tabindex="localeStore.locale === l ? 0 : -1"
       @click="pick(l)"
+      @keydown="onRadioKey($event, l, chipList)"
     >{{ chips ? shortLabels[l] : LOCALE_LABELS[l] }}</button>
   </div>
 </template>

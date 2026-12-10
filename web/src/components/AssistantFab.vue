@@ -7,8 +7,11 @@ const route = useRoute()
 const router = useRouter()
 const { t } = useI18n()
 
-/* 全站常显；聊天页本身就是完整对话界面，不重复提供 */
-const fabVisible = computed(() => !route.path.startsWith('/chat') && !route.path.startsWith('/admin'))
+/* 全站常显；聊天页本身就是完整对话界面，不重复提供。
+   鉴权页（首访引导 / 登录 / 注册）同样不提供：悬浮球会压在主 CTA 与底部入口上，
+   把用户带离正在填的表单。 */
+const AUTH_PATHS = ['/welcome', '/login', '/register']
+const fabVisible = computed(() => !route.path.startsWith('/chat') && !route.path.startsWith('/admin') && !AUTH_PATHS.includes(route.path))
 
 /* 悬浮球与「开始规划」等入口统一：直接进入独立 AI 对话页，不再原地展开覆盖面板。 */
 function openChat() {

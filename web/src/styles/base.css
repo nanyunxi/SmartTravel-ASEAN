@@ -240,11 +240,15 @@ img, svg { display: block; max-width: 100%; }
   padding: 11px 14px;
   font-size: 15px;
   color: var(--text);
+  caret-color: var(--jade-600);
   outline: none;
   transition: border-color var(--dur-fast), box-shadow var(--dur-fast);
 }
 .field:focus { border-color: var(--jade-500); box-shadow: 0 0 0 3px var(--jade-100); }
 .field::placeholder { color: var(--text-3); }
+/* 16px 输入字号：iOS Safari / 微信 WebView 聚焦小于 16px 的输入框会整页放大且键盘收起后不回缩。
+   登录链路统一用这个类，不再由单个页面各自覆盖（原 WelcomeView 的 .welcome__field）。 */
+.field--lg { font-size: 16px; }
 
 /* 分节标题 */
 .section-head {

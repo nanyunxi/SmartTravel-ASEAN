@@ -38,28 +38,37 @@ const copies = {
   'zh-CN': {
     categories: ['景点', '线路', '文化', '住宿', '美食'],
     plan: '开始规划',
-    service: [['事实可溯源', '出处可核对'], ['四语界面', '随时切换'], ['离线可查看', '行程存本机'], ['中文对照卡', '司机前台可用']],
-    entryPrompts: ['推荐桂林必去景点', '帮我设计一条广西线路', '安排广西文化体验', '推荐桂林住宿', '推荐广西美食']
+    service: [['事实可溯源', '出处可核对'], ['四语界面', '随时切换'], ['离线可查看', '行程存本机'], ['中文对照卡', '司机前台可用']]
   },
   en: {
     categories: ['Sights', 'Routes', 'Culture', 'Stays', 'Food'],
     plan: 'Start planning',
-    service: [['Sourced facts', 'Check evidence'], ['4 languages', 'Switch anytime'], ['Offline access', 'Saved locally'], ['Chinese card', 'For drivers']],
-    entryPrompts: ['Recommend Guilin sights', 'Design a Guangxi route', 'Arrange cultural experiences', 'Recommend Guilin stays', 'Recommend Guangxi food']
+    service: [['Sourced facts', 'Check evidence'], ['4 languages', 'Switch anytime'], ['Offline access', 'Saved locally'], ['Chinese card', 'For drivers']]
   },
   'vi-VN': {
     categories: ['Tham quan', 'Tuyến', 'Văn hóa', 'Ở lại', 'Ẩm thực'],
     plan: 'Bắt đầu',
-    service: [['Có nguồn', 'Đối chiếu'], ['4 ngôn ngữ', 'Đổi ngay'], ['Ngoại tuyến', 'Trên máy'], ['Thẻ tiếng Trung', 'Cho tài xế']],
-    entryPrompts: ['Gợi ý điểm tham quan Quế Lâm', 'Thiết kế tuyến Quảng Tây', 'Sắp xếp trải nghiệm văn hóa', 'Gợi ý chỗ ở Quế Lâm', 'Gợi ý ẩm thực Quảng Tây']
+    service: [['Có nguồn', 'Đối chiếu'], ['4 ngôn ngữ', 'Đổi ngay'], ['Ngoại tuyến', 'Trên máy'], ['Thẻ tiếng Trung', 'Cho tài xế']]
   },
   'th-TH': {
     categories: ['จุดชม', 'เส้นทาง', 'วัฒนธรรม', 'ที่พัก', 'อาหาร'],
     plan: 'เริ่มแผน',
-    service: [['มีที่มา', 'ตรวจสอบ'], ['4 ภาษา', 'สลับได้'], ['ออฟไลน์', 'ในเครื่อง'], ['การ์ดจีน', 'ให้คนขับ']],
-    entryPrompts: ['แนะนำสถานที่เที่ยวกวี่หลิน', 'ออกแบบเส้นทางกวางสี', 'จัดประสบการณ์วัฒนธรรม', 'แนะนำที่พักกวี่หลิน', 'แนะนำอาหารกวางสี']
+    service: [['มีที่มา', 'ตรวจสอบ'], ['4 ภาษา', 'สลับได้'], ['ออฟไลน์', 'ในเครื่อง'], ['การ์ดจีน', 'ให้คนขับ']]
   }
 } as const
+
+/* 五个入口的结构化参数（替代原先「一句自然语言 prompt」）：
+   - sights / culture / lodging / food → 走后端推荐分支，**不进排程**；
+   - route → 先问城市的排程入口。
+   城市留空 = 不限定（后端按出发地所在城市兜底），避免写死「桂林」把范围收窄。
+   文案 key 仍在语言包里（i18n），这里只保留结构，不放中/英字面量。 */
+const ENTRY_ACTIONS = [
+  { scope: 'sights', intent: 'recommend' },
+  { scope: 'route', intent: 'itinerary_plan' },
+  { scope: 'culture', intent: 'recommend' },
+  { scope: 'lodging', intent: 'recommend' },
+  { scope: 'food', intent: 'recommend' }
+] as const
 const copy = computed(() => copies[auth.locale] ?? copies.en)
 const allDestinations = computed(() => destinationData.map(destination => ({
   ...destination,
@@ -107,17 +116,24 @@ const serviceIcons = ['source', 'languages', 'offline', 'card']
    预置输入与节奏通过 sessionStorage 传给 ChatView，由它作为首条消息发送。
    首页各按钮（开始规划 / 立即出发 / 分类 / 搜索提交）与悬浮球（AssistantFab）
    一律走页面跳转，进入同一个对话界面。 */
-async function goChat(payload: string, nextRhythm: 'relaxed' | 'intensive' = rhythm.value) {
+async function goChat(payload: string, nextRhythm: 'relaxed' | 'intensive' = rhythm.value, action?: { intent?: string; scope?: string; city?: string }) {
   /* 游客身份需先取令牌，否则对话页首条消息会 GUEST_INVALID 回滚 */
   if (!auth.isLoggedIn && !api.hasGuestToken()) {
     await api.guestSession().catch(() => { /* 失败交由发送链路统一提示 */ })
   }
-  sessionStorage.setItem('zhiyou.pendingInput', JSON.stringify({ text: payload, rhythm: nextRhythm }))
+  /* action 是可选字段：老路径（空对象）与 ChatView 的既有解析完全兼容 */
+  sessionStorage.setItem('zhiyou.pendingInput', JSON.stringify({ text: payload, rhythm: nextRhythm, ...(action ? { action } : {}) }))
   await router.push('/chat/new')
 }
 
 function openAssistant(preset = '', _event?: MouseEvent) {
   void goChat(preset || text.value.trim())
+}
+
+/* 五个入口：传结构化 action，不再靠「一句自然语言」碰运气判意图 */
+function openEntry(index: number) {
+  const a = ENTRY_ACTIONS[index]
+  void goChat('', rhythm.value, { intent: a.intent, scope: a.scope })
 }
 
 /* 度假 / 特种兵：记下节奏后进入对话页（无正文，由 ChatView 显示引导） */
@@ -239,7 +255,7 @@ onBeforeUnmount(() => {
       </div>
 
       <nav class="home__entries home__reveal" style="--delay: 120ms" :aria-label="t('nav.label')">
-        <button v-for="(label, index) in copy.categories" :key="label" type="button" class="home__entry" @click="openAssistant(copy.entryPrompts[index], $event)">
+        <button v-for="(label, index) in copy.categories" :key="label" type="button" class="home__entry" @click="openEntry(index)">
           <span class="home__entryicon">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path :d="icons[categoryIcons[index]]" /></svg>
           </span>
