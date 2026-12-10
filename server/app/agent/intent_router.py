@@ -19,7 +19,7 @@ from typing import Any
 
 from app.core.config import get_settings
 
-INTENTS = ("itinerary_plan", "itinerary_adjust", "fact_query", "general_chat", "confirmation")
+INTENTS = ("itinerary_plan", "itinerary_adjust", "fact_query", "general_chat", "confirmation", "recommend")
 
 # 拒绝词结算模式（对齐 dsa DECLINE_PATTERN，蓝图 §5）
 DECLINE_PATTERN = [
@@ -40,9 +40,20 @@ FACT_SIGNALS = [
 ]
 
 # 规划类信号（主对象是具体目的地行程）
+# 扩充：线路 / 路线 / 行程单 —— 首页「线路」入口的预置话术是「帮我设计一条广西线路」，
+# 此前不含任何 PLAN_SIGNALS，会被判成 general_chat（闲聊）而不是排程。
 PLAN_SIGNALS = [
     r"行程", r"安排", r"规划", r"怎么玩", r"怎么玩", r"两天", r"三天", r"一天",
     r"两天一晚", r"行程单", r"计划.{0,4}天",
+    r"线路", r"路线", r"设计.{0,6}(线路|路线|行程)", r"排行程", r"排个行程",
+]
+
+# 推荐类信号（只要推荐清单，不要排程）：首页「景点 / 文化 / 住宿 / 美食」四个入口。
+# 判定优先级高于 FACT_SIGNALS（后者要求「有事实信号且无规划信号」），
+# 且明确**不含**规划信号：命中这里就不进 EXTRACT→SOLVE 链路。
+RECOMMEND_SIGNALS = [
+    r"推荐", r"介绍.{0,6}(景点|好玩|去处)", r"有哪些.{0,6}(景点|好玩|去处|美食|住宿)",
+    r"必去", r"值得去", r"好玩吗", r"有什么.{0,4}好玩的",
 ]
 
 
@@ -80,11 +91,18 @@ class IntentRouter:
         if self._any(ADJUST_SIGNALS, text) and self._has_existing_itinerary(snapshot):
             return IntentResult("itinerary_adjust", 0.9)
 
-        # 3. 事实查询（只需报事实点）
+        # 3. 推荐类（只要清单，不排程）：首页「景点 / 文化 / 住宿 / 美食」入口。
+        #    必须在 FACT_SIGNALS / PLAN_SIGNALS 之前裁决——「推荐桂林必去景点」既没有
+        #    事实信号也没有规划信号，原先会落到 general_chat（闲聊），点入口等于点「开始规划」。
+        #    同时带规划信号时仍走排程：「推荐一条两天线路」是排程，不是清单。
+        if self._any(RECOMMEND_SIGNALS, text) and not self._any(PLAN_SIGNALS, text):
+            return IntentResult("recommend", 0.85, payload={"scope": self._recommend_scope(text)})
+
+        # 4. 事实查询（只需报事实点）
         if self._any(FACT_SIGNALS, text) and not self._any(PLAN_SIGNALS, text):
             return IntentResult("fact_query", 0.85)
 
-        # 4. 规划类（主对象是具体目的地行程）
+        # 5. 规划类（主对象是具体目的地行程）
         if self._any(PLAN_SIGNALS, text):
             return IntentResult("itinerary_plan", 0.85)
 
@@ -111,14 +129,30 @@ class IntentRouter:
         if not matched:
             return False
         # 拒绝词构成整句的主要成分（短句、无新需求词）
-        new_demand = re.search(r"行程|安排|规划|怎么|几天|预算", text)
+        new_demand = re.search(r"行程|安排|规划|怎么|几天|预算|线路|路线", text)
         return not new_demand or len(text) <= 12
 
     def _any(self, patterns: list[str], text: str) -> bool:
         return any(re.search(p, text) for p in patterns)
 
     def _signal_count(self, text: str) -> int:
-        return sum(1 for group in (ADJUST_SIGNALS, FACT_SIGNALS, PLAN_SIGNALS) if self._any(group, text))
+        return sum(1 for group in (ADJUST_SIGNALS, FACT_SIGNALS, PLAN_SIGNALS, RECOMMEND_SIGNALS)
+                   if self._any(group, text))
+
+    @staticmethod
+    def _recommend_scope(text: str) -> str:
+        """从文本判断推荐范围（结构化 action 优先，这里是自由文本的兜底）。
+
+        取值与前端 `entryActions[].scope` 一致：sights / culture / lodging / food。
+        判不出时回退 `sights`（景点是默认入口），不猜成别的范围。
+        """
+        if re.search(r"住宿|酒店|民宿|宾馆|住哪|住哪里|stay|hotel|khách sạn|ที่พัก", text, re.IGNORECASE):
+            return "lodging"
+        if re.search(r"美食|小吃|吃什么|吃什么好|特色菜|food|ẩm thực|อาหาร", text, re.IGNORECASE):
+            return "food"
+        if re.search(r"文化|历史|人文|古镇|非遗|博物馆|culture|history|văn hóa|วัฒนธรรม", text, re.IGNORECASE):
+            return "culture"
+        return "sights"
 
     def _has_existing_itinerary(self, snapshot: Any) -> bool:
         """判断会话是否已有行程（用于调整类判定）。兼容快照对象与轻量对象。"""

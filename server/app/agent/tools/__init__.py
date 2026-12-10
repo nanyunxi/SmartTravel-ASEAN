@@ -28,13 +28,69 @@ def search_facts(db: Session, *, category: str | None = None, poi_id: int | None
     return search.as_search_dicts(search.search_facts(db, category=category, poi_id=poi_id, keyword=keywords, limit=limit))
 
 
+def _pick_best_name_match(candidates: list[Poi], name: str) -> Poi | None:
+    """从名称候选里挑最贴近用户说法的那个；**挑不出可信的就返回 None**。
+
+    为什么需要：原实现 `ilike('%桂林%').first()` 会把用户说的「从桂林出发」
+    解析成「桂林市兴安县红军长征突破湘江烈士纪念碑园景区」——名称里含「桂林」的
+    第一条记录。出发地猜错会让首段耗时、末班值、预算全部错位，
+    而校验器会用同一个错误值校验通过（自洽但错误）。
+
+    判据（从严到宽，**只接受高置信匹配**）：
+    1. 完全相等（「桂林」==「桂林」）
+    2. 去掉行政后缀后相等（「桂林市」vs「桂林」）
+    3. 以用户说法开头且只多出站点后缀（「桂林北站」以「桂林」开头，多 2 字）
+
+    不满足以上任何一条 → 返回 None。宁可不填（由前端候选卡让用户点选），
+    也不猜一个具体景区当出发地——数据库里目前没有城市级 POI，
+    「桂林」若走模糊匹配必然落到某个景区上。
+    """
+    if not candidates:
+        return None
+    key = (name or "").strip()
+    if not key:
+        return None
+
+    # 1) 完全相等
+    for p in candidates:
+        if p.name_zh.strip() == key:
+            return p
+
+    # 2) 去掉行政后缀后相等（「桂林市」vs「桂林」）
+    def strip_suffix(s: str) -> str:
+        for suf in ("市", "县", "区", "镇"):
+            if s.endswith(suf) and len(s) > len(suf):
+                s = s[: -len(suf)]
+        return s
+
+    key_base = strip_suffix(key)
+    for p in candidates:
+        if strip_suffix(p.name_zh.strip()) == key_base:
+            return p
+
+    # 3) 以用户说法开头，且只多出站点类后缀（「桂林北站」「桂林站」）
+    station_suffixes = ("站", "东站", "西站", "南站", "北站", "客运站", "机场")
+    for p in candidates:
+        n = p.name_zh.strip()
+        if n.startswith(key) and n[len(key):] in station_suffixes:
+            return p
+
+    # 高置信匹配失败：返回 None，交给前端候选卡（不猜具体景区）
+    return None
+
+
 def get_poi(db: Session, poi_id: int | None = None, name: str | None = None) -> dict | None:
     if db is None:
         return None
     if poi_id is not None:
         p = db.get(Poi, poi_id)
+    elif name:
+        candidates = db.query(Poi).filter(
+            Poi.name_zh.ilike(f"%{name}%"), Poi.status == "active"
+        ).all()
+        p = _pick_best_name_match(candidates, name)
     else:
-        p = db.query(Poi).filter(Poi.name_zh.ilike(f"%{name}%"), Poi.status == "active").first() if name else None
+        p = None
     if p is None:
         return None
     return {
@@ -75,8 +131,14 @@ def list_conflict_options(db: Session, slots: SlotsIn, reason: str = "infeasible
 
 # ---------------- 解释 / 翻译 ----------------
 
-def render_explanation(db: Session, plan: dict, slots: SlotsIn, locale: str) -> dict:
-    """受控模板渲染解释文本；数字全部由 plan 注入。返回 {text, citations}。"""
+def render_explanation(db: Session, plan: dict, slots: SlotsIn, locale: str, status: str | None = None) -> dict:
+    """受控模板渲染解释文本；数字全部由 plan 注入。返回 {text, citations}。
+
+    `status` 由调用方传入（`generate_itinerary` 已算好并写库的 `itinerary.status`）。
+    传了就直接用——本函数此前自己按「有没有 estimated 段」重算 status，既看不见
+    `reference_based_stops`（与 `status_from_report` 口径不一致），也会把 0 站行程
+    判成 `validated`，渲染出「所有时段均有官方硬依据」。不传时退回旧逻辑，向后兼容。
+    """
     from app.agent.prompts import templates
 
     stops = sum(len(d.get("stops", [])) for d in plan.get("days", []))
@@ -91,15 +153,24 @@ def render_explanation(db: Session, plan: dict, slots: SlotsIn, locale: str) -> 
                                           count=len(day.get("stops", []))))
     if day_lines:
         text = text + " " + "; ".join(day_lines) + "."
-    status = "validated"
-    for day in plan.get("days", []):
-        for stop in day.get("stops", []):
-            if (stop.get("travel") or {}).get("estimated"):
-                status = "unverified"
+    if status is None:
+        status = "validated"
+        for day in plan.get("days", []):
+            for stop in day.get("stops", []):
+                if (stop.get("travel") or {}).get("estimated"):
+                    status = "unverified"
+                    break
+            if status == "unverified":
                 break
-        if status == "unverified":
-            break
-    text = text + " " + templates.render(f"explain.trust.{status}", locale)
+    # 0 站行程没有"时段"可言：不渲染任何信任背书，改用 explain.trust.empty 说明该怎么调整。
+    # status_from_report 产出的是 `reference_based`，而模板 key 是 `explain.trust.reference`：
+    # 不映射的话这里会渲染成 "(details could not be generated)"（口径不一致的可见症状）。
+    trust_key = (
+        "explain.trust.empty" if stops == 0
+        else "explain.trust.reference" if status == "reference_based"
+        else f"explain.trust.{status}"
+    )
+    text = text + " " + templates.render(trust_key, locale)
     return {"text": text, "citations": []}
 
 
