@@ -1,0 +1,42 @@
+# 构建上下文排除清单（Dockerfile 在 server/ 下，本文件必须放在 server/）
+#
+# 这不是"优化体积"的可选项：server/ 里有 **含真实 LLM key 的 .env.local**，
+# 一旦被打进镜像并 push 到仓库，密钥就泄露了。Dockerfile 里已改成白名单 COPY，
+# 这里再做一层兜底，防止以后有人改回 COPY . .。
+
+# 密钥与本地配置（.env.local 曾含真实 DEEPSEEK_API_KEY）
+.env
+.env.*
+!.env.example
+
+# Python 运行时与缓存（.venv 约 454MB，.mypy_cache 约 142MB）
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+.mypy_cache/
+.pytest_cache/
+.ruff_cache/
+.coverage
+coverage.xml
+junit.xml
+
+# 本地开发数据库与工具（.devpg 约 46MB，是 PG 数据目录）
+.devpg/
+.devtools/
+*.db
+*.sqlite*
+
+# 测试不进运行时镜像（CI 用源码跑，不从镜像跑）
+tests/
+
+# 编辑器/系统杂物
+.git/
+.gitignore
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
+*.log
+logs/
