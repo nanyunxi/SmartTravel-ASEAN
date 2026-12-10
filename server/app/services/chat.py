@@ -14,6 +14,7 @@ from typing import Any, AsyncIterator
 from sqlalchemy.exc import OperationalError
 from sqlalchemy.orm import Session
 
+from app.agent.context_builder import last_bundle as last_extract_bundle
 from app.agent.fsm import AgentFSM
 from app.agent.memory import MemoryService
 from app.agent.session_service import SessionService
@@ -21,7 +22,7 @@ from app.core import clock, kv
 from app.core.errors import ApiError
 from app.core.logging import log
 from app.models import AuditLog, Conversation, Message, Segment
-from app.schemas.slots import SlotsIn
+from app.schemas.slots import Locale, SlotsIn
 
 logger = logging.getLogger("zhiyou.chat")
 
@@ -39,7 +40,7 @@ def _now() -> datetime:
     return datetime.now(timezone.utc)
 
 
-def new_conversation(db: Session, owner: dict[str, Any], locale: str, title: str | None = None) -> Conversation:
+def new_conversation(db: Session, owner: dict[str, Any], locale: Locale, title: str | None = None) -> Conversation:
     conv = Conversation(
         user_id=owner.get("user_id"), guest_id=owner.get("guest_id"),
         title=title or "新对话", status="active", last_active_at=_now(),
@@ -233,7 +234,9 @@ async def run_stream(
         if conv.title in (None, "", "新对话"):
             conv.title = text[:30]
     if conv.slots is None:
-        conv.slots = SlotsIn(locale=(conv.slots or {}).get("locale") or "vi-VN").model_dump()
+        # FIX-20：原写法 `(conv.slots or {}).get("locale")` 在本分支恒为 {}，
+        # 取值永远落到 "vi-VN"；直接用字面量，语义相同且类型明确。
+        conv.slots = SlotsIn(locale="vi-VN").model_dump()
     db.flush()
     # 第一段提交（FIX-12）：用户消息 + 槽位 + generation 立即落库。
     # 之后客户端中途断开只回滚第二段（assistant），用户输入不丢。
@@ -250,7 +253,13 @@ async def run_stream(
                 assistant_content["slots"] = data.get("slots")
                 assistant_content["missing"] = data.get("missing")
             elif ev["event"] == "ask":
-                assistant_content["ask"] = data
+                # 一轮可能发多个 ask（推荐流：推荐卡 slot='recommend' + 追问城市 slot='recommend_city'）。
+                # 原先覆盖式写 `assistant_content["ask"]`，后者会把推荐卡冲掉，刷新后只剩追问卡。
+                # 推荐卡单独存 `recommend`，追问仍走 `ask`（前端 messagesFromWire 按此还原）。
+                if data.get("slot") == "recommend":
+                    assistant_content["recommend"] = data
+                else:
+                    assistant_content["ask"] = data
             elif ev["event"] == "conflict":
                 assistant_content["conflict"] = data
             elif ev["event"] == "plan":
@@ -276,10 +285,18 @@ async def run_stream(
                 # P1-9：trace 落库 + 完成轮次的偏好写入。写失败仅 log，不阻断响应。
                 try:
                     trace = fsm.runner.trace
+                    payload: dict[str, Any] = {"steps": trace.steps, "token_total": trace.token_total}
+                    # 抽取上下文审计：只记长度与段名，**不记 prompt 全文**
+                    # （全文会泄露用户输入，且日志体积随对话增长）。
+                    bundle = last_extract_bundle()
+                    if bundle is not None:
+                        payload["context_chars"] = bundle.estimated_chars
+                        payload["included_sections"] = list(bundle.included_sections)
+                        payload["omitted_sections"] = list(bundle.omitted_sections)
                     db.add(AuditLog(
                         actor_id=owner.get("user_id"),
                         action="agent_trace", target_type="conversations", target_id=str(conv.id),
-                        payload={"steps": trace.steps, "token_total": trace.token_total},
+                        payload=payload,
                     ))
                     db.flush()
                 except Exception as exc:
