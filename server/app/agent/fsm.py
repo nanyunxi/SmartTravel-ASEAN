@@ -410,6 +410,9 @@ def extract_slots_rules(text: str, base: SlotsIn, db: Session) -> tuple[SlotsIn,
     if not s.meal_pref:
         _MEAL_HINTS: tuple[tuple[str, str], ...] = (
             ("本地|特色|当地|招牌", "local"),
+            # 「不吃辣」是问用餐偏好时最常见的回答，但它同时落在 diet（忌口）里——
+            # 不映射进 meal_pref 的话，用户答了照样再问一遍（实测死循环）。
+            ("不吃辣|不要辣|不辣|忌口|微辣", "light"),
             ("清淡|少油|简单", "light"),
             ("孩子|小孩|儿童|亲子", "kids_friendly"),
             ("快|不排队|不想排队|排队|随便吃|赶时间", "quick"),
@@ -1890,6 +1893,16 @@ class AgentFSM:
             yield self._ev("warning", {"code": code,
                                        "message": templates.render(tpl_key, slots.locale),
                                        "refs": e.get("refs", [])})
+
+        # C1：候选池不足时只输出排得满的天（days_filled < days_requested）。
+        # 必须明确告诉用户「为什么少了一天」，而不是让他自己对着一个 2 天的行程
+        # 想不通「我要的 3 天呢」。文案前端按 code 映射（chat.emptyDayWarn）。
+        plan_json = itinerary.plan_json or {}
+        if plan_json.get("days_filled") is not None \
+                and plan_json.get("days_filled", 0) < (plan_json.get("days_requested") or 0):
+            yield self._ev("warning", {"code": "EMPTY_DAY",
+                                       "message": templates.render("warn.empty_plan", slots.locale),
+                                       "refs": []})
 
         yield self._state_ev("PLAN_READY")
         # 住宿推荐作为 plan 事件的**附加字段**（不新增 SSE 事件名）。

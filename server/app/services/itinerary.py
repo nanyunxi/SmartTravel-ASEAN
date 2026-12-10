@@ -43,6 +43,32 @@ def default_title(slots: SlotsIn) -> str:
     return f"{o}出发 · {slots.days} 天行程"
 
 
+def drop_unfilled_days(plan: dict, requested_days: int | None) -> bool:
+    """C1：候选池不足时「体面地少」，去掉**尾部**空天而不是整份标 failed。
+
+    用户请求 3 天、池子只够排 2 天时，旧行为是输出一个空天 → 校验器
+    EMPTY_DAY → status=failed → 用户看到「校验未通过」，既吓人又没告诉原因。
+    新行为：只输出排得满的天，并记录 days_requested / days_filled，
+    由编排层发警告、前端给出「可减少天数或补充景点」的解释。
+
+    边界：
+    - 只裁**尾部**空天（池子耗尽的典型形态）；中段空天说明是排程问题，
+      如实交给校验器报错，不做静默美化；
+    - 全部天都空（一个站点都没有）不降级——那是 EMPTY_PLAN，必须失败；
+    - 返回 True = 发生了实际降级（filled < 用户请求的天数）。
+    """
+    days = plan.get("days") or []
+    trimmed = list(days)
+    while trimmed and not (trimmed[-1].get("stops") or []):
+        trimmed.pop()
+    if not trimmed or len(trimmed) == len(days):
+        return False
+    plan["days"] = trimmed
+    plan["days_requested"] = max(int(requested_days or len(days)), len(days))
+    plan["days_filled"] = len(trimmed)
+    return len(trimmed) < plan["days_requested"]
+
+
 def status_from_report(report: dict) -> str:
     """校验报告 → 行程状态。
 
@@ -487,11 +513,21 @@ def generate_itinerary(
         }
         return None, detail
 
+    # dropped 原来是一串 poi id（前端可信度详情里显示的就是 4、3 这种数字），
+    # 换成点位名，用户才知道「哪些候选被放弃了」。
+    stats = result.get("stats") or {}
+    id2name = {str(c.poi.id): (c.poi.name_zh or c.poi.name) for c in candidates}
+    stats["dropped"] = [id2name.get(str(x), str(x)) for x in stats.get("dropped") or []]
+
     plan = enrich_plan(db, result["plan"], candidates, slots, locale)
     # 第二阶段：对**最终行程里实际用到的腿**取真实高德路网时长，重算到达/离开时刻。
     # 只处理这十几条腿（而不是候选集笛卡尔积），把 unverified_segments 消掉，
     # 让行程状态能如实升到 validated。
     plan = refine_legs_with_real_network(db, plan, slots, candidates)
+    # C1：尾部空天降级（必须在校验之前——否则 EMPTY_DAY 会把整份行程打成 failed）
+    shortfall = drop_unfilled_days(plan, slots.days)
+    if shortfall:
+        stats["days_shortfall"] = True
     report = run_validate(plan, slots, db)
     status = status_from_report(report)
     if report["errors"]:

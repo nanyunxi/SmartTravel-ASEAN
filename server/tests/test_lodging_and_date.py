@@ -186,3 +186,46 @@ async def test_date_no_longer_silently_defaulted(monkeypatch) -> None:
     assert start_date and start_date.endswith("12-12"), f"日期没落地：{start_date}"
     asked = [e["data"].get("slot") for e in events if e["event"] == "ask"]
     assert "start_date" not in asked
+
+
+# ---------------- 4. C1：空天降级 ----------------
+
+
+def _day(i: int, stops: list[dict]) -> dict:
+    return {"day_index": i, "stops": stops}
+
+
+def test_trailing_empty_days_dropped() -> None:
+    """用户要 3 天、池子只够 2 天 → 输出 2 天 + 请求/实排标记，不再 EMPTY_DAY。"""
+    from app.services.itinerary import drop_unfilled_days
+
+    plan = {"days": [_day(1, [{"poi_id": 1}]), _day(2, [{"poi_id": 2}]), _day(3, [])]}
+    assert drop_unfilled_days(plan, 3) is True
+    assert plan["days_filled"] == 2 and plan["days_requested"] == 3
+    assert len(plan["days"]) == 2
+
+
+def test_full_plan_untouched() -> None:
+    from app.services.itinerary import drop_unfilled_days
+
+    plan = {"days": [_day(1, [{"poi_id": 1}]), _day(2, [{"poi_id": 2}]), _day(3, [{"poi_id": 3}])]}
+    assert drop_unfilled_days(plan, 3) is False
+    assert len(plan["days"]) == 3 and "days_filled" not in plan
+
+
+def test_all_empty_not_degraded() -> None:
+    """一个站点都没有 → 不降级，如实交给校验器报 EMPTY_PLAN。"""
+    from app.services.itinerary import drop_unfilled_days
+
+    plan = {"days": [_day(1, []), _day(2, [])]}
+    assert drop_unfilled_days(plan, 2) is False
+    assert len(plan["days"]) == 2
+
+
+def test_middle_empty_kept_and_reported() -> None:
+    """中段空天说明是排程问题而非池子耗尽，如实交给校验器。"""
+    from app.services.itinerary import drop_unfilled_days
+
+    plan = {"days": [_day(1, [{"poi_id": 1}]), _day(2, []), _day(3, [{"poi_id": 3}])]}
+    assert drop_unfilled_days(plan, 3) is False
+    assert len(plan["days"]) == 3
