@@ -1,10 +1,17 @@
 {
   "explain.summary": "Planned {days} days, {stops} stops.",
   "explain.day": "Day {n}: {names} ({count} stops)",
+  "explain.day.loop": "Day {n} (start at {start}, back to {end}): {names}",
+  "explain.day.transition": "Day {n} (start at {start}, staying in {end}): {names}",
+  "explain.return_leg": "After the day ends, return to {to} ({mode}, about {minutes} min).",
+  "explain.return_leg.transition": "After today's stops, head to {to} ({mode}, about {minutes} min) so tomorrow starts there.",
   "explain.trust.validated": "All time windows have official hard evidence.",
   "explain.trust.unverified": "Some legs are estimates, marked inline — please verify on site.",
   "explain.trust.reference": "Some windows are conservative values from multiple sources — verify on site.",
   "explain.trust.empty": "No stops could be scheduled within your constraints. Please relax the budget, the walking limit, or the date range.",
+  "explain.trust.failed": "The stops scheduled under your constraints failed validation — please adjust as shown below and generate again.",
+  "explain.trust.offline_saved": "This plan was saved offline, so part of its data could not be verified online — please double-check on site.",
+  "explain.trust.draft": "This is an unchecked draft — please review it before using it.",
   "explain.leg": "From {from} to {to}, {mode} about {minutes} min.",
   "explain.ticket": "Ticket {ticket} CNY.",
   "explain.unknown_ticket": "Ticket price has no public evidence yet, please confirm on site.",
@@ -65,5 +72,14 @@
   "lodging.reco.adopted": "Done — staying as suggested: {raw}. You can change it anytime.",
   "confirm.addMore.hint": "Sure — just tell me what to add (e.g. \"I also want to visit Reed Flute Cave\"), or reply \"generate as is\".",
   "confirm.supplement.ok": "Added {names} to your must-visit list. The updated plan is in the card below — confirm to generate.",
-  "confirm.supplement.unknown": "I couldn't match that spot. Try a sight name (e.g. \"Reed Flute Cave\"), or reply \"generate as is\"."
+  "confirm.supplement.unknown": "I couldn't match that spot. Try a sight name (e.g. \"Reed Flute Cave\"), or reply \"generate as is\".",
+  "qa.citation.label": "Source",
+  "qa.citation.source": "From: {source}",
+  "qa.citation.updated": "Updated {date}",
+  "qa.citation.conflict": "Another account is pending verification",
+  "qa.no_data": "I don't have a reliable source for that yet, so I won't guess.",
+  "qa.weather_fallback": "I can't check live weather right now — please check the forecast before you go.",
+  "qa.continue": "Back to the question — just answer it and we'll continue.",
+  "chat.greeting": "Hi there! I'm the trip-planning assistant — just tell me what you need (days / lodging / route).",
+  "chat.travel.fallback": "I couldn't give a reliable answer just now. As a rule, pack for the local season, keep rain gear handy and check the forecast before you go. Tell me the city and dates and I can be more specific — or I can build it into your itinerary."
 }

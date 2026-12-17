@@ -578,7 +578,7 @@ function* askOrWait(conv: Conversation, missing: string[], opts: StreamOpts, t0:
       ? [
           { label_key: 'ask.time.opt.0800', value: '08:00' },
           { label_key: 'ask.time.opt.0900', value: '09:00' },
-          { label_key: 'ask.time.opt.1000', value: '10:00' },
+          { label_key: 'ask.time.opt.1e3', value: '10:00' },
           { label_key: 'ask.time.opt.assume', value: { __assume__: true } }
         ]
       : [

@@ -3,6 +3,7 @@ export default {
     name: 'SmartTravel ASEAN',
     tagline: 'One sentence in your language, a route you can trust today',
     demoNote: 'Frontend demo mode · facts are real A-grade ledger entries (sources in docs/data); routes & solving are simulated locally',
+    liveNote: 'Connected · itineraries and facts come from live server data',
     offlineBanner: 'Offline mode, saved itineraries only',
     backendUnavailable: 'Backend unavailable — some features are temporarily inaccessible',
     backendUnavailableHint: 'Running against the real backend; nothing falls back to demo data. To switch back: set VITE_USE_MOCK=true in web/.env.local (or remove VITE_USE_MOCK=false), then restart npm run dev or rebuild.'
@@ -306,7 +307,7 @@ export default {
     expand: 'Expand',
     empty: 'Say something to start, or tap an example below',
     examples: ['Two days one night, with elderly, no spicy, budget 300', 'Solo, starting tomorrow, nature views, holiday pace', 'From Guilin North Station, two days, must visit Ruyi Peak'],
-    awaiting: 'Waiting for your choice',
+    awaiting: 'Waiting for your reply',
     understandingUncertain: 'I may have misunderstood — please check the card below',
     localeMismatch: 'Answered in your selected language',
     llmTimeout: 'Trip generated; explanation temporarily unavailable',
@@ -329,13 +330,25 @@ export default {
       greeting: "Hi there! I'm the trip-planning assistant — just tell me what you need (days / lodging / route).",
       plan_chitchat: "I don't have a reliable source for that yet, so I won't guess. For trip planning (days / lodging / routes), ask me anytime.",
       off_topic: "That's a bit outside my lane — but trips are my thing. Back to the question, just answer it and we'll continue."
-    },    trip: {
+    },
+    trip: {
       notSpecified: 'Where would you like to go? Just say it — e.g. "Guilin for two days" or "Yangshuo with my parents".',
       ambiguous: 'You mentioned several places — I can plan them all. Which one first?',
       uncertain: 'Just to confirm — do you want to go there? Say "yes, Guilin" and I\'ll go ahead.',
       unknownTarget: 'I don\'t recognise that place. Which city is it? For example "Guilin" or "Beihai".',
       compare: 'Which one would you like to visit first?'
     }
+  },
+  qa: {
+    citation: {
+      label: 'Source',
+      source: 'From',
+      updated: 'Updated',
+      conflict: 'Another account is pending verification'
+    },
+    no_data: 'No reliable source available',
+    weather_fallback: "I can't check live weather right now — please check the forecast before you go.",
+    continue: "Back to the question — just answer it and we'll continue."
   },
   ask: {
     destination: 'Which city do you want to visit?',
@@ -479,7 +492,13 @@ export default {
       walk: 'Keep everything, taxi instead of {n} walking legs'
     },
     relaxed: 'Relaxed for you',
-    dropped: 'Dropped'
+    dropped: 'Dropped',
+    relax: {
+      interest: 'Preferences (fewer stops)',
+      budget: 'Budget cap',
+      walk: 'Stamina cap (taxi instead)',
+      candidates: 'Candidates trimmed by capacity'
+    }
   },
   slot: {
     destination: 'Destination',
@@ -554,6 +573,8 @@ export default {
     arrive: 'Arrive',
     leave: 'Leave',
     stay: '{n} min stay',
+    mealTag: 'Meal',
+    mealBreak: 'Meal break — self-arranged',
     from: 'From',
     walkMode: 'Walk',
     transitMode: 'Transit',
@@ -1045,6 +1066,7 @@ export default {
     removed: 'Waypoint removed',
     notCataloged: '{n} attraction(s) not yet in the backend catalog — saved to favorites but cannot be scheduled yet',
     placementTitle: 'When should this waypoint be added?',
+    targetTitle: 'Choose the trip to add to',
     placementSub: 'Pick a day and morning / noon / evening; not sure? Just use the AI suggestion',
     placementLoading: 'AI is thinking where to place it…',
     placementConfirm: 'Add to itinerary',

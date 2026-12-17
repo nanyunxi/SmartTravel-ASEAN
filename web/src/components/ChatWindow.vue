@@ -118,7 +118,7 @@ function planSummary(m: ChatMessage) {
   if (!p) return null
   return {
     days: p.days.length,
-    stops: p.days.reduce((s, d) => s + d.stops.length, 0),
+    stops: p.days.reduce((s, d) => s + d.stops.filter(x => x.category !== 'meal').length, 0),
     cost: p.days.reduce((s, d) => s + d.cost_cny, 0),
     firstNames: p.days[0]?.stops.slice(0, 3).map(s => auth.locale === 'zh-CN' ? s.name_zh : auth.locale === 'vi-VN' ? s.name_vi : auth.locale === 'th-TH' ? s.name_th : s.name_en) ?? []
   }
@@ -448,7 +448,9 @@ defineExpose({ jumpTo, scrollBottom })
   flex: 1; border: 0; border-radius: 22px;
   padding: 11px 14px; font-size: 14.5px; font-family: inherit;
   resize: none; outline: none; background: transparent; color: var(--text);
-  max-height: 96px; line-height: 1.5;
+  /* 多行占位符（越南语/泰语较长）在窄屏会折行，给最小高度 + 可滚动，
+     避免第二行被容器裁切成半截字（BUG-08） */
+  min-height: 44px; max-height: 96px; line-height: 1.5; overflow-y: auto;
   transition: background var(--dur-fast);
 }
 .cw__input::placeholder { color: var(--text-3); }

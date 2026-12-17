@@ -364,6 +364,10 @@ export const useChatStore = defineStore('chat', () => {
             if (ev.data.await === 'origin' && last) awaiting.value = { kind: 'origin', messageId: last.id }
             else if (last?.kind === 'ask' && last.ask) awaiting.value = { kind: 'ask', messageId: last.id, slot: last.ask.slot, options: last.ask.options }
             else if (last?.kind === 'conflict' && last.conflict) awaiting.value = { kind: 'conflict', messageId: last.id, conflict: last.conflict }
+            /* 问答轨等「插入式回答」：一轮里只有 explain_delta + done，没有新 ask 卡。
+               此时保留上一轮的等待项，让追问卡继续可点（用户答完直接接回规划）。
+               旧逻辑在此清空 awaiting，导致用户问一句「西街几点开门」后原追问卡变灰。 */
+            // 保留原 awaiting（sendText 不清，这里也不清）
           } else {
             awaiting.value = null
           }
@@ -456,9 +460,18 @@ export const useChatStore = defineStore('chat', () => {
     return segments.value.some(s => s.collapsed && msgId > s.start_message_id && msgId <= s.end_message_id)
   }
 
+  /* 强制解除「流式中」锁。
+     仅用于流已被判定死亡的兜底场景（连接半开导致 runStream 的 finally 不执行）：
+     不复位就意味着用户此后每次发送都卡在 waitIdle 里，界面看起来完全没反应。 */
+  function resetStreaming() {
+    streaming.value = false
+    currentState.value = ''
+    streamError.value = true
+  }
+
   return {
     conv, messages, segments, timeline, streaming, currentState, awaiting, streamError, planCount,
     open, sendText, sendAction, chooseOrigin, answerAsk, chooseConflict, retryLast, optionsVisible,
-    renameSegment, toggleSegment, isCollapsed, addTimeline, loadSegmentsTimeline
+    renameSegment, toggleSegment, isCollapsed, addTimeline, loadSegmentsTimeline, resetStreaming
   }
 })

@@ -74,6 +74,16 @@ class SolveRequest:
     #: 用途：局部重排加途径点时，用户显式要求把点塞进已满的一天——
     #: 上限 +2 后仍放不下才报 NO_FIT（"当天景点较多"比"放不下"更诚实可用）。
     poi_cap_override: int | None = None
+    #: 城市中心坐标表 {城市名: [lat, lng]}。求解器是纯计算模块（进程池里无 DB、
+    #: 不 import agent 层），闭环/过渡日需要"当日终点锚点"的城市坐标，
+    #: 因此由 `build_payload` 随 payload 传进来。缺失时退化为"不闭环"（旧行为）。
+    city_centers: dict[str, list[float]] | None = None
+    #: 是否让每日行程闭环（从当日起点出发、到当日终点结束，含返程接驳）。
+    #: 默认 True：公开行程报告的通行做法是"不走回头路 + 当天回到落脚点"。
+    close_loop: bool = True
+    #: 用户声明的目的地顺序（`slots.destination` 原序）。分天时**按此顺序**排城市，
+    #: 而不是按候选数量——用户说"先去桂林再去柳州"，动线就该是桂林→柳州。
+    destination_order: list[str] | None = None
 
 
 @dataclass
@@ -158,12 +168,129 @@ def _round_up30(m: int) -> int:
     return ((m + 29) // 30) * 30
 
 
+# ---------- 闭环锚点（公开行程报告的"不走回头路 + 当天回到落脚点"） ----------
+
+@dataclass(frozen=True)
+class DayAnchor:
+    """某一天的起止锚点（闭环的两端）。
+
+    为什么需要它：原实现每天都从 `origin` 出发、在**最后一个景点**结束，
+    于是行程是"一条射线"而不是"一条闭环"——用户看完最后一个景点后，
+    还要自己想办法回到住处/车站，报告里看不到这段返程，也不符合
+    「从哪开始就到哪结束」的直觉（实测反馈）。
+
+    现在的口径：
+    - **起点锚点** = 当日出发地（第 1 天用用户确认的 origin；后续天用前一天的终点）；
+    - **终点锚点** = 当日落脚点（单城=该城中心；跨城过渡日=下一个城市中心）；
+    - 起止相同 → 闭环；不同 → 过渡日（如"桂林玩到阳朔，直接搭车去柳州"）。
+    """
+
+    start_name: str = ""
+    start_lat: float = 0.0
+    start_lng: float = 0.0
+    start_city: str = ""
+    end_name: str = ""
+    end_lat: float = 0.0
+    end_lng: float = 0.0
+    end_city: str = ""
+
+    @property
+    def is_loop(self) -> bool:
+        """起止锚点是否同一个（闭环）。"""
+        return (abs(self.start_lat - self.end_lat) < 1e-6
+                and abs(self.start_lng - self.end_lng) < 1e-6)
+
+    @property
+    def is_transition(self) -> bool:
+        """跨城过渡日：起止城市不同（当天换落脚城市）。"""
+        return bool(self.start_city and self.end_city and self.start_city != self.end_city)
+
+
+def _city_center(req: SolveRequest, city: str) -> tuple[float, float] | None:
+    """取城市中心坐标；未提供该城坐标时返回 None（不猜）。"""
+    table = getattr(req, "city_centers", None) or {}
+    hit = table.get(city)
+    if not hit or len(hit) < 2:
+        return None
+    try:
+        return float(hit[0]), float(hit[1])
+    except (TypeError, ValueError):
+        return None
+
+
+def day_anchors(req: SolveRequest, daily: list[list[PoiInput]]) -> list[DayAnchor]:
+    """为每一天计算起止锚点（闭环/过渡日的两端）。
+
+    规则（对齐公开行程报告的写法）：
+    1. 第 1 天起点 = 用户确认的出发地；之后每天起点 = 前一天的终点（当晚落脚处）；
+    2. 当日有景点时，终点城市 = 当日最后一个景点所在城市（当天玩到哪就落脚在哪）；
+    3. 当日无景点（空天）时，终点 = 起点（不制造无谓位移）；
+    4. 若该城有中心坐标，终点用**城市中心**而不是最后一个景点——
+       这样返程接驳才是"回城区/住处"的真实距离，而不是回到另一个景点。
+    """
+    anchors: list[DayAnchor] = []
+    prev_end_name = req.origin_name
+    prev_end_lat, prev_end_lng = req.origin_lat, req.origin_lng
+    prev_end_city = getattr(req, "origin_city", "") or ""
+
+    for d_index, bucket in enumerate(daily):
+        start_name, start_lat, start_lng, start_city = (
+            prev_end_name, prev_end_lat, prev_end_lng, prev_end_city)
+        if not bucket:
+            # 空天：原地不动（不制造位移），闭环
+            anchors.append(DayAnchor(start_name, start_lat, start_lng, start_city,
+                                     start_name, start_lat, start_lng, start_city))
+            continue
+        last = bucket[-1]
+        end_city = getattr(last, "city", "") or start_city
+        # 过渡日判定：**明天**要去别的城市 → 今天结束后就该动身过去，
+        # 这样"今天桂林玩到阳朔，直接搭车去柳州"才成立（而不是第二天凭空出现在柳州）。
+        next_city = ""
+        for nxt in daily[d_index + 1:]:
+            if nxt:
+                next_city = getattr(nxt[-1], "city", "") or getattr(nxt[0], "city", "") or ""
+                break
+        transfer_city = next_city if (next_city and next_city != end_city) else ""
+        target_city = transfer_city or end_city
+        center = _city_center(req, target_city) if target_city else None
+        if center is not None:
+            end_lat, end_lng = center
+            end_name = f"{target_city}（当日落脚点）" if target_city else last.name_zh
+        else:
+            # 无该城坐标：退回最后一个景点（至少是真实的点，不编坐标）
+            end_lat, end_lng = last.lat, last.lng
+            end_name = last.name_zh
+        anchor = DayAnchor(start_name, start_lat, start_lng, start_city,
+                           end_name, end_lat, end_lng, target_city)
+        anchors.append(anchor)
+        prev_end_name, prev_end_lat, prev_end_lng, prev_end_city = (
+            anchor.end_name, anchor.end_lat, anchor.end_lng, anchor.end_city)
+    return anchors
+
+
+def _anchor_leg(req: SolveRequest, *, lat: float, lng: float, city: str,
+                to_lat: float, to_lng: float, to_city: str) -> tuple[int, str, bool]:
+    """锚点之间的接驳时长（起点→首站、末站→终点）。
+
+    复用 `travel_minutes` 的口径（跨城走铁路、同城走距离估算），
+    用一个临时 PoiInput 承载锚点坐标，避免另写一套距离逻辑。
+    """
+    if not lat and not lng:
+        return 0, "transit", True
+    fake = PoiInput(id=-1, name_zh="锚点", lat=lat, lng=lng, city=city)
+    target = PoiInput(id=-2, name_zh="锚点", lat=to_lat, lng=to_lng, city=to_city)
+    minutes, mode, estimated = travel_minutes(req, fake, target)
+    return minutes, mode, estimated
+
+
 def _food_arrive_in_meal_window(arrive: int, p: PoiInput) -> int | None:
     """把餐饮点的到达时刻对齐到用餐窗（午 11:30-13:30 / 晚 17:30-19:30）。
 
     为什么必须对齐：原来只保证"每天有 1 个 food"，不保证它落在饭点——
     餐厅可能被排在 15:00，而 12:00-13:00 用户还在景区里赶路（实测反馈）。
-    规则：到达不早于窗开就等到窗开（提前到店休息是合理语义）；
+    规则：到达不早于窗开就等到窗开（提前到店休息是合理语义），但**最多等
+    MEAL_MAX_WAIT 分钟**——15:43 到店硬等到 17:30 不是"提前"，是浪费一下午；
+    这种放法不如丢弃餐厅、改用显式用餐占位。
     「到达 + 停留」放不进任何餐窗时返回 None（由调用方丢弃该点）。
     """
     latest_leave = min(p.entry_cutoff_min, p.close_min)
@@ -172,10 +299,101 @@ def _food_arrive_in_meal_window(arrive: int, p: PoiInput) -> int | None:
         # 比较直接 TypeError（实测餐饮点一进当日子集就炸，生成中断）。
         w_open_min, w_close_min = to_min(w_open), to_min(w_close)
         a = max(arrive, w_open_min, p.open_min)
+        if a - arrive > MEAL_MAX_WAIT_MIN:
+            continue
         if a + p.stay_minutes <= min(latest_leave, w_close_min):
             return a
     return None
 
+
+#: 用餐窗口与键的对应（顺序与 PARAMS.meal_windows 一致）
+_MEAL_KEYS = ("lunch", "dinner")
+
+#: 餐饮点最多允许提前到店等待的分钟数；超过就丢弃该点、改用显式用餐占位。
+MEAL_MAX_WAIT_MIN = 45
+
+
+def _meal_key_at(arrive: int) -> str | None:
+    """到达时刻落在哪个用餐窗内（用于标记该餐已被真实餐饮点覆盖）。"""
+    for key, (w_open, w_close) in zip(_MEAL_KEYS, PARAMS.meal_windows):
+        if to_min(w_open) <= arrive <= to_min(w_close):
+            return key
+    return None
+
+
+def _meal_before(cur: int, covered: set[str]) -> tuple[str, int, int] | None:
+    """出发去下一站**之前**是否需要先吃饭。
+
+    只在「已经接近饭点」（餐窗开始前 30 分钟内）才提前占位。旧实现用
+    「本段结束会跨过饭点」判断，导致一天从 09:00 开始时先把午饭排在 11:30、
+    09:00–11:30 整段空着（实测 Day2 上午两小时半没有安排）。
+    09:00 出发的正确做法是先玩、玩到 11:30 再吃，由 `_meal_after` 负责。
+    """
+    for key, (w_open, w_close) in zip(_MEAL_KEYS, PARAMS.meal_windows):
+        if key in covered:
+            continue
+        wo, wc = to_min(w_open), to_min(w_close)
+        if cur < wo - 30:
+            continue
+        at = max(cur, wo)
+        minutes = min(int(PARAMS.meal_minutes.get(key, 60)), wc - at)
+        if minutes < 30:
+            continue
+        return key, at, minutes
+    return None
+
+
+def _meal_after(leave: int, covered: set[str]) -> tuple[str, int, int] | None:
+    """上一站**结束后**刚好到了饭点：把用餐时间补在下一段之前。
+
+    例：09:00–11:30 玩完第一个景点，午饭就应该紧接着 11:30 开始，
+    而不是把午饭插在景点前面、让上午空着。
+    """
+    for key, (w_open, w_close) in zip(_MEAL_KEYS, PARAMS.meal_windows):
+        if key in covered:
+            continue
+        wo, wc = to_min(w_open), to_min(w_close)
+        if leave < wo:
+            continue
+        at = max(leave, wo)
+        minutes = min(int(PARAMS.meal_minutes.get(key, 60)), wc - at)
+        if minutes < 30:
+            continue
+        return key, at, minutes
+    return None
+
+
+def _meal_overhead_minutes(start_min: int) -> int:
+    """当日需要为用餐预留的总时长（供 OR-Tools 时间维容量扣减）。"""
+    total = 0
+    for key, (w_open, w_close) in zip(_MEAL_KEYS, PARAMS.meal_windows):
+        if to_min(w_close) > start_min and to_min(w_open) < to_min(PARAMS.day_end):
+            total += int(PARAMS.meal_minutes.get(key, 60))
+    return total
+
+
+def _meal_stop(seq: int, key: str, arrive: int, minutes: int, gap: int,
+               prev_name: str) -> dict:
+    """显式用餐占位（不是 POI，不产生门票，不参与预算）。"""
+    names = {
+        "lunch": ("午餐（自行安排）", "Lunch (self-arranged)", "Bữa trưa (tự túc)"),
+        "dinner": ("晚餐（自行安排）", "Dinner (self-arranged)", "Bữa tối (tự túc)"),
+    }[key]
+    zh, en, vi = names
+    return {
+        "seq": seq, "poi_id": -1 if key == "lunch" else -2,
+        "name_zh": zh, "name_vi": vi, "name_en": en, "name_th": "",
+        "address_zh": "", "category": "meal", "meal_key": key,
+        "arrive": to_hhmm(arrive), "leave": to_hhmm(arrive + minutes),
+        "stay_minutes": minutes, "walk_minutes": 0,
+        # gap 是「上一站离开 → 开始用餐」的空档（等待/就近找店），计 0 公里。
+        # 记为 rest 而不是 walking，避免被算进步行上限或交通花费。
+        "travel": {"mode": "rest", "minutes": gap, "distance_m": 0,
+                   "from": "meal", "from_zh": prev_name, "to_zh": zh,
+                   "estimated": False, "buffer_minutes": 0},
+        "ticket_cny": 0.0, "ticket_note": None, "ticket_known": False,
+        "citations": [], "warnings": [], "locked": False,
+    }
 
 #: 站内游览步行分钟（**不含**景点之间的接驳步行，接驳由 travel_minutes 单独计）。
 #: 语义是「在这个景点里大概要走多久」，不是「这个景点有多累」。
@@ -227,8 +445,19 @@ def split_days(req: SolveRequest, pois: list[PoiInput]) -> list[list[PoiInput]]:
     # 只有真的出现 2 个及以上城市时才按城市分天（否则走原逻辑保持兼容）
     real_cities = [c for c in city_groups if c]
     if len(real_cities) >= 2 and req.days >= 2:
-        # 天数分配：先给每个城市 1 天，剩下的按候选数量从多到少补
-        order = sorted(real_cities, key=lambda c: -len(city_groups[c]))
+        # 天数分配：先给每个城市 1 天，剩下的按候选数量从多到少补。
+        #
+        # 城市顺序（2026-12-17 动线改造）：**优先按用户声明的 destination 顺序**。
+        # 原实现按候选数量从多到少排，于是"桂林→阳朔→柳州"只是巧合——
+        # 用户说"先去桂林再去柳州"，若柳州候选更多就会排成"柳州→桂林"，
+        # 动线直接反过来。用户声明的顺序就是他想要的先后。
+        declared: list[str] = []
+        for city in (getattr(req, "destination_order", None) or []):
+            if city in city_groups and city not in declared:
+                declared.append(city)
+        rest_cities = [c for c in sorted(real_cities, key=lambda c: -len(city_groups[c]))
+                       if c not in declared]
+        order = declared + rest_cities
         alloc: dict[str, int] = {c: 1 for c in order}
         remaining = req.days - len(order)
         i = 0
@@ -313,8 +542,14 @@ def split_days(req: SolveRequest, pois: list[PoiInput]) -> list[list[PoiInput]]:
 
 # ---------- 阶段 B：单日 OR-Tools Routing（§8.4 伪码） ----------
 
-def _route_one_day(req: SolveRequest, subset: list[PoiInput], day_index: int, walk_cap: int) -> tuple[list[PoiInput] | None, list[int], bool]:
-    """返回 (有序子集或 None, dropped_ids, hit_timeout)。无解时 None。"""
+def _route_one_day(req: SolveRequest, subset: list[PoiInput], day_index: int, walk_cap: int,
+                   anchor: DayAnchor | None = None) -> tuple[list[PoiInput] | None, list[int], bool]:
+    """返回 (有序子集或 None, dropped_ids, hit_timeout)。无解时 None。
+
+    ``anchor`` 给出当日起止锚点（闭环/过渡日两端）。为空时退化为旧行为：
+    起点=origin、终点成本 0（"一条射线"）。给了 anchor 之后，末站→终点锚点
+    的返程接驳会真实计入时间维，线路因此形成闭环。
+    """
     dropped: list[int] = []
     # 窗口预检：出发时间晚于「停止入场 - 停留」时，该点在本日没有任何可行到达
     # 时刻，下面的 SetRange 会拿到空区间——OR-Tools 直接抛 CP Solver fail，
@@ -323,7 +558,9 @@ def _route_one_day(req: SolveRequest, subset: list[PoiInput], day_index: int, wa
     # 按 day_infeasible 走 NO_FIT 冲突方案，如实告知「锁定点排不进这一天」，
     # 让用户选择放宽时间或解锁，而不是一场空的中断。
     start_min = to_min(req.start_time)
-    day_span = to_min(PARAMS.day_end) - start_min
+    # 当日可用跨度：扣掉午/晚餐预留，避免求解器把饭点也算成可排景点的时间
+    # （最终时刻由 _build_plan 显式插入用餐块，两边口径必须一致）。
+    day_span = max(60, to_min(PARAMS.day_end) - start_min - _meal_overhead_minutes(start_min))
     kept: list[PoiInput] = []
     for p in subset:
         arrive_upper = p.entry_cutoff_min - p.stay_minutes
@@ -342,15 +579,33 @@ def _route_one_day(req: SolveRequest, subset: list[PoiInput], day_index: int, wa
         def poi_at(idx: int) -> PoiInput | None:
             return None if idx in (0, n - 1) else subset[idx - 1]
         a, b = poi_at(from_i), poi_at(to_i)
-        # FIX-20：to_i 可以是终点节点（n-1），此时 b 为 None。
-        # OR-Tools 会用终点弧调用本回调，而 travel_minutes 要求 b 非 None
-        # （会直接读 b.id / b.lat）。终点弧没有"下一站"，距离按 0 计即可。
-        # 注意：OR-Tools 会吞掉回调里抛出的异常，这里的空值若不处理，
-        # 表现为路径成本失真而不是崩溃，属于静默错误。
+        # 起点弧（from_i = 0）：当日起点锚点 → 首站。
+        # 原实现固定用 req.origin_*，于是**第 2 天起仍从最初的出发地出发**——
+        # 昨晚明明住到了另一个城市，第二天却"瞬移"回原点（实测反馈"动线不合理"）。
+        # 现在第 2 天起从"前一天落脚点"出发，行程才连贯。
+        if a is None and b is not None:
+            if anchor is not None and (anchor.start_lat or anchor.start_lng):
+                minutes, _mode, _est = _anchor_leg(
+                    req, lat=anchor.start_lat, lng=anchor.start_lng,
+                    city=anchor.start_city or "",
+                    to_lat=b.lat, to_lng=b.lng, to_city=getattr(b, "city", "") or "")
+                return minutes + PARAMS.leg_buffer_min
+            minutes, _mode, _est = travel_minutes(req, None, b)
+            return minutes + PARAMS.leg_buffer_min
+        # 终点弧（to_i = n-1）：末站 → 当日终点锚点的**返程接驳**。
+        # 原实现直接返回 0，等于"行程在最后一个景点凭空结束"——用户看完还要自己
+        # 回住处，报告里既没有这段路、也没给时间（实测反馈"线路不闭环"）。
+        # 现在按锚点真实计算：单城时回到城区中心，过渡日时接驳到下一城。
         if b is None:
+            if anchor is not None and a is not None:
+                minutes, _mode, _est = _anchor_leg(
+                    req, lat=a.lat, lng=a.lng, city=getattr(a, "city", "") or "",
+                    to_lat=anchor.end_lat, to_lng=anchor.end_lng, to_city=anchor.end_city)
+                return minutes + PARAMS.leg_buffer_min
             return 0
         minutes, _mode, _est = travel_minutes(req, a, b)
-        return minutes
+        # 交通缓冲计入时间维：路网时长是"车在动"，到站后找车位/等车/找入口还要时间。
+        return minutes + PARAMS.leg_buffer_min
 
     def walk_cb(from_i: int, to_i: int) -> int:
         """单日步行总量约束的回调：**接驳步行 + 到达站点的站内步行**。
@@ -389,8 +644,16 @@ def _route_one_day(req: SolveRequest, subset: list[PoiInput], day_index: int, wa
             if p.category == "food" and food_used >= 1:
                 dropped.append(p.id)
                 continue
-            t, m, _e = travel_minutes(req, prev, p)
-            arrive = cur_min + t
+            if prev is None and anchor is not None and (anchor.start_lat or anchor.start_lng):
+                # 与 travel_cb 同口径：首站从当日起点锚点出发（第 2 天起为前一日落脚点）
+                t, m, _e = _anchor_leg(
+                    req, lat=anchor.start_lat, lng=anchor.start_lng,
+                    city=anchor.start_city or "",
+                    to_lat=p.lat, to_lng=p.lng, to_city=getattr(p, "city", "") or "")
+            else:
+                t, m, _e = travel_minutes(req, prev, p)
+            # 与 travel_cb 同口径：接驳时长 + 段间缓冲
+            arrive = cur_min + t + PARAMS.leg_buffer_min
             if p.category == "food":
                 # 餐饮点对齐餐窗：放不进午/晚窗的餐厅不如不排（排了也只是"12 点还在景区"）
                 aligned = _food_arrive_in_meal_window(arrive, p)
@@ -400,6 +663,10 @@ def _route_one_day(req: SolveRequest, subset: list[PoiInput], day_index: int, wa
                 arrive = aligned
             leave = _round_up30(arrive + p.stay_minutes)
             if leave > min(p.entry_cutoff_min, p.close_min) or arrive < p.open_min:
+                dropped.append(p.id)
+                continue
+            # 不排到深夜：21:00 之后结束的站点不如不放（校验器也不覆盖夜间时段）
+            if leave > to_min(PARAMS.day_end):
                 dropped.append(p.id)
                 continue
             # 与 walk_cb 同口径：接驳步行 + 站内步行都要计入日上限
@@ -522,7 +789,8 @@ def _global_check(req: SolveRequest, daily: list[list[PoiInput]], dropped: list[
     return ""
 
 
-def _build_plan(req: SolveRequest, daily: list[list[PoiInput]], start_day_iso: str) -> dict:
+def _build_plan(req: SolveRequest, daily: list[list[PoiInput]], start_day_iso: str,
+                anchors: list[DayAnchor] | None = None) -> dict:
     from datetime import date as _date, timedelta as _timedelta
     base = _date.fromisoformat(start_day_iso)
     heads = req.party_adults + req.party_elders + req.party_children
@@ -542,11 +810,38 @@ def _build_plan(req: SolveRequest, daily: list[list[PoiInput]], start_day_iso: s
         walk_total = 0
         prev: PoiInput | None = None
         day_cost = 0.0
-        for seq, p in enumerate(stops_input, start=1):
-            t, mode, estimated = travel_minutes(req, prev, p)
-            la_lat, la_lng = (req.origin_lat, req.origin_lng) if prev is None else (prev.lat, prev.lng)
+        covered_meals: set[str] = set()
+        buffer = PARAMS.leg_buffer_min
+        # 当日起点锚点（第 1 天=用户出发地；第 2 天起=前一天落脚点）。
+        # 没有锚点时退回 origin，行为与改造前一致。
+        anchor = anchors[d_index - 1] if anchors and d_index - 1 < len(anchors) else None
+        if anchor is not None and (anchor.start_lat or anchor.start_lng):
+            day_start_name, day_start_lat, day_start_lng = (
+                anchor.start_name, anchor.start_lat, anchor.start_lng)
+            day_start_city = anchor.start_city
+        else:
+            day_start_name, day_start_lat, day_start_lng = (
+                req.origin_name, req.origin_lat, req.origin_lng)
+            day_start_city = getattr(req, "origin_city", "") or ""
+        for p in stops_input:
+            if prev is None:
+                # 首站：从当日起点锚点出发（第 2 天起为前一天落脚点，不再瞬移回原点）
+                t, mode, estimated = _anchor_leg(
+                    req, lat=day_start_lat, lng=day_start_lng, city=day_start_city,
+                    to_lat=p.lat, to_lng=p.lng, to_city=getattr(p, "city", "") or "")
+            else:
+                t, mode, estimated = travel_minutes(req, prev, p)
+            la_lat, la_lng = ((day_start_lat, day_start_lng) if prev is None
+                              else (prev.lat, prev.lng))
             distance_m = haversine_m(la_lat, la_lng, p.lat, p.lng)
-            arrive = cur + t
+            # 用餐预留：这一段行程会跨进午/晚餐窗时，先把这顿饭的时间留出来。
+            # 只有真实餐饮点（category=food）才算覆盖，避免出现「餐厅 + 用餐块」两顿饭。
+            # 先算可行性、通过后再落实用餐块：否则后续站点被时间窗丢弃时，
+            # 会留下一个孤零零的「晚餐占位」挂在当天最后（实测 Day2 15:41 出现晚餐）。
+            due = None if p.category == "food" else _meal_before(cur, covered_meals)
+            cursor = cur if due is None else due[1] + due[2]
+            arrive = cursor + t + buffer
+            wait = 0
             if p.category == "food":
                 # 餐窗对齐（与求解器约束同口径）：宁可早到店休息，也不把午饭排到 15:00。
                 # 放不进任何餐窗就丢弃该点（不计入 stops），与时间窗违规同一条路径。
@@ -554,6 +849,8 @@ def _build_plan(req: SolveRequest, daily: list[list[PoiInput]], start_day_iso: s
                 if aligned is None:
                     _build_plan_dropped.append(p.id)
                     continue
+                # 对齐带来的等待必须单独记时，否则校验器的链路重算会对不上
+                wait = max(0, aligned - arrive)
                 arrive = aligned
             leave = _round_up30(arrive + p.stay_minutes)
             # 时间窗兜底：本函数按顺序重新推算时刻（不读求解器的 CumulVar），
@@ -565,6 +862,18 @@ def _build_plan(req: SolveRequest, daily: list[list[PoiInput]], start_day_iso: s
                 # 记录到函数级列表（_build_plan 没有 dropped 形参，用局部收集后并入 stats）
                 _build_plan_dropped.append(p.id)
                 continue
+            # 不排到深夜：21:00 之后结束的站点不如不放（第二天还有行程）
+            if leave > to_min(PARAMS.day_end):
+                _build_plan_dropped.append(p.id)
+                continue
+            # 可行性确认后再落实用餐块与本站点，避免孤儿用餐占位
+            if due is not None:
+                key, at, minutes = due
+                stops.append(_meal_stop(
+                    len(stops) + 1, key, at, minutes, at - cur,
+                    prev.name_zh if prev is not None else day_start_name,
+                ))
+                covered_meals.add(key)
             seq = len(stops) + 1
             walk_total += t if mode == "walking" else 0
             walk_total += _walk_of(p)
@@ -576,18 +885,64 @@ def _build_plan(req: SolveRequest, daily: list[list[PoiInput]], start_day_iso: s
                 "stay_minutes": p.stay_minutes, "walk_minutes": _walk_of(p),
                 "travel": {"mode": mode, "minutes": t, "distance_m": int(distance_m),
                            "from": "origin" if prev is None else f"poi_{prev.id}",
-                           "from_zh": req.origin_name if prev is None else prev.name_zh,
-                           "to_zh": p.name_zh, "estimated": estimated},
+                           "from_zh": day_start_name if prev is None else prev.name_zh,
+                           "to_zh": p.name_zh, "estimated": estimated,
+                           "buffer_minutes": buffer, "wait_minutes": wait},
                 "ticket_cny": p.ticket_cny, "ticket_note": None, "ticket_known": p.ticket_known,
                 "citations": [], "warnings": [], "locked": p.locked,
             })
+            if p.category == "food":
+                key = _meal_key_at(arrive)
+                if key is not None:
+                    covered_meals.add(key)
+            # 本站结束后正好到饭点 → 把用餐补在下一段之前（不是插在本站之前）
+            if p.category != "food":
+                post = _meal_after(leave, covered_meals)
+                if post is not None:
+                    key, at, minutes = post
+                    stops.append(_meal_stop(len(stops) + 1, key, at, minutes,
+                                            at - leave, p.name_zh))
+                    covered_meals.add(key)
+                    cur = at + minutes
+                    continue
             cur = leave
             prev = p
+
+        # ---- 返程段：末站 → 当日终点锚点（闭环的可见证据）----
+        # 这一段就是"从哪开始就到哪结束"的收尾：单城回到落脚城区，
+        # 过渡日直接接驳到下一城（如"阳朔玩完搭车去柳州"）。
+        # 没有它，报告里最后一项永远停在某个景点，用户不知道还要怎么回去。
+        return_leg: dict | None = None
+        if anchor is not None and stops and (anchor.end_lat or anchor.end_lng):
+            last_stop_poi = prev
+            if last_stop_poi is not None:
+                r_min, r_mode, r_est = _anchor_leg(
+                    req, lat=last_stop_poi.lat, lng=last_stop_poi.lng,
+                    city=getattr(last_stop_poi, "city", "") or "",
+                    to_lat=anchor.end_lat, to_lng=anchor.end_lng, to_city=anchor.end_city)
+                r_dist = haversine_m(last_stop_poi.lat, last_stop_poi.lng,
+                                     anchor.end_lat, anchor.end_lng)
+                r_arrive = cur + r_min + buffer
+                cur = r_arrive
+                walk_total += r_min if r_mode == "walking" else 0
+                day_cost += _leg_cost(r_mode, r_dist, heads, r_est)
+                return_leg = {
+                    "mode": r_mode, "minutes": r_min, "distance_m": int(r_dist),
+                    "from_zh": last_stop_poi.name_zh, "to_zh": anchor.end_name,
+                    "arrive": to_hhmm(r_arrive), "estimated": r_est,
+                    "buffer_minutes": buffer,
+                }
         total_cost += day_cost
         days_out.append({
             "day_index": d_index, "date": (base + _timedelta(days=d_index - 1)).isoformat(),
             "start_time": req.start_time, "end_time": to_hhmm(cur), "walk_minutes": walk_total,
             "cost_cny": day_cost, "stops": stops,
+            # 闭环信息（前端/解释文本据此渲染"当日动线"与"返程"）
+            "day_start": day_start_name,
+            "day_end": anchor.end_name if anchor is not None else "",
+            "loop": bool(anchor is not None and anchor.is_loop),
+            "transition": bool(anchor is not None and anchor.is_transition),
+            "return_leg": return_leg,
         })
     return {"days": days_out, "_dropped": _build_plan_dropped}
 
@@ -643,11 +998,15 @@ def solve(req: SolveRequest, pois: list[PoiInput]) -> SolveOutcome:
     buckets = split_days(req, candidates)
     daily: list[list[PoiInput]] = []
     dropped: list[int] = []
+    # 闭环锚点：先按分日结果算出每天的起止锚点，再逐日排程。
+    # 必须"先分桶再算锚点"——锚点依赖每天最后一个景点所在城市（当天玩到哪落脚在哪）。
+    anchors = day_anchors(req, buckets) if req.close_loop else []
     for d_index, subset in enumerate(buckets, start=1):
         if not subset:
             daily.append([])
             continue
-        ordered, day_dropped, _timeout = _route_one_day(req, subset, d_index, walk_cap)
+        anchor = anchors[d_index - 1] if d_index - 1 < len(anchors) else None
+        ordered, day_dropped, _timeout = _route_one_day(req, subset, d_index, walk_cap, anchor)
         dropped.extend(day_dropped)
         if ordered is None:
             return SolveOutcome(False, f"day_{d_index}_infeasible", {}, {**stats, "solve_ms": int((time.monotonic() - started) * 1000), "dropped": dropped})
@@ -657,7 +1016,9 @@ def solve(req: SolveRequest, pois: list[PoiInput]) -> SolveOutcome:
     if reason:
         return SolveOutcome(False, reason, {}, {**stats, "solve_ms": int((time.monotonic() - started) * 1000), "dropped": dropped})
 
-    plan = _build_plan(req, daily, req.start_date)
+    # 顺序可能被求解器调整（末站未必是原分桶的最后一个），按**实际顺序**重算锚点。
+    final_anchors = day_anchors(req, daily) if req.close_loop else []
+    plan = _build_plan(req, daily, req.start_date, anchors=final_anchors)
     # 顺序推算阶段因时间窗被跳过的点位，并入 dropped（对外可见，不静默丢弃）
     plan_dropped = plan.pop("_dropped", []) or []
     if plan_dropped:

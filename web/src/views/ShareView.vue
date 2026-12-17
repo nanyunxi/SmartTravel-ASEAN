@@ -134,7 +134,7 @@ async function share() {
         <router-link class="share__svclink" :to="{ path: '/services', query: { from: route.fullPath } }">
           <Icon name="flag" :size="12" /> {{ $t('services.footerLink') }}
         </router-link>
-        <p class="demo-note">{{ $t('app.demoNote') }}</p>
+        <p class="demo-note">{{ $t(USE_HTTP ? 'app.liveNote' : 'app.demoNote') }}</p>
       </div>
 
       <!-- 底部悬浮胶囊操作栏（与 TabBar 同款材质）：保存离线 / 分享 / 开始规划 -->

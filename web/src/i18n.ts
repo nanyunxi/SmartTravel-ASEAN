@@ -13,29 +13,42 @@ export function initialLocale(): Locale {
   return 'vi-VN'
 }
 
+const messages = {
+  'zh-CN': zhCN,
+  en,
+  'vi-VN': viVN,
+  'th-TH': thTH
+}
+
 export const i18n = createI18n({
   legacy: false,
   locale: initialLocale(),
   fallbackLocale: 'en',
   silentFallbackWarn: false,
   silentTranslationWarn: false,
-  /* 缺 key 策略：开发环境直接报错；生产回退 en 并打 warning。
+  /* 缺 key 策略：任何环境都只记录日志，绝不 throw。
+     历史教训（2026-12）：开发态曾在这里 throw，导致一个缺失的选型文案把
+     AskCard 渲染打崩、整条行程规划链路卡死。文案缺失属于内容问题，不应
+     升级为运行时异常。key 缺失由 npm run typecheck 的 check-i18n-keys 静态
+     校验在提交前拦截，这里只做兜底告警。
      th-TH 内容层仅 common/chat/errors（界面壳 app/nav/lang 保持泰语），其余回退 en 属预期（界面已标注）。
      注意 vue-i18n 隐式回退链 th-TH→th 会再次调用 missing，两种写法都放行。 */
   missing: (locale: string, key: string) => {
     if ((locale === 'th-TH' || locale === 'th') && !/^(common|chat|errors|lang|nav|app)\./.test(key)) return
-    if (import.meta.env.DEV) {
-      console.error(`[i18n] missing key: ${locale}.${key}`)
-      throw new Error(`[i18n] missing key: ${locale}.${key}`)
+    const msg = `[i18n] missing key: ${locale}.${key}`
+    if (import.meta.env.DEV) console.error(msg)
+    else console.warn(`${msg} — fallback en`)
+    /* 返回 en 的对应文案，避免界面直接露出原始 key（如 ask.time.opt.1000）。
+       th-TH 等部分语言包依赖这一回退。取不到时返回空串，让按钮留空也不要露出 key。 */
+    const enTable = messages.en as Record<string, unknown>
+    let node: unknown = enTable
+    for (const part of key.split('.')) {
+      if (node == null || typeof node !== 'object') { node = undefined; break }
+      node = (node as Record<string, unknown>)[part]
     }
-    console.warn(`[i18n] missing key: ${locale}.${key} — fallback en`)
+    return typeof node === 'string' ? node : ''
   },
-  messages: {
-    'zh-CN': zhCN,
-    en,
-    'vi-VN': viVN,
-    'th-TH': thTH
-  }
+  messages
 })
 
 export function setLocale(locale: Locale) {

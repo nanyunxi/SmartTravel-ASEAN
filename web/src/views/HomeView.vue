@@ -2,7 +2,7 @@
 import { computed, onBeforeUnmount, onMounted, ref } from 'vue'
 import { useRouter } from 'vue-router'
 import { useI18n } from 'vue-i18n'
-import { api } from '@/api/client'
+import { api, USE_HTTP } from '@/api/client'
 import { useAuthStore } from '@/stores/auth'
 import Icon from '@/components/Icon.vue'
 import LangSwitch from '@/components/LangSwitch.vue'
@@ -17,6 +17,8 @@ import bannerWebp from '@/assets/images/home/banner-guangxi-full-1600.webp'
 
 const router = useRouter()
 const { t, locale } = useI18n()
+/* 徽标随运行模式切换：真实后端模式不能再显示"前端演示模式"（BUG-06） */
+const modeNote = computed(() => t(USE_HTTP ? 'app.liveNote' : 'app.demoNote'))
 const auth = useAuthStore()
 const text = ref('')
 const showCitySearch = ref(false)
@@ -324,7 +326,7 @@ onBeforeUnmount(() => {
         </div>
       </section>
 
-      <p class="demo-note" v-html="t('app.demoNote')"></p>
+      <p class="demo-note" v-html="modeNote"></p>
     </main>
   </div>
 </template>

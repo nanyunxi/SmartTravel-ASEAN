@@ -95,6 +95,13 @@ const editorOrigin = computed<DayOrigin | null>(() => {
 onMounted(() => plan.load(Number(route.params.id)))
 watch(() => it.value?.id, () => { checkinDone.value = false })
 
+/* 顶栏返回：深链打开（分享/刷新/外部跳入）时没有上一页，
+   直接 router.back() 会退出应用。有历史才回退，否则回行程主页。 */
+function goBack() {
+  if (window.history.state && window.history.state.back != null) router.back()
+  else void router.push('/trips')
+}
+
 /* ---- 今天视图：按当前时间在当天停留点序列中定位「正在/接下来」 ----
    到离时刻是求解/本地重排的估算值，迷你条永远标注「按方案估算时刻」。 */
 const nowMin = ref(0)
@@ -358,7 +365,7 @@ function backToChat() {
     <!-- 内容 -->
     <div v-else class="itin">
       <header class="topbar itin__top">
-        <button class="topbar__back" @click="router.back()"><Icon name="back" :size="16" /></button>
+        <button class="topbar__back" @click="goBack"><Icon name="back" :size="16" /></button>
         <div class="topbar__title">{{ it.title }}</div>
         <span class="tag tag--ghost num">v{{ it.version }}</span>
       </header>
@@ -527,7 +534,7 @@ function backToChat() {
 
         <p v-if="unplannedCount" class="itin__unplanned">{{ $t('itinerary.unplanned', { n: unplannedCount }) }}</p>
 
-        <p class="demo-note">{{ $t('app.demoNote') }}</p>
+        <p class="demo-note">{{ $t(USE_HTTP ? 'app.liveNote' : 'app.demoNote') }}</p>
       </div>
 
       <!-- 操作栏 -->

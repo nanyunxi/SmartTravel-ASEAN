@@ -1,10 +1,17 @@
 {
   "explain.summary": "Đã xếp lịch {days} ngày, {stops} điểm.",
   "explain.day": "Ngày {n}: {names} ({count} điểm)",
+  "explain.day.loop": "Ngày {n} (xuất phát {start}, về lại {end}): {names}",
+  "explain.day.transition": "Ngày {n} (xuất phát {start}, tối nghỉ tại {end}): {names}",
+  "explain.return_leg": "Sau khi kết thúc ngày, quay về {to} ({mode}, khoảng {minutes} phút).",
+  "explain.return_leg.transition": "Kết thúc điểm hôm nay, di chuyển đến {to} ({mode}, khoảng {minutes} phút) để tiện cho ngày mai.",
   "explain.trust.validated": "Mọi khung giờ đều có căn cứ chính thức cứng.",
   "explain.trust.unverified": "Có đoạn ước tính, đã đánh dấu tại chỗ — hãy xác nhận tại hiện trường.",
   "explain.trust.reference": "Một số khung giờ là giá trị bảo thủ từ nhiều nguồn — nên xác nhận tại chỗ.",
   "explain.trust.empty": "Không xếp được điểm nào trong các ràng buộc hiện tại. Hãy nới ngân sách, giới hạn đi bộ hoặc khoảng ngày.",
+  "explain.trust.failed": "Các điểm xếp được theo ràng buộc không qua kiểm tra — hãy điều chỉnh như hướng dẫn dưới đây rồi tạo lại.",
+  "explain.trust.offline_saved": "Lịch trình này được lưu ngoại tuyến nên một phần dữ liệu chưa kiểm tra được — hãy kiểm tra lại khi đến nơi.",
+  "explain.trust.draft": "Đây là bản nháp chưa kiểm tra — hãy xác nhận trước khi sử dụng.",
   "explain.leg": "Từ {from} đến {to}, {mode} khoảng {minutes} phút.",
   "explain.ticket": "Vé {ticket} tệ.",
   "explain.unknown_ticket": "Giá vé chưa có căn cứ công khai, hãy xác nhận tại hiện trường.",
@@ -65,5 +72,14 @@
   "lodging.reco.adopted": "Xong — ở theo gợi ý: {raw}. Có thể đổi bất cứ lúc nào.",
   "confirm.addMore.hint": "Được — cứ nói điểm bạn muốn thêm (vd \"tôi cũng muốn đi động Ngũ Sắc\"), hoặc trả lời \"tạo luôn\".",
   "confirm.supplement.ok": "Đã thêm {names} vào danh sách nhất định đi. Kế hoạch cập nhật ở thẻ dưới — xác nhận để tạo.",
-  "confirm.supplement.unknown": "Tôi chưa khớp được điểm đó. Hãy nói tên danh thắng (vd \"động Ngũ Sắc\"), hoặc trả lời \"tạo luôn\"."
+  "confirm.supplement.unknown": "Tôi chưa khớp được điểm đó. Hãy nói tên danh thắng (vd \"động Ngũ Sắc\"), hoặc trả lời \"tạo luôn\".",
+  "qa.citation.label": "Nguồn",
+  "qa.citation.source": "Từ: {source}",
+  "qa.citation.updated": "Cập nhật {date}",
+  "qa.citation.conflict": "Có nguồn khác đang chờ kiểm chứng",
+  "qa.no_data": "Chưa có nguồn đáng tin cậy cho câu này nên tôi không đoán bừa.",
+  "qa.weather_fallback": "Hiện mình chưa tra được thời tiết trực tiếp, bạn nên xem dự báo trước khi đi nhé.",
+  "qa.continue": "Quay lại câu hỏi vừa nãy — trả lời trực tiếp là tiếp tục được.",
+  "chat.greeting": "Chào bạn! Tôi là trợ lý lập kế hoạch — cứ nói nhu cầu của bạn (số ngày / chỗ ở / tuyến đường).",
+  "chat.travel.fallback": "Câu này tôi chưa trả lời chắc chắn được. Thông thường nên chuẩn bị quần áo theo mùa, mang theo áo mưa và xem dự báo thời tiết trước khi đi. Bạn cho tôi biết thành phố và ngày đi, tôi sẽ nói cụ thể hơn — hoặc tôi có thể đưa vào lịch trình."
 }

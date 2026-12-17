@@ -131,6 +131,21 @@ def list_conflict_options(db: Session, slots: SlotsIn, reason: str = "infeasible
 
 # ---------------- 解释 / 翻译 ----------------
 
+#: 交通方式 → 各语种的用户可读说法（不给用户看 walking/rail 这种内部码）。
+_MODE_LABELS: dict[str, dict[str, str]] = {
+    "walking": {"zh-CN": "步行", "en": "on foot", "vi-VN": "đi bộ", "th-TH": "เดิน"},
+    "transit": {"zh-CN": "乘车", "en": "by public transport", "vi-VN": "đi xe", "th-TH": "โดยสารรถ"},
+    "rail": {"zh-CN": "乘高铁/动车", "en": "by rail", "vi-VN": "tàu cao tốc", "th-TH": "รถไฟ"},
+    "driving": {"zh-CN": "打车/自驾", "en": "by car", "vi-VN": "đi xe hơi", "th-TH": "รถยนต์"},
+}
+
+
+def _mode_label(mode: str | None, locale: str) -> str:
+    """把内部交通码翻成用户可读说法；未知方式按"乘车"兜底。"""
+    row = _MODE_LABELS.get(str(mode or "transit"), _MODE_LABELS["transit"])
+    return row.get(locale, row["zh-CN"])
+
+
 def render_explanation(db: Session, plan: dict, slots: SlotsIn, locale: str, status: str | None = None) -> dict:
     """受控模板渲染解释文本；数字全部由 plan 注入。返回 {text, citations}。
 
@@ -141,18 +156,45 @@ def render_explanation(db: Session, plan: dict, slots: SlotsIn, locale: str, sta
     """
     from app.agent.prompts import templates
 
-    stops = sum(len(d.get("stops", [])) for d in plan.get("days", []))
+    # 站点计数不含"用餐占位"：那是时间预留，不是景点（否则「共 5 站」会把午餐算成景点）
+    stops = sum(1 for d in plan.get("days", []) for s in d.get("stops", [])
+                if s.get("category") != "meal")
     text = templates.render("explain.summary", locale, days=len(plan.get("days", [])), stops=stops)
     day_lines = []
     for day in plan.get("days", []):
+        day_stops = day.get("stops", [])
         names = " → ".join(
             (s.get("name_zh") if locale == "zh-CN" else s.get("name_vi") or s.get("name_en") or s.get("name_zh"))
-            for s in day.get("stops", [])
+            for s in day_stops
         )
-        day_lines.append(templates.render("explain.day", locale, n=day.get("day_index"), names=names,
-                                          count=len(day.get("stops", []))))
+        count = len([s for s in day_stops if s.get("category") != "meal"])
+        start_name = day.get("day_start") or ""
+        end_name = day.get("day_end") or ""
+        # 闭环/过渡日：把"从哪出发、到哪收尾"写进日报，用户一眼看懂动线
+        # （公开行程报告的通行写法：Day1 桂林市区，住桂林 → Day2 桂林→阳朔，住阳朔）。
+        if day.get("transition") and start_name and end_name:
+            day_lines.append(templates.render("explain.day.transition", locale, n=day.get("day_index"),
+                                              start=start_name, end=end_name, names=names, count=count))
+        elif day.get("loop") and start_name and end_name:
+            day_lines.append(templates.render("explain.day.loop", locale, n=day.get("day_index"),
+                                              start=start_name, end=end_name, names=names, count=count))
+        else:
+            day_lines.append(templates.render("explain.day", locale, n=day.get("day_index"), names=names,
+                                              count=count))
     if day_lines:
         text = text + " " + "; ".join(day_lines) + "."
+    # 返程段：让"从哪开始就到哪结束"有可见证据（用户不用自己琢磨怎么回去）
+    return_lines = []
+    for day in plan.get("days", []):
+        leg = day.get("return_leg")
+        if not leg:
+            continue
+        key = "explain.return_leg.transition" if day.get("transition") else "explain.return_leg"
+        return_lines.append(templates.render(
+            key, locale, to=leg.get("to_zh", ""),
+            mode=_mode_label(leg.get("mode"), locale), minutes=leg.get("minutes", 0)))
+    if return_lines:
+        text = text + " " + " ".join(return_lines)
     if status is None:
         status = "validated"
         for day in plan.get("days", []):

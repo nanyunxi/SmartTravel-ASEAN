@@ -272,6 +272,13 @@ function loadMore() {
 }
 
 function goBack() {
+  /* 有浏览器历史说明是从上级（目的地列表/城市页）下钻来的，
+     router.back() 能回到真实来路——包括从搜索结果、足迹地图等入口进入的情况。
+     深链直达（刷新/外部跳入）没有历史，才回退到固定父级。 */
+  if (window.history.state && window.history.state.back != null) {
+    router.back()
+    return
+  }
   if (!city.value) return
   void router.push(isUrbanAggregate.value || !district.value
     ? { path: '/destinations' }

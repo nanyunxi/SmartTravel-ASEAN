@@ -350,6 +350,30 @@ def is_agreement(text: str) -> bool:
     return bool(_AGREE_RE.match(t))
 
 
+#: 「我还没定 / 你替我定」类应答（不是同意，但同样表示"别再问我这一项"）。
+#: 与 is_agreement 分开：这里用**非锚定**匹配，因为用户常把它跟别的话连说，
+#: 例如「还没定，你推荐」——锚定的同意正则匹配不到整句。
+_DEFER_PATTERNS = (
+    r"还没定|没定|还没想好|没想好|还没想|没想|不确定|不知道|不清楚",
+    r"你推荐|你帮我推荐|你来定|你定|看你的|听你的|随你|随便|都行|无所谓|不挑",
+)
+_DEFER_RE = re.compile("|".join(_DEFER_PATTERNS), re.IGNORECASE)
+
+
+def is_defer_answer(text: str) -> bool:
+    """用户在追问下表示「这一项我拿不定主意，你定吧」。
+
+    用途：把「还没定，你推荐」这类回答**留在当前追问**上——否则它会被
+    IntentRouter 的推荐信号命中，整轮被带去景点推荐流，追问上下文直接丢失
+    （实测：问「几点出发」答「还没定，你推荐」→ 弹出景点推荐卡 + 又问城市，
+    且再答「按你推荐的来」仍重复推同一份，用户被卡死）。
+    """
+    t = (text or "").strip()
+    if not t or len(t) > 20:
+        return False
+    return bool(_DEFER_RE.search(t))
+
+
 # ---------------- 归一化 ----------------
 
 def normalize_provided(raw: Iterable[Any] | None) -> set[str]:

@@ -109,6 +109,8 @@ function updatePreview() {
 
 function beginPress(e: PointerEvent, stopIndex: number, poiId: number) {
   if (!props.editable || drag.value) return
+  /* 用餐占位（poi_id < 0）是求解器插入的固定时段，不参与拖拽换序/删除 */
+  if (poiId < 0) return
   if ((e.target as HTMLElement).closest('.tile__more, a, input')) return
   const el = e.currentTarget as HTMLElement
   const sx = e.clientX

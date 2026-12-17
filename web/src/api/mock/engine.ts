@@ -668,6 +668,11 @@ export function conflictOptions(slots: Slots, reason: 'budget' | 'walk', over: n
   if (less.infeasible) {
     less = solve(slots, { dropIds, relaxBudget: true, relaxWalk: true })
   }
+  /* BUG-05：方案一不得把站点删空。与后端 conflict_options 的 min_stops 下限对齐——
+     预算极紧时若已无站可删仍不可行，就不再给这个"0 站方案"，避免用户点出一条空行程。 */
+  const minStops = Math.max(1, slots.days)
+  const lessStopCount = less.plan.days.reduce((s, d) => s + d.stops.length, 0)
+  const lessUsable = !less.infeasible && lessStopCount >= minStops
   const lessRelax = [
     '兴趣（减少站点）',
     ...(less.stats.relaxations.includes('预算上限') ? ['预算上限'] : []),
@@ -675,18 +680,34 @@ export function conflictOptions(slots: Slots, reason: 'budget' | 'walk', over: n
   ]
   const droppedNames = dropIds.map(id => poiById(id)?.name_zh ?? String(id))
   const moreCost = more.plan.days.reduce((s, d) => s + d.cost_cny, 0)
-  const options: ConflictOption[] = [
-    {
+  /* BUG-04：文案里的 ¥{n} 必须与卡片显示的方案总价同口径。
+     extra_cost 是"超出预算的金额" = 方案总价 − 预算，不能拿求解器的原始 over
+     （那是未放宽前的估算，和最终方案对不上，曾出现"超 ¥1026 / 总价 ¥526"自相矛盾）。 */
+  const extraCost = slots.budget_cny != null ? Math.max(0, moreCost - slots.budget_cny) : over
+  const moreUsable = more.plan.days.some(d => d.stops.length > 0)
+  const options: ConflictOption[] = []
+  if (lessUsable) {
+    options.push({
       key: 'less', title_key: 'conflict.less.title', desc_key: reason === 'budget' ? 'conflict.less.budget' : 'conflict.less.walk',
       stats: { dropped: droppedNames, relaxations: lessRelax },
       plan: less.plan
-    },
-    {
+    })
+  }
+  if (moreUsable) {
+    options.push({
       key: 'more', title_key: 'conflict.more.title', desc_key: reason === 'budget' ? 'conflict.more.budget' : 'conflict.more.walk',
-      stats: { extra_cost: reason === 'budget' ? Math.max(over, moreCost - (slots.budget_cny ?? 0)) : undefined, taxi_legs: reason === 'walk' ? more.plan.days.flatMap(d => d.stops).filter(s => s.travel?.mode === 'driving').length : undefined, relaxations: reason === 'budget' ? ['预算上限'] : ['体力上限（改打车）'] },
+      stats: { extra_cost: reason === 'budget' ? extraCost : undefined, taxi_legs: reason === 'walk' ? more.plan.days.flatMap(d => d.stops).filter(s => s.travel?.mode === 'driving').length : undefined, relaxations: reason === 'budget' ? ['预算上限'] : ['体力上限（改打车）'] },
       plan: more.plan
-    }
-  ]
+    })
+  }
+  if (!options.length) {
+    /* 两套放宽都不可行：给一条无 plan 的说明项（与后端同口径），不产出空行程 */
+    options.push({
+      key: 'less', title_key: 'conflict.none.title', desc_key: 'conflict.none.desc',
+      stats: { relaxations: [] },
+      plan: { days: [], unplanned: [] } as ConflictOption['plan']
+    })
+  }
   return { options, reason_key: reason === 'budget' ? 'conflict.reason.budget' : 'conflict.reason.walk' }
 }
 

@@ -37,6 +37,11 @@ FACT_SIGNALS = [
     r"多少钱", r"票价", r"价格", r"几点", r"开放", r"营业", r"关门", r"开门",
     r"门票", r"末班", r"首班", r"班车", r"怎么去", r"怎么走", r"在哪里",
     r"多少钱一人", r"有没有.{0,6}(票|服务|人员)",
+    # 口语化票务问法（「兴坪要票不」「西街收钱吗」原先匹配不到，掉进排程链路）。
+    r"要票", r"要门票", r"收门票", r"收钱", r"收费", r"免票", r"免费吗",
+    # 天气/气候类（「什么时候结束雨季」「什么时候不下雨」）：走问答轨查天气/联网，
+    # 不能被当成规划请求反复追问出发地（实测缺陷）。
+    r"下雨", r"雨季", r"降雨", r"降水", r"气候", r"不下雨", r"什么时候.{0,6}(雨季|下雨|降雨|降水)",
 ]
 
 # 规划类信号（主对象是具体目的地行程）
@@ -75,6 +80,25 @@ PLAN_CHITCHAT_SIGNALS = [
     r"好玩吗|值得去吗|适合.{0,10}吗|冷不冷|热不热|天气怎么样|天气如何",
     r"带老人|带小孩|带娃|亲子适合|老人能去",
     r"(安全|危险)吗",
+]
+# 旅行常识闲聊（规范 B 扩展）：不依赖台账、也没有具体数字的旅行建议类问题。
+# 典型实测：「需要带羽绒服吗」——既没有事实信号也没有规划信号，旧实现会掉进
+# 槽位抽取，被当成「没听懂」反复追问目的地，用户体感就是「它只肯回答排程」。
+# 这类问题走**对话轨**：由 LLM 结合上下文与实时天气组织建议，答完再拉回规划。
+# 注意判定顺序在 PLAN_CHITCHAT 之后（「冷不冷」仍走天气台账），且带数值型
+# 规划字段的句子（「2 个人要带什么」）不算闲聊，交给抽取。
+TRAVEL_CHAT_SIGNALS = [
+    r"(需要|要|要不要|得|用不用|用不必).{0,4}(带|准备|穿)",
+    r"(带|穿|准备).{0,4}(羽绒服|外套|冲锋衣|雨衣|雨伞|防晒|帽子|墨镜|鞋|药品|药|证件|现金|充电|插头|驱蚊)",
+    r"穿什么|穿啥|怎么穿|带什么|需要带什么",
+    r"(几月|什么时候|什么季节|哪个季节).{0,8}(去|来|最好|合适|适合|好玩)",
+    r"最佳(季节|时间|月份)|旺季|淡季",
+    r"(适合|能不能|可以).{0,8}(老人|小孩|孩子|亲子|孕妇|婴儿)",
+    r"(注意事项|注意什么|有什么要注意|要小心)",
+    r"(语言|英语|中文|沟通).{0,6}(通|行|方便|吗)",
+    r"(支付宝|微信支付|刷卡|现金|支付|付款)",
+    r"(签证|免签|入境|护照|海关)",
+    r"(第一次|初次).{0,6}(去|来)",
 ]
 # 纯问候：「你好」「在吗」。**整句必须只是问候**（长度与锚点双卡）——
 # 「你好，帮我规划桂林三天」是规划请求，不能被问候分支吃掉。
@@ -150,7 +174,7 @@ class IntentRouter:
                             payload={"kind": self._chat_kind(text)})
 
     def _chat_kind(self, text: str) -> str:
-        """general_chat 的细分（规范 B）：identity / plan_chitchat / off_topic / 空串。
+        """general_chat 的细分（规范 B）：identity / plan_chitchat / travel_chat / off_topic / 空串。
 
         fsm 收到非空 kind 时**短路返回**：不走抽取、不走追问轮次计数、不动 slots——
         「你是什么模型」掉进槽位抽取会被当成「抽不出东西的文本」，触发
@@ -161,7 +185,13 @@ class IntentRouter:
         if self._any(OFF_TOPIC_SIGNALS, text):
             return "off_topic"
         if self._any(PLAN_CHITCHAT_SIGNALS, text):
-            return "plan_chitchat"
+            # 「预算三百，带老人」是规划输入（有明确数值/预算），不是事实闲聊；
+            # 但「西街适合老人吗」只是问台账属性，没有数值型规划字段——仍走问答轨。
+            # 用「数值型字段信号」而非 has_any_slot_signal（后者把「老人」当偏好，误伤）。
+            if not self._has_numeric_slot_signal(text):
+                return "plan_chitchat"
+        if self._any(TRAVEL_CHAT_SIGNALS, text) and not self._has_numeric_slot_signal(text):
+            return "travel_chat"
         if self._any(GREETING_SIGNALS, text):
             return "greeting"
         return ""
@@ -179,6 +209,20 @@ class IntentRouter:
 
     def _any(self, patterns: list[str], text: str) -> bool:
         return any(re.search(p, text) for p in patterns)
+
+    @staticmethod
+    def _has_numeric_slot_signal(text: str) -> bool:
+        """是否带有**数值型/明确**规划字段（天数 / 人数 / 预算 / 日期）。
+
+        用于把「预算三百，带老人」这类规划输入从句子的 plan_chitchat 判定里排除；
+        不能用 slot_policy.has_any_slot_signal——它把「老人」当兴趣偏好，
+        会误伤「西街适合老人吗」这类纯事实询问。
+        """
+        return bool(
+            re.search(r"\d+\s*(天|日|人|个|块|元|百|千|万)|[一二两三四五六七八九十]+\s*(天|人|个|百|千)", text)
+            or re.search(r"预算|花费|多少钱|块钱", text)
+            or re.search(r"\d{4}-\d{1,2}-\d{1,2}|\d{1,2}月\d{1,2}[日号]", text)
+        )
 
     def _signal_count(self, text: str) -> int:
         return sum(1 for group in (ADJUST_SIGNALS, FACT_SIGNALS, PLAN_SIGNALS, RECOMMEND_SIGNALS)

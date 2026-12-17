@@ -16,6 +16,8 @@ const { t } = useI18n()
 const auth = useAuthStore()
 
 const isStay = computed(() => props.stop.category === 'hotel')
+/* 用餐占位（求解器插入的午餐/晚餐）：没有地址、没有门票、不需要导航 */
+const isMeal = computed(() => props.stop.category === 'meal')
 const name = computed(() => poiName(props.stop, auth.locale))
 const address = computed(() => placeLine(props.stop.address_zh))
 const located = computed(() => stopLocated(props.stop))
@@ -24,6 +26,7 @@ const TYPE_ICON: Record<string, string> = {
   scenic: 'mountain',
   market: 'shop',
   food: 'food',
+  meal: 'food',
   hotel: 'bed',
   transport: 'bus'
 }
@@ -75,8 +78,10 @@ function splitCity(address: string): string | undefined {
   <article class="tile" :id="`stop-${stop.poi_id}`">
     <div class="tile__head">
       <span v-if="isStay" class="tile__tag">{{ $t('itinerary.stayTag') }}</span>
+      <span v-else-if="isMeal" class="tile__tag">{{ $t('itinerary.mealTag') }}</span>
       <h3 class="tile__name">{{ name }}</h3>
       <a
+        v-if="!isMeal"
         class="tile__map"
         :href="mapLinks.amap"
         target="_blank" rel="noopener"
@@ -86,6 +91,7 @@ function splitCity(address: string): string | undefined {
         <Icon name="pin" :size="15" />
       </a>
       <a
+        v-if="!isMeal"
         class="tile__map"
         :href="mapLinks.google"
         target="_blank" rel="noopener"
@@ -95,7 +101,7 @@ function splitCity(address: string): string | undefined {
         <Icon name="globe" :size="15" />
       </a>
       <button
-        v-if="editable"
+        v-if="editable && !isMeal"
         class="tile__more"
         type="button"
         :aria-label="$t('itinerary.more')"
@@ -105,7 +111,7 @@ function splitCity(address: string): string | undefined {
       </button>
     </div>
 
-    <div v-if="stop.travel" class="tile__leg" :class="{ 'tile__leg--est': stop.travel.estimated }">
+    <div v-if="stop.travel && !isMeal" class="tile__leg" :class="{ 'tile__leg--est': stop.travel.estimated }">
       <Icon :name="legIcon" :size="12" />
       <span class="tile__legtext">
         {{ $t('itinerary.from') }}「{{ stop.travel.from_zh }}」{{ $t(legMode) }}
@@ -115,13 +121,14 @@ function splitCity(address: string): string | undefined {
       <span v-if="stop.travel.estimated" class="tag tag--ghost">{{ $t('itinerary.estimated') }}</span>
     </div>
 
-    <div v-if="stayText || ticketText" class="tile__meta">
+    <div v-if="isMeal || stayText || ticketText" class="tile__meta">
       <span class="tile__type"><Icon :name="typeIcon" :size="12" /></span>
+      <span v-if="isMeal" class="tile__metaitem">{{ $t('itinerary.mealBreak') }}</span>
       <span v-if="stayText" class="tile__metaitem">{{ stayText }}</span>
       <span v-if="ticketText" class="tile__metaitem tile__metaitem--ticket">{{ ticketText }}</span>
     </div>
 
-    <div class="tile__foot">
+    <div v-if="!isMeal" class="tile__foot">
       <span class="tile__addr" lang="zh-CN">{{ address }}</span>
       <span class="tile__loc" :class="located ? 'tile__loc--on' : 'tile__loc--off'">
         {{ located ? $t('itinerary.located') : $t('itinerary.notLocated') }}

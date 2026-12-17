@@ -64,6 +64,17 @@ export const useNavigationStore = defineStore('navigation', () => {
     try { sessionStorage.setItem(STORAGE_KEY, JSON.stringify(stacks.value)) } catch { /* 内存态仍可用 */ }
   }
 
+  /* 按 routeChain 重建栈时，保留已有条目的滚动位置。
+     原实现一律写 scrollY: 0：每次从城市页下钻到区县/景点，`!from?.name`
+     或 `!current.length` 分支会重建整条链，把之前 saveScroll 记下的父级
+     位置抹成 0——用户返回上级时跳回顶部，这就是「返回栈偶尔不对」的另一根因。 */
+  function chainEntries(route: RouteLocationNormalizedLoaded, current: NavigationEntry[]): NavigationEntry[] {
+    return routeChain(route).map(fullPath => {
+      const existing = current.find(item => item.fullPath === fullPath)
+      return existing ?? { fullPath, scrollY: 0 }
+    })
+  }
+
   function record(route: RouteLocationNormalizedLoaded, from?: RouteLocationNormalizedLoaded) {
     // 登录 / 注册 / 后台这类无标签栏的路由不属于任何标签页，不记入标签返回栈；
     // 否则登录成功（replace 回原页）后，点「首页」会被 lastPath 带回登录页
@@ -73,13 +84,13 @@ export const useNavigationStore = defineStore('navigation', () => {
     const current = stacks.value[tab]
     const existingIndex = current.findIndex(item => item.fullPath === route.fullPath)
     if (!from?.name) {
-      stacks.value[tab] = routeChain(route).map(fullPath => ({ fullPath, scrollY: 0 }))
+      stacks.value[tab] = chainEntries(route, current)
     } else if (existingIndex >= 0) {
       stacks.value[tab] = current.slice(0, existingIndex + 1)
     } else if (route.fullPath === TAB_ROOTS[tab]) {
-      stacks.value[tab] = [entry]
+      stacks.value[tab] = [{ ...entry, scrollY: current.find(x => x.fullPath === route.fullPath)?.scrollY ?? 0 }]
     } else if (!current.length) {
-      stacks.value[tab] = routeChain(route).map(fullPath => ({ fullPath, scrollY: 0 }))
+      stacks.value[tab] = chainEntries(route, current)
     } else {
       stacks.value[tab] = [...current, entry].slice(-20)
     }
@@ -108,7 +119,7 @@ export const useNavigationStore = defineStore('navigation', () => {
 
   function rebuild(route: RouteLocationNormalizedLoaded) {
     const tab = tabForPath(route.path)
-    stacks.value[tab] = routeChain(route).map(fullPath => ({ fullPath, scrollY: 0 })).slice(-20)
+    stacks.value[tab] = chainEntries(route, stacks.value[tab]).slice(-20)
     persist()
   }
 

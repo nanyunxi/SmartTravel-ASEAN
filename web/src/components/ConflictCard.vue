@@ -1,9 +1,13 @@
 <script setup lang="ts">
-import type { ConflictOption } from '@/api/types'
+import { useI18n } from 'vue-i18n'
+import type { ConflictOption, Locale } from '@/api/types'
+import { api } from '@/api/client'
+import { poiName } from '@/utils/place'
 import Icon from './Icon.vue'
 
 defineProps<{ options: ConflictOption[]; reasonKey: string; active: boolean }>()
 const emit = defineEmits<{ choose: [key: 'less' | 'more'] }>()
+const { t, locale } = useI18n()
 
 function cost(o: ConflictOption): number {
   if (!selectable(o)) return 0
@@ -12,6 +16,32 @@ function cost(o: ConflictOption): number {
 function stops(o: ConflictOption): number {
   if (!selectable(o)) return 0
   return o.plan.days.reduce((s, d) => s + d.stops.length, 0)
+}
+
+/* 放宽原因标签本地化：求解器（前端 mock 与真实后端）返回的都是中文/英文硬编码标签，
+   直接渲染会在外语界面泄漏中文。这里把已知标签归一到 conflict.relax.* 的 i18n key，
+   未知标签原样返回（兼容后端新增枚举，不至于崩）。 */
+const RELAX_KEY: Record<string, string> = {
+  '兴趣（减少站点）': 'conflict.relax.interest',
+  interest: 'conflict.relax.interest',
+  '预算上限': 'conflict.relax.budget',
+  budget: 'conflict.relax.budget',
+  '体力上限（改打车）': 'conflict.relax.walk',
+  walk: 'conflict.relax.walk',
+  stamina: 'conflict.relax.walk',
+  '候选点按容量裁剪': 'conflict.relax.candidates',
+  candidates: 'conflict.relax.candidates',
+  candidates_trimmed_by_capacity: 'conflict.relax.candidates'
+}
+function relaxLabel(raw: string): string {
+  const key = RELAX_KEY[raw]
+  return key ? t(key) : raw
+}
+
+/* 舍弃站点名本地化：后端与 mock 都只传中文名，用 name_zh 反查 POI 后按当前语言取译名。 */
+function droppedLabel(nameZh: string): string {
+  const hit = api.listPois().find(p => p.name_zh === nameZh)
+  return hit ? poiName(hit, locale.value as Locale) : nameZh
 }
 /* 该项是否可点：后端在「两套放宽都不可行」时返回 plan=null 的说明项，
    经 adapters.normalizePlan(null) 后变成 {days: [], unplanned: []}。
@@ -48,10 +78,10 @@ function selectable(o: ConflictOption): boolean {
           </template>
         </div>
         <div v-if="o.stats.dropped?.length" class="conf__dropped">
-          {{ $t('conflict.dropped') }}：{{ o.stats.dropped.join('、') }}
+          {{ $t('conflict.dropped') }}：{{ o.stats.dropped.map(droppedLabel).join('、') }}
         </div>
         <div class="conf__relax">
-          <span v-for="r in o.stats.relaxations" :key="r" class="tag tag--warn">{{ $t('conflict.relaxed') }}：{{ r }}</span>
+          <span v-for="r in o.stats.relaxations" :key="r" class="tag tag--warn">{{ $t('conflict.relaxed') }}：{{ relaxLabel(r) }}</span>
         </div>
         <!-- 无可行方案时不给按钮：plan 为 null 的项只是说明，点了也不会有行程 -->
         <button

@@ -15,7 +15,7 @@ from sqlalchemy.exc import OperationalError
 from sqlalchemy.orm import Session
 
 from app.agent.context_builder import last_bundle as last_extract_bundle
-from app.agent.fsm import AgentFSM
+from app.agent.dispatcher import build_controller
 from app.agent.memory import MemoryService
 from app.agent.session_service import SessionService
 from app.core import clock, kv
@@ -214,7 +214,9 @@ async def run_stream(
     断开时调用方只回滚第二段，用户消息保留。
     """
     anon = owner.get("user_id") is None
-    fsm = AgentFSM(db, conv, anon=anon, user_id=owner.get("user_id"), guest_id=owner.get("guest_id"))
+    # 编排层切换（重构提示词 Stage 3）：默认走旧 FSM，AGENT_V2=true 走新对话 Agent。
+    # 控制器统一暴露 runner（trace 审计）与 _state（会话状态机位置），旧/新轨无差别。
+    controller = build_controller(db, conv, owner, anon)
     sessions = SessionService()
 
     # 接受轮次：先落库用户消息与状态，再广播（落地设计 §3.3 / 蓝图 §2 accepted）。
@@ -245,7 +247,7 @@ async def run_stream(
     seq = 0
     assistant_content: dict[str, Any] = {}
     try:
-        async for ev in fsm.run(input):
+        async for ev in controller.run(input):
             seq += 1
             _log_stream(conv.id, ev, seq)
             data = ev["data"]
@@ -277,14 +279,14 @@ async def run_stream(
                 # 终态：提交会话状态机位置与槽位快照（落地设计 §3.3）
                 try:
                     sessions.commit_state(
-                        db, conv, active_state="DONE" if not data.get("awaiting_user") else fsm._state,
+                        db, conv, active_state="DONE" if not data.get("awaiting_user") else controller._state,
                         slots=conv.slots, ask_round=conv.ask_round,
                     )
                 except OperationalError as exc:
                     log(logger, logging.WARNING, "session_state_legacy_skip", conv_id=conv.id, err=str(exc))
                 # P1-9：trace 落库 + 完成轮次的偏好写入。写失败仅 log，不阻断响应。
                 try:
-                    trace = fsm.runner.trace
+                    trace = controller.runner.trace
                     payload: dict[str, Any] = {"steps": trace.steps, "token_total": trace.token_total}
                     # 抽取上下文审计：只记长度与段名，**不记 prompt 全文**
                     # （全文会泄露用户输入，且日志体积随对话增长）。

@@ -58,7 +58,8 @@ function onRadioKey(e: KeyboardEvent, l: Locale, group: HTMLElement | null) {
         <span class="lang-sheet__short">{{ currentShort }}</span>
       </span>
     </button>
-    <van-popup v-model:show="showSheet" position="bottom" round :style="{ maxHeight: '70vh' }">
+    <!-- teleport 到 body 脱离首页层叠上下文，避免被底部 TabBar 遮挡（BUG-07） -->
+    <van-popup v-model:show="showSheet" position="bottom" round teleport="body" :style="{ maxHeight: '80vh', zIndex: 3000 }">
       <section id="lang-sheet-panel" class="lang-sheet__panel" :aria-label="t('lang.chooseTitle')">
         <div class="lang-sheet__handle" aria-hidden="true"></div>
         <h2 class="lang-sheet__title">{{ t('lang.chooseTitle') }}</h2>

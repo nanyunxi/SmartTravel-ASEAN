@@ -181,8 +181,25 @@ def build_payload(
         relax_budget=relax_budget,
         relax_walk=relax_walk,
         rail_minutes=rail_minutes or None,
+        # 闭环/过渡日所需的城市中心坐标：求解器是纯计算模块（进程池无 DB、
+        # 不 import agent 层），坐标必须随 payload 传入。
+        city_centers=_city_centers_payload(),
+        close_loop=True,
+        # 尊重用户声明的目的地先后（"先去桂林再去柳州"不该被候选数量翻转）
+        destination_order=list(slots.destination or []),
     )
     return {"request": asdict(req), "pois": pois}
+
+
+def _city_centers_payload() -> dict[str, list[float]]:
+    """城市中心坐标表（供求解器计算每日闭环终点）。
+
+    只取 `CITY_CENTERS` 里已有的 14 城；缺失城市由求解器退化为"以末站为终点"，
+    不猜坐标。
+    """
+    from app.agent.slot_policy import CITY_CENTERS
+
+    return {name: [lat, lng] for name, (lat, lng, _label) in CITY_CENTERS.items()}
 
 
 def _origin_city(origin, slots: SlotsIn) -> str:
@@ -344,13 +361,28 @@ def fact_ids_of(plan: dict) -> list[int]:
     return sorted(ids)
 
 
-def run_validate(plan: dict, slots: SlotsIn, db: Session) -> dict:
+def run_validate(
+    plan: dict,
+    slots: SlotsIn,
+    db: Session,
+    *,
+    candidates: list[ledger.Candidate] | None = None,
+    fact_index: dict | None = None,
+) -> dict:
+    """独立重算校验（铁律 4）。
+
+    ``candidates`` / ``fact_index`` 可由调用方预加载（重构后的 `FactBundle`），
+    避免重复查询；缺省时按需从 DB 加载，行为与改造前完全一致。
+    """
     party = {"adults": slots.party.adults, "elders": slots.party.elders, "children": slots.party.children}
-    candidates = ledger.load_candidates(db, slots.opt_in, party, cities=slots.destination or None)
+    if candidates is None:
+        candidates = ledger.load_candidates(db, slots.opt_in, party, cities=slots.destination or None)
     windows = {c.poi.id: {"open": c.window.open, "close": c.window.close, "entry_cutoff": c.window.entry_cutoff,
                           "grade": c.window.grade, "multi": c.window.multi, "fact_ids": c.window.fact_ids}
                for c in candidates}
-    return validate(plan, slots.model_dump(), ledger.fact_index(db, set(fact_ids_of(plan))), windows)
+    if fact_index is None:
+        fact_index = ledger.fact_index(db, set(fact_ids_of(plan)))
+    return validate(plan, slots.model_dump(), fact_index, windows)
 
 
 def current_candidates(db: Session, slots: SlotsIn) -> list[ledger.Candidate]:
@@ -458,6 +490,27 @@ def refine_legs_with_real_network(
         cur = _to_min_safe(day.get("start_time") or slots.start_time)
         prev_pt = origin_pt
         for stop in stops:
+            # 用餐占位：没有路网可精修，保持「紧接着上一站开始用餐」的语义，
+            # 只把链路时间重算一遍，保证校验器的顺序重算仍然自洽。
+            if stop.get("category") == "meal":
+                stay = int(stop.get("stay_minutes") or 60)
+                travel = dict(stop.get("travel") or {})
+                # 用餐占位要落回餐窗（真路网重算把上一站推后/提前都可能发生）；
+                # 空档（等待）写进 travel.minutes，保证校验器链路重算仍然自洽。
+                key = stop.get("meal_key")
+                at = cur
+                for idx, (w_open, _w_close) in enumerate(PARAMS.meal_windows):
+                    if (idx == 0 and key == "lunch") or (idx == 1 and key == "dinner"):
+                        at = max(cur, _to_min_safe(w_open))
+                        break
+                gap = max(0, at - cur)
+                travel.update({"minutes": gap, "mode": "rest", "estimated": False,
+                               "buffer_minutes": 0, "wait_minutes": 0})
+                stop["travel"] = travel
+                stop["arrive"] = _to_hhmm_safe(at)
+                stop["leave"] = _to_hhmm_safe(at + stay)
+                cur = at + stay
+                continue
             travel = stop.get("travel") or {}
             pid = stop.get("poi_id")
             pt = coord_of.get(pid) if isinstance(pid, int) else None
@@ -472,7 +525,9 @@ def refine_legs_with_real_network(
                     stop["travel"] = travel
             # 按（可能更新过的）腿时长重算本段时刻
             minutes = int(travel.get("minutes") or 0)
-            arrive = cur + minutes
+            buffer = int(PARAMS.leg_buffer_min)
+            arrive = cur + minutes + buffer
+            wait = 0
             stay = int(stop.get("stay_minutes") or 60)
             if stop.get("category") == "food":
                 # 真实路网时长与估算有偏差，可能把求解器锚在餐窗里的饭点冲出去。
@@ -481,9 +536,13 @@ def refine_legs_with_real_network(
                     wo, wc = _to_min_safe(w_open), _to_min_safe(w_close)
                     a = max(arrive, wo)
                     if a + stay <= wc:
+                        wait = a - arrive
                         arrive = a
                         break
             leave = arrive + stay
+            travel["buffer_minutes"] = buffer
+            travel["wait_minutes"] = wait
+            stop["travel"] = travel
             stop["arrive"] = _to_hhmm_safe(arrive)
             stop["leave"] = _to_hhmm_safe(leave)
             cur = leave
@@ -527,8 +586,14 @@ def generate_itinerary(
     conversation_id: int | None = None,
     title: str | None = None,
     persist: bool = True,
+    relax_budget: bool = False,
+    relax_walk: bool = False,
 ) -> tuple[Itinerary | None, dict]:
-    """求解 + 校验 + 落库。返回 (itinerary, detail)；无解时返回冲突方案（§8.5）。"""
+    """求解 + 校验 + 落库。返回 (itinerary, detail)；无解时返回冲突方案（§8.5）。
+
+    ``relax_budget`` / ``relax_walk`` 是重构后规划服务"有限次修复"用的放宽开关，
+    透传给 `build_payload`（求解器侧已有对应字段）；默认 False，行为与改造前一致。
+    """
     if slots.origin is None:
         raise ApiError("VALIDATION_ERROR", "请先选择出发地（origin 无默认值）")
 
@@ -542,7 +607,8 @@ def generate_itinerary(
     # 第二阶段（见下方 `_refine_matrix_with_real_legs`）只对最终行程里的腿取实测路网。
     # 这样每次生成的路网请求数 ≈ 行程站点数（约 10-20 条），而不是候选集的笛卡尔积。
     matrix = build_matrix(db, coords, [c.poi.id for c in candidates], real=False)
-    payload = build_payload(slots, candidates, matrix, rail_minutes=rail_minutes_map(db))
+    payload = build_payload(slots, candidates, matrix, rail_minutes=rail_minutes_map(db),
+                            relax_budget=relax_budget, relax_walk=relax_walk)
     result = solve_payload(payload)
 
     if not result.get("feasible"):
@@ -571,6 +637,38 @@ def generate_itinerary(
         stats["days_shortfall"] = True
     report = run_validate(plan, slots, db)
     status = status_from_report(report)
+    # ---- 校验 fail-closed + 有限次修复（设计文档 §5.5 / §5.6）----
+    # 改造前：校验只给一个布尔值，页面显示"校验未通过"却无失败项、无修复，
+    # 结果仍当最终方案交付（文档 §1.1 缺陷 7）。
+    # 现在：有 hard 失败 → 走修复器（≤2 轮，幂等、不调 LLM）→ 重校验；
+    #       修好记 repaired，修不好记 degraded 并把 issues 一并返回，**不静默通过**。
+    repair_logs: list[dict[str, Any]] = []
+    if report.get("errors"):
+        try:
+            from app.validator.checker import build_verdict as _build_verdict
+            from app.validator.repair import repair as _repair
+
+            def _travel_of(prev: dict | None, cur: dict):
+                travel = (cur or {}).get("travel") or {}
+                return (int(travel.get("minutes") or 0),
+                        str(travel.get("mode") or "transit"),
+                        int(travel.get("distance_m") or 0),
+                        bool(travel.get("estimated")))
+
+            verdict_obj = _build_verdict(plan, {}, report=report)
+            repaired = _repair(plan, verdict_obj, travel_of=_travel_of,
+                               revalidate=lambda p: run_validate(p, slots, db))
+            if repaired.applied:
+                repair_logs = [r.as_dict() for r in repaired.applied]
+                report = run_validate(plan, slots, db)
+                report.setdefault("verdict", {})["repairs"] = repair_logs
+                report["verdict"]["status"] = repaired.verdict.status
+                status = status_from_report(report)
+                if repaired.verdict.status == "degraded":
+                    status = "failed"
+        except Exception as exc:  # 修复器故障不应吞掉整条链路
+            logger.warning("repair_pipeline_failed",
+                           extra={"extra_fields": {"conv_id": conversation_id, "err": str(exc)}})
     if report["errors"]:
         # 校验不过：降级为"部分行程 + 说明"，仍返回给用户（§5.7）
         status = "failed"

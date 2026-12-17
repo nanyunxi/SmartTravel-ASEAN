@@ -66,11 +66,14 @@ def test_run_stream_commits_first_segment() -> None:
     from app.services import chat
 
     src = inspect.getsource(chat.run_stream)
-    # 第一段提交出现在 fsm.run 之前
+    # 第一段提交出现在编排层流式入口之前（重构后入口为 controller.run，
+    # 此前为 fsm.run；两者都是"用户消息落库后、产出事件前"的同一位置）。
     i_commit = src.find("db.commit()")
-    i_fsm = src.find("async for ev in fsm.run")
+    i_stream = src.find("async for ev in controller.run")
+    if i_stream < 0:
+        i_stream = src.find("async for ev in fsm.run")
     assert i_commit > 0, "缺少第一段提交"
-    assert i_fsm > i_commit, "第一段提交必须在 fsm.run 之前"
+    assert i_stream > i_commit, "第一段提交必须在编排层流式入口之前"
 
 
 def test_gen_handles_cancellation() -> None:

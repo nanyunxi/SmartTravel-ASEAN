@@ -18,6 +18,12 @@ class SolverParams:
     solve_timeout_s: int = 3
     # 用餐触发窗口
     meal_windows: tuple[tuple[str, str], ...] = (("11:30", "13:30"), ("17:30", "19:30"))
+    # 【可执行性】午/晚餐至少留出的时长（分钟）。没有可用餐饮点位时，
+    # 计划里也要显式留出这段时间（"午餐（自行安排）"），而不是让景点把它吃掉。
+    meal_minutes: dict[str, int] = field(default_factory=lambda: {"lunch": 60, "dinner": 60})
+    # 【可执行性】景点之间每段的交通缓冲（分钟）：找车位/等车/排队/找入口。
+    # 纯路网时长是"车在动"的时间，现实里到站后还要花时间，不留缓冲的行程一定误点。
+    leg_buffer_min: int = 10
     # 重排稳定性阈值（≤4 站短行程以本指标替代 30% 口径，§7.5）
     replan_stability_min: float = 0.95
     # 估算：直线距离 × 系数换算步行分钟（无高德 key 时的降级，provider=estimate）

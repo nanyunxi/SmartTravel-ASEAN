@@ -3,6 +3,7 @@ export default {
     name: '智游东盟',
     tagline: '用母语说一句，拿到今天能走的行程',
     demoNote: '前端演示模式 · 事实为真实 A 级台账存量（出处见 docs/data），路径与求解为本地模拟',
+    liveNote: '已连接服务 · 行程与事实来自服务端真实数据',
     offlineBanner: '离线模式，仅可查看已保存行程',
     backendUnavailable: '后端服务不可用，部分功能暂时无法访问',
     backendUnavailableHint: '当前为真实后端模式，不会回退到演示数据。切回演示模式：在 web/.env.local 设置 VITE_USE_MOCK=true（或去掉 VITE_USE_MOCK=false），然后重启 npm run dev 或重新构建。'
@@ -306,7 +307,7 @@ export default {
     expand: '展开',
     empty: '说一句话开始，或点下面的示例',
     examples: ['两天一晚，带老人，不吃辣，预算三百', '一个人，明天出发，想看山水，度假节奏', '从桂林北站出发，两天，必须去如意峰'],
-    awaiting: '等待你的选择',
+    awaiting: '等待你的回复',
     understandingUncertain: '理解可能不准，请确认下方需求卡片',
     localeMismatch: '已按你选择的语言回答',
     llmTimeout: '行程已生成，解释暂不可用',
@@ -329,13 +330,25 @@ export default {
       greeting: '你好呀！我是行程规划助手，行程上的事（天数 / 住宿 / 路线）直接说就行。',
       plan_chitchat: '这个问题我暂时没有可靠的资料口径，先不瞎说。行程规划上的事（天数 / 住宿 / 路线）随时问我。',
       off_topic: '这个我不太懂，不过行程上的事我都在行。回到刚才的问题，直接回答就能继续。'
-    },    trip: {
+    },
+    trip: {
       notSpecified: '你想去哪个城市？直接说就行，比如「桂林两天」或「带老人去阳朔」。',
       ambiguous: '你说了几个地方，我按多目的地安排，先去哪一个？',
       uncertain: '你是说想去那里吗？直接说「就去桂林」我就往下排。',
       unknownTarget: '我没认出那个地方，能说下是哪个城市吗？比如「桂林」或「北海」。',
       compare: '你想先去哪一个？'
     }
+  },
+  qa: {
+    citation: {
+      label: '出处',
+      source: '来源',
+      updated: '资料更新于',
+      conflict: '另有口径待核实'
+    },
+    no_data: '暂无可靠口径',
+    weather_fallback: '我暂时查不到实时天气，出发前建议看一下天气预报。',
+    continue: '回到刚才的问题，直接回答就能继续。'
   },
   ask: {
     destination: '想去哪个城市？',
@@ -479,7 +492,14 @@ export default {
       walk: '景点全保留，改打车少走 {n} 段'
     },
     relaxed: '已为你放宽',
-    dropped: '舍弃'
+    dropped: '舍弃',
+    /* 放宽原因：求解器/后端返回的标签经 ConflictCard 映射到这里，避免中文硬编码泄漏到外语界面 */
+    relax: {
+      interest: '兴趣（减少站点）',
+      budget: '预算上限',
+      walk: '体力上限（改打车）',
+      candidates: '候选点按容量裁剪'
+    }
   },
   slot: {
     destination: '目的地',
@@ -554,6 +574,8 @@ export default {
     arrive: '到达',
     leave: '离开',
     stay: '停留 {n} 分钟',
+    mealTag: '用餐',
+    mealBreak: '用餐时间，自行安排',
     from: '从',
     walkMode: '步行',
     transitMode: '公交',
@@ -1045,6 +1067,7 @@ export default {
     removed: '已移除途径地',
     notCataloged: '有 {n} 个景点未接入后端点位库，已收藏但暂不能排入行程',
     placementTitle: '把途径地加到哪天？',
+    targetTitle: '选择要加入的行程',
     placementSub: '选择加入哪一天的上午 / 中午 / 晚上；不确定就按 AI 推荐来',
     placementLoading: 'AI 正在考虑放在哪儿…',
     placementConfirm: '加入行程',

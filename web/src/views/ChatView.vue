@@ -74,12 +74,23 @@ async function consumePendingInput() {
   cwRef.value?.scrollBottom()
 }
 
-/* 等当前流结束：发送前必须等，否则第二条消息会被 streaming 守卫挡掉（用户点了没反应）。 */
+/* 等当前流结束：发送前必须等，否则第二条消息会被 streaming 守卫挡掉（用户点了没反应）。
+   加超时兜底：流若因连接半开而孤儿化（streaming 永不回落），这里等满上限后强制放行并
+   复位 streaming——否则用户会永远「点了发送毫无反应」，这是实测到的真实故障。 */
+const IDLE_WAIT_MS = 95_000
 function waitIdle(): Promise<void> {
   if (!chat.streaming) return Promise.resolve()
   return new Promise<void>(resolve => {
-    const stop = watch(() => chat.streaming, v => { if (!v) { stop(); resolve() } })
-    if (!chat.streaming) { stop(); resolve() }   // 注册 watch 的瞬间可能已经结束了
+    let timer: ReturnType<typeof setTimeout> | undefined
+    const stop = watch(() => chat.streaming, v => {
+      if (!v) { stop(); if (timer !== undefined) clearTimeout(timer); resolve() }
+    })
+    timer = setTimeout(() => {
+      stop()
+      if (chat.streaming) chat.resetStreaming()
+      resolve()
+    }, IDLE_WAIT_MS)
+    if (!chat.streaming) { stop(); if (timer !== undefined) clearTimeout(timer); resolve() }   // 注册 watch 的瞬间可能已经结束了
   })
 }
 

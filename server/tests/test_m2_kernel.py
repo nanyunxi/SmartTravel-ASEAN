@@ -112,8 +112,15 @@ def test_solve_produces_feasible_plan() -> None:
     day = out.plan["days"][0]
     assert day["day_index"] == 1
     assert day["date"] == "2026-12-06"
-    assert len(day["stops"]) == 2
-    assert day["stops"][0]["travel"]["estimated"] is True  # 无矩阵时估算
+    # 用餐占位是时间预留，不是景点：景点计数要排除 category=meal
+    spots = [s for s in day["stops"] if s.get("category") != "meal"]
+    assert len(spots) == 2
+    # 09:00 出发、西街 60 分钟 + 兴坪 60 分钟会跨过午饭点 → 计划里必须留出用餐时间
+    meals = [s for s in day["stops"] if s.get("category") == "meal"]
+    assert meals and meals[0]["meal_key"] == "lunch"
+    assert to_min("11:30") <= to_min(meals[0]["arrive"]) < to_min("13:30")
+    assert spots[0]["travel"]["estimated"] is True  # 无矩阵时估算
+    assert spots[0]["travel"]["buffer_minutes"] > 0, "段间必须留交通缓冲"
     assert day["walk_minutes"] >= 0
 
 

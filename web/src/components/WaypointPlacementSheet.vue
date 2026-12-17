@@ -146,7 +146,7 @@ function close() {
         </div>
         <div class="plc__day">
           <button type="button" class="plc__daybtn" :disabled="row.day <= 1" :aria-label="$t('waypoints.dayPrev')" @click="shiftDay(row, -1)">−</button>
-          <span class="plc__dayval">{{ $t('itinerary.dayN', { n: row.day }) }}</span>
+          <span class="plc__dayval">{{ $t('localcard.dayN', { n: row.day }) }}</span>
           <button type="button" class="plc__daybtn" :disabled="row.day >= dayCount" :aria-label="$t('waypoints.dayNext')" @click="shiftDay(row, 1)">+</button>
         </div>
         <div class="plc__slots">

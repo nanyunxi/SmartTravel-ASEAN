@@ -56,16 +56,11 @@ export const CHAT_RETURN_KEY = 'zhiyou.v1.chat.returnTo'
 router.beforeEach((to, from) => {
   if (from.fullPath) useNavigationStore().saveScroll(from.fullPath, window.scrollY)
 
-  /* 记录进入 AI 对话的来源页：从非 chat 路由进 /chat/:id 时记下来源，
-     供 ChatView 返回按钮「从哪来回哪去」。在 chat 内部切换会话不覆盖；
-     深链直接进 chat 时 from 为空，回退默认首页。
-     两个防死循环条件（实测：报告页点返回 → browser back 回对话 → 这里把
-     KEY 覆盖成报告页 → 对话页「返回」又进报告 → 报告 back 又回对话，无限环）：
-     - KEY 已存在时不覆盖（保留最初进入对话的来源）；
-     - 从报告页（/itinerary/:id）回到对话不覆盖——那是「看完报告回来」，
-       不是一次新的进入。 */
+  /* 每次从非 chat 路由新进入对话都更新来源；只有「报告页看完回来」是伪进入，不覆盖。
+     旧逻辑用「KEY 已存在就不写」防死循环，代价是来源永远停在第一次进入对话的页面：
+     从 /trips 进过一次后，之后每次从首页进对话，返回都会被送回 /trips
+     ——这正是「返回栈偶尔不对」的根因之一。防死循环只需排除报告页即可。 */
   if (to.path.startsWith('/chat/') && !from.path.startsWith('/chat/') && from.fullPath
-      && !sessionStorage.getItem(CHAT_RETURN_KEY)
       && !from.path.startsWith('/itinerary/')) {
     sessionStorage.setItem(CHAT_RETURN_KEY, from.fullPath)
   }

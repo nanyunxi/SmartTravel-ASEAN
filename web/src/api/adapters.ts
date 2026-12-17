@@ -12,7 +12,7 @@ import { i18n } from '@/i18n'
 
 const LOCALES: Locale[] = ['zh-CN', 'en', 'vi-VN', 'th-TH']
 const STATUSES: ItineraryStatus[] = ['draft', 'validated', 'unverified', 'reference_based', 'failed', 'offline_saved']
-const CATEGORIES: PoiCategory[] = ['scenic', 'food', 'market', 'transport', 'hotel']
+const CATEGORIES: PoiCategory[] = ['scenic', 'food', 'market', 'transport', 'hotel', 'meal']
 
 function isObj(v: unknown): v is Record<string, unknown> {
   return !!v && typeof v === 'object' && !Array.isArray(v)
@@ -98,7 +98,7 @@ export function normalizeStop(raw: unknown): Stop {
     arrive: String(s.arrive ?? ''), leave: String(s.leave ?? ''),
     stay_minutes: Number(s.stay_minutes ?? 0), walk_minutes: Number(s.walk_minutes ?? 0),
     travel: t ? {
-      mode: t.mode === 'transit' || t.mode === 'driving' ? t.mode : 'walking', minutes: Number(t.minutes ?? 0),
+      mode: t.mode === 'transit' || t.mode === 'driving' || t.mode === 'rest' ? t.mode : 'walking', minutes: Number(t.minutes ?? 0),
       from: String(t.from ?? ''), from_zh: String(t.from_zh ?? ''), to_zh: String(t.to_zh ?? ''), estimated: !!t.estimated,
       distance_m: t.distance_m == null ? undefined : Number(t.distance_m), note: t.note == null ? undefined : String(t.note)
     } : null,

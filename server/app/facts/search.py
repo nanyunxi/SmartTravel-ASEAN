@@ -6,10 +6,12 @@ SQL 层按 category / poi_id / status 过滤，关键词在 Python 侧做 jieba 
 """
 from __future__ import annotations
 
+from datetime import date
 from typing import Any
 
 from sqlalchemy.orm import Session
 
+from app.core import clock
 from app.models import FactRecord
 
 try:
@@ -61,6 +63,83 @@ def search_facts(
                 break
         return hits
     return rows[:limit]
+
+
+#: 可信等级权重（A > B > C）：数值越大越可信，供 max / 排序直接使用。
+_LEVEL_ORDER = {"A": 3, "B": 2, "C": 1}
+
+
+def _level_of(rec: FactRecord) -> int:
+    return _LEVEL_ORDER.get(str(getattr(rec, "verified_level", "C") or "C").upper(), 1)
+
+
+def _fetched_of(rec: FactRecord) -> str:
+    value = getattr(rec, "fetched_at", None)
+    return value.isoformat() if value is not None else ""
+
+
+def _score_record(rec: FactRecord, keyword: str, kw_tokens: list[str]) -> float:
+    """三态打分：精确/别名 1.0 > jieba token 0.4–0.9 > 模糊子串 0.2。"""
+    key = (rec.fact_key or "").lower()
+    question = (rec.question or "").lower()
+    kw = keyword.lower()
+    primary = f"{key} {question}"
+    if kw and (kw == key or kw == question or kw in primary):
+        return 1.0
+    # 别名命中：search_tokens 优先，命中 2 个以上 token 给 0.9，1 个给 0.6。
+    tokens_blob = (rec.search_tokens or "").lower()
+    matched = sum(1 for t in kw_tokens if t and t.lower() in f"{primary} {tokens_blob}")
+    if matched:
+        total = max(1, len(kw_tokens))
+        return min(0.9, 0.4 + 0.5 * matched / total)
+    # 仅模糊子串（answer_text / source_quote）→ 0.2，低于 0.4 阈值视为无命中。
+    blob = _text_blob(rec).lower()
+    if kw in blob:
+        return 0.2
+    return 0.0
+
+
+def rank_facts(rows: list[FactRecord], keyword: str, *, min_score: float = 0.4) -> list[tuple[FactRecord, float]]:
+    """问答台账检索：硬过滤 → 三态打分 → 冲突组去重 → Top3。
+
+    硬过滤（打分前）：status == 'active'；valid_until 过期剔除；
+    constraint_grade == 'blocked' 不作答案源。category 由调用方在 SQL 层过滤
+    （问票价只查 ticket，开放时间只查 hours）。
+
+    去重：同一 conflict_group 只留 verified_level 最高一条（A>B>C，同级取
+    fetched_at 最新）；排序键 (verified_level, score, fetched_at)。
+    """
+    today: date = clock.today()
+    kw_tokens = tokenize(keyword)
+    scored: list[tuple[FactRecord, float]] = []
+    for rec in rows:
+        if rec.status != "active":
+            continue
+        if rec.valid_until is not None and rec.valid_until < today:
+            continue
+        if rec.constraint_grade == "blocked":
+            continue
+        score = _score_record(rec, keyword, kw_tokens)
+        if score < min_score:
+            continue
+        scored.append((rec, score))
+
+    # 冲突组去重：保留最高可信等级，同级取 fetched_at 最新。
+    best_by_group: dict[str, tuple[FactRecord, float]] = {}
+    no_group: list[tuple[FactRecord, float]] = []
+    for rec, score in scored:
+        group = rec.conflict_group
+        if not group:
+            no_group.append((rec, score))
+            continue
+        prev = best_by_group.get(group)
+        if prev is None or (_level_of(rec), _fetched_of(rec)) > (_level_of(prev[0]), _fetched_of(prev[0])):
+            best_by_group[group] = (rec, score)
+
+    candidates = no_group + list(best_by_group.values())
+    # 排序键 (verified_level 高, score 高, fetched_at 新)。
+    candidates.sort(key=lambda item: (_level_of(item[0]), item[1], _fetched_of(item[0])), reverse=True)
+    return candidates[:3]
 
 
 def as_search_dicts(records: list[FactRecord]) -> list[dict[str, Any]]:

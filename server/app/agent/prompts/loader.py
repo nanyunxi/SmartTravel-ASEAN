@@ -6,6 +6,7 @@
 - conflict.txt：冲突方案措辞阶段（保留硬规则 + 委婉沟通）
 
 提示词与 schema.py 的 Pydantic 契约分离，便于独立校对与版本化。
+- chat.txt：旅行常识对话（穿衣/季节/带什么/支付/入境/安全等），输出自然语言文本。
 """
 from __future__ import annotations
 
@@ -16,10 +17,11 @@ _cache: dict[str, str] = {}
 
 
 def load_prompt(stage: str) -> str:
-    """按阶段名读取提示词文件。stage ∈ extract/explain/conflict。"""
+    """按阶段名读取提示词文件。stage ∈ extract/explain/conflict/chat。"""
     if stage in _cache:
         return _cache[stage]
-    filename = {"extract": "extract.txt", "explain": "explain.txt", "conflict": "conflict.txt"}.get(stage)
+    filename = {"extract": "extract.txt", "explain": "explain.txt", "conflict": "conflict.txt",
+                "chat": "chat.txt"}.get(stage)
     if filename is None:
         raise ValueError(f"未知提示词阶段: {stage}")
     path = _PROMPT_DIR / filename
@@ -36,3 +38,4 @@ def clear_cache() -> None:
 EXTRACT_PROMPT = lambda: load_prompt("extract")  # noqa: E731
 EXPLAIN_PROMPT = lambda: load_prompt("explain")  # noqa: E731
 CONFLICT_PROMPT = lambda: load_prompt("conflict")  # noqa: E731
+CHAT_PROMPT = lambda: load_prompt("chat")  # noqa: E731

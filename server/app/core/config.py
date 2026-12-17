@@ -134,6 +134,9 @@ class Settings:
 
         # ---- 智能体（落地设计 §17.1，蓝图 §13.1）----
         self.travel_agent_mode: bool = os.environ.get("TRAVEL_AGENT_MODE", "true") == "true"
+        #: 架构重构灰度开关（重构提示词 §5 Stage 3）：true 走「单一 LangGraph 对话 Agent +
+        #: 确定性规划服务」新链路；false（默认）走旧 FSM 主控，行为完全不变，可一键回滚。
+        self.agent_v2: bool = os.environ.get("AGENT_V2", "false") == "true"
         self.agent_max_steps: int = int(os.environ.get("TRAVEL_AGENT_MAX_STEPS", "10"))
         self.agent_total_timeout_s: float = float(os.environ.get("TRAVEL_AGENT_TOTAL_TIMEOUT_S", "300"))
         self.agent_solve_timeout_s: float = float(os.environ.get("TRAVEL_SOLVE_TIMEOUT_S", "3"))

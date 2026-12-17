@@ -12,8 +12,31 @@
 | 前端 | Vue 3 + TypeScript + Vite、Vant 4、Pinia、vue-i18n 9；本地打包、无 CDN、前端不持任何 key |
 | 后端 | Python 3.11 + FastAPI + SQLAlchemy 2.0 + Alembic + PostgreSQL + Redis |
 | 求解 | OR-Tools 9.14（两阶段 Routing：分日聚类 → 每日时间窗/步行/预算 → 全局复核） |
-| 模型 | DeepSeek（`integrations/deepseek.py`），经 `llm/` 适配层可扩展多渠道回退 |
+| 模型 | OpenAI 兼容协议（`llm/agent.py`，pydantic-ai Agent）；默认 DeepSeek，改 `DEEPSEEK_BASE_URL/MODEL/KEY` 即可换智谱 GLM 等厂商，无需改代码 |
 | 部署 | Docker Compose（nginx / api / scheduler / pg / redis 五容器） |
+
+## 智能体架构（双轨 → 单一 Agent 主控）
+
+对话理解已从「FSM 主控 + 问答旁路」重构为 **单一 LangGraph 对话 Agent 主控 + 确定性规划服务**：
+
+```
+用户消息 ──▶ 单一 LangGraph 对话 Agent（dialogue_graph.py，独占对话状态）
+              │  · 意图理解 / 追问 / 纠正 / 指代消解 / 多语
+              │  · ReAct 循环自主选择工具
+              ├─ 结构化 PlanningBrief ──▶ 确定性规划服务（services/planning.py）
+              │                              solve() / validate() / plan()（无状态、可并发）
+              └─ 只读工具集（qa_tools 事实/天气/推荐/检索 + entry_guide 入境游）
+                                        │
+                                        ▼
+                          SSE 适配层（sse_adapter.py）──▶ 前端（11 种事件不变）
+```
+
+- **对话状态只有一份**，全部在 Agent 的 graph state（`DialogueRuntime`）；规划服务是纯函数，不读写会话状态。
+- **铁律靠架构隔离**：LLM 只能通过工具拿到数字，规划交接只走强约束的 `PlanningBrief`（`schemas/brief.py`）。
+- **灰度开关 `AGENT_V2`**：默认 `false` 走旧 FSM（行为完全不变，可一键回滚）；`true` 走新链路。
+  编排入口统一在 `agent/dispatcher.py`，前端零改动（11 种 SSE 事件契约不变）。
+- 多语：`agent/glossary.py` 按 `zh-CN / en / vi-VN / th-TH` 维护签证/支付/交通/应急/货币术语，
+  `agent/entry_guide.py` 提供带出处与查询时点的入境游实时信息工具。
 
 视觉世界：海盐青蓝 `#0C6E75`、浅档 `#2FA4B0`、珊瑚橙 `#FF7A59`（仅 logo 描边与小面积印章）、冷白底 `#F8FAF9`、正文 `#14313A`、次要文字 `#5C6C68`、警告 `#C97B2E`、危险 `#C0453C`、成功 `#1F9D74`；圆角 16、轻阴影、卡片间距 12。
 
@@ -26,19 +49,21 @@ SmartTravel-ASEAN/
 │  │  ├─ main.py              # 应用组装、路由注册、错误信封
 │  │  ├─ core/                # config / db / errors / logging / security / quota
 │  │  ├─ api/v1/             # auth / chat / itinerary / facts / admin / share / meta
-│  │  ├─ agent/              # 智能体：fsm / runner / session_service / intent_router
+│  │  ├─ agent/              # 智能体：dialogue_graph(主控) / dispatcher(灰度) / sse_adapter
+│  │  │                      #        fsm(旧轨) / qa_graph / qa_router / qa_tools / entry_guide
+│  │  │                      #        glossary / runner / session_service / intent_router
 │  │  │                      #        locale / memory / compression / tools(+scope_guard) / prompts
-│  │  ├─ llm/                # LLM 适配层：adapter / deepseek / litellm / registry(fallback)
+│  │  ├─ llm/                # agent.py：唯一 LLM 出口（OpenAI 兼容，pydantic-ai，含熔断/并发）
 │  │  ├─ solver/             # model / params / pool / replan（确定性求解）
 │  │  ├─ validator/          # checker（独立重算校验器）
 │  │  ├─ facts/             # ledger（口径合并）/ search（词法检索）/ translate（译文+数字守卫）
-│  │  ├─ integrations/       # deepseek / amap（密钥只从环境变量读）
-│  │  ├─ services/          # itinerary（生成/重排/冲突）/ chat（会话与 SSE）
+│  │  ├─ integrations/       # deepseek / amap / web_search / weather（密钥只从环境变量读）
+│  │  ├─ services/          # planning(无状态规划服务) / itinerary(生成/重排/冲突) / chat(会话与 SSE)
 │  │  ├─ models/            # SQLAlchemy 全表
-│  │  └─ schemas/          # 请求/响应契约（与 OpenAPI、前端 types 对齐）
-│  ├─ alembic/               # 迁移（versions/0001_init_schema_*.py）
+│  │  └─ schemas/          # 请求/响应契约：slots / brief(PlanningBrief)（与 OpenAPI、前端 types 对齐）
+│  ├─ alembic/               # 迁移（0001 初始化 + 0002 refresh_jti + 0003~0005 POI 字段）
 │  ├─ data/                  # pois_v1.csv / facts_v1.csv（种子数据）
-│  ├─ tests/                # M2 内核 / M3 智能体 / M4 端点 / M5 收口 / M6 智能体落地
+│  ├─ tests/                # M2~M8 内核/端点/安全配额 + Agent V2/多语/行程可靠性等（71 个测试文件）
 │  ├─ requirements.txt
 │  └─ pytest.ini
 ├─ web/                       # 前端（Vue3 H5，含 mock 引擎，可切真实后端）
@@ -102,7 +127,8 @@ cd server
 .venv\Scripts\python -m pytest tests/
 ```
 
-- 纯逻辑（求解器、校验器、台账、模板、FSM、护栏、调度器、智能体落地模块、M8 安全与配额修复）不依赖 PG/Redis，全部单测覆盖；M8 用例见 `tests/test_m8_*.py`。当前基线 **202 passed / 2 skipped**。
+- 纯逻辑（求解器、校验器、台账、模板、FSM、护栏、调度器、智能体落地模块、M8 安全与配额修复、重构后的规划服务/对话 Agent/SSE 适配层、行程可靠性时间链/修复器）不依赖 PG/Redis，全部单测覆盖；M8 用例见 `tests/test_m8_*.py`，重构用例见 `tests/test_agent_v2.py`、`tests/test_stage5_multilingual.py`，可靠性用例见 `tests/test_itinerary_reliability.py`。
+- 当前基线 **966 passed / 6 skipped**（2026-12-17 实测，命令：`.venv\Scripts\python -m pytest tests/ -o addopts="" -q --ignore=tests/test_home_entries_db.py`）。`test_home_entries_db.py` 的 6 条用例需真实 PostgreSQL 且需导入全量台账，本机无库时会失败，**不计入基线**；真实环境用 `server/README.md` 的 `dev_pg.py` 起库后跑全量。
 - 依赖真实 PostgreSQL 的用例（如 `test_smoke.py` 的注册/导入）在无库时**自动跳过**，如实标注"未验证"，不伪造运行结果。
 
 ### 本地联调（无 PG/Redis/DeepSeek/高德）
@@ -127,7 +153,9 @@ cd web && VITE_USE_MOCK=false VITE_API_PROXY=http://127.0.0.1:8000 npm run dev
 5. **所有外部调用必须可降级**：LLM/高德/Redis/求解池缺失或超时均有降级路径（见 `docs/design/设计文档_智游东盟_H5_v1.0.md` §13）。
 6. **译文只译措辞，不改数字**：译文数字与中文原文逐一比对，不一致即回退原文并标"译文待校对"。
 
-补充：**模型只允许调用 `search_facts` / `get_poi`**，求解/校验/渲染由编排器在确定性阶段调用，从结构上杜绝"模型自己排行程、自己报价格"。
+补充（双轨各自的白名单，目的相同——杜绝"模型自己排行程、自己报价格"）：
+- 旧 FSM 轨（`AGENT_V2=false`）：模型仅可调 `search_facts` / `get_poi`，求解/校验/渲染由编排器在确定性阶段调用。
+- 新 Agent 轨（`AGENT_V2=true`）：模型可调 8 个**只读**事实/推荐工具（`fact_hours/ticket/taboo/transfer`、`weather`、`recommend_pois`、`poi_search`、`web_search`）与 `entry_guide` 入境游工具；**规划数字一律走无状态的确定性规划服务**（`services/planning.py`），工具调用有次数上限、失败返回空不编造。求解/校验始终不经 LLM。
 
 ## 环境变量
 
@@ -139,8 +167,9 @@ cd web && VITE_USE_MOCK=false VITE_API_PROXY=http://127.0.0.1:8000 npm run dev
 | `SEED_ADMIN_PASSWORD` / `SEED_USER_PASSWORD` / `SEED_USER_EN_PASSWORD` | 演示账号口令（可选；留空则随机生成并打印一次） |
 | `DEEPSEEK_API_KEY` / `DEEPSEEK_BASE_URL` / `DEEPSEEK_MODEL` | 模型接入（密钥只从环境变量读，绝不进浏览器） |
 | `AMAP_KEY` / `AMAP_DAILY_BUDGET` | 高德地图（配额守卫，缺失走估算降级） |
+| `AGENT_V2` | 架构灰度开关：`true` 走单一 LangGraph 对话 Agent 新链路，`false`（默认）走旧 FSM，可一键回滚 |
 | `TRAVEL_AGENT_*` / `TRAVEL_CONTEXT_COMPRESSION_*` / `TRAVEL_MEMORY_*` | 智能体执行预算、摘要压缩、记忆（见 §17.1） |
-| `ANON_*` | 匿名试用护栏（每设备 2 次/日、每 IP 5 次/日、全局 200 次 LLM/日）；"每日"按项目时区 Asia/Shanghai 换日，计数落 Redis |
+| `ANON_*` | 匿名试用护栏（每设备 10 次/日、每 IP 30 次/日、全局 200 次 LLM/日）；"每日"按项目时区 Asia/Shanghai 换日，计数落 Redis |
 
 ## 文档索引
 
@@ -162,8 +191,13 @@ cd web && VITE_USE_MOCK=false VITE_API_PROXY=http://127.0.0.1:8000 npm run dev
 | `docs/数据库数据字典.md` | 19 表的字段/约束/索引与 ER 图（由 ORM 生成） |
 | `docs/种子数据导入说明.md` | POI/事实台账 CSV 导入路径与校验规则 |
 | `docs/环境变量逐项说明.md` | 所有环境变量的逐项含义与默认值 |
+| `docs/行程可靠性改造_实施报告_2026-12-17.md` | 时间链计算器 / Verdict 状态机 / 修复器的实施与验证（含未做项） |
+| `docs/浏览器抽象测试问题记录_2026-12-17.md` | 19 个提问角度的 SSE 抽象测试：数据层根因与 P0–P3 问题清单 |
+| `docs/design/multi-step-qa-track.md` | 多步事实问答链路追踪与修复记录 |
 | `CHANGELOG.md` | 变更记录（按实际发生，未验证项不写成已验收） |
 | `docs/审计报告_仓库资产与敏感信息_2026-12-04.md` | 仓库资产与敏感信息审计 |
+| `server/README.md` | 后端环境、PG/Redis 本地起法、真实 LLM 验证、mypy/CI 基线 |
+| `deploy/README.md` | Docker 镜像构建、部署步骤与已修复的 13 项部署缺陷 |
 
 > 业务口径冲突时以设计文档为准；落地架构、会话机制、约束工程化、系统提示词以智能体落地设计为准。
 

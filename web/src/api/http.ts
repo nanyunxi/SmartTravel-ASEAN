@@ -383,6 +383,11 @@ export const refresh = {
 /* 没收到终止事件就断流时的最大重连次数 */
 export const STREAM_MAX_RECONNECTS = 2
 
+/* 单次读取的空闲上限（毫秒）。
+   后端最慢的静默段是 LLM 槽位抽取（实测 10–20 秒），取 90 秒足够宽容；
+   超过即判定连接已死，转入重连/中断，避免流孤儿化把「发送」永久卡住。 */
+export const STREAM_IDLE_MS = 90_000
+
 export interface StreamMessageBody {
   content?: string
   text?: string
@@ -428,7 +433,17 @@ function eventOf(convId: number, event: string, data: Record<string, unknown>): 
       return { event, data: { itinerary_id: it.id, plan: it.plan_json } }
     }
     case 'done':
-      return { event, data: { message_id: Number(data.message_id ?? 0), latency_ms: Number(data.latency_ms ?? 0), awaiting_user: data.awaiting_user === true, ...(data.await ? { await: String(data.await) } : {}), ...(data.settled ? { settled: String(data.settled) } : {}) } }
+      return { event, data: {
+        message_id: Number(data.message_id ?? 0), latency_ms: Number(data.latency_ms ?? 0),
+        awaiting_user: data.awaiting_user === true,
+        ...(data.await ? { await: String(data.await) } : {}),
+        ...(data.settled ? { settled: String(data.settled) } : {}),
+        /* 固定澄清 / 问答兜底：后端用 done 携带 clarification_key，前端据此渲染气泡。
+           此前这里漏透传，导致「你好」「你是什么模型」等只有 done 的轮次不显示任何回复。 */
+        ...(data.clarification ? { clarification: true } : {}),
+        ...(data.clarification_key ? { clarification_key: String(data.clarification_key) } : {}),
+        ...(isObj(data.clarification_params) ? { clarification_params: data.clarification_params as Record<string, string> } : {}),
+      } }
     case 'warning':
       return { event, data: { code: String(data.code ?? ''), message: String(data.message ?? ''), refs: Array.isArray(data.refs) ? data.refs.map(String) : [] } }
     case 'error':
@@ -494,9 +509,21 @@ export async function* streamMessages(convId: number, input: StreamInput, signal
       const reader = res.body.getReader()
       const decoder = new TextDecoder()
       const parser = createSseParser()
+      let idleTimer: ReturnType<typeof setTimeout> | undefined
       try {
         for (;;) {
-          const { value, done } = await reader.read()
+          /* 空闲看门狗：后端进程被杀（无 TCP RST）或网络半开时，reader.read() 会永远挂着，
+             既不返回也不报错——整条流因此"孤儿化"，finally 不执行，store 的 streaming
+             卡在 true，之后每次点发送都卡在 waitIdle 里，表现为「连消息都发不出去」。
+             用单次读的空闲超时把它变成异常，落到下面的重连/中断分支，让状态机复位。 */
+          const idle = new Promise<never>((_, reject) => {
+            idleTimer = setTimeout(
+              () => reject(transportError('STREAM_INTERRUPTED', 'stream idle timeout')),
+              STREAM_IDLE_MS,
+            )
+          })
+          const { value, done } = await Promise.race([reader.read(), idle])
+          if (idleTimer !== undefined) { clearTimeout(idleTimer); idleTimer = undefined }
           for (const frame of done ? parser.flush() : parser.push(decoder.decode(value, { stream: true }))) {
             const parsed = sseEventOf(frame)
             if (!parsed) continue
@@ -516,8 +543,9 @@ export async function* streamMessages(convId: number, input: StreamInput, signal
         }
       } catch (e) {
         if (isAbort(e)) throw e
-        // 读流途中网络断开：落到下面的重连
+        // 读流途中网络断开 / 空闲超时：落到下面的重连
       } finally {
+        if (idleTimer !== undefined) clearTimeout(idleTimer)
         void reader.cancel().catch(() => {})
       }
 

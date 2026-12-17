@@ -2,6 +2,117 @@
 
 > 按时间倒序记录**实际发生**的变更；未验证项不写成"已完成验收"。
 
+## 2026-12-17 · 说明文档：基线校准与索引补齐
+
+- `README.md`：LLM 出口改为 `llm/agent.py`（OpenAI 兼容，可换智谱 GLM 等）；迁移目录补 0002–0005；
+  测试基线按实测改为 **966 passed / 6 skipped**（排除需真实库的 `test_home_entries_db.py`）；
+  匿名额度改为 10/设备 / 30/IP；文档索引补 12-17 三份新文档与 server/deploy README。
+- `server/README.md`：过时的 381/352 项数字改为当前基线；明确 6 skipped 来源；
+  历史 FIX-19 说明加注"以实测为准"。
+- 未改动：FIX-19/20/23 历史 PR 说明中的当时数字（历史记录，保留原样）。
+
+## 2026-12-17 · 行程可靠性改造：时间链 + 路网自检 + 校验 fail-closed + 修复器
+
+依据 `itinerary-reliability-design.md`（v0.1）实现 P0-b / P0-c，详见
+`docs/行程可靠性改造_实施报告_2026-12-17.md`。
+
+### 新增
+- `app/validator/time_chain.py`：**时间链计算器**（§5.1）。时间收敛为唯一来源
+  `arrive = prev_depart + leg + entry_buffer`、`depart = arrive + stay`；
+  提供 `schedule_day` / `verify_chain`（独立重算 → `time_chain_mismatch`）/
+  `verify_leg_from`（→ `leg_from_mismatch`）/ `check_leg_sanity`（§5.2 三项阈值
+  → `travel_anomaly`）。对应文档缺陷 1/2/3。
+- `app/validator/verdict.py`：**Verdict 状态机**（§5.5）。`pass|repaired|degraded`
+  + 每条 Issue 带 `ruleId/level/target/message/fixHint`；旧 error code 做了映射，
+  旧字段全部保留（向后兼容）。
+- `app/validator/repair.py`：**修复器**（§5.6）。实现 `recompute_chain`（幂等）/
+  `drop_or_compress` / `fix_label` / `clamp_stay` / `insert_meal`；
+  `MAX_REPAIRS=2` + 同 ruleId 防震荡。
+- `tests/test_itinerary_reliability.py`（24 例）。
+
+### 修正（单测抓出的真实假阳性）
+- `decide_status` 初版「有修复动作且带 fixHint → repaired」等于"有修复动作就算修好"。
+  实测修复后错误仍存在却被标 `repaired`，正是文档缺陷 7「校验失效照常出单」的翻版。
+  已改为：**只要还有 hard 失败就只能 `degraded`**。
+
+### 接入
+- `services/itinerary.py::generate_itinerary`：`run_validate` 之后新增 fail-closed 段
+  （修复器 ≤2 轮、不调 LLM；修好记 `repaired`，修不好记 `failed` 并返回 issues）。
+
+### 未做（依赖人工，按约定保留）
+天气降水概率阈值（高德天气无该字段）、POI `indoor` 字段与数据、住宿锚点切换/
+跨城 A/B 方案、评测集标注、前端降级展示。详见实施报告 §3。
+
+### 验证
+- 全量后端单测 **966 passed / 6 skipped**（改造前 942，+24，零回归）；ruff 全过。
+- 已知：`test_replan_relax_e2e` 偶发失败（求解器时序敏感，单独复跑通过），既有问题。
+
+## 2026-12-17 · 行程动线合理化：闭环 + 跨城过渡日 + 报告人性化
+
+### 问题（用户实测反馈）
+生成的线路是"一条射线"：每天从出发地出发，在**最后一个景点凭空结束**，用户看完还得自己
+想办法回住处；报告里既没有返程段，也不符合「从哪开始就到哪结束」的直觉。且第 2 天起仍从
+最初的出发地出发（"瞬移回原点"），无法表达"今天桂林玩到阳朔，直接搭车去柳州"这类过渡日。
+
+### 改造（对齐公开行程报告的通行写法）
+参考多份公开攻略的共同方法论——**「不走回头路」+ 按落脚地锚定每日终点 + 城市过渡日**：
+
+- `solver/model.py` 新增 `DayAnchor` 与 `day_anchors()`：
+  - **起点锚点**：第 1 天=用户出发地；之后每天=**前一天落脚点**（不再瞬移回原点）；
+  - **终点锚点**：单城=该城中心（回到城区/住处）；**过渡日=下一城中心**——
+    当天玩完就动身过去，这样"桂林玩到阳朔、直接搭车去柳州"当天就落脚柳州，
+    而不是第二天凭空出现在柳州；
+  - 起止同城 → `loop=True`（闭环）；跨城 → `transition=True`（过渡日）。
+- `split_days` 城市顺序改为**优先按用户声明的 `slots.destination` 原序**：
+  原先按候选数量从多到少排，用户说"先去桂林再去柳州"可能被翻转成柳州→桂林。
+  新增 `destination_order` 字段承载该顺序。
+- `_route_one_day` / `_build_plan` 的**起点弧与终点弧改为按锚点计费**：
+  原先终点弧直接返回 0（这就是"不闭环"的技术根因），现在末站→终点锚点的返程接驳
+  真实计入时间维与成本。
+- `_build_plan` 每天输出 `day_start` / `day_end` / `loop` / `transition` / `return_leg`，
+  返程段对用户可见（`explain.return_leg*` 四语模板）。
+- `build_payload` 随 payload 传 `city_centers`（求解器是纯计算模块，进程池里无 DB、
+  不 import agent 层），并新增 `close_loop` 开关（默认开，可回滚到旧"射线"行为）。
+
+### 验证
+- 新增 `tests/test_loop_and_transition.py`（10 例）：锚点链式推进、单城闭环、跨城过渡日、
+  当天换城即落脚下一城、空天原地不动、无城市坐标时退化、`return_leg` 可见、
+  `close_loop=False` 回滚。
+- 端到端（真实求解器，三城）：
+  - 桂林→阳朔：Day1 桂林玩完当天搭车 40 分钟去阳朔落脚；
+  - 阳朔→柳州：Day2 阳朔玩完当天搭车 90 分钟去柳州落脚；
+  - Day3 柳州闭环（返程 21 分钟回落脚点）。
+- 全量后端单测 **942 passed / 6 skipped**（无回归；`test_home_entries_db.py` 需真实库，单独忽略）。
+
+## 2026-12-17 · 智能体架构重构：FSM 主控 → 单一 LangGraph 对话 Agent + 确定性规划服务
+
+### 架构（重构提示词 Stage 0–5）
+- **对话状态唯一化**：新增 `agent/dialogue_graph.py`（LangChain `create_react_agent` 主控），
+  独占意图理解 / 追问 / 纠正 / 指代消解 / 多语；不再把规划外提问当槽位抽取。
+- **确定性规划服务**：新增 `services/planning.py`（`solve` / `validate` / `plan`），
+  无状态、可并发；`validate()` 独立重算，校验不通过按 **3 轮修复上限**，仍失败明确告知、不静默交付。
+- **结构化交接**：新增 `schemas/brief.py` 的 `PlanningBrief`（包裹而非修改 `SlotsIn`）；
+  `origin` 无默认值，未确认不得进入求解（红线 1）。
+- **SSE 适配层**：新增 `agent/sse_adapter.py`，把 Agent/工具事件收敛为既有 **11 种事件**，
+  前端零改动；先写 golden 测试锁定契约。
+- **灰度开关**：新增 `agent/dispatcher.py` 与 `AGENT_V2`（默认 `false` 走旧 FSM，可一键回滚）；
+  `services/chat.py` 的 `run_stream` 改为统一走控制器，旧/新轨持久化与补发逻辑复用。
+- **入境游专项（Stage 5）**：新增 `agent/glossary.py`（zh/en/vi/th 四语签证/支付/交通/应急/货币术语）
+  与 `agent/entry_guide.py`（联网实查、带出处与查询时点）。
+- 扩展 `services/itinerary.py`：`generate_itinerary` 支持 `relax_budget/relax_walk`（修复循环用），
+  `run_validate` 支持预加载候选/事实（独立重算，不读求解器中间结果）。
+
+### 测试与验证
+- 新增 `tests/test_agent_v2.py`（契约 golden、schema 快照、规划服务、Agent 工具、灰度链路、预算兜底）与
+  `tests/test_stage5_multilingual.py`（四语术语 + 入境游工具 + Agent 集成）。
+- 全量后端单测 **932 passed / 6 skipped**（基线 880 + 52 新增，无回归；`test_home_entries_db.py` 需真实库，单独忽略）。
+- **未验证**：`AGENT_V2=true` 在真实 PG/Redis/DeepSeek/高德下的端到端对话效果（灰度默认关闭，
+  待真实环境开启后按 DoD 复验）；FSM 旧轨代码按"灰度稳定后再清理"的纪律暂保留，作为回滚路径。
+
+### 文档
+- `README.md`：新增"智能体架构"章节与目录/环境变量更新，测试基线改 898/6。
+- `deploy/.env.example`、`docs/环境变量逐项说明.md`：新增 `AGENT_V2`。
+
 ## 2026-12-06 · 联调缺陷修复：前后端自测（智能体范围外）
 
 ### 后端修复（在代码中，非临时补丁）

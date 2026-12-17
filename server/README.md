@@ -16,7 +16,7 @@ pip install -r requirements.txt -r requirements-dev.txt
 ## 本地测试依赖（PostgreSQL / Redis）
 
 默认不配任何服务也能跑：依赖 PG/Redis 的用例会自动跳过（不伪造结果）。
-要跑完整 381 项，按下面把两个服务起来。
+当前无外部服务基线为 **966 passed / 6 skipped**；要连 PG/Redis 跑全量，按下面把两个服务起来。
 
 ### PostgreSQL（无需管理员权限、无需 Docker）
 
@@ -124,12 +124,13 @@ $env:REDIS_URL    = "redis://localhost:6379/0"
 python -m pytest tests -q
 ```
 
-实测：**381 passed, 0 skipped**（PG + Redis 均可用）。
-无 PG/Redis 时：**352 passed, 12 skipped**，无失败。
+实测（2026-12-17）：**966 passed / 6 skipped**（`--ignore=tests/test_home_entries_db.py`）。
+该文件的 6 条用例需真实 PG + 全量台账导入；本机无库时会失败，不计入基线。
+PG/Redis 齐备并按 `docs/种子数据导入说明.md` 导入台账后可跑全量，CI 断言 0 skipped。
 
-> FIX-19 新增的 5 条用例（`tests/test_fix19_sse_disconnect.py`）里有 4 条依赖 PG；
+> 历史说明：FIX-19 新增的 5 条用例（`tests/test_fix19_sse_disconnect.py`）里有 4 条依赖 PG；
 > 它们验证的是"客户端中途断开后，用户消息保住、assistant 残缺内容回滚"的真实运行时行为，
-> 不能用源码守卫替代。无 PG 时这 4 条跳过，只剩 1 条 `FakeSession` 调用序列用例生效。
+> 不能用源码守卫替代。当前 6 条 skip 以实际 pytest 输出为准，不按历史数字推断。
 
 ## 测试
 
@@ -266,7 +267,7 @@ CI 里跑 `python -m mypy app`，失败即红。由于基线是 0，任何新增
 
 ### 为什么必须显式断言 0 skipped
 
-本地不配 PG/Redis 时会**刻意**跳过 12 项（`352 passed, 12 skipped`），这是设计的降级行为。
+本机无 PG/Redis 时会跳过依赖真实库/台账的用例（当前 **966 passed / 6 skipped**），这是设计的降级行为。
 但 CI 里若沿用，一次 PG 配置错误就会让 4 条真实断开集成用例静默不跑，
 CI 依然显示绿色——比没有 CI 更危险。所以 CI 解析 junit 的 `skipped` 属性，非 0 直接失败。
 
@@ -298,7 +299,7 @@ python -m mypy app                                # 期望 "Success: no issues f
 |---|---|---|
 | PostgreSQL | `pgserver` 精简版，**无 pg_trgm**，跳过 `ix_poi_name_trgm` | `postgres:16` 官方镜像，**有 pg_trgm**，索引全建 |
 | 索引数 | 16 | 17 |
-| 测试跳过 | 无服务时 12 项 | 断言必须为 0 |
+| 测试跳过 | 无服务时 6 项（`test_home_entries_db.py` 等） | 断言必须为 0 |
 
 本地缺 pg_trgm 只影响 `name_zh` 模糊检索性能，不影响功能与断言；需要完全一致时用官方 PG 16
 （见上文「已知限制」）。

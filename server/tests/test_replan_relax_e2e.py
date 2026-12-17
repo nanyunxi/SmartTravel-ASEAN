@@ -104,13 +104,14 @@ def db():
 
 
 def _poi(pid: int) -> Poi:
-    # 相邻坐标（≈110m）+ 小景点口径（stay 45 / intensity 1 → 站内步行 10 分钟）：
-    # 6 站在时间窗（entry 16:30）与 relaxed 步行上限内都可行，
-    # 唯一卡住的是「单日上限 5」——让测试精确命中 relax_poi_cap 的语义。
+    # 相邻坐标（≈110m）+ 小景点口径（stay 30 / intensity 1 → 站内步行 10 分钟）：
+    # 6 站在时间窗（entry 16:30）与 relaxed 步行上限内都可行，再加上求解器现在会
+    # 预留午餐与每段 10 分钟交通缓冲，仍应放得下——唯一卡住的是「单日上限 5」，
+    # 让测试精确命中 relax_poi_cap 的语义。
     # stay 不取 60：避开 stay_minutes_of 的差异化兜底（intensity 2→105）。
     return Poi(id=pid, name_zh=f"南宁测试点{pid}", category="scenic",
                lat=22.810 + pid * 0.001, lng=108.360, address_zh="x",
-               stay_minutes=45, walk_intensity=1, lang_service=False, status="active",
+               stay_minutes=30, walk_intensity=1, lang_service=False, status="active",
                open_windows=None, ticket=None, amap_id=f"T{pid}",
                created_at=datetime.now(timezone.utc))
 
@@ -121,14 +122,14 @@ def _itinerary() -> Itinerary:
                               "lat": 22.817, "lng": 108.366, "poi_id": None},
         "party": {"adults": 1, "elders": 0, "children": 0},
         "destination": ["南宁市"], "max_cities": 1,
-        "start_date": "2026-12-11", "start_time": "09:00",
+        "start_date": "2026-12-11", "start_time": "08:30",
         "rhythm": "relaxed", "interests": [], "meal_pref": [], "locale": "zh-CN",
     }
     plan = {
         "days": [
             # day1：5 站（relaxed 上限已满；站内步行 5×25=125 已超 relaxed 步行上限 120，
             # 求解器不加第 6 站）
-            {"day_index": 1, "date": "2026-12-11", "start_time": "09:00", "end_time": "15:00",
+            {"day_index": 1, "date": "2026-12-11", "start_time": "08:30", "end_time": "15:00",
              "stops": [{"poi_id": i, "arrive": "09:00", "leave": "10:00", "seq": i} for i in range(1, 6)]},
             # day2：既有 1 站（校验器会整份 plan 重算，需要一个带时刻的完整 stop）
             {"day_index": 2, "date": "2026-12-12", "start_time": "09:00", "end_time": "10:00",

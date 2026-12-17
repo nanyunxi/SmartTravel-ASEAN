@@ -78,7 +78,8 @@ export interface Citation {
   constraint_grade: ConstraintGrade
 }
 
-export type TravelMode = 'walking' | 'transit' | 'driving'
+/* rest：用餐/休息占位，没有真实路段（minutes 为与上一站之间的空档） */
+export type TravelMode = 'walking' | 'transit' | 'driving' | 'rest'
 export interface TravelLeg {
   mode: TravelMode
   minutes: number
@@ -255,7 +256,8 @@ export interface Itinerary {
   sample_origin_seeded?: boolean
 }
 
-export type PoiCategory = 'scenic' | 'food' | 'market' | 'transport' | 'hotel'
+/* meal：求解器显式插入的用餐占位（午餐/晚餐），不是 POI，poi_id 为负数 */
+export type PoiCategory = 'scenic' | 'food' | 'market' | 'transport' | 'hotel' | 'meal'
 export interface Poi {
   id: number
   amap_id: string | null

@@ -3,6 +3,7 @@ export default {
     name: 'SmartTravel ASEAN',
     tagline: 'Nói một câu tiếng mẹ đẻ, nhận lịch trình đi được ngay hôm nay',
     demoNote: 'Chế độ demo giao diện · dữ kiện là sổ cái hạng A thật (nguồn trong docs/data); đường đi và giải lịch trình mô phỏng cục bộ',
+    liveNote: 'Đã kết nối · lịch trình và dữ kiện từ máy chủ thực',
     offlineBanner: 'Chế độ ngoại tuyến, chỉ xem lịch trình đã lưu',
     backendUnavailable: 'Backend không khả dụng — một số tính năng tạm thời không truy cập được',
     backendUnavailableHint: 'Đang chạy với backend thật, không quay về dữ liệu demo. Để quay lại chế độ demo: đặt VITE_USE_MOCK=true trong web/.env.local (hoặc bỏ VITE_USE_MOCK=false), rồi khởi động lại npm run dev hoặc build lại.'
@@ -306,7 +307,7 @@ export default {
     expand: 'Mở rộng',
     empty: 'Nói một câu để bắt đầu, hoặc chạm ví dụ bên dưới',
     examples: ['Hai ngày một đêm, có người già, không ăn cay, ngân sách 300', 'Một mình, đi ngày mai, thích phong cảnh, nhịp nghỉ dưỡng', 'Từ Ga Quế Lâm Bắc, hai ngày, nhất định đi Đỉnh Như Ý'],
-    awaiting: 'Đang chờ bạn chọn',
+    awaiting: 'Đang chờ bạn trả lời',
     understandingUncertain: 'Có thể tôi hiểu chưa đúng — hãy kiểm tra thẻ bên dưới',
     localeMismatch: 'Đã trả lời bằng ngôn ngữ bạn chọn',
     llmTimeout: 'Đã tạo lịch trình; phần giải thích tạm thời không có',
@@ -329,13 +330,25 @@ export default {
       greeting: "Chào bạn! Tôi là trợ lý lập kế hoạch — cứ nói nhu cầu của bạn (số ngày / chỗ ở / tuyến đường).",
       plan_chitchat: 'Câu này tôi chưa có nguồn tin đáng tin cậy nên không đoán bừa. Việc lập kế hoạch (số ngày / chỗ ở / tuyến đường) hỏi tôi bất cứ lúc nào.',
       off_topic: 'Cái này hơi ngoài chuyên môn của tôi — nhưng du lịch thì tôi khá. Quay lại câu hỏi, trả lời trực tiếp là tiếp tục được.'
-    },    trip: {
+    },
+    trip: {
       notSpecified: 'Bạn muốn đi đâu? Cứ nói tự nhiên, ví dụ "Quế Lâm 2 ngày" hoặc "đi Dương Sóc cùng bố mẹ".',
       ambiguous: 'Bạn nhắc đến nhiều nơi — tôi có thể xếp lịch cho tất cả. Đi nơi nào trước?',
       uncertain: 'Xác nhận giúp tôi — bạn có muốn đi đó không? Chỉ cần nói "đi Quế Lâm" là tôi làm tiếp.',
       unknownTarget: 'Tôi không nhận ra nơi đó. Đó là thành phố nào? Ví dụ "Quế Lâm" hoặc "Bắc Hải".',
       compare: 'Bạn muốn đi nơi nào trước?'
     }
+  },
+  qa: {
+    citation: {
+      label: 'Nguồn',
+      source: 'Từ',
+      updated: 'Cập nhật',
+      conflict: 'Có nguồn khác đang chờ kiểm chứng'
+    },
+    no_data: 'Chưa có nguồn đáng tin cậy',
+    weather_fallback: 'Hiện mình chưa tra được thời tiết trực tiếp, bạn nên xem dự báo trước khi đi nhé.',
+    continue: 'Quay lại câu hỏi vừa nãy — trả lời trực tiếp là tiếp tục được.'
   },
   ask: {
     destination: 'Bạn muốn đi thành phố nào?',
@@ -479,7 +492,13 @@ export default {
       walk: 'Giữ tất cả, đi taxi thay {n} chặng đi bộ'
     },
     relaxed: 'Đã nới cho bạn',
-    dropped: 'Đã bỏ'
+    dropped: 'Đã bỏ',
+    relax: {
+      interest: 'Sở thích (bớt điểm)',
+      budget: 'Giới hạn ngân sách',
+      walk: 'Giới hạn thể lực (đi taxi)',
+      candidates: 'Lọc bớt điểm theo sức chứa'
+    }
   },
   slot: {
     destination: 'Điểm đến',
@@ -554,6 +573,8 @@ export default {
     arrive: 'Đến',
     leave: 'Rời',
     stay: 'Ở lại {n} phút',
+    mealTag: 'Bữa ăn',
+    mealBreak: 'Thời gian ăn — tự túc',
     from: 'Từ',
     walkMode: 'Đi bộ',
     transitMode: 'Xe buýt',
@@ -1045,6 +1066,7 @@ export default {
     removed: 'Đã xóa điểm đường đi',
     notCataloged: '{n} điểm chưa có trong danh mục backend — đã lưu yêu thích nhưng chưa thể xếp vào lịch trình',
     placementTitle: 'Thêm điểm đường đi vào ngày nào?',
+    targetTitle: 'Chọn chuyến đi để thêm vào',
     placementSub: 'Chọn ngày và buổi sáng / trưa / tối; không chắc? Dùng gợi ý của AI',
     placementLoading: 'AI đang cân nhắc vị trí phù hợp…',
     placementConfirm: 'Thêm vào lịch trình',

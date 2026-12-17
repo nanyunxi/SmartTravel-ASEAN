@@ -1060,6 +1060,15 @@ class AgentFSM:
         raw = getattr(self.conv, "slots", None)
         confirmed_slots = {k: v for k, v in (raw or {}).items()
                            if isinstance(k, str) and not k.startswith("_")} if isinstance(raw, dict) else {}
+        # 任务 7：归一结果缓存。只缓存 mapped / free 的确定结果；
+        # off_topic 与需澄清（ask/value=null）不缓存——它们依赖上下文，不该跨轮复用。
+        from app.agent.qa_router import normalize_question as _norm_q
+        from app.core import kv as _kv
+
+        cache_key = f"norm:v1:{self.locale}:{slot}:{_norm_q(text)}"
+        cached = _kv.get(cache_key)
+        if isinstance(cached, dict) and cached.get("status") in ("mapped", "free"):
+            return cached
         prompt = (
             "你是旅行规划助手的槽位归一器。用户正在回答我们的提问，把他的话归一"
             "到给定的值域。不要聊天，只输出 JSON。\n"
@@ -1101,6 +1110,8 @@ class AgentFSM:
                 body = body.strip("`")
                 body = body[body.find("{"):body.rfind("}") + 1]
             data = _json.loads(body)
+            if isinstance(data, dict) and data.get("status") in ("mapped", "free"):
+                _kv.set_ex(cache_key, data, 3600)
             return data if isinstance(data, dict) else None
         except Exception:
             return None
@@ -1392,6 +1403,27 @@ class AgentFSM:
                 yield ev
             return
 
+        # ---- 问答轨早判定（改造任务 6）----
+        # 必须在行程对象决策之前：decide_trip_object 会把问句里的地名（如「西街」）
+        # 误判成新目的地并写进 slots。问答轨纪律要求不写槽位、不计轮次，
+        # 因此先用 IntentRouter 识别 fact_query / plan_chitchat 并短路。
+        # 住宿回答优先（上面已处理），不被问答轨抢走。
+        if not self._lodging_answered:
+            from app.agent import qa_router
+
+            _early_intent = IntentRouter().resolve(text, self._snapshot())
+            _early_kind = str(_early_intent.payload.get("kind") or "")
+            # 复合问法：推荐信号 + 其他工具信号（如「天气怎么样，顺便推荐景点」）
+            # → 送进多步图，让规划器同时处理，而不是被推荐快路径整体抢走丢掉另一半。
+            _compound = _early_intent.intent == "recommend" and qa_router.has_other_tool_signal(text)
+            if _early_intent.intent == "fact_query" or _compound or (
+                _early_intent.intent == "general_chat"
+                and _early_kind in ("plan_chitchat", "travel_chat")
+            ):
+                async for ev in self._run_qa(text, _early_intent):
+                    yield ev
+                return
+
         # 意图路由（落地设计 §5）：拒绝词结算优先，作废上轮待确认任务
         # ---- 行程对象决策（移植 DSA 子句级四态）----
         # 必须在 IntentRouter.declined **之前**判：整句拒绝会把
@@ -1455,10 +1487,17 @@ class AgentFSM:
         # 「你是什么模型」就会触发「理解可能不准」并消耗住宿追问的轮次（规范 B 实测缺陷）。
         # 口径（i18n 四语在前端 clarify.chat.*）：
         # - identity：统一口径，不透露内部实现，答完拉回；
-        # - plan_chitchat：没有可靠资料口径就明说，不编造；
+        # - plan_chitchat：**问答轨**——一跳工具路由 → 工具执行 → 带出处回答 / 兜底；
         # - off_topic：一句婉拒 + 拉回。
         # 拉回不重发问句：上一轮的 ask 卡仍挂在会话里（awaiting），用户直接回答即可接上。
         chat_kind = str(intent.payload.get("kind") or "")
+        # 问答轨已在行程对象决策前短路（见上方早判定）；这里只处理 identity/off_topic/greeting。
+        # 问候必须走**普通助手气泡**（explain_delta → 前端 cw__say），与其它回答同一种
+        # 呈现；旧实现把它塞进 clarification 气泡，样式与开场问候不一致（实测反馈）。
+        if intent.intent == "general_chat" and chat_kind == "greeting" and not self._lodging_answered:
+            yield self._ev("explain_delta", {"text": templates.render("chat.greeting", self.locale)})
+            yield self._ev("done", {"message_id": 0, "latency_ms": 0, "awaiting_user": True})
+            return
         if intent.intent == "general_chat" and chat_kind and not self._lodging_answered:
             yield self._ev("done", {
                 "message_id": 0, "latency_ms": 0, "awaiting_user": True,
@@ -1476,7 +1515,12 @@ class AgentFSM:
         # 「推荐桂林必去景点」这类话也该走推荐而不是排程。
         # 此前 intent.intent 从未被读取——不管用户说「推荐景点」还是「帮我排行程」，
         # 走的都是同一条排程链路，点入口等于点「开始规划」。
-        if intent.intent == "recommend" and not self._lodging_answered:
+        #
+        # 例外（实测缺陷）：用户正在回答某个追问，「你推荐 / 还没定」被推荐信号命中 →
+        # 整轮被带去景点推荐流，追问上下文直接丢失，再答「按你推荐的来」仍重复推同一份。
+        # 这类「把决定权交给助手」的应答必须留在当前追问上，由下面的 assumed 机制处理。
+        _defer_to_pending = bool(self._pending_ask_slot()) and slot_policy.is_defer_answer(text)
+        if intent.intent == "recommend" and not self._lodging_answered and not _defer_to_pending:
             async for ev in self._run_recommend(None, intent, text):
                 yield ev
             return
@@ -1515,9 +1559,11 @@ class AgentFSM:
         # 用户只是在应答（「是的 / 好的 / 先用默认」）时，抽取本来就抽不出字段——
         # 这不是"没听懂"，不该弹「理解可能不准」的警告（截图里那条黄条就是这么来的）。
         plain_agreement = slot_policy.is_agreement(text)
+        # 「还没定 / 你推荐」同样不是"没听懂"：这是把决定权交给助手的应答。
+        defer_to_pending = slot_policy.is_defer_answer(text) and bool(awaiting_slot)
         if slots is None:
             # 本轮已经在答住宿（并成功落定）→ 不算「没听懂」
-            if not plain_agreement and not self._lodging_answered:
+            if not plain_agreement and not defer_to_pending and not self._lodging_answered:
                 yield self._ev("warning", {"code": "UNDERSTANDING_UNCERTAIN",
                                            "message": templates.render("warn.understanding", declared),
                                            "refs": []})
@@ -1535,7 +1581,9 @@ class AgentFSM:
         # → 同一个问题被无限重复（实测「09:00」被连问两遍，用户答「是的」还在问）。
         # 这里把「同意」翻译成「采用当前值 + 记入 assumed」，让流程往前走。
         agreed_slot: str | None = None
-        if awaiting_slot in slot_policy.ASSUMED_EXTRA and slot_policy.is_agreement(text):
+        if awaiting_slot in slot_policy.ASSUMED_EXTRA and not self._lodging_answered and (
+            slot_policy.is_agreement(text) or defer_to_pending
+        ):
             slots = slot_policy.apply_assumption(slots, awaiting_slot, today_iso=_today_iso())
             agreed_slot = awaiting_slot
             provided = provided - {awaiting_slot}
@@ -2424,6 +2472,152 @@ class AgentFSM:
         if itinerary is None:
             return None, detail
         return itinerary, detail
+
+    async def _run_qa(self, text: str, intent: Any) -> AsyncIterator[dict]:
+        """问答轨总装（LangChain ReAct 智能体）：LLM 每轮自主决定调工具还是直接回答。
+
+        硬纪律：整条问答轨**不抽槽、不计 _ask_or_wait 轮次、不写 slots、不发 warning**；
+        答完只发 explain_delta（正文 + 出处）+ done（拉回语复用 clarify.chat.plan_chitchat）。
+        不新增 SSE 事件类型——11 种契约不动。
+
+        走 `qa_graph.run_qa`（create_react_agent）：LLM 在 agent↔tool 循环中自主决策，
+        把工具取到的事实综合成自然语言回答，并携带多轮历史供指代消解。
+        预算耗尽时退化为规则单跳，保证不烧钱、总有可用回答。
+        """
+        import time
+
+        started = time.monotonic()
+        from app.agent import qa_graph, qa_router
+
+        # 旅行常识闲聊（穿衣 / 季节 / 带什么 / 支付 / 入境 / 安全）：走对话轨，
+        # 不选工具、不查台账。上下文与实时天气在 chat_qa 内注入，模型只负责组织语言。
+        if str((intent.payload or {}).get("kind") or "") == "travel_chat":
+            async for ev in self._run_travel_chat(text, started):
+                yield ev
+            return
+
+        # 只读上下文（目的地/城市/日期），供规划与指代消解。
+        context = qa_router._context(self._snapshot())
+        # 规则单跳快路径：能直接命中工具时跳过规划 LLM，兼顾延迟与成本。
+        # 但**复合问法不设快路径**：推荐 + 其他工具信号时，单跳只能取一个工具、
+        # 会丢掉另一半（如「天气怎么样，顺便推荐景点」只取天气），交给规划器多步处理。
+        _is_compound = intent.intent == "recommend" and qa_router.has_other_tool_signal(text)
+        fast_tool = None if _is_compound else qa_router._rule_route(text)
+        fast_args = qa_router._build_args(fast_tool, text, context) if fast_tool else {}
+
+        # ① ReAct 智能体（LangChain create_react_agent）：LLM 每轮自主决定调工具或直接回答。
+        outcome = await qa_graph.run_qa(
+            text=text,
+            locale=self.locale,
+            db=self.db,
+            context=context,
+            pending_ask=self._pending_ask_slot(),
+            fast_tool=fast_tool,
+            fast_args=fast_args,
+            budget_exhausted=lambda: self.runner.budget.budget_exhausted(),
+            conv_id=getattr(self.conv, "id", None),
+        )
+
+        latency_ms = int((time.monotonic() - started) * 1000)
+        if outcome.text:
+            # 正文（事实全部来自工具，LLM 只做理解/规划/综合，不生成事实）。
+            yield self._ev("explain_delta", {"text": outcome.text})
+            # 出处：只取工具返回的引用，经 i18n 常量渲染，不允许各语言自由发挥。
+            label = templates.render("qa.citation.label", self.locale)
+            for quote in outcome.citations:
+                if quote:
+                    yield self._ev("explain_delta", {"text": f"\n[{label}] {quote}"})
+            if outcome.source:
+                yield self._ev("explain_delta", {
+                    "text": "\n" + templates.render("qa.citation.source", self.locale, source=outcome.source),
+                })
+            if outcome.fresh_at:
+                yield self._ev("explain_delta", {
+                    "text": "\n" + templates.render("qa.citation.updated",
+                                                    self.locale, date=outcome.fresh_at[:10]),
+                })
+            yield self._ev("explain_delta", {
+                "text": "\n" + templates.render("qa.continue", self.locale),
+            })
+            answer_source = outcome.answer_source
+            cache_hit = outcome.cache_hit
+        else:
+            # 无命中 / 工具失败 / 低置信度 → 静态兜底，**这是可靠性设计不是缺陷**。
+            answer_source = "none"
+            cache_hit = False
+            yield self._ev("done", {
+                "message_id": 0, "latency_ms": latency_ms, "awaiting_user": True,
+                "clarification": True,
+                "clarification_key": "clarify.chat.plan_chitchat",
+                "answer_source": answer_source, "cache_hit": cache_hit,
+            })
+            return
+
+        # 任务 8：轻量 trace（复用 runner.trace，不新增事件类型）。
+        self.runner.trace.record_tool(ToolResult(
+            name=f"qa:{outcome.answer_source}", status="ok",
+            data={"latency_ms": latency_ms, "cache_hit": cache_hit,
+                  "plan": outcome.plan, "source": answer_source},
+        ))
+        yield self._ev("done", {
+            "message_id": 0, "latency_ms": latency_ms, "awaiting_user": True,
+            "answer_source": answer_source, "cache_hit": cache_hit,
+        })
+
+    async def _run_travel_chat(self, text: str, started: float) -> AsyncIterator[dict]:
+        """旅行常识对话（穿衣 / 季节 / 带什么 / 支付 / 入境 / 安全等）。
+
+        与问答轨同一纪律：**不抽槽、不计轮次、不写 slots、不发 warning**；
+        答完只发 explain_delta + done（awaiting_user，保留上一轮追问卡）。
+        LLM 超时/超预算/返回空 → 静态兜底文案，保证总有可执行的回答。
+        """
+        import time
+
+        from app.agent import chat_qa
+
+        if self.runner.budget.budget_exhausted():
+            yield self._ev("explain_delta", {"text": templates.render("chat.travel.fallback", self.locale)})
+            yield self._ev("done", {"message_id": 0,
+                                    "latency_ms": int((time.monotonic() - started) * 1000),
+                                    "awaiting_user": True, "answer_source": "none"})
+            return
+
+        over_budget = False
+        try:
+            from app.llm.agent import llm_budget_exhausted
+
+            over_budget = llm_budget_exhausted(anon=bool(self.anon), user_id=self.user_id)
+        except Exception:
+            over_budget = False
+
+        result = None
+        if not over_budget:
+            result = await chat_qa.answer_travel_question(
+                text, locale=self.locale, snapshot=self._snapshot(),
+                pending_ask=self._pending_ask_slot(),
+            )
+        if result is not None and result[0]:
+            answer, usage = result
+            try:
+                from app.llm.agent import record_llm_call
+
+                record_llm_call(anon=bool(self.anon), user_id=self.user_id)
+                total = int(getattr(usage, "total_tokens", 0) or 0)
+                self.runner.trace.record_llm("deepseek", "chat", total, "CHAT")
+            except Exception:
+                pass
+            yield self._ev("explain_delta", {"text": answer})
+            yield self._ev("done", {
+                "message_id": 0, "latency_ms": int((time.monotonic() - started) * 1000),
+                "awaiting_user": True, "answer_source": "llm_chat",
+            })
+            return
+
+        yield self._ev("explain_delta", {"text": templates.render("chat.travel.fallback", self.locale)})
+        yield self._ev("done", {
+            "message_id": 0, "latency_ms": int((time.monotonic() - started) * 1000),
+            "awaiting_user": True, "answer_source": "none",
+        })
 
     async def _run_recommend(self, action: dict | None, intent: Any, text: str) -> AsyncIterator[dict]:
         """结构化推荐：查台账出推荐卡，再问用户想去哪个城市（不进求解器）。
