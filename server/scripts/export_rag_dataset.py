@@ -184,6 +184,10 @@ def export_facts(s: Session) -> tuple[list[dict], dict]:
         "facts_distinct": base_count,
         "facts_exported": len(out),          # = facts.jsonl 行数（含译文行）
         "facts_translation_rows": len(out) - base_count,
+        # 各语种导出行数（2026-12-21 补）：便于核对「th 缺口」这类覆盖问题。
+        # 期望值 = facts_active_total（每条事实每个语种一行）；低于该值即为缺失。
+        "facts_by_locale": {loc: sum(1 for r in out if r.get("locale") == loc)
+                            for loc in ("zh-CN", "en", "vi-VN", "th-TH")},
         "skipped_blocked": skipped_blocked,
         "skipped_expired": skipped_expired,
         "skipped_no_source_quote": skipped_no_quote,

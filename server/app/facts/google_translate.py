@@ -22,6 +22,7 @@
 """
 from __future__ import annotations
 
+import re
 import time
 from dataclasses import dataclass, field
 
@@ -144,11 +145,28 @@ POST_FIX_TH: dict[str, str] = {
 
 
 def apply_post_fix(text: str, locale: str) -> str:
-    """应用术语后处理。"""
+    """应用术语后处理 + 时间格式规范化。
+
+    **2026-12-21 补时间格式**：Google 泰语会把 `10:00` 译成 `10.00`
+    （泰语惯用点号分隔时分），数字守卫 `_normalize_numbers` 严格比对字符串，
+    判为「数字不一致」→ 整条译文被拒。实测 98 条 hours 事实全部因此无法补齐。
+
+    修法：把目标语种输出里的 `HH.MM` 还原成 `HH:MM`，与中文原文格式一致。
+    **不改数字守卫**——守卫严格是对的，只让译文符合原文的书写格式。
+
+    只匹配「1-2 位.2 位」且前后不是数字（避免误伤 `10.5 公里` 这类小数）。
+    """
     out = text or ""
     table = POST_FIX_VI if locale == "vi-VN" else (
         POST_FIX_TH if locale == "th-TH" else {})
     for bad, good in table.items():
         if bad != good:
             out = out.replace(bad, good)
+    if locale == "th-TH":
+        # 10.00 -> 10:00；前后不能紧邻数字或小数点，避免改到 3.1415
+        out = _TH_TIME_RE.sub(r"\1:\2", out)
     return out
+
+
+#: 泰语时间 `HH.MM`（前后不接数字，避免误伤小数）
+_TH_TIME_RE = re.compile(r"(?<!\d)(\d{1,2})\.(\d{2})(?!\d)")
