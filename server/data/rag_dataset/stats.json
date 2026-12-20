@@ -1,0 +1,39 @@
+{
+  "generated_at": "2026-12-20T18:03:36.352970+08:00",
+  "source_db": "postgresql://127.0.0.1:54735/zhiyou",
+  "facts_total": 831,
+  "facts_by_category": {
+    "ticket": 255,
+    "hours": 530,
+    "transfer": 27,
+    "taboo": 19
+  },
+  "facts_exported": 3209,
+  "pois_total": 833,
+  "pois_by_category": {
+    "scenic": 494,
+    "food": 101
+  },
+  "pois_exported": 595,
+  "pois_missing_name_en": 0,
+  "pois_missing_name_vi": 0,
+  "eval_cases": 147,
+  "facts_active_total": 831,
+  "facts_distinct": 831,
+  "facts_translation_rows": 2378,
+  "skipped_blocked": 0,
+  "skipped_expired": 0,
+  "skipped_no_source_quote": 0,
+  "facts_missing_source_quote": 0,
+  "facts_expired_skipped": 0,
+  "pois_all_by_category": {
+    "lodge": 18,
+    "scenic": 714,
+    "food": 101
+  },
+  "pois_active_total": 595,
+  "pois_missing_indoor": 11,
+  "pois_missing_open_windows": 0,
+  "taboo_facts_rows": 19,
+  "poi_names_i18n_rows": 494
+}

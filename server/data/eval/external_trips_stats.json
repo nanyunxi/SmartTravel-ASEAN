@@ -1,0 +1,36 @@
+{
+  "source": "外部公开行程脚本_20条_v1.xlsx",
+  "total": 20,
+  "by_city": {
+    "桂林市区": 1,
+    "桂林": 2,
+    "阳朔": 1,
+    "北海": 2,
+    "北海市区": 1,
+    "南宁": 3,
+    "柳州": 3,
+    "崇左": 3,
+    "河池": 2,
+    "钦州": 2
+  },
+  "by_verdict_level": {
+    "mostly_ok": 12,
+    "partly_ok": 8
+  },
+  "issue_tag_counts": {
+    "too_rushed": 5,
+    "transfer_time_missing": 15,
+    "weather_dependent": 6,
+    "opening_hours_unverified": 6,
+    "advance_booking_missing": 5,
+    "hotel_change_baggage": 2,
+    "daytime_idle": 1,
+    "return_anchor_missing": 4,
+    "commercial_content": 2,
+    "walk_too_much": 2,
+    "poi_type_repeated": 3,
+    "meal_not_planned": 1
+  },
+  "issues_total_mentions": 52,
+  "records_with_issues": 20
+}

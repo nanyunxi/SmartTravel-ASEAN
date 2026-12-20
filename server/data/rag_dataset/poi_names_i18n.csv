@@ -1,0 +1,495 @@
+poi_id,amap_id,name_zh,name_en,name_vi,source_note
+1,B0FFG1WEST,西街,West Street,,official_db
+2,B0FFGXINGP,兴坪古镇,Xingping Ancient Town,,official_db
+3,B0FFGYULONG,遇龙河,Yulong River,,official_db
+4,B0FFGSHIWAI,世外桃源,Shangri-La Paradise,,official_db
+5,B0GRDOLYSN,如意峰,Ruyi Peak,,official_db
+6,B0FFGXIANG,相公山,Xianggong Hill,,official_db
+7,B0FFHNL7UP,聚龙潭,Julong Pool,,machine_i18n need_review
+8,B0FFJCRA6U,桂林千古情,Guilin Qiangu Qing Park,,machine_i18n need_review
+9,B0305097KU,广西壮族自治区桂林市秀峰区独秀峰-王城景区,Guangxi Zhuang Autonomous Region Guilin Xiufeng District Solitary Beauty Peak - Prince City Scenic Area,Khu tự trị dân tộc Choang Quảng Tây Guilin Quận Xiufeng Solitary Beauty Peak - Prince City Khu danh thắng,machine_i18n need_review
+11,B030507SVW,桂林漓江景区,Guilin Li River Scenic Area,Guilin Sông Li Khu danh thắng,machine_i18n need_review
+12,B030507W3Y,广西壮族自治区桂林市恭城瑶族自治县红岩村景区,Guangxi Zhuang Autonomous Region Guilin Gongcheng Yao Autonomous County Hongyan Village Scenic Area,Khu tự trị dân tộc Choang Quảng Tây Guilin Huyện tự trị Yao Gongcheng Làng Hongyan Khu danh thắng,machine_i18n need_review
+14,B0FFK9SMC1,广西壮族自治区桂林市灌阳县红军长征湘江战役新圩狙击战纪念园,Guangxi Zhuang Autonomous Region Guilin Guanyang County Red Army Long March Xiang River Battle Xinxu Sniping Battle Memorial Park,Khu tự trị dân tộc Choang Quảng Tây Guilin Huyện Guanyang Trận chiến Sông Xiang trong Cuộc hành quân dài của Hồng quân Vườn tưởng niệm Trận phục kích Xinxu,machine_i18n need_review
+17,B0305026C5,广西壮族自治区桂林市荔浦市银子岩旅游度假区,Guangxi Zhuang Autonomous Region Guilin Lipu City Silver Cave Tourist Resort,Khu tự trị dân tộc Choang Quảng Tây Guilin Thành phố Lipu Hang Silver Khu nghỉ dưỡng du lịch,machine_i18n need_review
+20,B030507K1O,桂林红溪景区,Guilin Hongxi Stream Scenic Area,Guilin Suối Hongxi Khu danh thắng,machine_i18n need_review
+22,B0FFG6RK2W,灵川县大圩古镇景区,Lingchuan County Daxu Ancient Town Scenic Area,Huyện Lingchuan Thị trấn cổ Daxu Khu danh thắng,machine_i18n need_review
+23,B0FFHK7NX3,灵川县东漓古村景区,Lingchuan County Dongli Ancient Village Scenic Area,Huyện Lingchuan Làng cổ Dongli Khu danh thắng,machine_i18n need_review
+24,B030509AO3,桂林龙胜龙脊梯田景区,Guilin Longsheng Longji Rice Terraces Scenic Area,Guilin Longsheng ruộng bậc thang Longji Khu danh thắng,machine_i18n need_review
+26,B030507HDH,广西壮族自治区桂林市七星区尧山景区,Guangxi Zhuang Autonomous Region Guilin Qixing District Yaoshan Mountain Scenic Area,Khu tự trị dân tộc Choang Quảng Tây Guilin Quận Qixing Núi Yaoshan Khu danh thắng,machine_i18n need_review
+27,B0HGXHYZES,桂海晴岚景区,Guihai Qinglan Scenic Area,Guihai Qinglan Khu danh thắng,machine_i18n need_review
+31,B030507UC8,广西桂林市兴安县华江乡猫儿山景区,Guangxi Guilin Xing'an County Huajiang Township Mao'er Mountain Scenic Area,Quảng Tây Guilin Huyện Xing'an Xã Huajiang Núi Mao'er Khu danh thắng,machine_i18n need_review
+32,B030509ELS,广西壮族自治区桂林市兴安县红军长征突破湘江烈士纪念碑园景区,Guangxi Zhuang Autonomous Region Guilin Xing'an County Red Army Long March Xiang River Breakthrough Martyrs Monument Park Scenic Area,Khu tự trị dân tộc Choang Quảng Tây Guilin Huyện Xing'an Vườn tưởng niệm Liệt sĩ Đột phá Sông Xiang trong Cuộc hành quân dài của Hồng quân Khu danh thắng,machine_i18n need_review
+33,B030507HDE,广西壮族自治区桂林市兴安县灵渠景区,Guangxi Zhuang Autonomous Region Guilin Xing'an County Lingqu Canal Scenic Area,Khu tự trị dân tộc Choang Quảng Tây Guilin Huyện Xing'an Kênh Lingqu Khu danh thắng,machine_i18n need_review
+34,B030506MZC,桂林乐满地休闲世界,Guilin Merry Land Leisure World,Guilin Merry Land thế giới giải trí,machine_i18n need_review
+35,B0IAPAO5OU,老山界龙潭江景区,Laoshanjie Longtan River Scenic Area,Laoshanjie Sông Longtan Khu danh thắng,machine_i18n need_review
+36,B0HKN7RLX9,桂林桂花公社景区,Guilin Osmanthus Commune Scenic Area,Guilin Hợp tác xã Osmanthus Khu danh thắng,machine_i18n need_review
+37,B0FFHVGQIT,桂林经典刘三姐大观园景区,Guilin Classic Liu Sanjie Grand View Garden Scenic Area,Guilin Liu Sanjie Vườn toàn cảnh cổ điển Khu danh thắng,machine_i18n need_review
+39,B0FFFCOLGJ,桂林西山景区,Guilin Xishan Mountain Scenic Area,Guilin Núi Xishan Khu danh thắng,machine_i18n need_review
+42,B0305015B7,桂林愚自乐园艺术园,Guilin Yuzi Paradise Art Park,Guilin Vườn nghệ thuật Yuzi Paradise,machine_i18n need_review
+43,B0L25OD8J3,融创后海景区,Rongchuang Houhai Scenic Area,Rongchuang Houhai Khu danh thắng,machine_i18n need_review
+45,B0305026A9,广西壮族自治区桂林市阳朔县世外桃源旅游区,Guangxi Zhuang Autonomous Region Guilin Yangshuo County Yangshuo Shangri-La Tourist Area,Khu tự trị dân tộc Choang Quảng Tây Guilin Huyện Yangshuo Yangshuo Shangri-La Khu du lịch,machine_i18n need_review
+46,B03050V0PB,诗画遇龙景区,Shihua Yulong Scenic Area,Shihua Yulong Khu danh thắng,machine_i18n need_review
+47,B0L6YUFX5Y,阳朔三千漓中国山水人文度假区,Yangshuo Sanqianli Chinese Landscape and Culture Resort,Yangshuo Sanqianli khu nghỉ dưỡng phong cảnh và văn hóa Trung Quốc,machine_i18n need_review
+48,B030507V6T,广西壮族自治区桂林市永福县金钟山旅游度假区,Guangxi Zhuang Autonomous Region Guilin Yongfu County Jinzhong Mountain Tourist Resort,Khu tự trị dân tộc Choang Quảng Tây Guilin Huyện Yongfu Núi Jinzhong Khu nghỉ dưỡng du lịch,machine_i18n need_review
+49,B0KDASJT92,永福状元哪嗬嗨景区,Yongfu Zhuangyuan Nahehai Scenic Area,Yongfu Zhuangyuan Nahehai Khu danh thắng,machine_i18n need_review
+51,B03050VFWT,桂林资江·天门山景区,Guilin Zi River · Tianmen Mountain Scenic Area,Guilin Sông Zi · Núi Tianmen Khu danh thắng,machine_i18n need_review
+53,B0L6DR6O09,广西壮族自治区桂林市恭城瑶族自治县龙虎关景区,Guangxi Zhuang Autonomous Region Guilin Gongcheng Yao Autonomous County Longhu Pass Scenic Area,Khu tự trị dân tộc Choang Quảng Tây Guilin Huyện tự trị Yao Gongcheng Ải Longhu Khu danh thắng,machine_i18n need_review
+55,B0I1T7GAYU,灌阳洞井古民居景区,Guanyang Dongjing Ancient Dwellings Scenic Area,Guanyang Làng cổ Dongjing Khu danh thắng,machine_i18n need_review
+56,B0FFKBBM4C,灌阳神农稻博园,Guanyang Shennong Rice Expo Garden,Guanyang Vườn triển lãm lúa Shennong,machine_i18n need_review
+57,B0G3ACGB8K,灌阳县文市石林景区,Guanyang County Wenshi Stone Forest Scenic Area,Huyện Guanyang Rừng đá Wenshi Khu danh thắng,machine_i18n need_review
+59,B0G3K5OJCK,荔浦天河瀑布景区,Lipu Tianhe Waterfall Scenic Area,Lipu Thác nước Tianhe Khu danh thắng,machine_i18n need_review
+60,B0ID7UAFT8,枫和里文化旅游区,Fengheli Culture and Tourism Area,Fengheli Khu văn hóa và du lịch,machine_i18n need_review
+61,B0I3J76TFH,广西壮族自治区桂林市临桂区桂林之花景区,Guangxi Zhuang Autonomous Region Guilin Lingui District Guilin Flower Scenic Area,Khu tự trị dân tộc Choang Quảng Tây Guilin Quận Lingui Hoa Guilin Khu danh thắng,machine_i18n need_review
+62,B0FFJQW70B,广西壮族自治区桂林市临桂区黄沙秘境大峡谷景区,Guangxi Zhuang Autonomous Region Guilin Lingui District Huangsha Secret Land Grand Canyon Scenic Area,Khu tự trị dân tộc Choang Quảng Tây Guilin Quận Lingui Huangsha Hẻm núi lớn Vùng đất bí mật Khu danh thắng,machine_i18n need_review
+65,B0FFFOZR8C,桂林一院两馆景区,Guilin One Institute and Two Halls Scenic Area,Guilin Một viện và hai hội trường Khu danh thắng,machine_i18n need_review
+66,B0FFHOL5R5,会仙喀斯特国家湿地公园景区,Huixian Karst National Wetland Park Scenic Area,Huixian Công viên đất ngập nước quốc gia karst Khu danh thắng,machine_i18n need_review
+67,B0FFFEEP0E,临桂十二滩漂流景区,Lingui Shiertan Rafting Scenic Area,Lingui Shiertan Khu danh thắng chèo bè,machine_i18n need_review
+69,B03050W0LO,广西壮族自治区桂林市灵川龙门瀑布景区,Guangxi Zhuang Autonomous Region Guilin Lingchuan Longmen Waterfall Scenic Area,Khu tự trị dân tộc Choang Quảng Tây Guilin Lingchuan Khu danh thắng Thác nước Longmen,machine_i18n need_review
+70,B0FFJV2671,广西壮族自治区桂林市灵川县江头景区,Guangxi Zhuang Autonomous Region Guilin Lingchuan County Jiangtou Scenic Area,Khu tự trị dân tộc Choang Quảng Tây Guilin Huyện Lingchuan Khu danh thắng Jiangtou,machine_i18n need_review
+71,B0FFFEE25I,龙胜县白面瑶寨景区,Longsheng County Baimian Yao Village Scenic Area,Huyện Longsheng Khu danh thắng Làng Yao Baimian,machine_i18n need_review
+72,B0HAVS8WUY,广西壮族自治区桂林市平乐县仙家温泉景区,Guangxi Zhuang Autonomous Region Guilin Pingle County Xianjia Hot Spring Scenic Area,Khu tự trị dân tộc Choang Quảng Tây Guilin Huyện Pingle Khu danh thắng Suối nước nóng Xianjia,machine_i18n need_review
+74,B0L2AD1M57,广西壮族自治区桂林市全州县湘山•湘源历史文化旅游区,Guangxi Zhuang Autonomous Region Guilin Quanzhou County Xiangshan Mountain • Xiangyuan History and Culture Tourist Area,Khu tự trị dân tộc Choang Quảng Tây Guilin Huyện Quanzhou Khu du lịch Lịch sử và Văn hóa Núi Xiangshan • Xiangyuan,machine_i18n need_review
+75,B03050W44Y,广西壮族自治区桂林市全州县炎井温泉,Guangxi Zhuang Autonomous Region Guilin Quanzhou County Yanjing Hot Spring,Khu tự trị dân tộc Choang Quảng Tây Guilin Huyện Quanzhou Suối nước nóng Yanjing,machine_i18n need_review
+76,B0I3FRV50N,全州湘山酿酒生态园,Quanzhou Xiangshan Brewing Ecological Park,Vườn Sinh thái Chưng cất rượu Xiangshan Quanzhou,machine_i18n need_review
+77,B0GUS1PEC7,桂林市神龙水世界景区,Guilin Shenlong Water World Scenic Area,Khu danh thắng Thế giới Nước Shenlong Guilin,machine_i18n need_review
+78,B0FFK5E3WY,山水遇农园景区,Shanshui Yunong Garden Scenic Area,Khu danh thắng Vườn Yunong Shanshui,machine_i18n need_review
+79,B0FFFFRU1Z,阳朔文化古迹山水园,Yangshuo Cultural Heritage Shanshui Garden,Vườn Shanshui Di sản Văn hóa Yangshuo,machine_i18n need_review
+80,B0L09OEJHL,百寿岩景区,Baishou Rock Scenic Area,Khu danh thắng Đá Baishou,machine_i18n need_review
+83,B030505F54,广西壮族自治区桂林市资源县宝鼎景区,Guangxi Zhuang Autonomous Region Guilin Ziyuan County Baoding Scenic Area,Khu tự trị dân tộc Choang Quảng Tây Guilin Huyện Ziyuan Khu danh thắng Baoding,machine_i18n need_review
+85,B030305711,广西壮族自治区南宁市青秀区南宁青秀山风景旅游区,Guangxi Zhuang Autonomous Region Nanning City Qingxiu District Nanning Qingxiu Mountain Scenic Tourist Area,Khu tự trị dân tộc Choang Quảng Tây Thành phố Nanning Quận Qingxiu Nanning Núi Qingxiu Khu danh thắng du lịch,machine_i18n need_review
+86,B0FFKZ2NZ8,广西壮族自治区南宁市宾阳县古辣稻花香里旅游区,,,
+87,B0FFKVAJP6,广西壮族自治区南宁市宾阳县名山生态旅游区,,,
+88,B0303053RE,九龙瀑布群景区,,,
+89,B03030TLB6,中华茉莉园景区,,,
+90,B0FFIPLMP6,广西壮族自治区南宁市江南区广西百益上河城旅游景区,Guangxi Zhuang Autonomous Region Nanning City Jiangnan District Guangxi Baiyi Shanghe City Tourist Area,Khu tự trị dân tộc Choang Quảng Tây Thành phố Nanning Quận Jiangnan Quảng Tây Baiyi Shanghe City Khu du lịch,machine_i18n need_review
+92,B0FFH6LBLT,南宁市江南公园,Nanning City Jiangnan Park,Thành phố Nanning Công viên Jiangnan,machine_i18n need_review
+93,B03030UNFB,南宁市良凤江森林旅游区,Nanning City Liangfeng River Forest Tourist Area,Thành phố Nanning Sông Liangfeng Khu du lịch rừng,machine_i18n need_review
+96,B03030W7E0,五象湖公园,Wuxiang Lake Park,Công viên Hồ Wuxiang,machine_i18n need_review
+97,B03030531K,龙虎山旅游景区,,,
+98,B0FFF2LRLI,广西壮族自治区南宁市马山弄拉旅游景区,,,
+99,B0FFIU97DS,南宁市马山县小都百旅游景区,,,
+100,B0FFG1ZM75,水锦·顺庄,,,
+101,B0FFF4HL8P,凤岭儿童公园,Fengling Children's Park,Công viên trẻ em Fengling,machine_i18n need_review
+102,B03030060B,广西科技馆,Guangxi Science and Technology Museum,Bảo tàng Khoa học và Công nghệ Quảng Tây,machine_i18n need_review
+103,B030305T9Q,广西民族博物馆,Guangxi Ethnic Museum,Bảo tàng Dân tộc Quảng Tây,machine_i18n need_review
+104,B0303054T8,广西壮族自治区博物馆,Guangxi Zhuang Autonomous Region Museum,Bảo tàng Khu tự trị dân tộc Choang Quảng Tây,machine_i18n need_review
+105,B03030TGRR,广西壮族自治区南宁市青秀区民歌湖景区,Guangxi Zhuang Autonomous Region Nanning City Qingxiu District Min'ge Lake Scenic Area,Khu tự trị dân tộc Choang Quảng Tây Thành phố Nanning Quận Qingxiu Hồ Min'ge Khu danh thắng,machine_i18n need_review
+106,B0303008AB,广西壮族自治区南宁市青秀区南宁金花茶公园,Guangxi Zhuang Autonomous Region Nanning City Qingxiu District Nanning Jinhua Tea Park,Khu tự trị dân tộc Choang Quảng Tây Thành phố Nanning Quận Qingxiu Nanning Công viên trà Jinhua,machine_i18n need_review
+107,B0K1T4UG4V,会展·东博文化旅游区,Huizhan·Dongbo Cultural Tourist Area,Huizhan·Dongbo Khu du lịch văn hóa,machine_i18n need_review
+108,B03030VM43,广西壮族自治区南宁市上林县大龙湖景区,,,
+109,B0G2B795BU,广西壮族自治区南宁市上林县大庙江生态旅游景区,,,
+110,B0FFGE6EZ7,广西壮族自治区南宁市上林县鼓鸣寨度假景区,,,
+111,B030302GCZ,广西壮族自治区南宁市武鸣区花花大世界景区,Guangxi Zhuang Autonomous Region Nanning City Wuming District Huahua World Scenic Area,Khu tự trị dân tộc Choang Quảng Tây Thành phố Nanning Quận Wuming Huahua World Khu danh thắng,machine_i18n need_review
+112,B030301T5B,广西壮族自治区南宁市武鸣区伊岭岩景区,Guangxi Zhuang Autonomous Region Nanning City Wuming District Yiling Rock Scenic Area,Khu tự trị dân tộc Choang Quảng Tây Thành phố Nanning Quận Wuming Đá Yiling Khu danh thắng,machine_i18n need_review
+113,B0K1R52DHU,梦想城旅游景区,Mengxiang City Tourist Area,Mengxiang City Khu du lịch,machine_i18n need_review
+115,B030301ZNY,南宁大明山风景旅游区,Nanning Daming Mountain Scenic Tourist Area,Nanning Núi Daming Khu danh thắng du lịch,machine_i18n need_review
+116,B03030X9GT,广西壮族自治区南宁市西乡塘区八桂田园,Guangxi Zhuang Autonomous Region Nanning City Xixiangtang District Bagui Countryside,Khu tự trị dân tộc Choang Quảng Tây Thành phố Nanning Quận Xixiangtang Vùng quê Bagui,machine_i18n need_review
+119,B0MR0LKEMK,南宁市邕州古城景区,Nanning City Yongzhou Ancient City Scenic Area,Thành phố Nanning Thành cổ Yongzhou Khu danh thắng,machine_i18n need_review
+121,B030305AGX,广西药用植物园,Guangxi Medicinal Botanical Garden,Vườn thực vật dược liệu Quảng Tây,machine_i18n need_review
+122,B0FFGZHUGX,广西壮族自治区南宁市兴宁区广西高峰森林公园,Guangxi Zhuang Autonomous Region Nanning City Xingning District Guangxi Gaofeng Forest Park,Khu tự trị dân tộc Choang Quảng Tây Thành phố Nanning Quận Xingning Quảng Tây Vườn rừng Gaofeng,machine_i18n need_review
+124,B03030UCGF,南宁昆仑关旅游风景区,Nanning Kunlun Pass Tourist Scenic Area,Nanning Ải Kunlun Khu danh thắng du lịch,machine_i18n need_review
+125,B030302QCX,南宁市人民公园,Nanning City People's Park,Thành phố Nanning Công viên Nhân dân,machine_i18n need_review
+126,B0L6P49OJ1,南宁市首创儿童乐园,Nanning City Shouchuang Children's Paradise,Thành phố Nanning Khu vui chơi trẻ em Shouchuang,machine_i18n need_review
+127,B0FFHYQ7IV,南宁香榭里南国温泉谷景区,Nanning Xiangxieli Nanguo Hot Spring Valley Scenic Area,Nanning Xiangxieli Nanguo Thung lũng suối nước nóng Khu danh thắng,machine_i18n need_review
+128,B0FFIXPKSX,广西壮族自治区南宁市邕宁区顶蛳山田园风光区,Guangxi Zhuang Autonomous Region Nanning City Yongning District Dingsi Mountain Pastoral Scenery Area,Khu tự trị dân tộc Choang Quảng Tây Thành phố Nanning Quận Yongning Núi Dingsi Khu phong cảnh đồng quê,machine_i18n need_review
+131,B0FFL269F3,宾阳县马岭农业文化生态园,,,
+132,B0MBUBLT52,广西壮族自治区南宁市宾阳县白鹤观旅游度假区,,,
+134,B0HBRR6JEY,广西壮族自治区南宁市宾阳县古辣镇大陆村稻田艺术景区,,,
+135,B0ID2UPXGD,中国宾阳万兴炮龙文化园,,,
+136,B03030TQ1O,广西金花茶业工业旅游园,,,
+137,B0FFHE8A0Q,广西壮族自治区南宁市横州市莲塘圣茶谷景区,,,
+138,B0JA5ALOXH,广西壮族自治区南宁市横州市顺来茉莉花茶展览馆,,,
+139,B0KR9MDBUB,横州市飞龙老火车主题乐园,,,
+140,B0FFL18916,横州市伏波景区,,,
+141,B0FFI7603Q,横州市西津国家湿地公园沙埠景区,,,
+142,B0FFHM4LV4,广西农垦明阳向阳红现代农业庄园,Guangxi Agricultural Reclamation Mingyang Xiangyanghong Modern Agricultural Manor,Quảng Tây Nông khẩn Mingyang Xiangyanghong Trang trại nông nghiệp hiện đại,machine_i18n need_review
+144,B0J0B9H3ZC,广西壮族自治区南宁市江南区亭子码头,Guangxi Zhuang Autonomous Region Nanning Jiangnan District Tingzi Pier,Khu tự trị dân tộc Choang Quảng Tây Nanning Quận Jiangnan Bến Tingzi,machine_i18n need_review
+145,B030305OGX,广西壮族自治区南宁市江南区扬美古镇景区,Guangxi Zhuang Autonomous Region Nanning Jiangnan District Yangmei Ancient Town Scenic Area,Khu tự trị dân tộc Choang Quảng Tây Nanning Quận Jiangnan Thị trấn cổ Yangmei Khu danh thắng,machine_i18n need_review
+147,,江南区老口枢纽景区,Jiangnan District Laokou Hub Scenic Area,Quận Jiangnan Khu danh thắng Đầu mối Laokou,machine_i18n need_review
+149,B0FFJ9OJRR,南宁市华南城景区,Nanning Huanan City Scenic Area,Nanning Khu danh thắng Thành phố Huanan,machine_i18n need_review
+150,B030305VDB,广西文化艺术中心,Guangxi Culture and Art Center,Trung tâm Văn hóa và Nghệ thuật Quảng Tây,machine_i18n need_review
+151,B0303056L8,广西壮族自治区南宁市良庆区大王滩风景区,Guangxi Zhuang Autonomous Region Nanning Liangqing District Dawang Beach Scenic Area,Khu tự trị dân tộc Choang Quảng Tây Nanning Quận Liangqing Khu danh thắng Bãi Dawang,machine_i18n need_review
+152,B0H2YUXBXI,广西壮族自治区南宁市良庆区绿地缤纷天地特色街区,Guangxi Zhuang Autonomous Region Nanning Liangqing District Greenland Binfen Tiandi Featured Block,Khu tự trị dân tộc Choang Quảng Tây Nanning Quận Liangqing Khu phố đặc sắc Greenland Binfen Tiandi,machine_i18n need_review
+154,B0M3UHQ7VB,布泉龙会景区,,,
+155,B0FFIQ3FCL,古朗瑶乡金银花公园,,,
+156,B03030TGON,灵阳寺旅游景区,,,
+158,B0FFJXXW23,马山县三甲攀岩小镇,,,
+159,B030305370,南宁马山金伦洞景区,,,
+160,B0FFHWYAKS,广西壮族自治区南宁市青秀区289上海天地,Guangxi Zhuang Autonomous Region Nanning Qingxiu District 289 Shanghai Tiandi,Khu tự trị dân tộc Choang Quảng Tây Nanning Quận Qingxiu 289 Shanghai Tiandi,machine_i18n need_review
+162,B0303076YW,南宁金湖地王云顶观光旅游景区,Nanning Jinhu Diwang Yunding Sightseeing Tourist Area,Nanning Khu du lịch ngắm cảnh Yunding Diwang Jinhu,machine_i18n need_review
+163,B0H33SRZKU,广西壮族自治区南宁市上林县福人湖生态旅游区,,,
+164,B03030VM2F,广西壮族自治区南宁市上林县霞客桃源壮乡旅游度假区,,,
+166,B0HDJRVFHV,上林南陔革命旧址,,,
+167,B0FFJ07W9D,上林县大明山茶园景区,,,
+168,B0FFG83DVG,上林县禾田农耕文化园,,,
+170,B0LRVNJ0BB,广西壮族自治区南宁市武鸣区大明山汉江欢乐谷,Guangxi Zhuang Autonomous Region Nanning Wuming District Daming Mountain Han River Happy Valley,Khu tự trị dân tộc Choang Quảng Tây Nanning Quận Wuming Núi Daming Sông Han Thung lũng Happy,machine_i18n need_review
+171,B0303053OG,广西壮族自治区南宁市武鸣区明秀园,Guangxi Zhuang Autonomous Region Nanning Wuming District Mingxiu Garden,Khu tự trị dân tộc Choang Quảng Tây Nanning Quận Wuming Vườn Mingxiu,machine_i18n need_review
+172,B0FFF5XZO1,广西壮族自治区南宁市武鸣区起凤山景区,Guangxi Zhuang Autonomous Region Nanning Wuming District Qifeng Mountain Scenic Area,Khu tự trị dân tộc Choang Quảng Tây Nanning Quận Wuming Khu danh thắng Núi Qifeng,machine_i18n need_review
+173,B0FFFYSR0Y,广西壮族自治区南宁市西乡塘区美丽南方老木棉·匠园,Guangxi Zhuang Autonomous Region Nanning Xixiangtang District Meili Nanfang Laomubian·Jiangyuan,Khu tự trị dân tộc Choang Quảng Tây Nanning Quận Xixiangtang Meili Nanfang Laomubian·Jiangyuan,machine_i18n need_review
+174,B03030VM58,广西壮族自治区南宁市西乡塘区南宁市花卉公园,Guangxi Zhuang Autonomous Region Nanning Xixiangtang District Nanning Flower Park,Khu tự trị dân tộc Choang Quảng Tây Nanning Quận Xixiangtang Công viên Hoa Nanning,machine_i18n need_review
+175,B0303005E3,南宁市新秀公园,Nanning Xinxiu Park,Công viên Xinxiu Nanning,machine_i18n need_review
+176,B03030TH8Q,南宁相思湖民族风情旅游区,Nanning Xiangsi Lake Ethnic Customs Tourist Area,Nanning Khu du lịch Phong tục dân tộc Hồ Xiangsi,machine_i18n need_review
+177,B0FFMB3QPE,西乡塘区芦仙山风景区,Xixiangtang District Luxian Mountain Scenic Area,Quận Xixiangtang Khu danh thắng Núi Luxian,machine_i18n need_review
+178,B0303053SQ,广西壮族自治区南宁市兴宁区凤凰谷景区,Guangxi Zhuang Autonomous Region Nanning Xingning District Fenghuang Valley Scenic Area,Khu tự trị dân tộc Choang Quảng Tây Nanning Quận Xingning Khu danh thắng Thung lũng Fenghuang,machine_i18n need_review
+179,B0FFFAQ0WA,广西壮族自治区南宁市兴宁区狮山公园景区,Guangxi Zhuang Autonomous Region Nanning Xingning District Shishan Park Scenic Area,Khu tự trị dân tộc Choang Quảng Tây Nanning Quận Xingning Khu danh thắng Công viên Shishan,machine_i18n need_review
+180,B0303054FD,南宁乡村大世界景区,Nanning Xiangcun Dashijie Scenic Area,Nanning Khu danh thắng Xiangcun Dashijie,machine_i18n need_review
+181,B0FFGF2IDQ,广西香流溪谷农业生态旅游区,Guangxi Xiangliu Stream Valley Agricultural Ecological Tourist Area,Quảng Tây Khu du lịch sinh thái nông nghiệp Thung lũng Suối Xiangliu,machine_i18n need_review
+182,B0JK55CJGK,广西壮族自治区南宁市邕宁桂合蚕桑丝绸生产体验园,Guangxi Zhuang Autonomous Region Nanning Yongning Guihe Sericulture Silk Production Experience Park,Khu tự trị dân tộc Choang Quảng Tây Nanning Quận Yongning Guihe Vườn trải nghiệm sản xuất Tơ lụa Nghề tằm,machine_i18n need_review
+183,B0H01XT9W6,广西壮族自治区南宁市邕宁区南宁不孤湖景区,Guangxi Zhuang Autonomous Region Nanning Yongning District Nanning Bugu Lake Scenic Area,Khu tự trị dân tộc Choang Quảng Tây Nanning Quận Yongning Khu danh thắng Hồ Bugu Nanning,machine_i18n need_review
+184,B03030TBN3,广西壮族自治区南宁市邕宁区蒲津公园,Guangxi Zhuang Autonomous Region Nanning Yongning District Pujin Park,Khu tự trị dân tộc Choang Quảng Tây Nanning Quận Yongning Công viên Pujin,machine_i18n need_review
+186,B03040P5YF,广西壮族自治区柳州市三江侗族自治县程阳八寨景区,Chengyang Eight Villages,,official_glossary
+187,B0FFFQ3K8T,广西壮族自治区柳州市城中区百里柳江旅游景区,Guangxi Zhuang Autonomous Region Liuzhou Chengzhong District Baili Liu River Tourism Scenic Area,Khu tự trị dân tộc Choang Quảng Tây Liuzhou Quận Chengzhong Khu danh thắng du lịch Sông Liu Baili,machine_i18n need_review
+188,B030401LSL,广西壮族自治区柳州市城中区柳侯公园,Guangxi Zhuang Autonomous Region Liuzhou Chengzhong District Liuhou Park,Khu tự trị dân tộc Choang Quảng Tây Liuzhou Quận Chengzhong Công viên Liuhou,machine_i18n need_review
+189,B030401EKK,广西壮族自治区柳州市城中区柳州博物馆,Guangxi Zhuang Autonomous Region Liuzhou Chengzhong District Liuzhou Museum,Khu tự trị dân tộc Choang Quảng Tây Liuzhou Quận Chengzhong Bảo tàng Liuzhou,machine_i18n need_review
+190,B0FFG8UJNH,广西壮族自治区柳州市城中区马鹿山奇石博览园景区,Guangxi Zhuang Autonomous Region Liuzhou Chengzhong District Malushan Qishi Exhibition Park Scenic Area,Khu tự trị dân tộc Choang Quảng Tây Liuzhou Quận Chengzhong Khu danh thắng Vườn triển lãm Qishi Malushan,machine_i18n need_review
+191,B0JKDC5B35,柳州城市规划展览馆,Liuzhou City Planning Exhibition Hall,Nhà triển lãm Quy hoạch Thành phố Liuzhou,machine_i18n need_review
+194,B030401CTT,广西壮族自治区柳州市柳北区雀儿山公园景区,Guangxi Zhuang Autonomous Region Liuzhou Liubei District Que'ershan Park Scenic Area,Khu tự trị dân tộc Choang Quảng Tây Liuzhou Quận Liubei Khu danh thắng Công viên Que'ershan,machine_i18n need_review
+195,B0FFKPA6TB,广西壮族自治区柳州市柳城县知青城景区,,,
+196,B0FFH0GHS5,百朋荷苑景区,Baipeng Lotus Garden Scenic Area,Khu danh thắng Vườn hoa sen Baipeng,machine_i18n need_review
+197,B0FFL46BUN,广西壮族自治区柳州市柳江区岜公塘公园,Guangxi Zhuang Autonomous Region Liuzhou Liujiang District Biangongtang Park,Khu tự trị dân tộc Choang Quảng Tây Liuzhou Quận Liujiang Công viên Biangongtang,machine_i18n need_review
+198,B0LB4DHTQH,广西壮族自治区柳州市柳江区古岭龙景区,Guangxi Zhuang Autonomous Region Liuzhou Liujiang District Gulinglong Scenic Area,Khu tự trị dân tộc Choang Quảng Tây Liuzhou Quận Liujiang Khu danh thắng Gulinglong,machine_i18n need_review
+199,B03040O843,广西壮族自治区柳州市动物园,Guangxi Zhuang Autonomous Region Liuzhou Liuzhou Zoo,Khu tự trị dân tộc Choang Quảng Tây Liuzhou Sở thú Liuzhou,machine_i18n need_review
+200,B03040OSZC,广西壮族自治区柳州市柳江县凤凰河生态旅游度假区,Guangxi Zhuang Autonomous Region Liuzhou Liujiang County Fenghuang River Ecological Tourism Resort,Khu tự trị dân tộc Choang Quảng Tây Liuzhou Huyện Liujiang Khu nghỉ dưỡng du lịch sinh thái Sông Fenghuang,machine_i18n need_review
+201,B0FFK4SRCU,广西壮族自治区柳州市柳南区广西柳工机械股份有限公司旅游景区,"Guangxi Zhuang Autonomous Region Liuzhou Liunan District Guangxi Liugong Machinery Co., Ltd. Tourism Scenic Area",Khu tự trị dân tộc Choang Quảng Tây Liuzhou Quận Liunan Quảng Tây Công ty TNHH Máy móc Liugong Khu danh thắng du lịch,machine_i18n need_review
+202,B0FFM45FQE,广西壮族自治区柳州市柳南区螺蛳粉小镇,Guangxi Zhuang Autonomous Region Liuzhou Liunan District Luosifen Town,Khu tự trị dân tộc Choang Quảng Tây Liuzhou Quận Liunan Thị trấn Luosifen,machine_i18n need_review
+204,B0GDH725U9,广西壮族自治区柳州市鹿寨县中渡古镇,,,
+205,B0FFJ3Z6D4,祥荷乡韵景区,,,
+206,B0FFFDKA5M,广西壮族自治区柳州市融安石门仙湖旅游景区,,,
+208,B0FFKOARPD,广西壮族自治区柳州市融水苗族自治县融水梦呜苗寨民俗文化体验园,,,
+209,B0FFGY5N6B,广西壮族自治区柳州市融水苗族自治县融水双龙沟原始森林度假区,,,
+210,B0FFFAK3J5,广西壮族自治区柳州市融水县老君洞景区,,,
+211,B0M2SY4RMT,柳州市融水·元宝山龙女沟景区,,,
+212,B0H0CDW6TR,广西壮族自治区柳州市三江侗族自治县侗天宫文化景区,,,
+213,B0FFIPBOL1,广西壮族自治区柳州市三江侗族自治县三江仙人山景区,,,
+214,B03040PEWU,广西壮族自治区柳州市三江侗族自治县月也侗寨,,,
+215,B030401ADH,广西壮族自治区柳州市三江县丹洲景区,,,
+216,B0FFFYR1GM,柳州市三江县大侗寨景区,,,
+217,B0FFHN3DW0,三江口生态旅游区,,,
+218,B030401I7Y,白莲洞洞穴科学博物馆,Bailian Cave Science Museum,Hang Bailian Khoa học Bảo tàng,machine_i18n need_review
+219,B0FFJ97UBW,广西壮族自治区柳州市鱼峰区柳州克里湾水乐园,Guangxi Zhuang Autonomous Region Liuzhou City Yufeng District Liuzhou Keliwan Water Park,Khu tự trị dân tộc Choang Quảng Tây Thành phố Liuzhou Quận Yufeng Liuzhou Công viên nước Keliwan,machine_i18n need_review
+221,B0FFHSQDNE,克里湾欢乐世界旅游景区,Keliwan Happy World Tourist Area,Keliwan Thế giới vui nhộn Khu du lịch,machine_i18n need_review
+222,B0FFH1HCF1,立鱼峰风景区,Liyu Peak Scenic Area,Đỉnh Liyu Khu danh thắng,machine_i18n need_review
+223,B03040OFSU,柳州工业博物馆景区,Liuzhou Industrial Museum Scenic Area,Liuzhou Bảo tàng Công nghiệp Khu danh thắng,machine_i18n need_review
+225,B0304005A5,柳州市都乐岩景区,Liuzhou City Dule Rock Scenic Area,Thành phố Liuzhou Đá Dule Khu danh thắng,machine_i18n need_review
+226,B0FFF4NFKZ,柳州市园博园景区,Liuzhou City Yuanboyuan Scenic Area,Thành phố Liuzhou Yuanboyuan Khu danh thắng,machine_i18n need_review
+227,B03040OIZK,柳州文庙景区,Liuzhou Wen Temple Scenic Area,Liuzhou Đền Wen Khu danh thắng,machine_i18n need_review
+228,B03040PIIE,上汽通用五菱宝骏基地,SAIC-GM-Wuling Baojun Base,SAIC-GM-Wuling Baojun Căn cứ,machine_i18n need_review
+229,B030401CEK,广西壮族自治区柳州市柳北区沙塘镇君武森林公园景区,Guangxi Zhuang Autonomous Region Liuzhou City Liubei District Shatang Town Junwu Forest Park Scenic Area,Khu tự trị dân tộc Choang Quảng Tây Thành phố Liuzhou Quận Liubei Thị trấn Shatang Junwu Vườn rừng Khu danh thắng,machine_i18n need_review
+230,B03040PQJE,柳城县红马山景区,,,
+232,B0FFK8PUC3,广西壮族自治区柳州市鹿寨县导江乡山楂之恋景区,,,
+234,B0FFHTMHQN,广西壮族自治区柳州市鹿寨县文化艺术中心,,,
+235,B0J29R6378,广西壮族自治区柳州市鹿寨县笑缘景区,,,
+237,B0G33HWJG2,广西壮族自治区柳州市融安县沙子石岩生态旅游景区,,,
+238,B0FFJ66MUL,小村之恋·广西浪溪江百里生态长廊,,,
+239,B0FFF35QH0,广西壮族自治区柳州市融水老子山景区,,,
+240,B0FFKP7OXF,广西壮族自治区柳州市融水苗族自治县龙宝大峡谷景区,,,
+241,B0FFL1IJUW,广西壮族自治区柳州市融水苗族自治县田塘瑶寨景区,,,
+242,B0FFFOVZD9,广西壮族自治区柳州市融水县田头苗寨景区,,,
+243,B0L6APTN3I,广西壮族自治区柳州市融水雨卜苗寨景区,,,
+244,B0LAB74TTW,广西壮族自治区柳州市三江县侗族博物馆,,,
+245,B0FFKDXC6S,三江县冠洞景区,,,
+247,B0K37GN0IA,《印象·1876》北海历史文化景区,《Impression·1876》 Beihai Historical and Cultural Scenic Area,《Impression·1876》 Khu danh thắng Văn hóa Lịch sử Beihai,machine_i18n need_review
+249,B030B0MRNH,北海老城景区,Beihai Old City Scenic Area,Khu danh thắng Thành cổ Beihai,machine_i18n need_review
+250,B0FFM722XJ,涠洲岛圣堂景区,Weizhou Island Shengtang Scenic Area,Khu danh thắng Shengtang Đảo Weizhou,machine_i18n need_review
+251,B0FFHGKHN0,北海汉闾文化园,Beihai Hanlü Cultural Park,Công viên Văn hóa Hanlü Beihai,machine_i18n need_review
+252,B0GRUA5301,广西壮族自治区北海市合浦县海丝首港·合浦始发港景区,Guangxi Zhuang Autonomous Region Beihai Hepu County Haisi Shougang·Hepu Departure Port Scenic Area,Khu tự trị dân tộc Choang Quảng Tây Beihai Huyện Hepu Khu danh thắng Haisi Shougang·Cảng khởi hành Hepu,machine_i18n need_review
+253,B030B004DB,广西壮族自治区北海市合浦县星岛湖景区,Guangxi Zhuang Autonomous Region Beihai Hepu County Xingdao Lake Scenic Area,Khu tự trị dân tộc Choang Quảng Tây Beihai Huyện Hepu Khu danh thắng Hồ Xingdao,machine_i18n need_review
+254,B0FFLFFVD3,海上丝路文化遗址公园,Maritime Silk Road Cultural Heritage Site Park,Công viên Di tích Văn hóa Con đường Tơ lụa Biển,machine_i18n need_review
+255,B0FFIDNOAZ,月饼小镇,Mooncake Town,Thị trấn Bánh trung thu,machine_i18n need_review
+256,B030B00FR5,北海海洋之窗,Beihai Ocean Window,Cửa sổ Đại dương Beihai,machine_i18n need_review
+259,B030B002C9,北海银滩景区,Beihai Silver Beach Scenic Area,Khu danh thắng Bãi biển Silver Beihai,machine_i18n need_review
+261,B0LKMX86CY,侨港小镇,Qiaogang Town,Thị trấn Qiaogang,machine_i18n need_review
+262,B0LUN78T0X,北海军博园,Beihai Military Expo Park,Vườn Triển lãm Quân sự Beihai,machine_i18n need_review
+263,B0FFJYEE1A,北海南珠博物馆,Beihai Nanzhu Museum,Bảo tàng Nanzhu Beihai,machine_i18n need_review
+264,B0LKMC63Q6,赤西旅游景区,Chixi Tourist Area,Khu du lịch Chixi,machine_i18n need_review
+265,B0FFGO97CU,广西壮族自治区北海市海城区北海贝雕博物馆,Guangxi Zhuang Autonomous Region Beihai Haicheng District Beihai Shell Carving Museum,Khu tự trị dân tộc Choang Quảng Tây Beihai Quận Haicheng Bảo tàng Điêu khắc Vỏ sò Beihai,machine_i18n need_review
+266,B0G1BD9JKR,海丝首港·外沙码头景区,Haisi Shougang·Waisha Pier Scenic Area,Khu danh thắng Bến Waisha Haisi Shougang,machine_i18n need_review
+267,B030B0MRNB,涠洲岛滴水丹屏景区,Weizhou Island Dishui Danping Scenic Area,Khu danh thắng Dishui Danping Đảo Weizhou,machine_i18n need_review
+269,B0FFF35Y1P,广西壮族自治区北海市合浦县东坡亭景区,Guangxi Zhuang Autonomous Region Beihai Hepu County Dongpo Pavilion Scenic Area,Khu tự trị dân tộc Choang Quảng Tây Beihai Huyện Hepu Khu danh thắng Đình Dongpo,machine_i18n need_review
+270,B0FFHIUO1I,广西壮族自治区北海市合浦县古海角景区,Guangxi Zhuang Autonomous Region Beihai Hepu County Guhai Jiao Scenic Area,Khu tự trị dân tộc Choang Quảng Tây Beihai Huyện Hepu Khu danh thắng Guhai Jiao,machine_i18n need_review
+271,B0HANCN1OT,广西壮族自治区北海市合浦县曲樟客家土围城,Guangxi Zhuang Autonomous Region Beihai Hepu County Quzhang Hakka Walled Village,Khu tự trị dân tộc Choang Quảng Tây Beihai Huyện Hepu Thành đất Khách gia Quzhang,machine_i18n need_review
+272,B0FFK60EVS,广西壮族自治区北海市合浦县永安大士阁景区,Guangxi Zhuang Autonomous Region Beihai Hepu County Yong'an Dashi Pavilion Scenic Area,Khu tự trị dân tộc Choang Quảng Tây Beihai Huyện Hepu Khu danh thắng Đình Dashi Yong'an,machine_i18n need_review
+274,B0FFLL2WRU,合浦县观音山生态旅游区,Hepu County Guanyin Mountain Ecological Tourist Area,Khu du lịch Sinh thái Núi Guanyin Huyện Hepu,machine_i18n need_review
+275,B0FFKZGR0M,广西壮族自治区北海市铁山港区白龙珍珠城景区,Guangxi Zhuang Autonomous Region Beihai Tieshangang District Bailong Pearl City Scenic Area,Khu tự trị dân tộc Choang Quảng Tây Beihai Quận Tieshangang Khu danh thắng Thành Ngọc trai Bailong,machine_i18n need_review
+278,B0GRC1GIFL,北海生巴达科技旅游区,Beihai Shengbada Science and Technology Tourist Area,Khu du lịch Khoa học và Công nghệ Shengbada Beihai,machine_i18n need_review
+280,B0LBS5UP11,银滩里湿地生态旅游区,Yintanli Wetland Ecological Tourist Area,Khu du lịch sinh thái đất ngập nước Yintanli,machine_i18n need_review
+281,B030A0N60I,广西壮族自治区河池市巴马瑶族自治县盘阳河景区,,,
+282,B030A01MHJ,广西壮族自治区河池市巴马瑶族自治县水晶宫景区,Crystal Palace Cave,,official_glossary
+283,B0FFHF25PP,广西壮族自治区河池市巴马瑶族自治县长寿岛景区,,,
+285,B0HUAH5DJ9,大化岩滩旅游景区,,,
+286,B0FFKUX9US,广西壮族自治区河池市大化七百弄国家地质公园景区,,,
+291,B0FFGAK11N,广西红水河都安三岛湾国际旅游度假区,Hongshui River,,official_glossary
+292,B0FFLA7Y70,凤山巴腊猴山景区,Fengshan Bala Monkey Mountain Scenic Area,Khu danh thắng Núi Khỉ Bala Fengshan,machine_i18n need_review
+293,B030A0NHOG,凤山鸳鸯洞景区,Yuanyang Cave Scenic Area,Khu danh thắng Hang Yuanyang,machine_i18n need_review
+294,B030A0O6KM,广西凤山国家地质公园景区,Guangxi Fengshan National Geopark Scenic Area,Khu danh thắng Công viên địa chất Quốc gia Fengshan Quảng Tây,machine_i18n need_review
+295,B0G2JSHVXC,广西壮族自治区河池市环江毛南族自治县多彩毛南景区,,,
+296,B0FFI1RXJ4,广西壮族自治区河池市环江毛南族自治县木论喀斯特生态旅游景区,,,
+297,B0FFF4GYGE,广西壮族自治区河池市环江毛南族自治县牛角寨瀑布群景区,,,
+299,B0FFKBLPQS,广西罗城棉花天坑度假区,,,
+300,B0M6FDY1VA,罗城成龙湖景区,,,
+301,B0J3RA0VHY,罗城仫佬族自治县长生洞景区,,,
+302,B0MB6CO5ST,广西丹泉洞天酒文化旅游景区,Guangxi Danquan Dongtian Wine Culture Tourist Area,Quảng Tây Khu du lịch Văn hóa Rượu Dongtian Danquan,machine_i18n need_review
+303,B0I23C13KT,广西壮族自治区河池市南丹县巴平湿地森林康养旅游景区,Guangxi Zhuang Autonomous Region Hechi Nandan County Baping Wetland Forest Wellness Tourism Area,Khu tự trị dân tộc Choang Quảng Tây Hechi Huyện Nandan Khu du lịch Chăm sóc sức khỏe Rừng Đất ngập nước Baping,machine_i18n need_review
+304,B0FFITA7UW,广西壮族自治区河池市南丹县丹炉山景区,Guangxi Zhuang Autonomous Region Hechi Nandan County Danlu Mountain Scenic Area,Khu tự trị dân tộc Choang Quảng Tây Hechi Huyện Nandan Khu danh thắng Núi Danlu,machine_i18n need_review
+308,B0I2T5SO2I,南丹县云观天旅游景区,Yunguantian Tourist Area,Khu du lịch Yunguantian Nandan,machine_i18n need_review
+310,B0K1LSESTK,河池天峨县天龙大峡谷景区,Tianlong Grand Canyon Scenic Area,Khu danh thắng Hẻm núi lớn Tianlong,machine_i18n need_review
+311,B0LGCCU1IQ,天峨天上河谷景区,Tianshang River Valley Scenic Area,Khu danh thắng Thung lũng Sông Tianshang,machine_i18n need_review
+312,B0FFMHG84B,河池市宜州刘三姐故里旅游区,Yizhou Liu Sanjie Hometown Tourist Area,Khu du lịch Quê hương Liu Sanjie Yizhou,machine_i18n need_review
+313,B030A01BT2,宜州市会仙山景区,Huixian Mountain Scenic Area,Khu danh thắng Núi Huixian Yizhou,machine_i18n need_review
+314,B0FFG2HMY5,广西壮族自治区河池市巴马瑶族自治县活泉水文化景区,,,
+317,B0FFFE9HB5,广西壮族自治区河池市大化瑶族自治县“夜街”景区,,,
+318,B0KUBRXAA6,广西壮族自治区河池市大化瑶族自治县水岸廊桥景区,,,
+320,B0FFHZUF75,东兰县武夷侯公园,Wuyihou Park,Công viên Wuyihou Donglan,machine_i18n need_review
+321,B030A0N7TG,广西壮族自治区河池市东兰民间铜鼓收藏馆,Donglan Folk Bronze Drum Collection Hall,Nhà Sưu tập Trống đồng Dân gian Donglan,machine_i18n need_review
+323,B0GKYZIIB4,河池市东兰长乐宫,Changle Palace,Cung Changle Donglan,machine_i18n need_review
+324,B0G3AHFBJG,都安密洛陀野生葡萄红酒酿造基地,,,
+327,,凤山万寿谷景区,Wanshou Valley Scenic Area,Khu danh thắng Thung lũng Wanshou,machine_i18n need_review
+328,B0L1U73COR,金城江龙江第一湾姆洛甲女神谷景区,Jinchengjiang Longjiang River First Bend Muluojia Goddess Valley Scenic Area,Khu danh thắng Thung lũng Nữ Thần Muluojia Khúc cua đầu tiên Sông Longjiang Jinchengjiang,machine_i18n need_review
+329,B030A0NGON,金城江小三峡旅游景区,Little Three Gorges Tourist Area,Khu du lịch Ba hẻm núi nhỏ Jinchengjiang,machine_i18n need_review
+333,B0FFHOGAC4,罗城天门山景区,,,
+336,B030A0059A,广西壮族自治区河池市南丹县铜江公园景区,Guangxi Zhuang Autonomous Region Hechi Nandan County Tongjiang River Park Scenic Area,Khu tự trị dân tộc Choang Quảng Tây Hechi Huyện Nandan Khu danh thắng Công viên Sông Tongjiang,machine_i18n need_review
+337,B0FFKX67YF,广西壮族自治区河池市南丹县羊角山公园,Guangxi Zhuang Autonomous Region Hechi Nandan County Yangjiao Mountain Park,Khu tự trị dân tộc Choang Quảng Tây Hechi Huyện Nandan Công viên Núi Yangjiao,machine_i18n need_review
+344,B0FFHK4Z02,河池宜州拉浪生态休闲区,Lalang Ecological Leisure Area,Khu Giải trí Sinh thái Lalang,machine_i18n need_review
+346,B0FFKWCCSU,广西壮族自治区百色市德保县德保矮马王国景区,Guangxi Zhuang Autonomous Region Baise Debao County Debao Pony Kingdom Scenic Area,Khu tự trị dân tộc Choang Quảng Tây Baise Huyện Debao Khu danh thắng Vương quốc Ngựa lùn Debao,machine_i18n need_review
+347,B030800TUM,广西壮族自治区百色市德保县芳山文化园景区,Guangxi Zhuang Autonomous Region Baise Debao County Fangshan Cultural Park Scenic Area,Khu tự trị dân tộc Choang Quảng Tây Baise Huyện Debao Khu danh thắng Công viên Văn hóa Fangshan,machine_i18n need_review
+348,B03080MP8P,广西壮族自治区百色市德保县红叶森林公园,Guangxi Zhuang Autonomous Region Baise Debao County Hongye Forest Park,Khu tự trị dân tộc Choang Quảng Tây Baise Huyện Debao Vườn rừng Hongye,machine_i18n need_review
+349,B0308005Q9,吉星岩景区,Jixing Rock Scenic Area,Khu danh thắng Đá Jixing,machine_i18n need_review
+350,B030800MQU,古龙山大峡谷景区,Gulong Mountain Grand Canyon Scenic Area,Khu danh thắng Hẻm núi lớn Núi Gulong,machine_i18n need_review
+352,B0FFIXFS7V,广西壮族自治区百色市靖西市锦绣古镇旅游景区,Guangxi Zhuang Autonomous Region Baise Jingxi City Jinxiu Ancient Town Tourist Area,Khu tự trị dân tộc Choang Quảng Tây Baise Thành phố Jingxi Khu du lịch Thị trấn cổ Jinxiu,machine_i18n need_review
+354,B030800MJY,靖西通灵大峡谷景区,Jingxi Tongling Grand Canyon Scenic Area,Khu danh thắng Hẻm núi lớn Tongling Jingxi,machine_i18n need_review
+355,B0LU2RWWKQ,靖西小城故事景区,Jingxi Small Town Story Scenic Area,Khu danh thắng Câu chuyện Thị trấn nhỏ Jingxi,machine_i18n need_review
+356,B030800MJX,广西壮族自治区百色市乐业县乐业大石围天坑群景区,Dashiwei Karst Tiankeng,,official_glossary
+357,B0M6FSXOYW,乐业县龙云山故事小镇景区,,,
+359,B0308005OR,广西壮族自治区百色市那坡县镇安公园,,,
+360,B03080NGK7,广西壮族自治区平果市通天河景区,Guangxi Zhuang Autonomous Region Pingguo City Tongtian River Scenic Area,Khu tự trị dân tộc Choang Quảng Tây Thành phố Pingguo Khu danh thắng Sông Tongtian,machine_i18n need_review
+361,B0FFF4HXA3,田东县湿地公园景区,Tiandong County Wetland Park Scenic Area,Khu danh thắng Công viên đất ngập nước Huyện Tiandong,machine_i18n need_review
+362,B0M1299B58,敢壮山布洛陀遗址景区,Ganzhuang Mountain Buluotuo Site Scenic Area,Khu danh thắng Di tích Buluotuo Núi Ganzhuang,machine_i18n need_review
+363,B0FFG8WQ46,田州古城景区,Tianzhou Ancient City Scenic Area,Khu danh thắng Thành cổ Tianzhou,machine_i18n need_review
+365,B0HU75Y63V,广西壮族自治区百色市右江区百色欢乐小镇景区,Guangxi Zhuang Autonomous Region Baise Youjiang District Baise Happy Town Scenic Area,Khu tự trị dân tộc Choang Quảng Tây Baise Quận Youjiang Khu danh thắng Thị trấn Vui vẻ Baise,machine_i18n need_review
+366,B0K1LAIV6M,广西壮族自治区百色市右江区大王岭景区,Guangxi Zhuang Autonomous Region Baise Youjiang District Dawang Ridge Scenic Area,Khu tự trị dân tộc Choang Quảng Tây Baise Quận Youjiang Khu danh thắng Dãy núi Dawang,machine_i18n need_review
+367,B0LAP7LPGR,德保云山独秀峰景区,Debao Yunshan Solitary Beauty Peak Scenic Area,Khu danh thắng Đỉnh Solitary Beauty Yunshan Debao,machine_i18n need_review
+370,B0FFKBLG3G,靖西市岜蒙福洞山生态旅游景区,Jingxi City Bameng Fudong Mountain Ecological Tourist Area,Khu du lịch Sinh thái Núi Bameng Fudong Thành phố Jingxi,machine_i18n need_review
+371,,广西壮族自治区百色市乐业县穿洞天坑景区,,,
+375,B03080MLJ6,乐业凤山世界地质公园景区,,,
+378,,乐业县兰花科普园景区,,,
+381,,广西壮族自治区百色市凌云县独秀峰景区,Solitary Beauty Peak,,official_glossary
+382,B0308006VN,广西壮族自治区百色市凌云县水源洞景区,,,
+385,B0308006VM,凌云县纳灵河谷景区,,,
+388,B0G3TOSFHQ,隆林各族自治县腊仁欢乐水乡景区,,,
+389,B0MGP125JN,隆林三冲缘高山茶园旅游区,,,
+390,B0KG05CIWA,隆林县后龙山森林公园景区,,,
+392,B03080N1EU,广西壮族自治区百色市田东县十里莲塘景区,Guangxi Zhuang Autonomous Region Baise Tiandong County Shili Liantang Scenic Area,Khu tự trị dân tộc Choang Quảng Tây Baise Huyện Tiandong Khu danh thắng Shili Liantang,machine_i18n need_review
+393,B0308005MW,广西壮族自治区百色市田东县右江工农民主政府旧址景区,Guangxi Zhuang Autonomous Region Baise Tiandong County You River Workers' and Peasants' Democratic Government Former Site Scenic Area,Khu tự trị dân tộc Choang Quảng Tây Baise Huyện Tiandong Khu danh thắng Di tích Chính phủ Dân chủ Công nông Sông You,machine_i18n need_review
+394,B03080MGV3,广西壮族自治区百色市田林县万吉山森林公园景区,,,
+396,B0FFGKVNZD,田阳区20万亩农林生态休闲旅游区,"Tianyang District 200,000 mu Agriculture and Forestry Ecological Leisure Tourist Area",Khu du lịch Nghỉ dưỡng Sinh thái Nông lâm 200.000 mu Quận Tianyang,machine_i18n need_review
+397,B03080MH94,瓦氏夫人文化公园,Lady Washi Cultural Park,Công viên Văn hóa Phu nhân Washi,machine_i18n need_review
+398,B0FFICXFH4,贵港市园博园,Guigang Garden Expo Park,Công viên Triển lãm Làm vườn Guigang,machine_i18n need_review
+399,B0J0JMJ36X,港南区安澜景区,Gangnan District Anlan Scenic Area,Quận Gangnan Khu danh thắng Anlan,machine_i18n need_review
+401,B06DB007A0,南山风景名胜区,Nanshan Scenic Area,Khu danh thắng Nanshan,machine_i18n need_review
+402,B06DB00NVM,广西龙潭国家森林公园,Guangxi Longtan National Forest Park,Quảng Tây Vườn rừng quốc gia Longtan,machine_i18n need_review
+403,B06DB00OFP,广西壮族自治区贵港市桂平市太平天国金田起义地址景区,"Guangxi Zhuang Autonomous Region, Guigang, Guiping City, Taiping Heavenly Kingdom Jintian Uprising Site Scenic Area","Khu tự trị dân tộc Choang Quảng Tây, Guigang, Thành phố Guiping, Khu danh thắng Di tích Khởi nghĩa Jintian Thiên quốc Thái bình",machine_i18n need_review
+404,B06DB004XS,广西壮族自治区贵港市桂平西山风景名胜区,"Guangxi Zhuang Autonomous Region, Guigang, Guiping City, Xishan in Guiping Scenic Area","Khu tự trị dân tộc Choang Quảng Tây, Guigang, Thành phố Guiping, Khu danh thắng Xishan ở Guiping",machine_i18n need_review
+405,B0GUKZCYAA,桂平市西山泉旅游度假景区,Guiping City Xishan Spring Tourist Resort Scenic Area,Thành phố Guiping Khu danh thắng Khu nghỉ dưỡng du lịch Suối Xishan,machine_i18n need_review
+406,B0FFH9DVWN,北帝山旅游区,Beidi Mountain Tourist Area,Khu du lịch núi Beidi,machine_i18n need_review
+407,B0FFL34OJD,佛子岭旅游康养度假区,Fozi Ridge Wellness Tourism Resort,Khu nghỉ dưỡng Du lịch Chăm sóc sức khỏe Dãy núi Fozi,machine_i18n need_review
+408,B0FFI6KVA3,广西壮族自治区贵港市平南县垌美生态乐园景区,"Guangxi Zhuang Autonomous Region, Guigang, Pingnan County, Dongmei Ecological Paradise Scenic Area","Khu tự trị dân tộc Choang Quảng Tây, Guigang, Huyện Pingnan, Khu danh thắng Thiên đường sinh thái Dongmei",machine_i18n need_review
+409,B06DB003B7,广西壮族自治区贵港市平南县龚州公园,"Guangxi Zhuang Autonomous Region, Guigang, Pingnan County, Gongzhou Park","Khu tự trị dân tộc Choang Quảng Tây, Guigang, Huyện Pingnan, Công viên Gongzhou",machine_i18n need_review
+410,B0FFJLZSOY,贵港平南雄森动物大世界景区,Guigang Pingnan Xiongsen Animal World Scenic Area,Guigang Pingnan Khu danh thắng Thế giới Động vật Xiongsen,machine_i18n need_review
+411,B0KRJXD40I,广西平天山森林公园,Guangxi Pingtianshan Forest Park,Quảng Tây Vườn rừng Pingtianshan,machine_i18n need_review
+412,B0FFLA43FA,广西壮族自治区贵港市覃塘区布山古郡景区,"Guangxi Zhuang Autonomous Region, Guigang, Tantang District, Bushan Ancient Commandery Scenic Area","Khu tự trị dân tộc Choang Quảng Tây, Guigang, Quận Tantang, Khu danh thắng Quận cổ Bushan",machine_i18n need_review
+413,B0FFKU4THT,贵港市荷美覃塘景区,Guigang Hemei Tantang Scenic Area,Guigang Khu danh thắng Hemei Tantang,machine_i18n need_review
+414,B06DB0N1VF,贵港市博物馆,Guigang Museum,Guigang Bảo tàng,machine_i18n need_review
+416,B06DB0MHO7,贵港市马草江生态公园,Guigang Macao River Ecological Park,Guigang Vườn sinh thái sông Macao,machine_i18n need_review
+417,B06DB0N2UE,贵港市民族文化公园,Guigang Ethnic Culture Park,Guigang Vườn Văn hóa Dân tộc,machine_i18n need_review
+419,B06DB00QCV,贵港市体育中心,Guigang Sports Center,Guigang Trung tâm Thể thao,machine_i18n need_review
+421,B0FFIOZN6D,港南区铜鼓湾温泉旅游度假区,Gangnan District Tonggu Bay Hot Spring Tourist Resort,Quận Gangnan Vịnh Tonggu suối nước nóng Khu nghỉ dưỡng du lịch,machine_i18n need_review
+425,B06DB003EB,广西壮族自治区贵港市桂平市北回归线标志公园,Guangxi Zhuang Autonomous Region Guigang Guiping City Tropic of Cancer Marker Park,Khu tự trị dân tộc Choang Quảng Tây Guigang Thành phố Guiping Công viên mốc Chí tuyến Bắc,machine_i18n need_review
+426,B0J067N3LT,广西壮族自治区贵港市桂平市滨江文化公园,Guangxi Zhuang Autonomous Region Guigang Guiping City Binjiang Cultural Park,Khu tự trị dân tộc Choang Quảng Tây Guigang Thành phố Guiping Công viên văn hóa Binjiang,machine_i18n need_review
+427,B06DB00IEP,广西壮族自治区贵港市桂平市大藤峡景区,Guangxi Zhuang Autonomous Region Guigang Guiping City Dateng Gorge Scenic Area,Khu tự trị dân tộc Choang Quảng Tây Guigang Thành phố Guiping Hẻm núi Dateng Khu danh thắng,machine_i18n need_review
+428,B0FFIVRP8N,广西壮族自治区贵港市桂平市东塔景区,Guangxi Zhuang Autonomous Region Guigang Guiping City Dongta Scenic Area,Khu tự trị dân tộc Choang Quảng Tây Guigang Thành phố Guiping Dongta Khu danh thắng,machine_i18n need_review
+429,B0IRNRVLT0,广西壮族自治区贵港市桂平市革命烈士纪念碑公园,Guangxi Zhuang Autonomous Region Guigang Guiping City Revolutionary Martyrs Monument Park,Khu tự trị dân tộc Choang Quảng Tây Guigang Thành phố Guiping Công viên Đài tưởng niệm Liệt sĩ Cách mạng,machine_i18n need_review
+430,B0K1ZC1QNS,广西壮族自治区贵港市桂平市罗丛岩景区,Guangxi Zhuang Autonomous Region Guigang Guiping City Luocong Rock Scenic Area,Khu tự trị dân tộc Choang Quảng Tây Guigang Thành phố Guiping Đá Luocong Khu danh thắng,machine_i18n need_review
+431,B06DB004RO,广西壮族自治区贵港市桂平市中山公园,Guangxi Zhuang Autonomous Region Guigang Guiping City Zhongshan Park,Khu tự trị dân tộc Choang Quảng Tây Guigang Thành phố Guiping Công viên Zhongshan,machine_i18n need_review
+432,B0L66HK5AC,广西壮族自治区贵港市平南县大五顶森林养生景区,Guangxi Zhuang Autonomous Region Guigang Pingnan County Dawuding Forest Wellness Scenic Area,Khu tự trị dân tộc Choang Quảng Tây Guigang Huyện Pingnan Dawuding rừng chữa bệnh Khu danh thắng,machine_i18n need_review
+436,B06DB00NT4,平南大安古建筑群景区,Pingnan Daan Ancient Architectural Complex Scenic Area,Pingnan Daan quần thể kiến trúc cổ Khu danh thắng,machine_i18n need_review
+438,B0FFI2E6MF,平南都兴屯黄花岗烈士纪念公园,Pingnan Duxing Hamlet Huanghuagang Martyrs Memorial Park,Pingnan Thôn Duxing Vườn tưởng niệm Liệt sĩ Huanghuagang,machine_i18n need_review
+439,,平南江北诗词文化公园,Pingnan Jiangbei Poetry Cultural Park,Pingnan Jiangbei Công viên văn hóa thơ ca,machine_i18n need_review
+442,B0FFH1KB36,广西壮族自治区贵港市覃塘区樟木镇古风岩景区,Guangxi Zhuang Autonomous Region Guigang Tantang District Zhangmu Town Gufeng Rock Scenic Area,Khu tự trị dân tộc Choang Quảng Tây Guigang Quận Tantang Thị trấn Zhangmu Đá Gufeng Khu danh thắng,machine_i18n need_review
+443,B0LUBZADL1,九凌湖旅游风景区,Jiuling Lake Tourist Scenic Area,Hồ Jiuling Khu danh thắng du lịch,machine_i18n need_review
+446,,覃塘凌动世外桃源景区,Tantang Lingdong Yangshuo Shangri-La Scenic Area,Tantang Lingdong Yangshuo Shangri-La Khu danh thắng,machine_i18n need_review
+447,B06EB009VO,德天跨国瀑布景区,Detian Transboundary Waterfall Scenic Area,Khu danh thắng Thác nước xuyên biên giới Detian,machine_i18n need_review
+448,B0JUKUOFLJ,崇左市宁明县花山岩画景区,Chongzuo Ningming County Huashan Rock Art Scenic Area,Chongzuo Huyện Ningming Khu danh thắng Tranh đá Huashan,machine_i18n need_review
+449,B0G26ULJX2,大新县峒那·屿湾景区,Daxin County Dongna·Yuwan Scenic Area,Huyện Daxin Khu danh thắng Dongna·Yuwan,machine_i18n need_review
+450,B0FFIGNPPL,广西壮族自治区崇左市大新县大阳幽谷景区,"Guangxi Zhuang Autonomous Region, Chongzuo, Daxin County, Dayang Secluded Valley Scenic Area","Khu tự trị dân tộc Choang Quảng Tây, Chongzuo, Huyện Daxin, Khu danh thắng Thung lũng yên tĩnh Dayang",machine_i18n need_review
+451,B0FFHUHBWL,广西壮族自治区崇左市大新县德天·老木棉景区,"Guangxi Zhuang Autonomous Region, Chongzuo, Daxin County, Detian·Laomumian Scenic Area","Khu tự trị dân tộc Choang Quảng Tây, Chongzuo, Huyện Daxin, Khu danh thắng Detian·Laomumian",machine_i18n need_review
+452,B06EB00DN5,广西壮族自治区崇左市大新县龙宫仙境景区,"Guangxi Zhuang Autonomous Region, Chongzuo, Daxin County, Longgong Fairyland Scenic Area","Khu tự trị dân tộc Choang Quảng Tây, Chongzuo, Huyện Daxin, Khu danh thắng Tiên cảnh Longgong",machine_i18n need_review
+453,B06EB0MRUY,广西壮族自治区崇左市大新县明仕景区,"Guangxi Zhuang Autonomous Region, Chongzuo, Daxin County, Mingshi Scenic Area","Khu tự trị dân tộc Choang Quảng Tây, Chongzuo, Huyện Daxin, Khu danh thắng Mingshi",machine_i18n need_review
+454,B0HB6CL5F6,广西壮族自治区崇左市扶绥县龙谷湾景区,"Guangxi Zhuang Autonomous Region, Chongzuo, Fusui County, Longgu Bay Scenic Area","Khu tự trị dân tộc Choang Quảng Tây, Chongzuo, Huyện Fusui, Khu danh thắng Vịnh Longgu",machine_i18n need_review
+456,B0FFKNVWIN,广西壮族自治区崇左市江州区太平古城景区,"Guangxi Zhuang Autonomous Region, Chongzuo, Jiangzhou District, Taiping Ancient Town Scenic Area","Khu tự trị dân tộc Choang Quảng Tây, Chongzuo, Quận Jiangzhou, Khu danh thắng Thị trấn cổ Taiping",machine_i18n need_review
+457,B0FFGCSMHZ,广西壮族自治区崇左市江州区雨花石景区,"Guangxi Zhuang Autonomous Region, Chongzuo, Jiangzhou District, Yuhuashi Scenic Area","Khu tự trị dân tộc Choang Quảng Tây, Chongzuo, Quận Jiangzhou, Khu danh thắng Yuhuashi",machine_i18n need_review
+459,B06EB00225,广西壮族自治区崇左市左江斜塔景区,"Guangxi Zhuang Autonomous Region, Chongzuo, Zuo River Leaning Pagoda Scenic Area","Khu tự trị dân tộc Choang Quảng Tây, Chongzuo, Khu danh thắng Tháp nghiêng sông Zuo",machine_i18n need_review
+460,B0FFHZN1PO,广西壮族自治区崇左市龙州县发现弄岗景区,"Guangxi Zhuang Autonomous Region, Chongzuo, Longzhou County, Nonggang Discovery Scenic Area","Khu tự trị dân tộc Choang Quảng Tây, Chongzuo, Huyện Longzhou, Khu danh thắng Khám phá Nonggang",machine_i18n need_review
+463,B0FFF3CI62,龙州县小连城景区,Longzhou County Xiaoliancheng Scenic Area,Huyện Longzhou Khu danh thắng Xiaoliancheng,machine_i18n need_review
+464,B0FFIMJ7VE,广西壮族自治区崇左市宁明县派阳山森林公园,"Guangxi Zhuang Autonomous Region, Chongzuo, Ningming County, Paiyang Mountain Forest Park","Khu tự trị dân tộc Choang Quảng Tây, Chongzuo, Huyện Ningming, Vườn rừng núi Paiyang",machine_i18n need_review
+465,B06EB0MHNH,广西壮族自治区崇左市凭祥市大连城景区,Pingxiang,,official_glossary
+466,B0FFGWDIW5,广西壮族自治区崇左市凭祥市红木文博城景区,Pingxiang,,official_glossary
+467,B06EB003A8,广西壮族自治区崇左市凭祥市友谊关景区,Friendship Pass,,official_glossary
+468,B0FFF2X5HG,天等丽川文化森林公园景区,Tiandeng Lichuan Cultural Forest Park Scenic Area,Tiandeng Khu danh thắng Vườn rừng Văn hóa Lichuan,machine_i18n need_review
+469,,广西壮族自治区崇左市大新县凤凰岭景区,"Guangxi Zhuang Autonomous Region, Chongzuo, Daxin County, Fenghuang Ridge Scenic Area","Khu tự trị dân tộc Choang Quảng Tây, Chongzuo, Huyện Daxin, Khu danh thắng Dãy núi Fenghuang",machine_i18n need_review
+470,B06EB001ZC,广西壮族自治区崇左市大新县黑水河景区,"Guangxi Zhuang Autonomous Region, Chongzuo, Daxin County, Heishui River Scenic Area","Khu tự trị dân tộc Choang Quảng Tây, Chongzuo, Huyện Daxin, Khu danh thắng sông Heishui",machine_i18n need_review
+471,B0KRJOELKD,广西壮族自治区崇左市大新县小灵珑景区,"Guangxi Zhuang Autonomous Region, Chongzuo, Daxin County, Xiaolinglong Scenic Area","Khu tự trị dân tộc Choang Quảng Tây, Chongzuo, Huyện Daxin, Khu danh thắng Xiaolinglong",machine_i18n need_review
+472,B0FFGXACFH,扶绥县炎鑫景区,Fusui County Yanxin Scenic Area,Huyện Fusui Khu danh thắng Yanxin,machine_i18n need_review
+474,B0FFKTNIDK,崇左市骆越文化园,Chongzuo Luoyue Cultural Park,Chongzuo Vườn Văn hóa Luoyue,machine_i18n need_review
+475,B06EB0MKZU,崇左市壮族博物馆,Chongzuo Zhuang Museum,Chongzuo Bảo tàng Choang,machine_i18n need_review
+476,B0GU7LJIS5,龙腾漂流景区,Longteng Rafting Scenic Area,Khu danh thắng Chèo bè Longteng,machine_i18n need_review
+478,B0FFIV4JMM,龙州县独山景区,Longzhou County Dushan Scenic Area,Huyện Longzhou Khu danh thắng Dushan,machine_i18n need_review
+479,B06EB0022O,龙州县胡志明展馆,Longzhou County Ho Chi Minh Exhibition Hall,Huyện Longzhou Nhà triển lãm Ho Chi Minh,machine_i18n need_review
+480,B0FFF2CC44,龙州县业秀园景区,Longzhou County Yexiu Garden Scenic Area,Huyện Longzhou Khu danh thắng Vườn Yexiu,machine_i18n need_review
+481,B0FFHX8AHE,宁明县狮子头森林公园,Ningming County Shizitou Forest Park,Huyện Ningming Vườn rừng Shizitou,machine_i18n need_review
+483,B0FFG0Q907,广西壮族自治区崇左市凭祥市城市规划馆,Pingxiang,,official_glossary
+484,B0FFG1DZKH,广西壮族自治区崇左市凭祥市兰花谷景区,Pingxiang,,official_glossary
+486,B0LR0MMIDF,广西壮族自治区崇左市凭祥市浦寨文化旅游不夜城景区,Pingxiang,,official_glossary
+489,B0M3BCQM8V,广西壮族自治区崇左市天等县都康田园景区,"Guangxi Zhuang Autonomous Region, Chongzuo, Tiandeng County, Dukang Pastoral Scenic Area","Khu tự trị dân tộc Choang Quảng Tây, Chongzuo, Huyện Tiandeng, Khu danh thắng Đồng quê Dukang",machine_i18n need_review
+491,B0GKLUI6LB,天等县博物馆,Tiandeng County Museum,Huyện Tiandeng Bảo tàng,machine_i18n need_review
+493,B03060M6MW,广西壮族自治区梧州市岑溪市东山文化公园景区,,,
+494,B0FFF0D2HI,广西壮族自治区梧州市岑溪市天龙顶山地公园景区,,,
+495,B0FFF01MXR,广西壮族自治区梧州市龙圩区苍海旅游区,Guangxi Zhuang Autonomous Region Wuzhou Longxu District Canghai Tourist Area,Khu tự trị dân tộc Choang Quảng Tây Wuzhou Quận Longxu Khu du lịch Canghai,machine_i18n need_review
+497,B0FFF366KM,广西壮族自治区梧州市蒙山县天书侠谷景区,Guangxi Zhuang Autonomous Region Wuzhou Mengshan County Tianshu Xia Valley Scenic Area,Khu tự trị dân tộc Choang Quảng Tây Wuzhou Huyện Mengshan Khu danh thắng Thung lũng Xia Tianshu,machine_i18n need_review
+498,B0FFIC7X3K,广西壮族自治区梧州市蒙山县长坪水韵瑶寨景区,Guangxi Zhuang Autonomous Region Wuzhou Mengshan County Changping Shuiyun Yao Village Scenic Area,Khu tự trị dân tộc Choang Quảng Tây Wuzhou Huyện Mengshan Khu danh thắng Làng Yao Shuiyun Changping,machine_i18n need_review
+499,B030600LUC,广西壮族自治区梧州市藤县石表山休闲旅游景区,Guangxi Zhuang Autonomous Region Wuzhou Tengxian County Shibiaoshan Leisure Tourism Scenic Area,Khu tự trị dân tộc Choang Quảng Tây Wuzhou Huyện Tengxian Khu danh thắng Du lịch giải trí Núi Shibiaoshan,machine_i18n need_review
+501,,广西壮族自治区梧州市中山公园,Guangxi Zhuang Autonomous Region Wuzhou Zhongshan Park,Khu tự trị dân tộc Choang Quảng Tây Wuzhou Công viên Zhongshan,machine_i18n need_review
+503,B03060M6MV,梧州市骑楼城—龙母庙景区,Wuzhou Qilou Arcade Streets—Longmu Temple Scenic Area,Wuzhou Khu danh thắng Phố mái vòm Qilou—Chùa Longmu,machine_i18n need_review
+504,B030600KW8,梧州市玫瑰湖公园,Wuzhou Meigui Lake Park,Wuzhou Công viên Hồ Meigui,machine_i18n need_review
+505,B0FFL8GWU5,京南米粉文化博览园,Jingnan Rice Noodle Cultural Expo Park,Vườn Triển lãm Văn hóa Bún gạo Jingnan,machine_i18n need_review
+506,B0I0O75QEN,梧州六堡茶城旅游区,Wuzhou Liubao Tea City Tourist Area,Wuzhou Khu du lịch Thành phố Trà Liubao,machine_i18n need_review
+509,B0LD06AIYJ,乔一通天顶景区,,,
+510,B0FFL92R9L,五世衍祥长寿公园,,,
+511,B0HG6LE9O6,苍海湿地景区,Canghai Wetland Scenic Area,Khu danh thắng Đất ngập nước Canghai,machine_i18n need_review
+515,B0G369ML6N,启迪鸿星雪立方冰雪世界,Qidi Hongxing Xuelifang Ice and Snow World,Thế giới Băng tuyết Xuelifang Qidi Hongxing,machine_i18n need_review
+516,B0I62RI30X,天誉六堡茶文化博览园,Tianyu Liubao Tea Culture Expo Park,Vườn Triển lãm Văn hóa Trà Liubao Tianyu,machine_i18n need_review
+517,B0L2JC7JLC,长洲船闸景区,Changzhou Ship Lock Scenic Area,Khu danh thắng Cửa tàu Changzhou,machine_i18n need_review
+518,B0FFKEC3NR,广西壮族自治区梧州市蒙山县陈塘石燕山景区,Guangxi Zhuang Autonomous Region Wuzhou Mengshan County Chentang Shiyan Mountain Scenic Area,Khu tự trị dân tộc Choang Quảng Tây Wuzhou Huyện Mengshan Khu danh thắng Núi Shiyan Chentang,machine_i18n need_review
+519,B0FFK8BG0L,广西壮族自治区梧州市蒙山县古皮橙柿亲情谷,Guangxi Zhuang Autonomous Region Wuzhou Mengshan County Gupi Orange Persimmon Family Valley,Khu tự trị dân tộc Choang Quảng Tây Wuzhou Huyện Mengshan Thung lũng Gia đình Cam Hồng Gupi,machine_i18n need_review
+521,B0MD7S6J3T,广西壮族自治区梧州市蒙山县丝绸工业旅游景区,Guangxi Zhuang Autonomous Region Wuzhou Mengshan County Silk Industrial Tourism Scenic Area,Khu tự trị dân tộc Choang Quảng Tây Wuzhou Huyện Mengshan Khu danh thắng Du lịch công nghiệp Tơ lụa,machine_i18n need_review
+522,B0306004SO,广西壮族自治区梧州市蒙山县西炮台公园,Guangxi Zhuang Autonomous Region Wuzhou Mengshan County Xipaotai Park,Khu tự trị dân tộc Choang Quảng Tây Wuzhou Huyện Mengshan Công viên Xipaotai,machine_i18n need_review
+523,B0FFL0YPAJ,广西壮族自治区梧州市蒙山县夏宜醉美瑶乡,Guangxi Zhuang Autonomous Region Wuzhou Mengshan County Xiayi Zuimei Yao Hometown,Khu tự trị dân tộc Choang Quảng Tây Wuzhou Huyện Mengshan Quê hương Yao Zuimei Xiayi,machine_i18n need_review
+524,B0FFIOBY8Y,广西壮族自治区梧州市蒙山县永安王城景区,Guangxi Zhuang Autonomous Region Wuzhou Mengshan County Yong'an Prince City Scenic Area,Khu tự trị dân tộc Choang Quảng Tây Wuzhou Huyện Mengshan Khu danh thắng Thành Vương Yong'an,machine_i18n need_review
+525,B0FFF35YAY,袁崇焕故里文化旅游区,Yuan Chonghuan Hometown Cultural Tourism Area,Khu du lịch Văn hóa Quê hương Yuan Chonghuan,machine_i18n need_review
+526,B0HB4CAEQI,凤凰村红色旅游景区,Fenghuang Village Red Tourism Scenic Area,Khu danh thắng Du lịch đỏ Làng Fenghuang,machine_i18n need_review
+527,,广西壮族自治区梧州市万秀区茂圣六堡茶文化中心,Guangxi Zhuang Autonomous Region Wuzhou Wanxiu District Maosheng Liubao Tea Cultural Center,Khu tự trị dân tộc Choang Quảng Tây Wuzhou Quận Wanxiu Trung tâm Văn hóa Trà Liubao Maosheng,machine_i18n need_review
+529,B0JBOUJEY3,广西壮族自治区梧州市万秀区甜蜜家生态蜂业园,Guangxi Zhuang Autonomous Region Wuzhou Wanxiu District Tianmijia Ecological Beekeeping Park,Khu tự trị dân tộc Choang Quảng Tây Wuzhou Quận Wanxiu Vườn nuôi ong Sinh thái Tianmijia,machine_i18n need_review
+530,B03060M6PD,广西壮族自治区梧州市万秀区梧州市太和公园,Guangxi Zhuang Autonomous Region Wuzhou Wanxiu District Wuzhou Taihe Park,Khu tự trị dân tộc Choang Quảng Tây Wuzhou Quận Wanxiu Wuzhou Công viên Taihe,machine_i18n need_review
+531,B0MA1HELBS,广西壮族自治区梧州市珠山公园,Guangxi Zhuang Autonomous Region Wuzhou Zhushan Park,Khu tự trị dân tộc Choang Quảng Tây Wuzhou Công viên Zhushan,machine_i18n need_review
+532,B030600QZA,梧州学院博物馆,Wuzhou University Museum,Bảo tàng Đại học Wuzhou,machine_i18n need_review
+534,B0M2SO6Q46,红色平浪旅游区,Red Pinglang Tourist Area,Khu du lịch Pinglang Đỏ,machine_i18n need_review
+536,B0307002VM,广西壮族自治区玉林市北流市勾漏洞景区,Guangxi Zhuang Autonomous Region Yulin Beiliu City Goulou Cave Scenic Area,Khu tự trị dân tộc Choang Quảng Tây Yulin Thành phố Beiliu Khu danh thắng Hang Goulou,machine_i18n need_review
+538,B0FFIW1IJQ,铜石岭国际旅游度假区,Tongshi Ridge International Tourist Resort,Khu nghỉ dưỡng du lịch Quốc tế Dãy núi Tongshi,machine_i18n need_review
+539,B0307001TU,玉林市大容山国家森林公园,Yulin Darong Mountain National Forest Park,Yulin Vườn rừng quốc gia Núi Darong,machine_i18n need_review
+541,B0FFI7YGR4,六万大山森林公园,Liuwan Dashan Forest Park,Vườn rừng Liuwan Dashan,machine_i18n need_review
+542,B0FFLEKLRB,陆川县龟岭谷景区,Luchuan County Guiling Valley Scenic Area,Huyện Luchuan Khu danh thắng Thung lũng Guiling,machine_i18n need_review
+543,B0307010VD,陆川谢鲁温泉休闲景区,Luchuan Xielu Hot Spring Leisure Scenic Area,Luchuan Khu danh thắng Suối nước nóng Xielu giải trí,machine_i18n need_review
+544,B03070107P,广西壮族自治区玉林市容县都峤山风景区,Guangxi Zhuang Autonomous Region Yulin Rongxian County Duqiao Mountain Scenic Area,Khu tự trị dân tộc Choang Quảng Tây Yulin Huyện Rongxian Khu danh thắng Núi Duqiao,machine_i18n need_review
+545,B0FFHEZAB0,容州古城,Rongzhou Ancient City,Thành cổ Rongzhou,machine_i18n need_review
+546,B0FFL5V8S3,桂东南抗日武装起义景区,,,
+547,B0FFGTHBIO,广西壮族自治区玉林市市辖区“五彩田园”现代特色农业示范区,Guangxi Zhuang Autonomous Region Yulin Municipal District “Wucai Tianyuan” Modern Characteristic Agriculture Demonstration Zone,Khu tự trị dân tộc Choang Quảng Tây Yulin Quận đô thị Khu trình diễn Nông nghiệp đặc sắc hiện đại “Wucai Tianyuan”,machine_i18n need_review
+548,B030701EJA,广西玉林云天民俗文化世界,Guangxi Yulin Yuntian Folk Culture World,Quảng Tây Yulin Thế giới Văn hóa Dân tục Yuntian,machine_i18n need_review
+552,B0307002TR,广西壮族自治区玉林市北流市城西公园,Guangxi Zhuang Autonomous Region Yulin Beiliu City Chengxi Park,Khu tự trị dân tộc Choang Quảng Tây Yulin Thành phố Beiliu Công viên Chengxi,machine_i18n need_review
+553,B0FFFDUGL3,广西壮族自治区玉林市北流市会仙河公园,Guangxi Zhuang Autonomous Region Yulin Beiliu City Huixian River Park,Khu tự trị dân tộc Choang Quảng Tây Yulin Thành phố Beiliu Công viên Sông Huixian,machine_i18n need_review
+555,B0FFJIKW8O,广西壮族自治区玉林市北流市九龙湾生态旅游度假区,Guangxi Zhuang Autonomous Region Yulin Beiliu City Jiulong Bay Ecological Tourism Resort,Khu tự trị dân tộc Choang Quảng Tây Yulin Thành phố Beiliu Khu nghỉ dưỡng du lịch Sinh thái Vịnh Jiulong,machine_i18n need_review
+557,B0FFHNDSMJ,广西壮族自治区玉林市北流市梧村狮峰生态旅游区,Guangxi Zhuang Autonomous Region Yulin Beiliu City Wucun Village Shifeng Peak Ecological Tourist Area,Khu tự trị dân tộc Choang Quảng Tây Yulin Thành phố Beiliu Làng Wucun Khu du lịch Sinh thái Đỉnh Shifeng,machine_i18n need_review
+558,B0G1XSGZUR,容心谷生态旅游度假区,Rongxin Valley Ecological Tourism Resort,Khu nghỉ dưỡng du lịch Sinh thái Thung lũng Rongxin,machine_i18n need_review
+559,B0307010T1,博白县宴石山风景区,Bobai County Yanshi Mountain Scenic Area,Huyện Bobai Khu danh thắng Núi Yanshi,machine_i18n need_review
+560,B0FFGLY0BX,广西壮族自治区玉林市陆川县龙颈瀑布景区,Guangxi Zhuang Autonomous Region Yulin Luchuan County Longjing Waterfall Scenic Area,Khu tự trị dân tộc Choang Quảng Tây Yulin Huyện Luchuan Khu danh thắng Thác nước Longjing,machine_i18n need_review
+562,B0FFFOGTNO,广西壮族自治区玉林市陆川县陆川世客城,Guangxi Zhuang Autonomous Region Yulin Luchuan County Luchuan Shike City,Khu tự trị dân tộc Choang Quảng Tây Yulin Huyện Luchuan Luchuan Thành phố Shike,machine_i18n need_review
+563,B0J2F4023L,广西容县天堂湖温泉度假山庄,Guangxi Rongxian County Tiantang Lake Hot Spring Resort Villa,Quảng Tây Huyện Rongxian Khu nghỉ dưỡng Suối nước nóng Hồ Tiantang,machine_i18n need_review
+564,B0307017I5,广西壮族自治区玉林市容县都峤山森林公园,Guangxi Zhuang Autonomous Region Yulin Rongxian County Duqiao Mountain Forest Park,Khu tự trị dân tộc Choang Quảng Tây Yulin Huyện Rongxian Vườn rừng Núi Duqiao,machine_i18n need_review
+567,B0FFHGUEFK,广西壮族自治区玉林市容县绿碧山,Guangxi Zhuang Autonomous Region Yulin Rongxian County Lubi Mountain,Khu tự trị dân tộc Choang Quảng Tây Yulin Huyện Rongxian Núi Lubi,machine_i18n need_review
+568,B0FFLG28P0,广西壮族自治区玉林市容县沙田柚王国,Guangxi Zhuang Autonomous Region Yulin Rongxian County Shatian Pomelo Kingdom,Khu tự trị dân tộc Choang Quảng Tây Yulin Huyện Rongxian Vương quốc Bưởi Shatian,machine_i18n need_review
+569,B0FFHDJMID,容县兰花生态园,Rongxian County Orchid Ecological Park,Huyện Rongxian Vườn Sinh thái Hoa lan,machine_i18n need_review
+570,B0307002VW,兴业鹿峰山风景区,,,
+571,,兴业县榜山古村景区,,,
+572,B0J05CWCN1,兴业县文体综合馆景区,,,
+573,B0H39USFG4,兴业县燕山风景区,,,
+577,B0FFG76Y8V,广西壮族自治区玉林市玉州区狮子山公园,Guangxi Zhuang Autonomous Region Yulin Yuzhou District Shizishan Park,Khu tự trị dân tộc Choang Quảng Tây Yulin Quận Yuzhou Công viên Shizishan,machine_i18n need_review
+578,B0FFICBSIL,玉林水月岩风景区,Yulin Shuiyue Rock Scenic Area,Yulin Khu danh thắng Đá Shuiyue,machine_i18n need_review
+579,B0FFHRKS1G,玉林市欢天喜地园艺乐园,Yulin Huantianxidi Horticulture Paradise,Yulin Vườn Nghệ thuật Làm vườn Huantianxidi,machine_i18n need_review
+580,B0309001C5,广西壮族自治区钦州市灵山县六峰山风景名胜区,Guangxi Zhuang Autonomous Region Qinzhou Lingshan County Liufeng Mountain Scenic and Historic Area,Khu tự trị dân tộc Choang Quảng Tây Qinzhou Huyện Lingshan Khu danh thắng và di tích lịch sử Núi Liufeng,machine_i18n need_review
+581,B0309001C9,钦州市大芦古村文化生态旅游区,Qinzhou Dalu Ancient Village Cultural Ecological Tourist Area,Qinzhou Khu du lịch sinh thái văn hóa Làng cổ Dalu,machine_i18n need_review
+582,B0309001F7,广西壮族自治区钦州市浦北县五皇山景区,Guangxi Zhuang Autonomous Region Qinzhou Pubei County Wuhuang Mountain Scenic Area,Khu tự trị dân tộc Choang Quảng Tây Qinzhou Huyện Pubei Khu danh thắng Núi Wuhuang,machine_i18n need_review
+583,B0FFH3BQBT,神蜉酒庄园,Shenfu Wine Manor,Trang trại Rượu Shenfu,machine_i18n need_review
+585,B0309001FH,钦州市林湖森林公园,Qinzhou Linhu Forest Park,Vườn rừng Linhu Qinzhou,machine_i18n need_review
+586,B0FFLHYUPQ,北部湾花卉公园,Beibu Gulf Flower Park,Công viên Hoa Vịnh Beibu,machine_i18n need_review
+587,B0LBSDPYDE,广西壮族自治区钦州市钦南区钦州老街景区,Guangxi Zhuang Autonomous Region Qinzhou Qinnan District Qinzhou Old Street Scenic Area,Khu tự trị dân tộc Choang Quảng Tây Qinzhou Quận Qinnan Phố cũ Qinzhou Khu danh thắng,machine_i18n need_review
+588,B0FFHDR4BK,广西壮族自治区钦州市钦南区钦州园博园,Guangxi Zhuang Autonomous Region Qinzhou Qinnan District Qinzhou Garden Expo Park,Khu tự trị dân tộc Choang Quảng Tây Qinzhou Quận Qinnan Công viên Triển lãm Vườn Qinzhou,machine_i18n need_review
+589,B0309001JE,广西壮族自治区钦州市钦南区三娘湾景区,Guangxi Zhuang Autonomous Region Qinzhou Qinnan District Sanniang Bay Scenic Area,Khu tự trị dân tộc Choang Quảng Tây Qinzhou Quận Qinnan Khu danh thắng Vịnh Sanniang,machine_i18n need_review
+590,B0H3DRVAT2,钦州市刘冯旧居景区,Qinzhou Liu Feng Former Residence Scenic Area,Qinzhou Khu danh thắng Nhà cũ Liu Feng,machine_i18n need_review
+592,,广西壮族自治区钦州市灵山县萍塘古村红色文化旅游区,Guangxi Zhuang Autonomous Region Qinzhou Lingshan County Pingtang Ancient Village Red Cultural Tourist Area,Khu tự trị dân tộc Choang Quảng Tây Qinzhou Huyện Lingshan Làng cổ Pingtang Khu du lịch Văn hóa Đỏ,machine_i18n need_review
+593,B0IKS52D6G,灵山人遗址公园,Lingshan Man Site Park,Công viên Di tích Người Lingshan,machine_i18n need_review
+595,B0FFFVPRHM,广西壮族自治区钦州市浦北县博物馆,Guangxi Zhuang Autonomous Region Qinzhou Pubei County Museum,Khu tự trị dân tộc Choang Quảng Tây Qinzhou Huyện Pubei Bảo tàng,machine_i18n need_review
+596,B0FFGKHYG7,广西壮族自治区钦州市浦北县城东风街29号浦北小江瓷艺术馆,Guangxi Zhuang Autonomous Region Qinzhou Pubei County Dongfeng Street No. 29 Pubei Xiaojiang Porcelain Art Museum,Khu tự trị dân tộc Choang Quảng Tây Qinzhou Huyện Pubei Phố Dongfeng Số 29 Bảo tàng Nghệ thuật Sứ Xiaojiang Pubei,machine_i18n need_review
+597,B0309002I2,广西壮族自治区钦州市浦北县大朗书院景区,Guangxi Zhuang Autonomous Region Qinzhou Pubei County Dalang Academy Scenic Area,Khu tự trị dân tộc Choang Quảng Tây Qinzhou Huyện Pubei Khu danh thắng Học viện Dalang,machine_i18n need_review
+600,B0FFG0Y5D8,广西壮族自治区钦州市浦北县文昌景区,Guangxi Zhuang Autonomous Region Qinzhou Pubei County Wenchang Scenic Area,Khu tự trị dân tộc Choang Quảng Tây Qinzhou Huyện Pubei Khu danh thắng Wenchang,machine_i18n need_review
+601,B0MDFCA4Z1,广西壮族自治区钦州市浦北县越州天湖景区,Guangxi Zhuang Autonomous Region Qinzhou Pubei County Yuezhou Tianhu Lake Scenic Area,Khu tự trị dân tộc Choang Quảng Tây Qinzhou Huyện Pubei Khu danh thắng Hồ Tianhu Yuezhou,machine_i18n need_review
+603,B030900FOQ,广西钦州林湖自治区级森林公园王岗山景区,Guangxi Qinzhou Linhu Autonomous Region-level Forest Park Wanggang Mountain Scenic Area,Quảng Tây Qinzhou Vườn rừng cấp Khu tự trị Linhu Khu danh thắng Núi Wanggang,machine_i18n need_review
+605,B0FFG8LUXM,广西钦州保税港区国际商品直销中心旅游景区,Guangxi Qinzhou Bonded Port Zone International Commodity Direct Sales Center Tourist Area,Quảng Tây Qinzhou Khu Cảng thuế quan Trung tâm Bán trực tiếp Hàng hóa Quốc tế Khu du lịch,machine_i18n need_review
+606,B0FFKPX5O4,广西壮族自治区钦州市钦南区北部湾大学景区,Guangxi Zhuang Autonomous Region Qinzhou Qinnan District Beibu Gulf University Scenic Area,Khu tự trị dân tộc Choang Quảng Tây Qinzhou Quận Qinnan Đại học Vịnh Beibu Khu danh thắng,machine_i18n need_review
+607,B0FFME2EF7,广西壮族自治区钦州市钦南区登峰陶艺馆,Guangxi Zhuang Autonomous Region Qinzhou Qinnan District Dengfeng Pottery Art Hall,Khu tự trị dân tộc Choang Quảng Tây Qinzhou Quận Qinnan Nhà Nghệ thuật Gốm Dengfeng,machine_i18n need_review
+608,B03090MQ32,广西壮族自治区钦州市钦南区中国广西东盟商贸城,Guangxi Zhuang Autonomous Region Qinzhou Qinnan District China Guangxi ASEAN Trade City,Khu tự trị dân tộc Choang Quảng Tây Qinzhou Quận Qinnan Trung Quốc Quảng Tây Thành Thương mại ASEAN,machine_i18n need_review
+609,B03090MRWY,钦州白石湖景区,Qinzhou Baishi Lake Scenic Area,Qinzhou Khu danh thắng Hồ Baishi,machine_i18n need_review
+610,B0KG1C77Q1,钦州蓝色海湾景区,Qinzhou Blue Bay Scenic Area,Qinzhou Khu danh thắng Vịnh Xanh,machine_i18n need_review
+611,B0FFM4QO9M,钦州龙门群岛海上生态公园,Qinzhou Longmen Islands Marine Ecological Park,Công viên sinh thái biển Quần đảo Longmen Qinzhou,machine_i18n need_review
+612,B0FFF4O3N9,钦州市坭兴陶艺术馆,Qinzhou Nixing Pottery Art Hall,Nhà Nghệ thuật Gốm Nixing Qinzhou,machine_i18n need_review
+613,B0FFL02T3K,钦州市千年古陶城景区,Qinzhou Millennium Ancient Pottery City Scenic Area,Qinzhou Khu danh thắng Thành phố Gốm cổ ngàn năm,machine_i18n need_review
+619,B06EE0LXBS,广西壮族自治区贺州市昭平县黄姚古镇,Guangxi Zhuang Autonomous Region Hezhou Zhaoping County Huangyao Ancient Town,Khu tự trị dân tộc Choang Quảng Tây Hezhou Huyện Zhaoping Thị trấn cổ Huangyao,machine_i18n need_review
+620,B06EE004H2,广西大桂山国家森林,Guangxi Dagui Mountain National Forest,Rừng Quốc gia Núi Dagui Quảng Tây,machine_i18n need_review
+621,B0FFGF7T1U,广西壮族自治区贺州市八步区南乡西溪森林温泉度假邨,Guangxi Zhuang Autonomous Region Hezhou Babu District Nanxiang Xixi Forest Hot Spring Resort Village,Khu tự trị dân tộc Choang Quảng Tây Hezhou Quận Babu Làng nghỉ dưỡng Suối nước nóng Rừng Xixi Nanxiang,machine_i18n need_review
+622,B0FFG796BZ,贺州市临贺故城景区,Linhe Ancient City Scenic Area,Khu danh thắng Thành cổ Linhe,machine_i18n need_review
+623,B0FFKWVJ17,广西壮族自治区贺州市富川瑶族自治县福利镇神剑石林景区,Guangxi Zhuang Autonomous Region Hezhou Fuchuan Yao Autonomous County Fuli Town Shenjian Stone Forest Scenic Area,Khu tự trị dân tộc Choang Quảng Tây Hezhou Huyện tự trị Yao Fuchuan Thị trấn Fuli Khu danh thắng Rừng đá Shenjian,machine_i18n need_review
+624,B06EE00DSC,广西壮族自治区贺州市富川瑶族自治县富川神仙湖景区,Guangxi Zhuang Autonomous Region Hezhou Fuchuan Yao Autonomous County Fuchuan Shenxian Lake Scenic Area,Khu tự trị dân tộc Choang Quảng Tây Hezhou Huyện tự trị Yao Fuchuan Khu danh thắng Hồ Shenxian Fuchuan,machine_i18n need_review
+626,B0HKH7G2YV,广西壮族自治区贺州市富川瑶族自治县古明城景区,Guangxi Zhuang Autonomous Region Hezhou Fuchuan Yao Autonomous County Gumingcheng Scenic Area,Khu tự trị dân tộc Choang Quảng Tây Hezhou Huyện tự trị Yao Fuchuan Khu danh thắng Gumingcheng,machine_i18n need_review
+627,B06EE001CA,广西贺州紫云景区,Guangxi Hezhou Ziyun Scenic Area,Quảng Tây Hezhou Khu danh thắng Ziyun,machine_i18n need_review
+628,B06EE001B2,广西壮族自治区贺州市平桂管理区十八水原生态景区,Guangxi Zhuang Autonomous Region Hezhou Pinggui Management District Shibashui Original Ecology Scenic Area,Khu tự trị dân tộc Choang Quảng Tây Hezhou Quận quản lý Pinggui Khu danh thắng sinh thái nguyên bản Shibashui,machine_i18n need_review
+631,B06EE0MD9R,广西壮族自治区贺州市昭平县桂江生态旅游景区,Guangxi Zhuang Autonomous Region Hezhou Zhaoping County Gui River Ecological Tourism Scenic Area,Khu tự trị dân tộc Choang Quảng Tây Hezhou Huyện Zhaoping Khu danh thắng du lịch sinh thái Sông Gui,machine_i18n need_review
+633,B0FFHHDE6K,南山茶海,Nanshan Tea Sea,Biển trà Nanshan,machine_i18n need_review
+635,B0J0YCT68I,八步区里松云瑶谷温泉景区,Babu District Lisong Yunyao Valley Hot Spring Scenic Area,Quận Babu Khu danh thắng Suối nước nóng Thung lũng Yunyao Lisong,machine_i18n need_review
+637,B06EE00305,广西壮族自治区贺州市客家围屋,Guangxi Zhuang Autonomous Region Hezhou Hakka Enclosed House,Khu tự trị dân tộc Choang Quảng Tây Hezhou Nhà bao quanh Hakka,machine_i18n need_review
+642,B06EE00DVX,广西壮族自治区贺州市富川瑶族自治县富川瑞光公园景区,Guangxi Zhuang Autonomous Region Hezhou Fuchuan Yao Autonomous County Fuchuan Ruiguang Park Scenic Area,Khu tự trị dân tộc Choang Quảng Tây Hezhou Huyện tự trị Yao Fuchuan Khu danh thắng Công viên Ruiguang Fuchuan,machine_i18n need_review
+643,B0GUYC39TJ,广西壮族自治区贺州市富川瑶族自治县富川秀水状元村景区,Guangxi Zhuang Autonomous Region Hezhou Fuchuan Yao Autonomous County Fuchuan Xiushui Zhuangyuan Village Scenic Area,Khu tự trị dân tộc Choang Quảng Tây Hezhou Huyện tự trị Yao Fuchuan Khu danh thắng Làng Zhuangyuan Xiushui Fuchuan,machine_i18n need_review
+645,B0FFH5Z12A,故乡茶博园,Hometown Tea Expo Park,Vườn triển lãm trà Quê hương,machine_i18n need_review
+646,B0HKNSPZGQ,广西壮族自治区贺州市钟山县钟山状元峰景区,Guangxi Zhuang Autonomous Region Hezhou Zhongshan County Zhongshan Zhuangyuan Peak Scenic Area,Khu tự trị dân tộc Choang Quảng Tây Hezhou Huyện Zhongshan Khu danh thắng Đỉnh Zhuangyuan Zhongshan,machine_i18n need_review
+648,B0HKB5YY5Y,钟山石龙乡贤文化旅游景区,Zhongshan Shilong Local Worthies Cultural Tourism Scenic Area,Khu danh thắng du lịch văn hóa Hiền giả địa phương Shilong Zhongshan,machine_i18n need_review
+649,B06EE0LWUL,钟山水墨田园景区,Zhongshan Ink-Wash Pastoral Scenic Area,Khu danh thắng đồng quê tranh mực Zhongshan,machine_i18n need_review
+652,B0FFFP46KV,广西壮族自治区来宾市合山国家矿山公园景区,Guangxi Zhuang Autonomous Region Laibin Heshan City National Mine Park Scenic Area,Khu tự trị dân tộc Choang Quảng Tây Laibin Thành phố Heshan Khu danh thắng Công viên mỏ quốc gia,machine_i18n need_review
+654,B0FFH685A2,古沙沟景区,Gushagou Scenic Area,Khu danh thắng Gushagou,machine_i18n need_review
+656,B0KGDHSBBD,金秀圣堂大峡谷景区,Jinxiu Shengtang Grand Canyon Scenic Area,Khu danh thắng Hẻm núi lớn Shengtang Jinxiu,machine_i18n need_review
+657,B06EC0MAJB,金秀县圣堂山景区,Jinxiu County Shengtang Mountain Scenic Area,Huyện Jinxiu Khu danh thắng Núi Shengtang,machine_i18n need_review
+658,B06EC0MIEL,圣堂湖景区,Shengtang Lake Scenic Area,Khu danh thắng Hồ Shengtang,machine_i18n need_review
+659,B0FFF2YO9F,银杉森林公园景区,Yinshan Forest Park Scenic Area,Khu danh thắng Vườn rừng Yinshan,machine_i18n need_review
+660,B0FFJR0LH7,广西壮族自治区来宾市武宣县八仙天池景区,Guangxi Zhuang Autonomous Region Laibin Wuxuan County Baxian Tianchi Scenic Area,Khu tự trị dân tộc Choang Quảng Tây Laibin Huyện Wuxuan Khu danh thắng Baxian Tianchi,machine_i18n need_review
+661,B06EC001SR,广西壮族自治区来宾市武宣县百崖大峡谷景区,Guangxi Zhuang Autonomous Region Laibin Wuxuan County Baiya Grand Canyon Scenic Area,Khu tự trị dân tộc Choang Quảng Tây Laibin Huyện Wuxuan Khu danh thắng Hẻm núi lớn Baiya,machine_i18n need_review
+662,B0FFICGUKY,广西壮族自治区来宾市武宣县下莲塘景区,Guangxi Zhuang Autonomous Region Laibin Wuxuan County Xialiantang Village Scenic Area,Khu tự trị dân tộc Choang Quảng Tây Laibin Huyện Wuxuan Khu danh thắng Làng Xialiantang,machine_i18n need_review
+664,B06EC001X1,忻城莫土司衙署景区,Xincheng Mo Tusi Yamen Scenic Area,Khu danh thắng Nha môn Tusi Mo Xincheng,machine_i18n need_review
+665,B0FFF3J2SG,忻城薰衣草庄园景区,Xincheng Lavender Manor Scenic Area,Khu danh thắng Điền trang hoa oải hương Xincheng,machine_i18n need_review
+673,B06EC001TM,广西壮族自治区来宾市武宣县文庙景区,Guangxi Zhuang Autonomous Region Laibin Wuxuan County Wenmiao Scenic Area,Khu tự trị dân tộc Choang Quảng Tây Laibin Huyện Wuxuan Khu danh thắng Wenmiao,machine_i18n need_review
+674,B0K0AYFRCY,广西壮族自治区来宾市象州县罗秀镇纳禄景区,Guangxi Zhuang Autonomous Region Laibin Xiangzhou County Luoxiu Town Nalu Scenic Area,Khu tự trị dân tộc Choang Quảng Tây Laibin Huyện Xiangzhou Thị trấn Luoxiu Khu danh thắng Nalu,machine_i18n need_review
+675,B0M2PKJM5F,广西壮族自治区来宾市象州县象郡文化公园,Guangxi Zhuang Autonomous Region Laibin Xiangzhou County Xiangjun Cultural Park,Khu tự trị dân tộc Choang Quảng Tây Laibin Huyện Xiangzhou Công viên văn hóa Xiangjun,machine_i18n need_review
+676,B0FFKC39O6,广西壮族自治区来宾市合山市红水河公园景区,Guangxi Zhuang Autonomous Region Laibin Heshan City Hongshui River Park Scenic Area,Khu tự trị dân tộc Choang Quảng Tây Laibin Thành phố Heshan Khu danh thắng Công viên Sông Hongshui,machine_i18n need_review
+679,B0FFF4EM70,广西壮族自治区来宾市兴宾区来宾市桂中水城盘古文化公园景区,Guangxi Zhuang Autonomous Region Laibin Xingbin District Laibin Guizhong Water City Pangu Cultural Park Scenic Area,Khu tự trị dân tộc Choang Quảng Tây Laibin Quận Xingbin Laibin Khu danh thắng Công viên văn hóa Pangu Thành phố nước Guizhong,machine_i18n need_review
+680,B06EC001S7,金海公园景区,Jinhai Park Scenic Area,Khu danh thắng Công viên Jinhai,machine_i18n need_review
+681,B0FFK8SCBV,东兴国门景区,Dongxing National Gate Scenic Area,Khu danh thắng Cổng quốc gia Dongxing,machine_i18n need_review
+682,B0302004DX,东兴市京岛风景名胜区,Dongxing City Jingdao Scenic Area,Thành phố Dongxing Khu danh thắng Jingdao,machine_i18n need_review
+683,B0FFGDZK24,东兴中越界河风景区,Dongxing China-Vietnam Border River Scenic Area,Dongxing Khu danh thắng Sông biên giới Trung Quốc-Việt Nam,machine_i18n need_review
+684,B0H3170OM5,防城港市江山半岛白浪滩旅游景区,Fangchenggang Jiangshan Peninsula White Wave Beach Tourist Area,Fangchenggang Khu du lịch Bán đảo Jiangshan Bãi biển White Wave,machine_i18n need_review
+685,B0FFFVNGOL,广西壮族自治区防城港市港口区西湾旅游景区,"Guangxi Zhuang Autonomous Region, Fangchenggang, Gangkou District, Xiwan Tourist Area","Khu tự trị dân tộc Choang Quảng Tây, Fangchenggang, Quận Gangkou, Khu du lịch Xiwan",machine_i18n need_review
+686,B03020LX7K,广西壮族自治区防城港市上思县百鸟乐园景区,"Guangxi Zhuang Autonomous Region, Fangchenggang, Shangsi County, Bainiao Paradise Scenic Area","Khu tự trị dân tộc Choang Quảng Tây, Fangchenggang, Huyện Shangsi, Khu danh thắng Thiên đường Bainiao",machine_i18n need_review
+687,B0FFIJ64GG,十万大山布透温泉景区,Shiwandashan Butou Hot Spring Scenic Area,Khu danh thắng Suối nước nóng Butou Shiwandashan,machine_i18n need_review
+688,B03020M2C5,东兴屏峰雨林公园,Dongxing Pingfeng Rainforest Park,Dongxing Vườn rừng mưa Pingfeng,machine_i18n need_review
+689,B03020LZGV,东兴市百业东兴·红木社区旅游购物景区,Dongxing City Baiye Dongxing·Rosewood Community Tourism Shopping Scenic Area,Thành phố Dongxing Khu danh thắng Mua sắm Du lịch Cộng đồng Gỗ hồng Baiye Dongxing,machine_i18n need_review
+690,,东兴市意景园旅游景区,Dongxing City Yijing Garden Tourist Area,Thành phố Dongxing Khu du lịch Vườn Yijing,machine_i18n need_review
+691,B030200FF8,广西壮族自治区防城港市东兴市陈公馆景区,"Guangxi Zhuang Autonomous Region, Fangchenggang, Dongxing City, Chen Mansion Scenic Area","Khu tự trị dân tộc Choang Quảng Tây, Fangchenggang, Thành phố Dongxing, Khu danh thắng Dinh thự Chen",machine_i18n need_review
+692,B0FFF9ZG7P,金沙水旅游度假区,Jinshashui Tourist Resort,Khu nghỉ dưỡng du lịch Jinshashui,machine_i18n need_review
+693,B03020LXDC,九龙潭景区,Jiulong Pool Scenic Area,Khu danh thắng Ao Jiulong,machine_i18n need_review
+694,B03020M43H,野人谷景区,Yeren Valley Scenic Area,Khu danh thắng Thung lũng Yeren,machine_i18n need_review
+695,B0FFF2HBP6,簕山古渔村景区,Leshan Ancient Fishing Village Scenic Area,Khu danh thắng Làng cổ ngư dân Leshan,machine_i18n need_review
+696,B03020LZQQ,广西壮族自治区防城港市上思县十万大山国家森林公园景区,"Guangxi Zhuang Autonomous Region, Fangchenggang, Shangsi County, Shiwandashan National Forest Park Scenic Area","Khu tự trị dân tộc Choang Quảng Tây, Fangchenggang, Huyện Shangsi, Khu danh thắng Vườn rừng quốc gia Shiwandashan",machine_i18n need_review
