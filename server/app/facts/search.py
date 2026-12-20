@@ -78,8 +78,35 @@ def _fetched_of(rec: FactRecord) -> str:
     return value.isoformat() if value is not None else ""
 
 
+#: token 参与匹配的最小长度。
+#:
+#: 为什么必须过滤：jieba 是中文分词器，对越南语/泰语/英语**整句**会拆成单字符
+#: （实测 `Vé vào Tây Ngang bao nhiêu?` → `['V','é','v','à','o','T',...]`），
+#: 这些单字符恰好出现在中文台账的 `fact_key`（如 `poi:xijie:ticket`）里，
+#: 于是算出 0.47 分"命中"——**理由是垃圾，却会带着出处把错误答案给用户**，
+#: 比检索不到更危险。单字符 token 不承载语义，一律不参与匹配。
+MIN_TOKEN_LEN = 2
+
+
+def _usable_tokens(tokens: list[str]) -> list[str]:
+    """过滤掉不承载语义的短 token（单字符 / 纯标点 / 纯空白）。"""
+    out: list[str] = []
+    for t in tokens:
+        tok = (t or "").strip()
+        if len(tok) < MIN_TOKEN_LEN:
+            continue
+        if not any(ch.isalnum() for ch in tok):
+            continue
+        out.append(tok)
+    return out
+
+
 def _score_record(rec: FactRecord, keyword: str, kw_tokens: list[str]) -> float:
-    """三态打分：精确/别名 1.0 > jieba token 0.4–0.9 > 模糊子串 0.2。"""
+    """三态打分：精确/别名 1.0 > jieba token 0.4–0.9 > 模糊子串 0.2。
+
+    注意：只有**足够长的 token** 才参与别名匹配（见 `MIN_TOKEN_LEN`），
+    否则跨语言查询会靠单字符噪声"命中"，产出错误答案。
+    """
     key = (rec.fact_key or "").lower()
     question = (rec.question or "").lower()
     kw = keyword.lower()
@@ -87,10 +114,12 @@ def _score_record(rec: FactRecord, keyword: str, kw_tokens: list[str]) -> float:
     if kw and (kw == key or kw == question or kw in primary):
         return 1.0
     # 别名命中：search_tokens 优先，命中 2 个以上 token 给 0.9，1 个给 0.6。
+    # 分母也用过滤后的 token 数——否则一个有效 token 命中也只算 1/14，分数被稀释。
+    usable = _usable_tokens(kw_tokens)
     tokens_blob = (rec.search_tokens or "").lower()
-    matched = sum(1 for t in kw_tokens if t and t.lower() in f"{primary} {tokens_blob}")
+    matched = sum(1 for t in usable if t.lower() in f"{primary} {tokens_blob}")
     if matched:
-        total = max(1, len(kw_tokens))
+        total = max(1, len(usable))
         return min(0.9, 0.4 + 0.5 * matched / total)
     # 仅模糊子串（answer_text / source_quote）→ 0.2，低于 0.4 阈值视为无命中。
     blob = _text_blob(rec).lower()
