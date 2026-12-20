@@ -49,3 +49,6 @@ server/.eval-work/
 server/data/rag_dataset/*.npy
 server/data/rag_dataset/*.faiss
 server/data/rag_dataset/vector_index/
+
+# P2 预发验证的独立 PG 数据目录（运行时生成，不入库）
+server/.preflight_pg/
