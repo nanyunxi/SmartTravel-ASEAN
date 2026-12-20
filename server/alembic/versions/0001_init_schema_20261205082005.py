@@ -26,15 +26,38 @@ down_revision = None
 branch_labels = None
 depends_on = None
 
+#: 依赖 pg_trgm 扩展的索引。扩展不可用时跳过（2026-12-20 修复）。
+#: 嵌入式 PG（pgserver 精简发行版）不含 pg_trgm，硬建扩展会让
+#: `alembic upgrade head` 在**第一条迁移**就失败——新环境根本起不来。
+#: 与 `scripts/dev_pg.py::TRGM_INDEXES` 保持同一口径。
+TRGM_INDEXES = frozenset({"ix_poi_name_trgm"})
+
+
+def _has_trgm() -> bool:
+    """当前 PG 是否提供 pg_trgm 扩展（查 `pg_available_extensions`）。"""
+    try:
+        row = op.get_bind().execute(sa.text(
+            "SELECT 1 FROM pg_available_extensions WHERE name = 'pg_trgm'"
+        )).scalar()
+        return bool(row)
+    except Exception:
+        return False
+
 
 def upgrade() -> None:
-    # pg_trgm 是 trgm GIN 索引的依赖，先建扩展再建索引
-    op.execute("CREATE EXTENSION IF NOT EXISTS pg_trgm")
+    # pg_trgm 是 trgm GIN 索引的依赖。**只在扩展可用时才建**：
+    # 不可用就跳过该索引（`LIKE '%x%'` 走顺序扫描，检索正确性不受影响，
+    # 只是少了加速——这比整个迁移链跑不通好得多）。
+    has_trgm = _has_trgm()
+    if has_trgm:
+        op.execute("CREATE EXTENSION IF NOT EXISTS pg_trgm")
     dialect = postgresql.dialect()
     for table in Base.metadata.sorted_tables:
         op.execute(str(sa.schema.CreateTable(table).compile(dialect=dialect)))
     for table in Base.metadata.sorted_tables:
         for index in table.indexes:
+            if not has_trgm and index.name in TRGM_INDEXES:
+                continue
             op.execute(str(sa.schema.CreateIndex(index).compile(dialect=dialect)))
 
 
