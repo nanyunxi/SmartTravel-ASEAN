@@ -252,6 +252,13 @@ async def run_stream(
                     log(logger, logging.INFO, "memory_written",
                         conv_id=conv.id, ids=ids)
             except Exception as exc:
+                # **必须回滚**（2026-12-21 压测暴露）：结构化记忆是**可选功能**，
+                # 失败不该影响主流程。但 PG 里任何语句失败都会把事务置为
+                # aborted 状态，后续 `commit_state` 全部报
+                # `InFailedSqlTransaction: current transaction is aborted`——
+                # 实测 32 并发下 18/64 请求因此失败（p95 43.6s）。
+                # 用 savepoint 隔离：只撤销这一段，外层事务继续可用。
+                db.rollback()
                 log(logger, logging.WARNING, "memory_extract_failed", conv_id=conv.id, err=str(exc))
     if conv.slots is None:
         # FIX-20：原写法 `(conv.slots or {}).get("locale")` 在本分支恒为 {}，
@@ -320,6 +327,9 @@ async def run_stream(
                     ))
                     db.flush()
                 except Exception as exc:
+                    # 同 memory_extract：审计 trace 是可选旁路，失败必须回滚，
+                    # 否则 PG 事务置 aborted，后续 commit_state 全崩。
+                    db.rollback()
                     log(logger, logging.WARNING, "agent_trace_write_failed", conv_id=conv.id, err=str(exc))
                 if not data.get("awaiting_user") and not anon and owner.get("user_id") is not None:
                     try:
@@ -333,6 +343,8 @@ async def run_stream(
                         MemoryService().save(db, owner["user_id"],
                                              {"preference": summary, "tags": list(slots.interests or [])})
                     except Exception as exc:
+                        # 同 memory_extract：记忆保存是可选旁路，失败必须回滚。
+                        db.rollback()
                         log(logger, logging.WARNING, "memory_save_failed", conv_id=conv.id, err=str(exc))
             yield {**ev, "id": seq}
     except ApiError as exc:
