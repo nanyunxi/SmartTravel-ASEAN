@@ -13,6 +13,7 @@
 """
 from __future__ import annotations
 
+from collections import Counter
 from typing import Any
 
 from app.solver.params import PARAMS, to_min
@@ -95,7 +96,18 @@ def validate(
     slots: dict,
     fact_index: dict[int, dict] | None = None,
     windows: dict[int, dict] | None = None,
+    weather: dict[int, int] | None = None,
+    indoor: dict[int, str] | None = None,
 ) -> dict[str, Any]:
+    """独立重算校验。
+
+    新增可选参数（缺省时跳过对应检查，保持与旧签名兼容）：
+    - ``weather``: `{day_index: rain_severity}`，0–4 的雨情严重度（方案 B，见
+      `integrations/weather.py::severity_of`）。≥3 时户外站点判
+      `weather_outdoor_conflict`。
+    - ``indoor``: `{poi_id: 'indoor'|'outdoor'|'mixed'|'unknown'}`。`unknown` 与
+      缺失都不判冲突（数据缺失按软约束，不误伤——设计文档 §5.7）。
+    """
     errors: list[dict[str, str]] = []
     warnings: list[dict[str, Any]] = []
     unverified: list[dict[str, str]] = []
@@ -110,19 +122,35 @@ def validate(
         walk_cap = int(walk_cap * 0.7)
     budget_total = slots.get("budget_cny")
 
-    def meal_max(stop_count: int) -> float:
-        """餐饮估算上限（与前端口径一致，仅用于预算判定，不写入 cost_cny）。"""
-        if not stop_count:
+    def meal_max(day_stop_count: int, meals_in_day: int = 2) -> float:
+        """当日餐饮估算上限（仅用于预算判定，不写入 `cost_cny`）。
+
+        交付包发现 #10：旧实现有两个口径问题——
+        1. **`per` 为空时默认按最高档 `(50,100)`**，于是「没设每日预算」的行程
+           反而按最贵档算餐饮，2 天 × 2 餐 × 2 人 = 400 元，把一份 200 元预算的
+           免费点行程判成超支。缺省应取**中档**，不是最高档。
+        2. `meal_max` 返回的是「2 餐 × 人数」，在**每天循环里**累加——多天行程
+           按天数重复计，但每餐价格已含「2 餐」，语义上没问题；真正的坑是
+           **当天只有半天行程时仍按 2 餐算**。按当天实际餐数收窄。
+
+        Args:
+            day_stop_count: 当天非 meal 站点数（0 表示当天无安排，不计餐饮）。
+            meals_in_day: 当天实际跨过的餐窗数（1 或 2）。
+        """
+        if not day_stop_count:
             return 0.0
         per = slots.get("budget_per_day_cny")
-        if per is not None and per <= 300:
+        if per is None:
+            # 缺省取中档：没有预算约束 ≠ 允许最贵吃法（#10 的核心）
+            tier = (30.0, 60.0)
+        elif per <= 300:
             tier = (15.0, 30.0)
-        elif per is not None and per <= 600:
+        elif per <= 600:
             tier = (30.0, 60.0)
         else:
             tier = (50.0, 100.0)
         heads = elders + int(slots.get("party", {}).get("adults", 1)) + int(slots.get("party", {}).get("children", 0))
-        return tier[1] * 2 * heads
+        return tier[1] * max(1, min(2, meals_in_day)) * heads
 
     total_cost = 0.0
     cited_facts: set[int] = set()
@@ -188,8 +216,16 @@ def validate(
 
         if day_walk > walk_cap:
             errors.append({"code": "WALK_CAP_EXCEEDED", "message": f"第 {day.get('day_index')} 日步行 {day_walk} 分钟超上限 {walk_cap}"})
+        # 当天实际跨过的餐窗数：行程覆盖到午餐窗 → 1，覆盖到晚餐窗 → 2。
+        # 半天行程不该按 2 餐算餐饮（#10）。
+        _day_span_start = to_min(str(stops[0].get("arrive") or "00:00"))
+        _day_span_end = to_min(str(stops[-1].get("leave") or "23:59"))
+        _meals = 0
+        for _o, _c in PARAMS.meal_windows:
+            if _day_span_start < to_min(_c) and _day_span_end > to_min(_o):
+                _meals += 1
         total_cost += float(day.get("cost_cny") or 0) + meal_max(
-            len([s for s in stops if s.get("category") != "meal"]))
+            len([s for s in stops if s.get("category") != "meal"]), _meals)
 
     # 整份行程一个站点都没有：比 EMPTY_DAY 更明确的一条，供前端给"排不进任何站点"的文案
     if days and stop_count == 0:
@@ -227,6 +263,130 @@ def validate(
                     meal_covered = True
         if window_in_scope and not meal_covered:
             warnings.append({"code": "MEAL_UNCOVERED", "refs": [f"meal:{open_hhmm}-{close_hhmm}"]})
+
+    # 9. 单日乘车时长上限（设计文档 §5.4 max_drive_per_day）
+    # 与 WALK_CAP_EXCEEDED 不同：那条管步行，这条管乘车。跨城日或远点日容易超，
+    # 超了就排不现实（一天大半时间在车上），必须记 hard 并可自动修复。
+    from app.validator.repair import MAX_DRIVE_PER_DAY_MIN
+
+    for day in plan.get("days", []):
+        stops = day.get("stops", [])
+        if not stops:
+            continue
+        drive = 0
+        for s in stops:
+            travel = s.get("travel") or {}
+            if str(travel.get("mode") or "") == "walking":
+                continue
+            drive += int(travel.get("minutes") or 0)
+        if drive > MAX_DRIVE_PER_DAY_MIN:
+            errors.append({
+                "code": "MAX_DRIVE_EXCEEDED",
+                "message": f"第 {day.get('day_index')} 日乘车 {drive} 分钟超上限 {MAX_DRIVE_PER_DAY_MIN}",
+            })
+
+    # 10. 天气与户外站点冲突（设计文档 §5.7，方案 B：按天气现象分级，不用降水概率）
+    # 阈值：severity >= 3（大雨/暴雨/台风级）时，户外站点判 hard 冲突；
+    #       severity == 2（中雨）给 soft 提示（强制填 indoor 备选）。
+    # 数据纪律：`indoor` 缺失或为 `unknown` 不判冲突——缺字段不等于"户外"，
+    # 误伤正常行程比漏判更糟（§5.7）。
+    if weather:
+        for day in plan.get("days", []):
+            idx = int(day.get("day_index") or 1)
+            sev = int((weather or {}).get(idx) or 0)
+            if sev < 2:
+                continue
+            for stop in day.get("stops", []):
+                if stop.get("category") in ("meal", "food", "lodge", "lodging"):
+                    continue
+                poi_id = stop.get("poi_id")
+                if poi_id is None:
+                    continue
+                kind = (indoor or {}).get(int(poi_id)) or stop.get("indoor") or "unknown"
+                if kind in ("indoor", "mixed"):
+                    continue
+                if kind != "outdoor":
+                    continue  # unknown / 缺失：不误伤
+                if sev >= 3:
+                    errors.append({
+                        "code": "WEATHER_OUTDOOR_CONFLICT",
+                        "message": f"第 {idx} 天雨情严重（等级 {sev}），"
+                                   f"{stop.get('name_zh') or poi_id} 为户外站点",
+                    })
+                else:
+                    warnings.append({
+                        "code": "WEATHER_OUTDOOR_SOFT",
+                        "refs": [f"poi:{poi_id}"],
+                    })
+
+    # 11. 返程锚点缺失（2026-12-19，来自 20 条人工审核行程评测）
+    # 人工批判里 4 处提到「返程时间没锚点」：D-last 排完景点就结束，
+    # 没说怎么回去、赶不赶得上车——用户最容易被卡住的正是这一段。
+    # 判据：**最后一天**有站点，但没有返程段（return_leg）且收尾时刻离当日上限太近，
+    # 或压根没有 return_leg。soft：这是"提示补充"而非"排程错误"。
+    days_list = plan.get("days", [])
+    if days_list:
+        last_day = days_list[-1]
+        last_stops = last_day.get("stops") or []
+        if last_stops and not last_day.get("return_leg"):
+            warnings.append({
+                "code": "RETURN_ANCHOR_MISSING",
+                "refs": [f"day:{last_day.get('day_index')}"],
+            })
+
+    # 12. 需提前预约/抢票的站点未提示（2026-12-19，来自同一评测）
+    # 人工批判里 5 处提到「遇龙河竹筏要提前抢票」「德天要预约」——
+    # 排进行程但没提示怎么进得去，用户到现场才发现没票。
+    # 判据：站点带 `advance_booking` 标记（由台账/标注写入），但行程里没有相应提示。
+    booking_stops = [
+        s for day in days_list for s in (day.get("stops") or [])
+        if s.get("advance_booking") and not s.get("booking_noted")
+    ]
+    if booking_stops:
+        warnings.append({
+            "code": "ADVANCE_BOOKING_MISSING",
+            "refs": [f"poi:{s.get('poi_id')}" for s in booking_stops[:5]],
+        })
+
+    # 13. 景点类型重复（2026-12-19，人工批判 3 处）
+    # 「两天连看百魔洞、水晶宫等多个溶洞，审美重复」「D3 两个博物馆连排」——
+    # 同一天或相邻两天排同主题景点，用户会觉得"一直在看同一种东西"。
+    # 判据：**同一天内**同 theme 出现 ≥2 次即提示（soft）。
+    # 跨天重复不判：多日行程里"每天看一个溶洞"是正常节奏，不算问题。
+    for day in days_list:
+        themes = [
+            str(s.get("theme") or "").strip()
+            for s in (day.get("stops") or [])
+            if s.get("category") not in ("meal", "food", "lodge", "lodging")
+            and str(s.get("theme") or "").strip()
+        ]
+        dup = [t for t, n in Counter(themes).items() if n >= 2]
+        if dup:
+            warnings.append({
+                "code": "POI_TYPE_REPEATED",
+                "refs": [f"day:{day.get('day_index')}", *dup[:3]],
+            })
+
+    # 14. 白天空置（2026-12-19，人工批判 1 处）
+    # 「D2 只排桂海晴岚和铁西市场，白天大段空置」——
+    # 一天只排 1 个点、其余时间空着，对远道而来的游客是浪费。
+    # 判据：有站点但**景点数 ≤1** 且当日跨度 < 4 小时（排得很松）。
+    # 只看"景点"不看餐饮/交通；空天（0 站）由 EMPTY_DAY 单独管，不在这里重复报。
+    for day in days_list:
+        scenic = [s for s in (day.get("stops") or [])
+                  if s.get("category") not in ("meal", "food", "lodge", "lodging")]
+        if len(scenic) != 1:
+            continue
+        try:
+            span = to_min(str(scenic[0].get("leave") or "00:00")) - to_min(
+                str(day.get("start_time") or "09:00"))
+        except (TypeError, ValueError):
+            continue
+        if span < 240:
+            warnings.append({
+                "code": "DAYTIME_IDLE",
+                "refs": [f"day:{day.get('day_index')}"],
+            })
 
     passed = not errors and not unverified
     # 兼容层：旧字段（errors/warnings/unverified_segments）原样保留，

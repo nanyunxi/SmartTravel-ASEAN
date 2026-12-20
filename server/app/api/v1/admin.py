@@ -18,6 +18,7 @@ from typing import Any
 from fastapi import APIRouter, Depends, Query, UploadFile
 from sqlalchemy.orm import Session
 
+from app.agent.memory import MemoryService
 from app.api.deps import get_admin
 from app.core import clock
 from app.core.db import get_db
@@ -414,8 +415,22 @@ def review_feedback(
             if rec.constraint_grade == "hard":
                 rec.constraint_grade = "reference"  # 防污染：user 来源最高 reference
     db.add(AuditLog(actor_id=admin.id, action="feedback_review", target_type="fact_feedback", target_id=str(feedback_id), payload={"action": action}))
+
+    # 偏好校准（蓝图 §9.5）：采纳提升、驳回降低关联记忆的召回权重。
+    # 此前 `MemoryService.calibrate()` 写好了却没有任何调用点，反馈闭环实际是断的
+    # （fact_feedback 长期 0 条，权重调整从未执行）。这里补上唯一入口。
+    # 只调 confidence，**不改事实**（§12.4 防污染）；hold 不调整。
+    calibrated: dict[str, Any] = {}
+    if action in ("accept", "reject"):
+        try:
+            calibrated = MemoryService().calibrate(db, feedback_id, action)
+        except Exception:  # 校准失败不得回滚反馈本身
+            calibrated = {"ok": False, "reason": "calibrate_failed"}
     db.flush()
-    return _feedback_out(fb)
+    out = _feedback_out(fb)
+    if calibrated:
+        out["memory_calibration"] = calibrated
+    return out
 
 
 # ---------------- 评测 ----------------

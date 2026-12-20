@@ -11,8 +11,30 @@ from app.core.config import get_settings
 
 
 def make_engine(url: str | None = None):
+    """构造引擎。
+
+    **连接池可配置（2026-12-20 压测修复）**：
+    原先硬编码 `pool_size=5, max_overflow=5`（合计 10 个连接）。实测 8 并发 SSE
+    请求就把池耗尽——`QueuePool limit of size 5 overflow 5 reached`，整个服务
+    30 秒超时不可用。SSE 是长连接，每个在途请求占一个连接，10 个连接意味着
+    **约 10 个并发用户就会打挂服务**。
+
+    新默认值（`DB_POOL_SIZE` / `DB_MAX_OVERFLOW` 可覆盖）：
+    - pool_size=10：常驻连接，覆盖日常并发；
+    - max_overflow=20：峰值最多 30 个，够 20+ 并发用户；
+    - pool_timeout=10：**从 30 秒降到 10 秒**——池满时快速失败，让用户看到
+      "稍后重试"而不是干等 30 秒后拿到 500（等待比失败更伤体验）；
+    - pool_recycle=1800：避免 PG 侧空闲连接被防火墙/服务端掐断后拿到坏连接。
+    """
     s = get_settings()
-    return create_engine(url or s.database_url, pool_pre_ping=True, pool_size=5, max_overflow=5)
+    return create_engine(
+        url or s.database_url,
+        pool_pre_ping=True,
+        pool_size=int(getattr(s, "db_pool_size", 10)),
+        max_overflow=int(getattr(s, "db_max_overflow", 20)),
+        pool_timeout=int(getattr(s, "db_pool_timeout", 10)),
+        pool_recycle=int(getattr(s, "db_pool_recycle", 1800)),
+    )
 
 
 _engine = None

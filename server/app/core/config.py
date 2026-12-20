@@ -108,6 +108,15 @@ class Settings:
         self.locale_detect_retry: int = int(os.environ.get("LOCALE_DETECT_RETRY", "1"))
         self.translation_cache_days: int = int(os.environ.get("TRANSLATION_CACHE_DAYS", "180"))
 
+        # 数据库连接池（2026-12-20 压测修复：原先硬编码 5+5，8 并发就打挂）
+        # SSE 是长连接，每个在途请求占一个连接 → 连接数直接决定可承载并发。
+        self.db_pool_size: int = int(os.environ.get("DB_POOL_SIZE", "10"))
+        self.db_max_overflow: int = int(os.environ.get("DB_MAX_OVERFLOW", "20"))
+        # 池满时的等待上限。从 30s 降到 10s：快速失败比让用户干等更友好。
+        self.db_pool_timeout: int = int(os.environ.get("DB_POOL_TIMEOUT", "10"))
+        # 定期回收连接，避免 PG/防火墙掐断空闲连接后拿到坏连接。
+        self.db_pool_recycle: int = int(os.environ.get("DB_POOL_RECYCLE", "1800"))
+
         # 匿名试用护栏（§13）
         self.anon_enabled: bool = os.environ.get("ANON_ENABLED", "true") == "true"
         # 每设备每日生成次数。默认 10：一轮完整规划要 5 条（同行人/时间/住宿/

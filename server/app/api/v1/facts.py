@@ -128,3 +128,36 @@ def _feedback_out(fb: FactFeedback) -> dict[str, Any]:
         "reviewed_at": fb.reviewed_at.isoformat() if fb.reviewed_at else None,
         "created_at": fb.created_at.isoformat(),
     }
+
+
+@router.post("/feedback")
+def submit_general_feedback(
+    body: FeedbackIn,
+    db: Session = Depends(get_db),
+    user: User = Depends(get_current_user),
+) -> dict[str, Any]:
+    """不绑定具体事实的反馈（景区详情页「报告问题」等，§12.4）。
+
+    为什么需要这个端点：原来的反馈入口只有 `POST /facts/{fact_id}/feedback`，
+    要求 fact_id 必须存在。但景区详情页的反馈**没有 fact 归属**——前端因此
+    直接抛 `UNSUPPORTED_BY_SERVER`，导致 `fact_feedback` 表长期 0 行、
+    反馈闭环从未跑过真实数据。
+
+    这里放宽为 fact_id 可空：
+    - 有 fact_id → 走原端点（保留）；
+    - 无 fact_id → 走本端点，`scenic_id` / `scenic_name` 记录景点归属。
+
+    `status='pending'` 等待运营复核；**不改写任何事实**（防污染，§12.4）。
+    """
+    fb = FactFeedback(
+        fact_id=None,
+        itinerary_id=body.itinerary_id,
+        user_id=user.id,
+        kind=body.kind,
+        user_value=body.user_value,
+        note=body.note,
+        status="pending",
+    )
+    db.add(fb)
+    db.flush()
+    return _feedback_out(fb)

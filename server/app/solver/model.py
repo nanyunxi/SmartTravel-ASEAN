@@ -36,6 +36,12 @@ class PoiInput:
     category: str = "scenic"
     #: 所属城市（多城排程用）。空串表示未知（旧数据/单城场景）。
     city: str = ""
+    #: 台账主题（自然山水 / 历史人文 / 主题乐园 / 溶洞 / 瀑布 …）。
+    #: 2026-12-19 新增：`poi_type_repeated` 规则需要它判断"连看两个溶洞"这类审美重复。
+    theme: str = ""
+    #: 需提前预约/抢票（如遇龙河竹筏）。2026-12-19 新增：
+    #: `advance_booking_missing` 规则据此提示用户"排进去了但要先抢票"。
+    advance_booking: bool = False
     # 保守交集后的时间窗（分钟数）；entry_cutoff 为停止入场
     open_min: int = to_min("08:00")
     close_min: int = to_min("18:00")
@@ -376,13 +382,15 @@ def _meal_stop(seq: int, key: str, arrive: int, minutes: int, gap: int,
                prev_name: str) -> dict:
     """显式用餐占位（不是 POI，不产生门票，不参与预算）。"""
     names = {
-        "lunch": ("午餐（自行安排）", "Lunch (self-arranged)", "Bữa trưa (tự túc)"),
-        "dinner": ("晚餐（自行安排）", "Dinner (self-arranged)", "Bữa tối (tự túc)"),
+        "lunch": ("午餐（自行安排）", "Lunch (self-arranged)", "Bữa trưa (tự túc)",
+                  "มื้อกลางวัน (จัดเอง)"),
+        "dinner": ("晚餐（自行安排）", "Dinner (self-arranged)", "Bữa tối (tự túc)",
+                   "มื้อเย็น (จัดเอง)"),
     }[key]
-    zh, en, vi = names
+    zh, en, vi, th = names
     return {
         "seq": seq, "poi_id": -1 if key == "lunch" else -2,
-        "name_zh": zh, "name_vi": vi, "name_en": en, "name_th": "",
+        "name_zh": zh, "name_vi": vi, "name_en": en, "name_th": th,
         "address_zh": "", "category": "meal", "meal_key": key,
         "arrive": to_hhmm(arrive), "leave": to_hhmm(arrive + minutes),
         "stay_minutes": minutes, "walk_minutes": 0,
@@ -854,12 +862,20 @@ def _build_plan(req: SolveRequest, daily: list[list[PoiInput]], start_day_iso: s
                 arrive = aligned
             leave = _round_up30(arrive + p.stay_minutes)
             # 时间窗兜底：本函数按顺序重新推算时刻（不读求解器的 CumulVar），
-            # 因此必须自己再判一次「到达不早于开放、离开不晚于停止入场」。
-            # 不判的话会出现「求解器约束了、最终计划却违规」的矛盾
-            # （实测 poi_107：12:43 到、14:00 走，而 cutoff 是 13:00）。
-            # 违反就跳过该点（不计入 stops），并把 id 记进 dropped 由上层如实反映。
-            if arrive < p.open_min or leave > min(p.entry_cutoff_min, p.close_min):
-                # 记录到函数级列表（_build_plan 没有 dropped 形参，用局部收集后并入 stats）
+            # 因此必须自己再判一次时间窗。
+            #
+            # **到达早于开放 → 等待到开放，而不是丢弃**（2026-12-19 修复）：
+            # 求解器（OR-Tools 时间窗）允许"早到等开门"，这是现实里最常见的情形
+            # （08:30 出发、08:52 到景区、09:00 开门）。原先这里把 `arrive < open_min`
+            # 直接判违规丢站，导致**整个白天全被丢光**（实测：6 站全丢、行程 0 站、
+            # 表现为 add_poi 永远 NO_FIT）。
+            # 等待时间记入 `wait`，校验器的链路重算会把它算进去。
+            if arrive < p.open_min:
+                wait += p.open_min - arrive
+                arrive = p.open_min
+                leave = _round_up30(arrive + p.stay_minutes)
+            if leave > min(p.entry_cutoff_min, p.close_min):
+                # 真的排不进（离开时刻超过停止入场）→ 丢弃并如实记录
                 _build_plan_dropped.append(p.id)
                 continue
             # 不排到深夜：21:00 之后结束的站点不如不放（第二天还有行程）
@@ -881,6 +897,12 @@ def _build_plan(req: SolveRequest, daily: list[list[PoiInput]], start_day_iso: s
             stops.append({
                 "seq": seq, "poi_id": p.id, "name_zh": p.name_zh, "name_vi": p.name_vi,
                 "name_en": p.name_en, "name_th": p.name_th, "address_zh": p.address_zh,
+                # 城市：跨城冲突判定（services/itinerary.py::cross_city_options）与
+                # 前端「今天在哪个城市」都要用。此前只在 PoiInput 上有、没写进 plan。
+                "city": getattr(p, "city", "") or "",
+                # 主题与预约标记：供 `poi_type_repeated` / `advance_booking_missing` 规则使用
+                "theme": getattr(p, "theme", "") or "",
+                "advance_booking": bool(getattr(p, "advance_booking", False)),
                 "category": p.category, "arrive": to_hhmm(arrive), "leave": to_hhmm(leave),
                 "stay_minutes": p.stay_minutes, "walk_minutes": _walk_of(p),
                 "travel": {"mode": mode, "minutes": t, "distance_m": int(distance_m),

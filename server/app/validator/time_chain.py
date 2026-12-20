@@ -240,21 +240,52 @@ def verify_chain(
     return issues
 
 
+#: 合成站点的哨兵 poi_id：-1 = 午餐，-2 = 晚餐（见 solver/model.py:384）。
+#: 这类站点没有真实 POI，`travel.from` 写 `"meal"`，且**不参与链路锚点**。
+_SYNTHETIC_POI_IDS = frozenset({-1, -2})
+
+#: 允许的 `travel.from` 非 POI 取值：`origin`（当日首站）、`meal`（合成餐点）。
+_NON_POI_FROM = frozenset({"origin", "meal"})
+
+
 def verify_leg_from(stops: list[dict[str, Any]]) -> list[dict[str, Any]]:
-    """复核 `leg.fromId` 是否等于上一站（首站除外，§4.1 不变量 2 / §5.5）。"""
+    """复核 `leg.fromId` 是否等于上一站（首站除外，§4.1 不变量 2 / §5.5）。
+
+    合成站点（meal，哨兵 id -1/-2）的特殊约定
+    ------------------------------------------
+    排程器为「午餐/晚餐」生成的是**合成站点**：没有真实 POI，`travel.from` 写
+    `"meal"`，且 meal 之后的站点 `from` 直接指向上一个**真实** POI（跳过 meal）。
+
+    旧实现把 meal 站当成普通站点参与链路校验，产生两条必然误报：
+
+        poi=150 from=poi_720
+        poi=-2  from=meal        ← 误报「起点 meal 不是上一站 poi_150」
+        poi=105 from=poi_150     ← 误报「起点 poi_150 不是上一站 poi_-2」
+
+    实测 116 条历史行程里 meal 段全部命中这两条（交付包发现 #8）。
+    修复：合成站点不更新 `prev_id`，也不对它做 from 校验；它之后的站点
+    仍以「上一个真实 POI」为锚点。
+    """
     issues: list[dict[str, Any]] = []
     prev_id: int | None = None
     for idx, raw in enumerate(stops):
+        poi_id = raw.get("poi_id")
+        is_synthetic = poi_id in _SYNTHETIC_POI_IDS or poi_id is None
         travel = raw.get("travel") or {}
         from_ref = travel.get("from")
+
+        # 合成站点：不校验、不更新锚点（它没有真实 POI 身份）
+        if is_synthetic:
+            continue
+
         if idx > 0 and prev_id is not None:
             expected = f"poi_{prev_id}"
-            if from_ref and from_ref not in (expected, "origin"):
+            if from_ref and from_ref not in (expected, *_NON_POI_FROM):
                 issues.append({
                     "ruleId": "leg_from_mismatch", "level": "hard",
-                    "target": f"poi_{raw.get('poi_id')}",
+                    "target": f"poi_{poi_id}",
                     "message": f"路段起点 {from_ref} 不是上一站 {expected}",
                     "fixHint": "recompute_chain",
                 })
-        prev_id = raw.get("poi_id")
+        prev_id = poi_id
     return issues

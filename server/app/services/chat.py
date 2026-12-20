@@ -228,13 +228,31 @@ async def run_stream(
         log(logger, logging.WARNING, "session_state_legacy_skip", conv_id=conv.id, err=str(exc))
 
     text = input.get("text")
+    user_msg = None
     if text:
         kind = "text" if not (input.get("choice") or input.get("conflict_choice")) else "choice"
-        append_message(
+        user_msg = append_message(
             db, conv, "user", {"text": text, "kind": kind}, locale=(conv.slots or {}).get("locale") or None,
         )
         if conv.title in (None, "", "新对话"):
             conv.title = text[:30]
+        # ---- 结构化记忆写入（产品化改造 任务1）----
+        # 时机：用户"表态"时（原话里明确说了偏好/约束/否决）——这是规划轨入口，
+        # 符合"不要在问答轨随口写"的纪律（问答轨的推断不是用户表态）。
+        # 只对登录且开启记忆的用户生效；失败仅记日志，不影响本轮。
+        if not anon and owner.get("user_id") is not None:
+            try:
+                from app.agent import memory_tools
+
+                ids = memory_tools.save_from_text(
+                    db, owner["user_id"], text,
+                    source_message_id=getattr(user_msg, "id", None),
+                )
+                if ids:
+                    log(logger, logging.INFO, "memory_written",
+                        conv_id=conv.id, ids=ids)
+            except Exception as exc:
+                log(logger, logging.WARNING, "memory_extract_failed", conv_id=conv.id, err=str(exc))
     if conv.slots is None:
         # FIX-20：原写法 `(conv.slots or {}).get("locale")` 在本分支恒为 {}，
         # 取值永远落到 "vi-VN"；直接用字面量，语义相同且类型明确。

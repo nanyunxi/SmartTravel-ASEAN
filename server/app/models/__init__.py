@@ -126,6 +126,13 @@ class Poi(Base):
     name_zh: Mapped[str] = mapped_column(Text, nullable=False)
     name_vi: Mapped[str | None] = mapped_column(Text)
     name_en: Mapped[str | None] = mapped_column(Text)
+    # 多语名来源：official_db / official_glossary / machine_i18n。
+    # 机翻名需母语者校对，不能与官方译名混为一谈（RAG 跨语言检索的天花板由译名质量决定）。
+    name_i18n_source: Mapped[str | None] = mapped_column(String(24))
+    # 泰语名。此前表里没有这列，代码四处写死空串（交付包发现 #7），
+    # 导致泰语用户拿到的站点名永远为空。
+    name_th: Mapped[str | None] = mapped_column(Text)
+    name_th_source: Mapped[str | None] = mapped_column(String(24))
     category: Mapped[str] = mapped_column(String(12), nullable=False)
     lat: Mapped[float] = mapped_column(Numeric(9, 6), nullable=False)
     lng: Mapped[float] = mapped_column(Numeric(9, 6), nullable=False)
@@ -154,7 +161,42 @@ class Poi(Base):
     status: Mapped[str] = mapped_column(String(10), nullable=False, default="active")
     review_due_at: Mapped[date | None] = mapped_column(Date)
     created_at: Mapped[datetime] = mapped_column(_ts(), nullable=False, server_default=UTC_NOW)
+    # ---------- 以下来自《POI 数据标注交付包 2026-12-18》（规范 v1.1 §10 字段映射）----------
+    # 副标签，分号分隔（古镇/溶洞/温泉/漂流/山水…），补充 category 无法表达的特征。
+    tags: Mapped[str | None] = mapped_column(Text)
+    # 核心游览区域室内外属性：indoor/outdoor/mixed/unknown。天气适配与 swap_indoor 依赖它。
+    indoor: Mapped[str] = mapped_column(String(8), nullable=False, default="unknown")
+    # 建议停留区间。stay_minutes 保留为区间中值，兼容既有排程调用。
+    stay_min: Mapped[int | None] = mapped_column(Integer)
+    stay_max: Mapped[int | None] = mapped_column(Integer)
+    # 闭馆日规则：none/mon/tue/mon,tue/daily/lunar:<节日>/statutory_holiday_open/unknown
+    closed_days: Mapped[str | None] = mapped_column(String(24))
+    closed_days_note: Mapped[str | None] = mapped_column(Text)
+    # 标注给出的 13 类主类别。**与 category 并存**：category 仍是排程口径
+    # （scenic/market/food），改它会破坏 solver/recommend 的分支判断。
+    category_annotated: Mapped[str | None] = mapped_column(String(16))
+    # 坐标来源与定位可信度（与 status 解耦：status=active 不等于坐标已验证）。
+    coord_source: Mapped[str | None] = mapped_column(String(32))
+    locate_status: Mapped[str | None] = mapped_column(String(16))
+    locate_note: Mapped[str | None] = mapped_column(Text)
+    # 「景区兼度假住宿」拆分：sight/lodge 两侧都指向同一个原对象。
+    # split_from 存库内 pois.id（可解析、可 JOIN）；split_from_ledger_id 存标注包
+    # 的 gxled_* 台账 id，仅作溯源（台账 id 与库里 amap_id 不同源，不能用来查询）。
+    split_from: Mapped[str | None] = mapped_column(String(64))
+    split_from_ledger_id: Mapped[str | None] = mapped_column(String(64))
+    split_role: Mapped[str | None] = mapped_column(String(8))
+    split_note: Mapped[str | None] = mapped_column(Text)
+    # 溯源与质检。
+    source_url: Mapped[str | None] = mapped_column(Text)
+    source_type: Mapped[str | None] = mapped_column(String(16))
+    confidence: Mapped[str | None] = mapped_column(String(8))
+    annotator: Mapped[str | None] = mapped_column(String(32))
+    annotated_at: Mapped[date | None] = mapped_column(Date)
+    qa_status: Mapped[str | None] = mapped_column(String(16))
+    qa_note: Mapped[str | None] = mapped_column(Text)
     __table_args__ = (Index("ix_poi_cat_status", "category", "status"),
+                      Index("ix_poi_split_from", "split_from"),
+                      Index("ix_poi_locate_status", "locate_status"),
                       Index("ix_poi_name_trgm", "name_zh", postgresql_using="gin", postgresql_ops={"name_zh": "gin_trgm_ops"}))
 
 

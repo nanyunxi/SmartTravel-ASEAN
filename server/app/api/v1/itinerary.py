@@ -18,13 +18,13 @@ from fastapi import APIRouter, Depends, Header, Request
 from fastapi.responses import PlainTextResponse
 from sqlalchemy.orm import Session
 
-from app.api.deps import get_current_user, get_guest_id, guest_id_from_header
+from app.api.deps import get_current_user, get_guest_id, get_owner, guest_id_from_header
 from app.core import kv
 from app.core.db import get_db
 from app.core.errors import ApiError
 from app.core.net import client_ip
 from app.core.quota import check_anon_quota
-from app.models import Itinerary, User
+from app.models import Itinerary, ItineraryDay, ItineraryLock, User
 from app.schemas.admin import LockIn
 from app.schemas.itinerary import ItineraryCreate, ReplanIn, SuggestPlacementIn
 from app.services import itinerary as svc
@@ -183,6 +183,39 @@ def get_itinerary(
     return svc.to_detail(it)
 
 
+@router.delete("/{itinerary_id}")
+def delete_itinerary(
+    itinerary_id: int,
+    db: Session = Depends(get_db),
+    owner: dict = Depends(get_owner),
+) -> dict[str, Any]:
+    """删除已有行程（登录用户按 user_id、游客按本设备 guest_id，均仅本人可删）。
+
+    - 子表 itinerary_days / itinerary_locks 随行清理（显式删，不依赖数据库级联行为）；
+    - share_token 随行删除 → 旧分享链接立即 404（GET /share/{token}）。
+    - 不存在返回 NOT_FOUND；非本人返回 AUTH_FORBIDDEN（不透露他人行程是否存在）。
+    """
+    it = db.get(Itinerary, itinerary_id)
+    if it is None:
+        raise ApiError("NOT_FOUND", "行程不存在")
+    uid = owner.get("user_id")
+    gid = owner.get("guest_id")
+    mine = (uid is not None and it.user_id == uid) or (
+        it.user_id is None and gid is not None and it.guest_id == gid
+    )
+    if not mine:
+        raise ApiError("AUTH_FORBIDDEN", "无权删除该行程")
+    db.query(ItineraryDay).filter(
+        ItineraryDay.itinerary_id == itinerary_id
+    ).delete(synchronize_session=False)
+    db.query(ItineraryLock).filter(
+        ItineraryLock.itinerary_id == itinerary_id
+    ).delete(synchronize_session=False)
+    db.delete(it)
+    db.flush()
+    return {"deleted": True, "itinerary_id": itinerary_id}
+
+
 # ---------------- 局部重排 ----------------
 
 @router.post("/{itinerary_id}/replan")
@@ -217,7 +250,9 @@ def replan(
         } else None
         # per-point 锁定同步维护 request_json.must_visit，与前端 mock 语义一致
         if change["type"] in {"lock", "unlock"}:
-            slots = it.request_json
+            # 必须复制：`request_json` 是 JSONB，原地修改不会被 SQLAlchemy 追踪
+            # （不生成 UPDATE，锁定操作实际不生效）。
+            slots = dict(it.request_json or {})
             must_visit = list(slots.get("must_visit") or [])
             poi_id = change.get("poi_id")
             if change["type"] == "lock" and poi_id not in must_visit:
@@ -308,7 +343,9 @@ def lock_poi(
         apply_lock_change(it.plan_json, change)
     except ValueError as exc:
         raise ApiError(_code(exc), _code(exc), {"business": True}) from exc
-    slots = it.request_json
+    # 必须复制：`request_json` 是 JSONB，原地修改不会被 SQLAlchemy 追踪
+    # （不生成 UPDATE，锁定操作实际不生效）。
+    slots = dict(it.request_json or {})
     must_visit = list(slots.get("must_visit") or [])
     if poi_id not in must_visit:
         must_visit.append(poi_id)
@@ -335,7 +372,9 @@ def unlock_poi(
         apply_lock_change(it.plan_json, change)
     except ValueError as exc:
         raise ApiError(_code(exc), _code(exc), {"business": True}) from exc
-    slots = it.request_json
+    # 必须复制：`request_json` 是 JSONB，原地修改不会被 SQLAlchemy 追踪
+    # （不生成 UPDATE，锁定操作实际不生效）。
+    slots = dict(it.request_json or {})
     must_visit = [x for x in (slots.get("must_visit") or []) if x != poi_id]
     slots["must_visit"] = must_visit
     it.request_json = slots
