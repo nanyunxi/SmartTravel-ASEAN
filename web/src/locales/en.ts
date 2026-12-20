@@ -267,6 +267,8 @@ export default {
   },
   chat: {
     askSummaryPrefix: 'Got it: ',
+    diffDay: "Day {n}",
+    diffBudget: "Budget change {n}",
     assumedMark: ' (default)',
     lodgingNoKey: 'Map service not configured — no stay suggestions',
     lodgingNone: 'No highly rated stays found nearby',
@@ -477,6 +479,16 @@ export default {
       budget: 'Budget cannot cover all tickets and transport',
       walk: 'Walking exceeds the fitness limit'
     },
+    crossCity: {
+      stay: {
+        title: 'Option 1 · Stay in {city}',
+        desc: 'Finish the day in {city} and stay the night there; all stops kept, one extra night'
+      },
+      near: {
+        title: 'Option 2 · Stay local',
+        desc: 'Drop the far stops in {city} and only visit places near your origin, back the same day'
+      }
+    },
     none: {
       title: 'Option',
       desc: 'See the plan and cost below'
@@ -659,6 +671,11 @@ export default {
     noItinerary: 'Trip not found or access denied',
     trustHead: 'Trust',
     allHard: 'All windows have hard evidence',
+    verdictDegraded: 'Suggested plan (not fully verified)',
+    verdictDegradedHint: 'The items below failed validation and could not be auto-repaired. Adjust and regenerate.',
+    verdictRepaired: 'Auto-adjusted',
+    verdictIssues: 'Failed checks',
+    verdictRepairs: 'Repair log',
     referenceStops: '{n} stops use conservative windows',
     unverifiedLegs: '{n} legs are estimates',
     perPerson: 'Unit price',
@@ -737,6 +754,9 @@ export default {
     movedToDay: 'Moved to day {n}',
     deleted: 'Deleted',
     confirmDelete: 'Delete “{name}” from the trip?',
+    deleteTrip: 'Delete trip',
+    confirmDeleteTrip: 'Delete the trip “{title}”? This can’t be undone, and its share link will stop working.',
+    deletedTrip: 'Trip deleted',
     dragHint: 'Release to drop · long-press and drag to reorder',
     reorderDone: 'Order updated',
     unplanned: '{n} spot(s) taken out of a day · re-add with “Add a point”'

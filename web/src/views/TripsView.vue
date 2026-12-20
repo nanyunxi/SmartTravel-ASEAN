@@ -5,19 +5,20 @@ import { useI18n } from 'vue-i18n'
 import { USE_HTTP, api } from '@/api/client'
 import { useAuthStore } from '@/stores/auth'
 import type { Itinerary } from '@/api/types'
-import { listSnapshots, type Snapshot } from '@/sw/snapshot'
+import { deleteSnapshot, listSnapshots, type Snapshot } from '@/sw/snapshot'
 import { useUiStore } from '@/stores/ui'
 import TrustBadge from '@/components/TrustBadge.vue'
 import Icon from '@/components/Icon.vue'
 
 const router = useRouter()
-const { tm } = useI18n()
+const { tm, t } = useI18n()
 const ui = useUiStore()
 const auth = useAuthStore()
 const trips = ref<Itinerary[]>([])
 const snaps = ref<Snapshot[]>([])
 const loading = ref(true)
 const error = ref(false)
+const deletingId = ref<number | null>(null)
 
 onMounted(async () => {
   loading.value = true
@@ -49,6 +50,26 @@ async function goChat(payload: string) {
   if (payload) sessionStorage.setItem('zhiyou.pendingInput', JSON.stringify({ text: payload, rhythm: 'relaxed' }))
   await router.push('/chat/new')
 }
+
+/* 删除已有行程：先确认（不可恢复），再调 DELETE 接口；同时清掉本机离线快照。
+   列表里即时移除该行，避免整页重拉闪烁；失败交由错误码中枢提示。 */
+async function removeTrip(it: Itinerary) {
+  if (deletingId.value != null) return
+  const ok = await ui.confirm('', t('itinerary.confirmDeleteTrip', { title: it.title ?? '' }))
+  if (!ok) return
+  deletingId.value = it.id
+  try {
+    await api.deleteItinerary(it.id)
+    await deleteSnapshot(it.id)
+    trips.value = trips.value.filter(x => x.id !== it.id)
+    snaps.value = snaps.value.filter(s => s.itinerary.id !== it.id)
+    ui.toastKey('itinerary.deletedTrip', 'success')
+  } catch (e) {
+    ui.handleApiError(e)
+  } finally {
+    deletingId.value = null
+  }
+}
 </script>
 
 <template>
@@ -70,16 +91,30 @@ async function goChat(payload: string) {
       <div class="section-head"><span class="section-head__zh">{{ $t('home.recent') }}</span></div>
       <div v-if="trips.length" class="trips__list" :class="{ 'anim-stagger': trips.length <= 50 }">
         <!-- 示例行程也进可编辑的行程页，才能看到出发地与卡片「⋯」；分享链接 /share/:token 仍是只读快照 -->
-        <button v-for="it in trips" :key="it.id" class="trips__item card card--hover" @click="router.push(`/itinerary/${it.id}`)">
-          <div class="trips__main">
-            <b>{{ it.title }}</b>
-            <span class="num">{{ it.created_at.slice(0, 10) }} · v{{ it.version }} · {{ it.plan_json.days.length }} {{ $t('common.day') }}</span>
-          </div>
-          <div class="trips__side">
-            <TrustBadge :status="it.status" />
-            <Icon name="chevron" :size="15" />
-          </div>
-        </button>
+        <div v-for="it in trips" :key="it.id" class="trips__row">
+          <button class="trips__item card card--hover" @click="router.push(`/itinerary/${it.id}`)">
+            <div class="trips__main">
+              <b>{{ it.title }}</b>
+              <span class="num">{{ it.created_at.slice(0, 10) }} · v{{ it.version }} · {{ it.plan_json.days.length }} {{ $t('common.day') }}</span>
+            </div>
+            <div class="trips__side">
+              <TrustBadge :status="it.status" />
+              <Icon name="chevron" :size="15" />
+            </div>
+          </button>
+          <!-- 示例行程不是用户创建的，不给删除入口 -->
+          <button
+            v-if="it.share_token !== 'demo-sample'"
+            type="button"
+            class="trips__del"
+            :aria-label="$t('itinerary.deleteTrip')"
+            :title="$t('itinerary.deleteTrip')"
+            :disabled="deletingId === it.id"
+            @click.stop="removeTrip(it)"
+          >
+            <Icon name="trash" :size="16" />
+          </button>
+        </div>
       </div>
       <div v-else class="trips__empty">
         <p>{{ $t('home.noRecent') }}</p>
@@ -112,7 +147,14 @@ async function goChat(payload: string) {
 }
 .trips__body { max-width: var(--app-max); margin: 0 auto; padding: 4px 14px calc(var(--tabbar-h) + 6px); }
 .trips__list { display: flex; flex-direction: column; gap: 11px; }
+.trips__row { display: flex; align-items: stretch; gap: 8px; }
+.trips__row .trips__item { flex: 1; min-width: 0; }
 .trips__item { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 14px; cursor: pointer; width: 100%; text-align: left; }
+.trips__del { flex: none; width: 44px; display: flex; align-items: center; justify-content: center; border: 1px solid var(--line); border-radius: 12px; background: var(--surface); color: var(--text-3); cursor: pointer; transition: all var(--dur-fast); }
+@media (hover: hover) and (pointer: fine) {
+  .trips__del:hover { color: var(--danger); border-color: var(--danger); background: var(--cinnabar-soft); }
+}
+.trips__del:disabled { opacity: 0.5; }
 .trips__main { display: flex; flex-direction: column; min-width: 0; }
 .trips__main b { font-size: 14.5px; color: var(--ink-900); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .trips__main span { font-size: 12px; color: var(--text-3); margin-top: 3px; }

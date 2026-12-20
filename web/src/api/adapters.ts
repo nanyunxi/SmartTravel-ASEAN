@@ -3,7 +3,7 @@
 import type {
   ChatMessage, Citation, ConflictOption, ConstraintGrade, Conversation, DayOrigin, DayPlan, EvalRun, FactRecord, Feedback, ImportBatch,
   Itinerary, ItineraryStatus, Locale, Plan, Poi, PoiCategory, RecommendItem, ReplanChange, ReplanDiff, Segment, Slots, Stop,
-  TimelineNode, ValidatorReport, WireConflictOption, WireConversation, WireEvalRun, WireFact, WireFeedback, WireImportBatch,
+  TimelineNode, ValidatorReport, Verdict, VerdictIssue, VerdictRepair, WireConflictOption, WireConversation, WireEvalRun, WireFact, WireFeedback, WireImportBatch,
   WireItineraryDetail, WireMessage, WirePoi, WireReplanResult, WireSegment, WireTimelineNode
 } from './types'
 import { messageIdMap, nextLocalMessageId } from './httpMirror'
@@ -167,9 +167,39 @@ function normalizeStats(raw: unknown): Itinerary['solver_stats'] {
   return { feasible: !!s.feasible, optimal: !!s.optimal, solve_ms: Number(s.solve_ms ?? 0), dropped: arr(s.dropped).map(String), relaxations: arr(s.relaxations).map(String) }
 }
 
+/* 校验裁决归一（后端 validator/verdict.py）。
+   老报告没有 verdict 字段 → 返回 undefined，调用方按旧口径处理（不猜）。 */
+function normalizeVerdict(raw: unknown): Verdict | undefined {
+  if (!isObj(raw)) return undefined
+  const status = raw.status
+  if (status !== 'pass' && status !== 'repaired' && status !== 'degraded') return undefined
+  const issues: VerdictIssue[] = arr(raw.issues).filter(isObj).map(i => ({
+    ruleId: String(i.ruleId ?? i.code ?? ''),
+    level: i.level === 'soft' ? 'soft' : 'hard',
+    target: String(i.target ?? ''),
+    message: String(i.message ?? ''),
+    ...(i.fixHint ? { fixHint: String(i.fixHint) } : {})
+  }))
+  const repairs: VerdictRepair[] = arr(raw.repairs).filter(isObj).map(r => ({
+    attempt: Number(r.attempt ?? 0),
+    ruleId: String(r.ruleId ?? ''),
+    action: String(r.action ?? ''),
+    target: String(r.target ?? ''),
+    before: String(r.before ?? ''),
+    after: String(r.after ?? '')
+  }))
+  return {
+    status,
+    issues,
+    repairs,
+    ...(raw.checkedAt ? { checkedAt: String(raw.checkedAt) } : {})
+  }
+}
+
 export function normalizeReport(raw: unknown): ValidatorReport {
   const r = isObj(raw) ? raw : {}
   const passed = !!r.passed
+  const verdict = normalizeVerdict(r.verdict)
   return {
     passed,
     verified: r.verified == null ? passed : !!r.verified,
@@ -177,7 +207,8 @@ export function normalizeReport(raw: unknown): ValidatorReport {
     warnings: arr(r.warnings).map(w => (isObj(w) ? { code: String(w.code ?? ''), refs: arr(w.refs).map(String) } : { code: String(w), refs: [] as string[] })),
     unverified_segments: arr(r.unverified_segments).map(s => (isObj(s) ? { from: String(s.from ?? ''), to: String(s.to ?? ''), reason: String(s.reason ?? '') } : { from: '', to: '', reason: String(s) })),
     reference_based_stops: arr(r.reference_based_stops).map(Number).filter(Number.isFinite),
-    ...(typeof r.stop_count === 'number' ? { stop_count: r.stop_count } : {})
+    ...(typeof r.stop_count === 'number' ? { stop_count: r.stop_count } : {}),
+    ...(verdict ? { verdict } : {})
   }
 }
 

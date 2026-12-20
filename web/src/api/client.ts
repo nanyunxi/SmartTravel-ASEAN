@@ -437,6 +437,26 @@ export const api = {
     persist()
     return it
   },
+  /* 删除已有行程：仅所有者可删（登录用户按 user_id；游客按本设备 guest_id）。
+     真实后端走 DELETE /itineraries/{id}；mock 下从本地库移除并清掉相关幂等记录。 */
+  async deleteItinerary(id: number): Promise<void> {
+    if (USE_HTTP) return httpApi.deleteItinerary(id)
+    const s = getSession()
+    const dev = deviceId()
+    const it = db().itineraries.find(x => x.id === id)
+    if (!it) throw err('VALIDATION_ERROR', '行程不存在')
+    if (it.share_token === 'demo-sample') throw err('AUTH_FORBIDDEN', '示例行程不可删除')
+    if (it.user_id) {
+      if (!s || (s.user.id !== it.user_id && s.user.role !== 'admin')) throw err('AUTH_FORBIDDEN', '无权删除该行程')
+    } else if (it.guest_id && it.guest_id !== dev && !s) {
+      throw err('AUTH_FORBIDDEN', '无权删除该行程')
+    }
+    db().itineraries = db().itineraries.filter(x => x.id !== id)
+    for (const [key, rec] of Object.entries(db().idempotency)) {
+      if (rec.itineraryId === id) delete db().idempotency[key]
+    }
+    persist()
+  },
   /* 重排必带 Idempotency-Key：同 key 10 分钟内返回同一结果（设计文档 §7.1）。
      C2 契约：change.type 扩展 lock_day / unlock_day / swap_poi；对锁定天的增删换返回
      LOCKED_DAY_CONFLICT（业务态），前端按 code 提示。 */

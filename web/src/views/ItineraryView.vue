@@ -7,6 +7,7 @@ import html2canvas from 'html2canvas'
 import { USE_HTTP, api } from '@/api/client'
 import type { DayOrigin, DayPlan, Stop } from '@/api/types'
 import { recordItineraryVisit } from '@/api/mock/footprints'
+import { deleteSnapshot } from '@/sw/snapshot'
 import { usePlanStore } from '@/stores/plan'
 import { useAuthStore } from '@/stores/auth'
 import { useUiStore } from '@/stores/ui'
@@ -227,6 +228,24 @@ async function deleteStop() {
   await removeStopAt(m.dayIndex, m.poiId)
 }
 
+/* 删除整份已有行程：二次确认（不可恢复）→ DELETE 接口 → 清本机快照 → 回行程列表。
+   仅本人可删：登录按 user_id、游客按本设备 guest_id；无权删除时后端 403，由错误码中枢提示。 */
+async function deleteTrip() {
+  if (!it.value) return
+  const title = it.value.title ?? ''
+  const ok = await ui.confirm('', t('itinerary.confirmDeleteTrip', { title }))
+  if (!ok) return
+  try {
+    await api.deleteItinerary(it.value.id)
+    await deleteSnapshot(it.value.id)
+    ui.toastKey('itinerary.deletedTrip', 'success')
+    plan.current = null
+    await router.replace('/trips')
+  } catch (e) {
+    ui.handleApiError(e)
+  }
+}
+
 async function addPoi(poiId: number) {
   if (pickerDay.value == null) return
   const day = pickerDay.value
@@ -423,6 +442,33 @@ function backToChat() {
             <Icon name="chevron" :size="12" :style="{ transform: showTrustDetail ? 'rotate(90deg)' : 'none' }" />
           </button>
           <div v-if="showTrustDetail" class="itin__trustlist">
+            <!-- 裁决降级提示（后端 validator/verdict.py）。degraded = 仍有硬失败，
+                 必须把具体条目列出来，不得只显示结论（设计文档 §4.1 不变量 6）。 -->
+            <div v-if="it.validator_report.verdict?.status === 'degraded'" class="itin__trustitem">
+              <span class="tag tag--danger">{{ $t('itinerary.verdictDegraded') }}</span>
+              <p class="itin__verdicthint">{{ $t('itinerary.verdictDegradedHint') }}</p>
+            </div>
+            <div v-if="it.validator_report.verdict?.status === 'repaired'" class="itin__trustitem">
+              <span class="tag tag--ok">{{ $t('itinerary.verdictRepaired') }}</span>
+            </div>
+            <div v-if="it.validator_report.verdict?.issues?.length" class="itin__verdictissues">
+              <b>{{ $t('itinerary.verdictIssues') }}</b>
+              <p v-for="(iss, i) in it.validator_report.verdict.issues" :key="i" class="itin__verdictissue">
+                <span class="tag" :class="iss.level === 'hard' ? 'tag--danger' : 'tag--warn'">
+                  {{ iss.ruleId }}
+                </span>
+                <span>{{ iss.message }}</span>
+                <em v-if="iss.target">（{{ iss.target }}）</em>
+              </p>
+            </div>
+            <div v-if="it.validator_report.verdict?.repairs?.length" class="itin__verdictrepairs">
+              <b>{{ $t('itinerary.verdictRepairs') }}</b>
+              <p v-for="(rp, i) in it.validator_report.verdict.repairs" :key="i" class="itin__verdictrepair">
+                <span class="tag tag--info">{{ rp.action }}</span>
+                <span>{{ rp.ruleId }}</span>
+                <em v-if="rp.target">（{{ rp.target }}）</em>
+              </p>
+            </div>
             <div v-if="it.validator_report.reference_based_stops.length" class="itin__trustitem">
               <span class="tag tag--info">{{ $t('itinerary.referenceStops', { n: it.validator_report.reference_based_stops.length }) }}</span>
             </div>
@@ -550,6 +596,9 @@ function backToChat() {
         </button>
         <button v-if="it.conversation_id" class="itin__act" @click="backToChat">
           <Icon name="chat" :size="22" /><span>{{ $t('itinerary.backToChat') }}</span>
+        </button>
+        <button class="itin__act itin__act--danger" @click="deleteTrip">
+          <Icon name="trash" :size="22" /><span>{{ $t('itinerary.deleteTrip') }}</span>
         </button>
       </div>
 
@@ -680,6 +729,14 @@ function backToChat() {
 .itin__trustdetail { display: inline-flex; align-items: center; gap: 6px; margin-top: 4px; border: none; background: none; padding: 8px 0; min-height: 44px; font-size: 12.5px; font-weight: 700; color: var(--river-blue-deep); cursor: pointer; }
 .itin__trustlist { margin-top: 10px; display: flex; flex-direction: column; gap: 7px; }
 .itin__trustitem { display: flex; }
+.itin__verdicthint { margin: 4px 0 0; font-size: 12px; color: var(--c-muted); line-height: 1.5; }
+.itin__verdictissues, .itin__verdictrepairs { display: flex; flex-direction: column; gap: 4px; margin-top: 4px; }
+.itin__verdictissues > b, .itin__verdictrepairs > b { font-size: 12px; color: var(--c-text); }
+.itin__verdictissue, .itin__verdictrepair {
+  display: flex; align-items: flex-start; gap: 6px; flex-wrap: wrap;
+  font-size: 12px; color: var(--c-muted); line-height: 1.5; margin: 0;
+}
+.itin__verdictissue em, .itin__verdictrepair em { font-style: normal; opacity: .75; }
 .itin__dropped { font-size: 12px; color: var(--text-2); background: var(--paper); border-radius: 8px; padding: 8px 10px; }
 .itin__dropped b { font-size: 12px; color: var(--text-3); display: block; margin-bottom: 3px; }
 .itin__dropped p { margin: 2px 0; }
@@ -744,6 +801,8 @@ function backToChat() {
 .itin__act:hover { background: var(--jade-050); color: var(--jade-700); }
 .itin__act--gold { color: var(--jade-700); }
 .itin__act--gold:hover { background: var(--jade-050); color: var(--jade-700); }
+.itin__act--danger { color: var(--danger); }
+.itin__act--danger:hover { background: var(--cinnabar-soft); color: var(--danger); }
 .itin__act:disabled { opacity: 0.6; }
 .itin__state { display: flex; flex-direction: column; align-items: center; gap: 12px; padding: 80px 20px; color: var(--text-3); }
 .itin__stateacts { display: flex; gap: 8px; }

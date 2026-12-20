@@ -267,6 +267,8 @@ export default {
   },
   chat: {
     askSummaryPrefix: 'Đã hiểu: ',
+    diffDay: "Ngày {n}",
+    diffBudget: "Ngân sách thay đổi {n}",
     assumedMark: ' (mặc định)',
     lodgingNoKey: 'Chưa cấu hình dịch vụ bản đồ — chưa có gợi ý lưu trú',
     lodgingNone: 'Không tìm thấy chỗ ở được đánh giá cao gần đây',
@@ -477,6 +479,16 @@ export default {
       budget: 'Ngân sách không đủ cho tất cả vé và đi lại',
       walk: 'Lượng đi bộ vượt giới hạn thể lực'
     },
+    crossCity: {
+      stay: {
+        title: 'Phương án 1 · Nghỉ tại {city}',
+        desc: 'Kết thúc ngày tại {city} và nghỉ đêm ở đó; giữ đủ điểm, thêm một đêm'
+      },
+      near: {
+        title: 'Phương án 2 · Chơi gần',
+        desc: 'Bỏ các điểm xa ở {city}, chỉ chơi quanh nơi xuất phát, về trong ngày'
+      }
+    },
     none: {
       title: 'Phương án',
       desc: 'Xem lịch trình và chi phí bên dưới'
@@ -659,6 +671,11 @@ export default {
     noItinerary: 'Không tìm thấy lịch trình hoặc không có quyền',
     trustHead: 'Độ tin cậy',
     allHard: 'Mọi khung giờ đều có căn cứ cứng',
+    verdictDegraded: 'Phương án đề xuất (chưa kiểm tra đầy đủ)',
+    verdictDegradedHint: 'Các mục dưới đây chưa vượt qua kiểm tra và không thể tự sửa. Vui lòng điều chỉnh rồi tạo lại.',
+    verdictRepaired: 'Đã tự động điều chỉnh',
+    verdictIssues: 'Mục chưa đạt',
+    verdictRepairs: 'Nhật ký sửa tự động',
     referenceStops: '{n} điểm dùng khung giờ bảo thủ',
     unverifiedLegs: '{n} chặng là ước tính',
     perPerson: 'Đơn giá',
@@ -737,6 +754,9 @@ export default {
     movedToDay: 'Đã chuyển sang ngày {n}',
     deleted: 'Đã xoá',
     confirmDelete: 'Xoá “{name}” khỏi lịch trình?',
+    deleteTrip: 'Xoá lịch trình',
+    confirmDeleteTrip: 'Xoá lịch trình “{title}”? Không thể khôi phục và liên kết chia sẻ sẽ hết hiệu lực.',
+    deletedTrip: 'Đã xoá lịch trình',
     dragHint: 'Thả để đặt · giữ và kéo để đổi thứ tự',
     reorderDone: 'Đã đổi thứ tự',
     unplanned: '{n} điểm đã bỏ khỏi ngày · thêm lại bằng “Thêm điểm”'

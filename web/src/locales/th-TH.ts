@@ -438,6 +438,8 @@ export default {
   },
   chat: {
     askSummaryPrefix: 'เข้าใจแล้ว: ',
+    diffDay: "วันที่ {n}",
+    diffBudget: "งบประมาณเปลี่ยน {n}",
     assumedMark: ' (ค่าเริ่มต้น)',
     lodgingNoKey: 'ยังไม่ได้ตั้งค่าบริการแผนที่ — ยังไม่มีคำแนะนำที่พัก',
     lodgingNone: 'ไม่พบที่พักที่ได้คะแนนสูงใกล้เคียง',
@@ -563,6 +565,9 @@ export default {
     movedToDay: 'ย้ายไปวันที่ {n} แล้ว',
     deleted: 'ลบแล้ว',
     confirmDelete: 'ลบ “{name}” ออกจากแผน?',
+    deleteTrip: 'ลบแผน',
+    confirmDeleteTrip: 'ลบแผน “{title}”? ลบแล้วกู้คืนไม่ได้ และลิงก์แชร์จะใช้ไม่ได้อีก',
+    deletedTrip: 'ลบแผนแล้ว',
     dragHint: 'ปล่อยเพื่อวาง · กดค้างแล้วลากเพื่อจัดลำดับ',
     reorderDone: 'จัดลำดับใหม่แล้ว',
     unplanned: 'มี {n} จุดที่ถูกเอาออกจากวัน · เพิ่มกลับด้วย “เพิ่มสถานที่”',

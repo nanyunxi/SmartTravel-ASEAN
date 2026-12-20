@@ -10,7 +10,7 @@ import type {
 } from './types'
 import * as A from './adapters'
 import {
-  STREAM_RESUME_WINDOW_MS, cachedPlan, clearPlans, conversationCache, detailMessages, findItinerary, httpMirror,
+  STREAM_RESUME_WINDOW_MS, cachedPlan, clearPlans, conversationCache, detailMessages, dropPlan, findItinerary, httpMirror,
   lastSlotsByConv, localMessages, localSegmentId, localTimelineId, messageIdMap, putPlan, readStreamRecord, writeStreamRecord
 } from './httpMirror'
 import { createSseParser, sseEventOf } from './sse'
@@ -767,6 +767,12 @@ export const http = {
       throw e
     }
   },
+  /* 删除行程（仅所有者：登录按 user_id、游客按本设备 guest_id）。
+     成功后即时从镜像与计划缓存移除，列表/详情不再显示；分享链接随之失效。 */
+  async deleteItinerary(id: number): Promise<void> {
+    await request<{ deleted: boolean; itinerary_id: number }>(`/itineraries/${id}`, { method: 'DELETE' })
+    dropPlan(id)
+  },
   /* 分享页：公开只读，返回该行程当前的计划（实时联动，不是快照）。不是自己的行程，不写入缓存 */
   async getByShareToken(token: string): Promise<Itinerary> {
     return A.itineraryFromDetail(await request<WireItineraryDetail>(`/share/${encodeURIComponent(token)}`), {})
@@ -870,10 +876,11 @@ export const http = {
     return { ...fallback, translated_text: t.quote || t.answer || fallback.translated_text, translation_status: t.status }
   },
   async submitFeedback(input: { fact_id: number | null; itinerary_id: number | null; kind: Feedback['kind']; user_value: string; note: string; scenic_id?: string | null; scenic_name?: string | null }): Promise<Feedback> {
-    // 景区详情页「报告问题」没有 fact 归属：后端只有 /facts/{id}/feedback，无对应接口
-    if (input.fact_id == null) throw unsupportedByServer('无 fact 归属的反馈')
+    // 景区详情页「报告问题」没有 fact 归属：走通用端点 POST /feedback（fact_id 可空）。
+    // 此前这里直接抛 UNSUPPORTED_BY_SERVER，导致 fact_feedback 长期 0 行、反馈闭环从未跑通。
+    const path = input.fact_id == null ? '/feedback' : `/facts/${input.fact_id}/feedback`
     // OpenAPI 的 user_value 是 object：以 {value} 包裹发送
-    const fb = A.feedbackFromWire(await request<WireFeedback>(`/facts/${input.fact_id}/feedback`, {
+    const fb = A.feedbackFromWire(await request<WireFeedback>(path, {
       method: 'POST',
       body: JSON.stringify({ kind: input.kind, itinerary_id: input.itinerary_id ?? null, user_value: { value: input.user_value }, note: input.note || null, scenic_id: input.scenic_id ?? null, scenic_name: input.scenic_name ?? null })
     }))

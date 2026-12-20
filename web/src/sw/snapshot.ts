@@ -67,3 +67,21 @@ export async function listSnapshots(): Promise<Snapshot[]> {
     return result.sort((a, b) => b.saved_at.localeCompare(a.saved_at))
   } catch { return [] }
 }
+
+/* 删除本机离线快照（删除行程时一并清理，避免列表里留下打不开的离线条目） */
+export async function deleteSnapshot(id: number): Promise<void> {
+  try {
+    const db = await openDb()
+    await new Promise<void>((resolve, reject) => {
+      const tx = db.transaction(STORE, 'readwrite')
+      tx.objectStore(STORE).delete(id)
+      tx.oncomplete = () => resolve()
+      tx.onerror = () => reject(tx.error)
+    })
+    db.close()
+  } catch { /* IndexedDB 不可用时静默降级 */ }
+  try {
+    const idx = JSON.parse(localStorage.getItem('zhiyou.v1.snapidx') ?? '[]') as number[]
+    localStorage.setItem('zhiyou.v1.snapidx', JSON.stringify(idx.filter(x => x !== id)))
+  } catch { /* ignore */ }
+}

@@ -267,6 +267,8 @@ export default {
   },
   chat: {
     askSummaryPrefix: '已了解：',
+    diffDay: '第{n}天',
+    diffBudget: '预算变化 {n} 元',
     assumedMark: '（默认）',
     lodgingNoKey: '未配置地图服务，暂无住宿推荐',
     lodgingNone: '附近暂无评分较高的住宿推荐',
@@ -477,6 +479,16 @@ export default {
       budget: '预算不够覆盖全部门票与交通',
       walk: '步行量超出体力上限'
     },
+    crossCity: {
+      stay: {
+        title: '方案一 · 住到{city}',
+        desc: '当天玩到{city}就地落脚，行程全部保留，多一晚住宿'
+      },
+      near: {
+        title: '方案二 · 只玩附近',
+        desc: '去掉{city}的远端点，只玩出发城市周边，当天往返'
+      }
+    },
     none: {
       title: '备选方案',
       desc: '以下方的行程与费用为准'
@@ -660,6 +672,11 @@ export default {
     noItinerary: '行程不存在或无权查看',
     trustHead: '可信度',
     allHard: '时间窗均有硬依据',
+    verdictDegraded: '建议方案（未完全校验）',
+    verdictDegradedHint: '以下项目未能通过校验，也未能在自动修复中解决，请按提示调整后再生成。',
+    verdictRepaired: '已自动调整',
+    verdictIssues: '未通过项',
+    verdictRepairs: '自动修复记录',
     referenceStops: '{n} 个站点时段为保守值',
     unverifiedLegs: '{n} 段路为估算',
     perPerson: '单价口径',
@@ -738,6 +755,9 @@ export default {
     movedToDay: '已移到第 {n} 天',
     deleted: '已删除',
     confirmDelete: '从行程里删除「{name}」？',
+    deleteTrip: '删除行程',
+    confirmDeleteTrip: '删除行程「{title}」？删除后无法恢复，原分享链接也会失效。',
+    deletedTrip: '行程已删除',
     dragHint: '松手落位 · 长按拖动调整顺序',
     reorderDone: '已调整顺序',
     unplanned: '有 {n} 个点已移出当天 · 用「加一个点」放回'
