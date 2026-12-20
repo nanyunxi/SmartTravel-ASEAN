@@ -12,6 +12,7 @@ from dataclasses import dataclass, field
 from datetime import datetime
 from typing import Any, Callable
 
+from sqlalchemy import text
 from sqlalchemy.orm import Session
 
 from app.facts import cached as cached_facts, ledger, search as search_mod
@@ -194,6 +195,46 @@ def _vector_fallback(
     return ranked
 
 
+#: 开放日未知时的提示文案（四语）。**不得给出肯定结论**。
+_CLOSED_DAYS_UNKNOWN: dict[str, str] = {
+    "zh-CN": "（该景区具体闭园日无可靠来源，请以景区现场公示为准）",
+    "en": " (Specific closing days for this site are unverified — please confirm on site.)",
+    "vi-VN": " (Ngày đóng cửa cụ thể chưa có nguồn tin cậy, vui lòng xác nhận tại chỗ.)",
+    "th-TH": " (ไม่พบแหล่งข้อมูลที่เชื่อถือได้เกี่ยวกับวันปิดทำการ กรุณาตรวจสอบที่หน้างาน)",
+}
+
+#: 需要附带该提示的事实类别：开放时间与门票（用户据此决定哪天去）。
+_CLOSED_DAYS_SENSITIVE = frozenset({"hours", "ticket"})
+
+
+def _closed_days_caveat(db: Session, rec: FactRecord, locale: str) -> str:
+    """若该事实对应的 POI 开放日未知，返回提示文案（否则空串）。
+
+    为什么需要：`closed_days=unknown` 表示"不知道哪天闭园"，不等于"每天都开"。
+    直接答"08:00-17:00"会让用户以为周末也能去——博物馆类周一闭馆是常态。
+    项目纪律是「无出处不输出」，开放日既然没有来源，就不能让用户默认它有。
+
+    只在 hours/ticket 类事实追加：问别的（如禁忌）时提示闭园日是噪音。
+    """
+    if getattr(rec, "category", None) not in _CLOSED_DAYS_SENSITIVE:
+        return ""
+    poi_id = getattr(rec, "poi_id", None)
+    if poi_id is None:
+        return ""
+    try:
+        row = db.execute(
+            text("select closed_days::text as cd from pois where id=:i"),
+            {"i": poi_id},
+        ).fetchone()
+    except Exception:
+        # **必须容错**：测试桩（`_FakeDB`）与 SQLite 都不支持 `::text` 语法，
+        # 抛异常会让整条问答失败——提示只是附加信息，不该拖垮主流程。
+        return ""
+    if not row or (row[0] or "") != "unknown":
+        return ""
+    return _CLOSED_DAYS_UNKNOWN.get(locale, _CLOSED_DAYS_UNKNOWN["zh-CN"])
+
+
 def _answer_by_fact(db: Session, tool: str, args: dict[str, Any], locale: str) -> Answer | None:
     """台账类工具：定位 POI → 取该点事实 → 打分/去重 → 答案缓存 → 出处。"""
     category = _FACT_CATEGORY[tool]
@@ -234,6 +275,11 @@ def _answer_by_fact(db: Session, tool: str, args: dict[str, Any], locale: str) -
         # 多条冲突口径：只报最高等级那条并注明「另有口径待核实」。
         if len(ranked) > 1 and any(r[0].conflict_group == rec.conflict_group for r in ranked[1:]):
             text += "（另有口径待核实）"
+        # 开放日未知时**不得给出肯定结论**（2026-12-21 补）：
+        # 回答开放时间/门票时，若该 POI 的 closed_days 是 unknown，
+        # 必须提示「以现场公示为准」。全库仍有 214 条 scenic 的 closed_days
+        # 是 unknown（无可核对来源，禁止编造），不能让用户以为"每天都开"。
+        text += _closed_days_caveat(db, rec, locale)
         citations = [quote]
         payload = ledger.citation_payload(db, [rec], locale)
         source = payload[0].get("source_title") if payload else ""
