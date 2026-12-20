@@ -30,9 +30,15 @@ os.environ.setdefault("APP_SECRET", "dev-only-secret-change-me-1234567890")
 os.environ.setdefault("DATABASE_URL", "postgresql+psycopg://postgres@127.0.0.1:54735/zhiyou")
 os.environ.setdefault("REDIS_URL", "redis://localhost:6379/0")
 
+import sys as _sys
+from pathlib import Path as _Path
+
 from poi_i18n_names import build_name_map  # noqa: E402
 from sqlalchemy import text  # noqa: E402
 from sqlalchemy.orm import Session  # noqa: E402
+
+# 直接 `python scripts/xxx.py` 时 sys.path[0] 是 scripts/，需补上项目根
+_sys.path.insert(0, str(_Path(__file__).resolve().parents[1]))
 
 from app.core.db import get_engine  # noqa: E402
 from app.models import Poi  # noqa: E402

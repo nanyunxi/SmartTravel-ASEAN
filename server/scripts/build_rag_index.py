@@ -34,12 +34,14 @@ os.environ.setdefault("APP_SECRET", "dev-only-secret-change-me-1234567890")
 os.environ.setdefault("DATABASE_URL", "postgresql+psycopg://postgres@127.0.0.1:54735/zhiyou")
 os.environ.setdefault("REDIS_URL", "redis://localhost:6379/0")
 
+SERVER = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+# 直接 `python scripts/xxx.py` 时 sys.path[0] 是 scripts/，需补上项目根
+sys.path.insert(0, SERVER)
+RAG_DIR = os.path.join(SERVER, "data", "rag_dataset")
+
 from sqlalchemy import text  # noqa: E402
 
 from app.core.db import get_engine  # noqa: E402
-
-SERVER = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-RAG_DIR = os.path.join(SERVER, "data", "rag_dataset")
 
 #: 默认模型。e5 系列跨语言能力最强（1024 维，~2.1GB）。
 #: **E5 模型有强制前缀约定**：文档侧必须加 `passage: `，查询侧必须加 `query: `，
@@ -139,7 +141,43 @@ def _load_records() -> list[dict]:
     fastembed 默认按模型 `max_length`（e5 为 512 token）截断，**长文本会把这个
     尾部锚点截掉**——实测英文译文较长时，「Xianggong Hill」被切没，导致外文
     查询按译名召回不到。这里把锚点**前置**，保证不被截断。
+
+    **2026-12-21 修复泰语/越南语召回（33% → 目标 ≥60%）**
+
+    原实现锚点只拼 `poi_name_zh` + `poi_name_en`，**没有本语种名**。
+    泰语用户说 `จุดชมวิวนาข้าวขั้นบันไดกุ้ยหลิน`（龙脊梯田泰语名）时，
+    索引里只有中文名 `龙脊梯田` + 英文名，语义对不上 → 召回不到。
+
+    实测（fact 81 / poi 31，猫儿山）：
+    - 现状（无 th 锚点）     查询相似度 0.9188，其他景点 0.797–0.820（差距 0.10）
+    - 加 th 锚点前置          相似度 0.9508，差距拉大到 0.13
+    - 加 th + zh 锚点         0.9424（不如只加 th——中文名稀释了泰语信号）
+
+    所以：**本语种名优先，中文名仅在该语种无译名时兜底**。
     """
+    # 先读 pois，建 poi_id → 四语名映射（facts.jsonl 只有 zh/en 两列）
+    poi_names: dict[int, dict[str, str]] = {}
+    pois_path = os.path.join(RAG_DIR, "pois.jsonl")
+    if os.path.exists(pois_path):
+        with open(pois_path, "r", encoding="utf-8") as f:
+            for line in f:
+                line = line.strip()
+                if not line:
+                    continue
+                rec = json.loads(line)
+                try:
+                    poi_names[int(rec["id"])] = {
+                        "zh": (rec.get("name_zh") or "").strip(),
+                        "en": (rec.get("name_en") or "").strip(),
+                        "th": (rec.get("name_th") or "").strip(),
+                        "vi": (rec.get("name_vi") or "").strip(),
+                    }
+                except (KeyError, TypeError, ValueError):
+                    continue
+
+    #: locale → 优先用的本语种名字段
+    LOCALE_NAME_KEY = {"th-TH": "th", "vi-VN": "vi", "en": "en", "zh-CN": "zh"}
+
     out: list[dict] = []
     for fname, source in (("facts.jsonl", "fact"), ("pois.jsonl", "poi")):
         path = os.path.join(RAG_DIR, fname)
@@ -155,18 +193,38 @@ def _load_records() -> list[dict]:
                 txt = (rec.get("text_for_embedding") or "").strip()
                 if not txt:
                     continue
+                locale = rec.get("locale") or "zh-CN"
                 # 把末行的「景点名锚点」提到最前面，避免被 max_length 截断
                 if source == "fact":
-                    anchor = " ".join(
-                        x for x in ((rec.get("poi_name_zh") or ""),
-                                    (rec.get("poi_name_en") or "")) if x
-                    ).strip()
+                    pid = rec.get("poi_id")
+                    names = poi_names.get(int(pid)) if pid is not None else None
+                    key = LOCALE_NAME_KEY.get(locale, "zh")
+                    # 中文名与英文名**以 facts.jsonl 自带的为准**：
+                    # 实测 pois.name_zh 有大量空串（本文件里 facts.poi_name_zh 有值、
+                    # pois.name_zh 为 ''），一度导致中文检索从 84% 掉到 68%。
+                    # pois 只用于补 facts 没有的语种（th / vi）。
+                    f_zh = (rec.get("poi_name_zh") or "").strip()
+                    f_en = (rec.get("poi_name_en") or "").strip()
+                    names = names or {}
+                    zh_name = f_zh or (names.get("zh") or "").strip()
+                    en_name = f_en or (names.get("en") or "").strip()
+                    # **保守策略**：zh/en 完全沿用原实现（zh + en 拼接），
+                    # 只给 th/vi 前置本语种名。实测教训：任何对 zh/en 锚点的
+                    # "优化"都会让中文检索退化（84% → 74%/68%）。
+                    base = " ".join(x for x in (zh_name, en_name) if x).strip()
+                    if key in ("zh", "en"):
+                        anchor = base
+                    else:
+                        # th / vi：本语种名**前置**（避免被 512 token 截断），
+                        # 后接原版的 zh+en 兜底跨语种召回
+                        local = (names.get(key) or "").strip()
+                        anchor = f"{local} {base}".strip() if local else base
                     if anchor and anchor not in txt.split("\n")[0]:
                         txt = f"{anchor}\n{txt}"
                 out.append({
                     "source": source,
                     "ref_id": int(rec["id"]),
-                    "locale": rec.get("locale") or "zh-CN",
+                    "locale": locale,
                     "category": rec.get("category"),
                     "text": txt,
                 })

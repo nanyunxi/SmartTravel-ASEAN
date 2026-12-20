@@ -20,6 +20,11 @@ from __future__ import annotations
 import argparse
 import json
 import os
+import sys
+from pathlib import Path
+
+# 直接 `python scripts/xxx.py` 时 sys.path[0] 是 scripts/，需补上项目根
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
 os.environ.setdefault("APP_SECRET", "dev-only-secret-change-me-1234567890")
 os.environ.setdefault("DATABASE_URL", "postgresql+psycopg://postgres@127.0.0.1:54735/zhiyou")
