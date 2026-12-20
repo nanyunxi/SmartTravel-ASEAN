@@ -39,3 +39,13 @@ server/.devtools/
 
 # CI 产物（FIX-21）：pytest junit 报告，本地复现 CI 时生成
 server/junit.xml
+
+# 验收/评测运行产物（2026-12-21）：脚本输出，不是源码
+server/preflight_report.json
+server/*_report.json
+server/scripts/_*.py
+server/.eval-work/
+# 向量索引是重建产物（scripts/build_rag_index.py 生成），不入库
+server/data/rag_dataset/*.npy
+server/data/rag_dataset/*.faiss
+server/data/rag_dataset/vector_index/

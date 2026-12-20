@@ -47,23 +47,27 @@ SmartTravel-ASEAN/
 ├─ server/                    # 后端（FastAPI）
 │  ├─ app/
 │  │  ├─ main.py              # 应用组装、路由注册、错误信封
-│  │  ├─ core/                # config / db / errors / logging / security / quota
+│  │  ├─ core/                # config / db(连接池) / errors / logging / security / quota / ratelimit
 │  │  ├─ api/v1/             # auth / chat / itinerary / facts / admin / share / meta
 │  │  ├─ agent/              # 智能体：dialogue_graph(主控) / dispatcher(灰度) / sse_adapter
-│  │  │                      #        fsm(旧轨) / qa_graph / qa_router / qa_tools / entry_guide
-│  │  │                      #        glossary / runner / session_service / intent_router
-│  │  │                      #        locale / memory / compression / tools(+scope_guard) / prompts
+│  │  │                      #        fsm(旧轨) / slot_extraction(规则抽取) / slot_parsing(数字日期时刻)
+│  │  │                      #        slot_policy / clarify_policy(依赖追问) / qa_graph / qa_router / qa_tools
+│  │  │                      #        memory / memory_tools / memory_suggest / prep_check(准备清单验收)
+│  │  │                      #        confirm_gate(写操作闸门) / context_builder / entry_guide / glossary
+│  │  │                      #        runner / session_service / intent_router / locale / tools(+scope_guard)
 │  │  ├─ llm/                # agent.py：唯一 LLM 出口（OpenAI 兼容，pydantic-ai，含熔断/并发）
 │  │  ├─ solver/             # model / params / pool / replan（确定性求解）
-│  │  ├─ validator/          # checker（独立重算校验器）
-│  │  ├─ facts/             # ledger（口径合并）/ search（词法检索）/ translate（译文+数字守卫）
+│  │  ├─ validator/          # checker（13 条规则）/ time_chain / verdict / repair
+│  │  ├─ facts/             # ledger / search / vector(向量召回) / translate(译文+数字守卫)
+│  │  │                      # translation_eval_prompts + translation_eval（翻译质量评测）
 │  │  ├─ integrations/       # deepseek / amap / web_search / weather（密钥只从环境变量读）
-│  │  ├─ services/          # planning(无状态规划服务) / itinerary(生成/重排/冲突) / chat(会话与 SSE)
-│  │  ├─ models/            # SQLAlchemy 全表
-│  │  └─ schemas/          # 请求/响应契约：slots / brief(PlanningBrief)（与 OpenAPI、前端 types 对齐）
-│  ├─ alembic/               # 迁移（0001 初始化 + 0002 refresh_jti + 0003~0005 POI 字段）
-│  ├─ data/                  # pois_v1.csv / facts_v1.csv（种子数据）
-│  ├─ tests/                # M2~M8 内核/端点/安全配额 + Agent V2/多语/行程可靠性等（71 个测试文件）
+│  │  ├─ services/          # itinerary/{build,replan,conflict,present} / chat / planning / recommend / lodging
+│  │  ├─ models/            # SQLAlchemy 全表（19 张）
+│  │  └─ schemas/          # 请求/响应契约：slots / brief / itinerary / admin（与 OpenAPI、前端 types 对齐）
+│  ├─ alembic/               # 迁移 0001~0007（0006 POI 标注字段 / 0007 热路径索引）
+│  ├─ data/                  # pois_v1.csv / facts_v1.csv / eval/（种子与评测数据）
+│  ├─ scripts/               # 运维与验收脚本（见下方「验收脚本」）
+│  ├─ tests/                # 99 个测试文件
 │  ├─ requirements.txt
 │  └─ pytest.ini
 ├─ web/                       # 前端（Vue3 H5，含 mock 引擎，可切真实后端）
@@ -124,12 +128,50 @@ docker compose up -d   # 五容器；镜像需在本地/CI 构建后推送，云
 
 ```bash
 cd server
-.venv\Scripts\python -m pytest tests/
+# 必须先指定数据库地址（见下方「必设环境变量」），否则部分用例连错端口而失败
+$env:DATABASE_URL="postgresql+psycopg://postgres@127.0.0.1:54735/zhiyou"
+.venv\Scripts\python -m pytest tests/ -q --ignore=tests/test_home_entries_db.py
 ```
 
-- 纯逻辑（求解器、校验器、台账、模板、FSM、护栏、调度器、智能体落地模块、M8 安全与配额修复、重构后的规划服务/对话 Agent/SSE 适配层、行程可靠性时间链/修复器）不依赖 PG/Redis，全部单测覆盖；M8 用例见 `tests/test_m8_*.py`，重构用例见 `tests/test_agent_v2.py`、`tests/test_stage5_multilingual.py`，可靠性用例见 `tests/test_itinerary_reliability.py`。
-- 当前基线 **966 passed / 6 skipped**（2026-12-17 实测，命令：`.venv\Scripts\python -m pytest tests/ -o addopts="" -q --ignore=tests/test_home_entries_db.py`）。`test_home_entries_db.py` 的 6 条用例需真实 PostgreSQL 且需导入全量台账，本机无库时会失败，**不计入基线**；真实环境用 `server/README.md` 的 `dev_pg.py` 起库后跑全量。
+### 必设环境变量（跑测试前）
+
+```powershell
+$env:DATABASE_URL = "postgresql+psycopg://postgres@127.0.0.1:54735/zhiyou"
+$env:APP_SECRET   = "dev-only-secret-change-me-1234567890"
+$env:REDIS_URL    = "redis://localhost:6379/0"
+```
+
+> **为什么必须设**：`tests/test_feedback_calibration.py` 在模块顶层读
+> `os.environ["DATABASE_URL"]`。不设时它会退到默认 `localhost:5432`，
+> 而本机嵌入式 PG 在 **54735**——表现为 4 条用例报
+> `connection to server at "127.0.0.1", port 5432 failed`。
+> **这是环境配置问题，不是代码缺陷**：设对 `DATABASE_URL` 后全绿（1037 passed）。
+> 若你的 PG 在 5432，改上面的端口即可。
+
+### 基线
+
+- 纯逻辑（求解器、校验器、台账、模板、FSM、护栏、调度器、智能体落地模块、M8 安全与配额修复、重构后的规划服务/对话 Agent/SSE 适配层、行程可靠性时间链/修复器、结构化记忆/追问闸门/确认闸门/翻译评测）不依赖 PG/Redis，全部单测覆盖。
+- 当前基线 **1404 passed / 0 failed**（2026-12-20 实测，需按上方设好 `DATABASE_URL`；命令：`.venv\Scripts\python -m pytest tests/ -q --ignore=tests/test_home_entries_db.py`）。
+- `test_home_entries_db.py` 的 6 条用例需真实 PostgreSQL 且需导入全量台账，本机无库时会失败，**不计入基线**；真实环境用 `server/README.md` 的 `dev_pg.py` 起库后跑全量。
 - 依赖真实 PostgreSQL 的用例（如 `test_smoke.py` 的注册/导入）在无库时**自动跳过**，如实标注"未验证"，不伪造运行结果。
+- **已知测试污染**：`tests/test_replan_relax_e2e.py` 会改写进程级 `Base.metadata` 的列类型
+  （SQLite 适配），并在 teardown 还原。若新增用例也改 metadata，务必同样还原，
+  否则会连带污染同进程内的其他用例（表现为"单独跑过、全量跑挂"）。
+
+### 验收脚本（交付前必跑）
+
+| 脚本 | 用途 |
+|---|---|
+| `scripts/preflight.py --base <url>` | **交付验收唯一入口**：环境依赖 / 数据库 / 服务健康 / 容量 / 功能冒烟（25 项） |
+| `scripts/verify_fresh_migration.py` | 干净环境从零建库验证（建空库→迁移→比对 schema→删库） |
+| `scripts/check_schema_drift.py` | 库与模型的双向 diff（已有库升级前先跑） |
+| `scripts/verify_business_matrix.py` | 34 项业务矩阵（认证/规划/问答/追问/边界/多语种） |
+| `scripts/verify_remaining_endpoints.py` | 29 项剩余端点（refresh/logout/会话/replan/管理端） |
+| `scripts/verify_jsonb_persistence.py` | 会话保留键是否真落库（JSONB 原地修改问题的运行时验证） |
+| `scripts/load_test.py` | 并发压测 / 长跑（p50/p95/延迟漂移/串话检测） |
+| `scripts/check_scale.py` | 数据量体检（表规模/查询耗时/索引覆盖/全扫检测） |
+| `scripts/eval_translation.py` | 翻译质量评测（裁判自检 / 批量评测 / A-B 对比） |
+| `scripts/eval_external_coverage.py` | 用 20 条人工审核行程评测校验规则覆盖率 |
 
 ### 本地联调（无 PG/Redis/DeepSeek/高德）
 
@@ -173,31 +215,53 @@ cd web && VITE_USE_MOCK=false VITE_API_PROXY=http://127.0.0.1:8000 npm run dev
 
 ## 文档索引
 
+### 先读这三份
+
 | 文档 | 内容 |
 |---|---|
-| `PRODUCT.md` | 产品定位、核心链路、技术栈、视觉规范 |
+| `docs/架构导航.md` | **下一位开发者/智能体的入口**：目录地图、对话链路图、改代码前必读的 6 个坑、定位表 |
 | `docs/design/设计文档_智游东盟_H5_v1.0.md` | **主设计文档**：架构、求解器、校验器、错误码、部署、验收（业务契约真源） |
 | `docs/design/openapi_智游东盟_v1.0.yaml` | **接口契约**（后端与前端共同遵守） |
-| `docs/design/开发文档_A_智游东盟.md` | 开发分工与实施说明 |
-| `docs/plan/M1~M4_*.md` | 四个里程碑的计划与验收项 |
-| `docs/plan/M5_收口.md`、`M6_智能体落地.md`、`M7_接线验证.md` | 后续阶段计划与接线验证约定 |
-| `docs/HANDOFF_2026-11-25.md` | 前端交接（页面、SSE 事件、mock 落点、已验证范围） |
-| `docs/HANDOFF_2026-12-05_后端与智能体.md` | **后端+智能体交接文档（当前进度、待办、未验证项）** |
-| `docs/后端开发报告_阶段1-4_2026-12-05.md` | 后端 M2–M5 四阶段开发报告（9 节结构） |
-| `docs/智能体落地设计_按蓝图实现.md` | 智能体落地设计（架构、工作流、约束、记忆、提示词） |
-| `docs/前后端联调交接说明.md` | mock → 真实后端切换与 SSE 契约核对 |
+
+### 交付与验收
+
+| 文档 | 内容 |
+|---|---|
+| `docs/预发验收指南.md` | 预发环境怎么跑验收（preflight / 压测 / 干净建库） |
+| `docs/交付验证报告_2026-12-20.md` | 并发 / 长跑 / 数据量增长 / 端点覆盖的实测报告 |
+| `docs/翻译质量评测使用说明.md` | 东盟本地化译文质量评测（GEMBA-MQM + 文化适配 + 三条纪律） |
 | `docs/真实环境验证交接记录.md` | PG/Redis/LLM/高德/压测补验后的状态更新处（未验证项唯一记录处） |
 | `docs/部署运维手册.md` | 2C2G swap、容器内存上限、健康检查、日志、SSE 部署、镜像构建发布 |
+
+### 数据与评测
+
+| 文档 | 内容 |
+|---|---|
 | `docs/数据库数据字典.md` | 19 表的字段/约束/索引与 ER 图（由 ORM 生成） |
 | `docs/种子数据导入说明.md` | POI/事实台账 CSV 导入路径与校验规则 |
-| `docs/环境变量逐项说明.md` | 所有环境变量的逐项含义与默认值 |
-| `docs/行程可靠性改造_实施报告_2026-12-17.md` | 时间链计算器 / Verdict 状态机 / 修复器的实施与验证（含未做项） |
+| `docs/RAG数据集交付说明_切分与索引_2026-12-20.md` | RAG 数据集切分口径与索引构建 |
+| `docs/RAG向量索引_实施记录_2026-12-19.md` | 向量召回两段式实现与降级 |
+| `docs/RAG数据采集提示词_2026-12-18.md` | 事实台账采集提示词 |
+
+### 设计与实施记录
+
+| 文档 | 内容 |
+|---|---|
+| `docs/智能体落地设计_按蓝图实现.md` | 智能体落地设计（架构、工作流、约束、记忆、提示词） |
+| `docs/行程可靠性改造_实施报告_2026-12-17.md` | 时间链计算器 / Verdict 状态机 / 修复器（含未做项） |
 | `docs/浏览器抽象测试问题记录_2026-12-17.md` | 19 个提问角度的 SSE 抽象测试：数据层根因与 P0–P3 问题清单 |
-| `docs/design/multi-step-qa-track.md` | 多步事实问答链路追踪与修复记录 |
-| `CHANGELOG.md` | 变更记录（按实际发生，未验证项不写成已验收） |
+| `docs/前后端联调交接说明.md` | mock → 真实后端切换与 SSE 契约核对 |
+| `docs/环境变量逐项说明.md` | 所有环境变量的逐项含义与默认值 |
+| `docs/HANDOFF_2026-12-05_后端与智能体.md` | 后端+智能体交接（历史进度与待办） |
+| `docs/HANDOFF_2026-11-25.md` | 前端交接（页面、SSE 事件、mock 落点） |
+| `docs/后端开发报告_阶段1-4_2026-12-05.md` | 后端 M2–M5 四阶段开发报告 |
 | `docs/审计报告_仓库资产与敏感信息_2026-12-04.md` | 仓库资产与敏感信息审计 |
+| `docs/design/multi-step-qa-track.md` | 多步事实问答链路追踪与修复记录 |
+| `docs/plan/M1~M4_*.md` | 四个里程碑的计划与验收项 |
+| `docs/plan/M5_收口.md`、`M6_智能体落地.md`、`M7_接线验证.md` | 后续阶段计划与接线验证约定 |
+| `CHANGELOG.md` | 变更记录（按实际发生，未验证项不写成已验收） |
 | `server/README.md` | 后端环境、PG/Redis 本地起法、真实 LLM 验证、mypy/CI 基线 |
-| `deploy/README.md` | Docker 镜像构建、部署步骤与已修复的 13 项部署缺陷 |
+| `deploy/README.md` | Docker 镜像构建、部署步骤与已修复的部署缺陷 |
 
 > 业务口径冲突时以设计文档为准；落地架构、会话机制、约束工程化、系统提示词以智能体落地设计为准。
 
