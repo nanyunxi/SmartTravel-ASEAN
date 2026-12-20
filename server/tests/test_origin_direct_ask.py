@@ -117,10 +117,14 @@ def test_extract_origin_city_also_sets_destination() -> None:
 
 
 def test_extract_origin_prefers_poi_for_station(monkeypatch) -> None:
-    """说了具体站点时走 POI 精确匹配（保留 poi_id）。"""
+    """说了具体站点时走 POI 精确匹配（保留 poi_id）。
+
+    2026-12-20 代码分类重构：`extract_slots_rules` 已从 `fsm.py` 搬到
+    `slot_extraction.py`，因此 patch 目标改为该模块的 `get_poi`。
+    """
     fake_poi = {"id": 11, "name_zh": "桂林北站", "lat": 25.286, "lng": 110.318}
     monkeypatch.setattr(
-        "app.agent.fsm.get_poi",
+        "app.agent.slot_extraction.get_poi",
         lambda db, name=None, poi_id=None: fake_poi if name == "桂林北站" else None,
     )
     slots, _u = extract_slots_rules("从桂林北站出发", _base(), None)

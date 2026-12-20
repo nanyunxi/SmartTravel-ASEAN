@@ -137,17 +137,39 @@ def test_walk_cb_includes_in_site_walking() -> None:
 
 
 def test_build_plan_drops_stop_that_would_overrun_cutoff() -> None:
-    """离开时刻超过停止入场的点必须被跳过（否则校验器判 WINDOW_VIOLATION）。"""
+    """离开时刻超过停止入场的点必须被跳过（否则校验器判 WINDOW_VIOLATION）。
+
+    2026-12-19 修正：原用例把"09:00 出发、11:00 开放"当成超 cutoff 场景，
+    但那种情况正确行为是**等到 11:00 再进**（`arrive` 早于开放 ≠ 违规）。
+    `_build_plan` 已改为"早到等待"，所以这里改用真正超限的场景：
+    停留 60 分钟、11:00 开放、**11:30 停止入场** → 最早 11:00 进、12:00 出，
+    离开 12:00 > cutoff 11:30，必须丢弃。
+    """
     set_rail_minutes({})
     req = _req(days=1, start_time="09:00")
-    # 11:00 开放、13:00 停止入场、停留 60 分钟：
-    # 若 12:43 到达则 14:00 离开 → 超 cutoff，必须被跳过
     p = _poi(1, "桂林市", 25.329, 110.302, open_min=660, close_min=840,
-             entry_cutoff_min=780, stay_minutes=60)
+             entry_cutoff_min=690, stay_minutes=60)
     plan = _build_plan(req, [[p]], "2026-12-12")
     day = plan["days"][0]
-    assert day["stops"] == [], "超 cutoff 的点不应出现在计划里"
+    assert day["stops"] == [], "离开超 cutoff 的点不应出现在计划里"
     assert plan.get("_dropped") == [1], "被跳过的点要如实记录"
+
+
+def test_build_plan_waits_when_arriving_before_opening() -> None:
+    """到达早于开放时刻 → **等到开放**，不丢弃（2026-12-19 修复）。
+
+    这是真实高频场景：08:30 出发、08:52 到景区、09:00 开门。
+    原实现把"早到"判成时间窗违规直接丢站，导致整天站点全丢、行程 0 站。
+    """
+    set_rail_minutes({})
+    req = _req(days=1, start_time="08:30")
+    p = _poi(1, "桂林市", 25.329, 110.302, open_min=540, close_min=1080,
+             entry_cutoff_min=990, stay_minutes=30)
+    plan = _build_plan(req, [[p]], "2026-12-12")
+    stops = plan["days"][0]["stops"]
+    assert len(stops) == 1, "早到应等待，不是丢弃"
+    assert stops[0]["arrive"] == "09:00", "应等到开放时刻"
+    assert (stops[0]["travel"] or {}).get("wait_minutes", 0) > 0, "等待时长要如实记录"
 
 
 def test_build_plan_keeps_stop_within_window() -> None:

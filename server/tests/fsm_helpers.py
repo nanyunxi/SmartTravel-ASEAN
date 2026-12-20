@@ -19,13 +19,20 @@ ASSUME = {"__assume__": True}
 
 async def drain_extra_asks(fsm: AgentFSM, events: list[dict],
                            *, max_rounds: int = 8) -> tuple[list[dict], list[dict]]:
-    """反复跳过 `ASKABLE_EXTRA` 的追问，直到出现非附加项（通常是 confirm）。
+    """反复跳过「可跳过」的追问，直到出现非附加项（通常是 confirm）。
 
     返回 `(最后一轮的 events, 所有经过的 ask 事件)`。
     调用方据此断言「确认卡出现了」。
+
+    **2026-12-20 扩展**：除 `ASKABLE_EXTRA` 外，`start_date` 也要能跳过。
+    原因：依赖追问闸门会在「用户给了时间但没说哪天」时追问日期
+    （真实缺陷修复，见 `tests/test_clarify_default_date.py`）。
+    测试里的输入形如「阳朔一天，9点出发」正好命中该场景。
+    日期虽是真实需求，但**测试关注的是求解链路**，所以这里统一按「用默认」
+    跳过——真实用户当然会回答日期。
     """
     seen: list[dict] = [e for e in events if e["event"] == "ask"]
-    extra = set(slot_policy.ASKABLE_EXTRA)
+    extra = set(slot_policy.ASKABLE_EXTRA) | {"start_date"}
     rounds = 0
     while rounds < max_rounds:
         ask = next((e for e in events if e["event"] == "ask"), None)

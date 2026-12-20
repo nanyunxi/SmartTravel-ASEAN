@@ -121,11 +121,18 @@ async def test_ask_event_carries_summary(monkeypatch) -> None:
 
 
 def test_frontend_receives_summary() -> None:
-    """前端类型与适配层必须接收 summary，否则字段被静默丢弃。"""
+    """前端类型与适配层必须接收 summary，否则字段被静默丢弃。
+
+    2026-12-20 代码分类重构：`api/types.ts` 已拆成 `api/types/` 目录
+    （按领域分文件），所以这里读整个目录的拼接文本。
+    """
     import pathlib
 
     root = pathlib.Path(__file__).resolve().parents[2] / "web" / "src"
-    types_ts = (root / "api" / "types.ts").read_text(encoding="utf-8")
+    types_dir = root / "api" / "types"
+    types_ts = "\n".join(
+        p.read_text(encoding="utf-8") for p in sorted(types_dir.glob("*.ts"))
+    )
     adapters_ts = (root / "api" / "adapters.ts").read_text(encoding="utf-8")
     ask_card = (root / "components" / "AskCard.vue").read_text(encoding="utf-8")
     chat_window = (root / "components" / "ChatWindow.vue").read_text(encoding="utf-8")

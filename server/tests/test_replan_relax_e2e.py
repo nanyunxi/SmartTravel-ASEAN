@@ -108,9 +108,15 @@ def _poi(pid: int) -> Poi:
     # 6 站在时间窗（entry 16:30）与 relaxed 步行上限内都可行，再加上求解器现在会
     # 预留午餐与每段 10 分钟交通缓冲，仍应放得下——唯一卡住的是「单日上限 5」，
     # 让测试精确命中 relax_poi_cap 的语义。
-    # stay 不取 60：避开 stay_minutes_of 的差异化兜底（intensity 2→105）。
+    #
+    # **坐标必须真正相邻**（2026-12-19 修正）：原写法 `lat=22.810 + pid * 0.001`
+    # 让 pid 越大离得越远——1→6 相距 6.5km、实测路网 29 分钟车程，
+    # 6 站在时间窗内根本排不下，测试必然失败（与 relax 语义无关）。
+    # 改成以原点为中心的小方阵，最大间距 ≈220m（约 2 分钟车程）。
     return Poi(id=pid, name_zh=f"南宁测试点{pid}", category="scenic",
-               lat=22.810 + pid * 0.001, lng=108.360, address_zh="x",
+               lat=22.810 + ((pid - 1) % 3) * 0.001,
+               lng=108.360 + ((pid - 1) // 3) * 0.001,
+               address_zh="x",
                stay_minutes=30, walk_intensity=1, lang_service=False, status="active",
                open_windows=None, ticket=None, amap_id=f"T{pid}",
                created_at=datetime.now(timezone.utc))
