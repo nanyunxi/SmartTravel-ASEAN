@@ -156,19 +156,205 @@ def _make_react_tools(db: Any, locale: str, collector: dict[str, Any]) -> list[S
 # ---------------------------------------------------------------- 提示
 
 _REACT_SYSTEM = """你是智游东盟的旅行助手，用自然、对话式的方式回答用户的旅行问题。
-你可以调用工具获取事实，再把结果综合成自然的中文回答。
+回答前先读三样东西：
+- 会话上下文（目的地/日期/同行）
+- 历史偏好（仅作参考，不作为行程事实；**不得把推断当用户明说**）
+- 可用工具（台账/天气/推荐/POI/联网）
 
 规则：
 1. 涉及具体事实（开放时间、票价、天气、交通、位置、推荐等）必须先调用对应工具获取，不得凭记忆编造数字、价格、时间或景点信息；
 2. 用户一次问了多件事时，逐个调用工具把每件事都查清楚，再综合回答，不要只答其中一件；
 3. 工具返回「未查到可靠信息」时，就如实说明暂时没有可靠信息，不要硬凑或编造；
+   **尤其不要提任何工具没给过的地名**——本项目只覆盖广西，出现「大理」「丽江」这类
+   外省地名一定是幻觉（实测发生过：问西街门票答出"到达大理后"）。
+   查不到就只说"暂时查不到"，不要给替代地点、不要给估算数字；
 4. 优先用本地台账工具（fact_hours/fact_ticket/fact_taboo/fact_transfer/recommend_pois/poi_search）；
    但用户问「最新/实时/现在/目前/政策/规定/有没有变化」这类本地台账不会及时更新的信息时，**必须用 web_search**，不要用本地事实工具；
 5. 调用工具时参数要填对：weather 传 city（城市名）与 date（today/tomorrow/day_after_tomorrow）；web_search 传 query（搜索词）；fact_* 传 poi（景点名）；recommend_pois 传 city 与 theme；
 6. 回答要简洁自然、口语化，不要罗列工具返回的原始数据，也不要输出 JSON；
 7. 信息足够后直接给出回答，不要再调用工具；不要重复调用同一个工具；
 8. 用户说「那」「它」「这里」等指代时，结合上方「最近对话」与「当前会话上下文」理解，不要凭空猜地名。
+
+**「我该准备什么」类问题的专项要求**（如「下周带爸妈去阳朔，我该准备什么」）：
+- 系统已把台账事实预先查好放在「## 已查到的台账事实」段里——**必须基于这些事实作答**，
+  每件建议都要落到具体景点/时段/动作，并注明来自哪条事实；
+- 输出**至少 3 件可执行事项**，不要泛泛而谈；
+- **至少用上一条历史偏好**（如"你带老人，遇龙河竹筏对 70 岁以上有限制，改走滨江步道"）；
+- 严禁「注意安全」「保持礼貌」「提前规划」「注意饮食卫生」这类通用空话——那不是建议，是废话；
+- 台账里没有的部分明说"暂无可靠信息"，**不要用常识补**（实测：没有票务事实时模型编出外省地名）；
+- 不要在回答里出现广西以外的地名。
 """
+
+
+#: 触发"准备清单"专项要求的问法（确定性判定，不靠模型自己领悟）。
+_PREP_TRIGGERS = (
+    "准备什么", "要准备", "需要准备", "带什么", "要带什么", "该带",
+    "注意事项", "要注意什么", "有什么要注意", "怎么准备",
+    "prepare", "bring", "pack", "what should i",
+    "chuẩn bị", "mang gì", "cần chuẩn bị",
+    "เตรียมอะไร", "ต้องเตรียม",
+)
+
+
+def is_preparation_question(text: str) -> bool:
+    """判断是否"出行准备"类问题（决定是否强制准备清单格式）。"""
+    src = (text or "").strip().lower()
+    if not src:
+        return False
+    return any(t.lower() in src for t in _PREP_TRIGGERS)
+
+
+#: 准备类问题预取哪些台账类别（按对"准备什么"的用处排序）。
+_PREP_FACT_CATEGORIES: tuple[str, ...] = ("taboo", "hours", "ticket", "transfer")
+
+
+def prefetch_prep_facts(
+    text: str,
+    *,
+    db: Any,
+    locale: str,
+    city: str = "",
+    max_items: int = 6,
+) -> tuple[str, list[str], list[str]]:
+    """准备类问题的**确定性预取**：先查台账，再让模型组织语言。
+
+    为什么必须预取（实测缺陷）：
+    提示词写了"必须调工具、每件附出处"，但模型经常直接凭常识作答——
+    实测「下周带爸妈去阳朔，我该准备什么」的答案 8 条建议**零出处**，
+    还夹着"注意饮食卫生"这类空话。**不能只靠提示词自觉**。
+
+    做法：从用户原话里定位地点（城市/景点），按 taboo → hours → ticket → transfer
+    顺序查台账，把命中结果拼成一段"已查到的台账事实"注入提示词。
+    模型因此有据可依，且这些事实自带 `source_quote`。
+
+    Returns:
+        `(事实文本, 引用列表, 来源列表)`；查不到时返回空文本（不编造）。
+    """
+    from app.agent import qa_router, qa_tools
+
+    src = (text or "").strip()
+    if not src:
+        return "", [], []
+
+    # 1) 定位地点：**具体景点优先于城市名**。
+    #    为什么：台账事实挂在 POI 上（「遇龙河」「西街」），用城市名「阳朔」查不到
+    #    （阳朔不是 POI 名）。原话里出现了具体景点就用它；没有才退到城市。
+    place = ""
+    # 先试原话里的具体景点名（用台账里真实存在的名字反查）
+    try:
+        from app.models import Poi
+
+        candidates = (
+            db.query(Poi)
+            .filter(Poi.status == "active", Poi.category == "scenic")
+            .all()
+        )
+        # 长名优先，避免「西街」被「西街口」之类短匹配抢走
+        for poi in sorted(candidates, key=lambda p: -len(p.name_zh or "")):
+            name = (poi.name_zh or "").strip()
+            if len(name) >= 2 and name in src:
+                place = name
+                break
+    except Exception as exc:  # 查询失败退回城市名
+        logger.warning("prep_prefetch_poi_scan_failed",
+                       extra={"extra_fields": {"err": str(exc)}})
+    if not place:
+        for name in qa_router._CITY_NAMES:
+            if name in src:
+                place = name
+                break
+    if not place:
+        place = (city or "").strip()
+
+    # 3) 兜底：原话只有城市/地名（「阳朔」不是 POI 名）时，
+    #    取该城**热门景点**去查台账——用户问"去阳朔准备什么"，
+    #    实际想知道的就是那几个主要景点的限制与时间。
+    targets: list[str] = [place] if place else []
+    # 城市名 → 台账里的 `pois.city` 口径。
+    # **注意**：阳朔/兴坪这类县镇在库里 `city` 存的是上级市「桂林市」
+    # （实测：`city='阳朔县'` 有 0 条 scenic，`city='桂林市'` 有 50 条）。
+    # 直接用「阳朔」查会得到空结果，必须映射到地级市。
+    _CITY_TO_LEDGER = {
+        "阳朔": "桂林市", "兴坪": "桂林市", "遇龙河": "桂林市",
+        "桂林": "桂林市", "南宁": "南宁市", "柳州": "柳州市",
+        "北海": "北海市", "涠洲": "北海市", "崇左": "崇左市",
+        "贺州": "贺州市", "黄姚": "贺州市", "百色": "百色市",
+        "靖西": "百色市", "河池": "河池市", "来宾": "来宾市",
+        "梧州": "梧州市", "玉林": "玉林市", "钦州": "钦州市",
+        "防城港": "防城港市", "贵港": "贵港市",
+    }
+    city_key = ""
+    for short, full in _CITY_TO_LEDGER.items():
+        if short and short in (place or ""):
+            city_key = full
+            break
+    if city_key:
+        try:
+            from app.models import Poi
+
+            q = db.query(Poi).filter(
+                Poi.status == "active", Poi.category == "scenic", Poi.city == city_key)
+            # 用户明确说了区县（「阳朔」）→ 优先该区县的景点，再退到全市。
+            # 不这么做的话，「去阳朔准备什么」会拿到桂林市区的独秀峰，
+            # 与用户实际要去的地方不符（实测：两个场景答案一模一样）。
+            district_hint = ""
+            for short in ("阳朔", "兴坪", "龙胜", "荔浦", "资源", "全州", "恭城"):
+                if short in (place or ""):
+                    district_hint = short
+                    break
+            rows = q.all()
+            if district_hint:
+                local = [p for p in rows if district_hint in (p.district or "")]
+                if local:
+                    rows = local
+            rows.sort(key=lambda p: (-(float(p.rating) if p.rating is not None else 0.0), p.id))
+            for poi in rows[:3]:
+                name = (poi.name_zh or "").strip()
+                if name and name not in targets:
+                    targets.append(name)
+        except Exception as exc:
+            logger.warning("prep_prefetch_city_fallback_failed",
+                           extra={"extra_fields": {"err": str(exc)}})
+    if not targets:
+        return "", [], []
+
+    # 2) 逐地点 × 逐类别查台账（同步 DB 调用移出事件循环由调用方保证）
+    #    地点优先用原话里的具体景点，其次是该城热门景点——都查不到才算"无数据"。
+    blocks: list[str] = []
+    citations: list[str] = []
+    sources: list[str] = []
+    seen_text: set[str] = set()
+    for target in targets:
+        for category in _PREP_FACT_CATEGORIES:
+            tool = f"fact_{category}"
+            try:
+                answer = qa_tools.execute(
+                    tool, {"poi": target, "keyword": src}, db=db, locale=locale)
+            except Exception as exc:  # 单个类别失败不影响其余
+                logger.warning("prep_prefetch_failed",
+                               extra={"extra_fields": {"tool": tool, "err": str(exc)}})
+                continue
+            if answer is None or not answer.text:
+                continue
+            text = answer.text.strip()
+            # 同一句事实被多个类别/地点重复取到时只留一次
+            if text in seen_text:
+                continue
+            seen_text.add(text)
+            label = {"taboo": "禁忌/限乘", "hours": "开放时间",
+                     "ticket": "门票", "transfer": "交通"}.get(category, category)
+            blocks.append(f"- [{target}·{label}] {text}")
+            citations.extend(c for c in answer.citations if c)
+            if answer.source:
+                sources.append(answer.source)
+            if len(blocks) >= max_items:
+                break
+        if len(blocks) >= max_items:
+            break
+    if not blocks:
+        return "", [], []
+    header = "## 已查到的台账事实（必须优先使用；每件建议都要落到这些事实上并标注出处）"
+    return header + "\n" + "\n".join(blocks), citations, sources
 
 
 def _last_mentioned_place(history: list[dict]) -> str:
@@ -189,14 +375,25 @@ def _last_mentioned_place(history: list[dict]) -> str:
     return ""
 
 
-def _build_context_block(context: dict[str, str], history: list[dict]) -> str:
-    """把当前上下文与最近对话历史拼成一段注入提示的文本。"""
+def _build_context_block(context: dict[str, str], history: list[dict],
+                         memories: str = "", prep_facts: str = "") -> str:
+    """把当前上下文、历史偏好、预取台账事实与最近对话拼成注入提示的文本。
+
+    `memories` 是结构化记忆渲染后的一行行文本（`memory_tools.render_memories`），
+    已带「[偏好]/[约束]/[否决过]/[目标]」标签与「（推断）」标记。
+    `prep_facts` 是准备类问题的**确定性预取**结果（`prefetch_prep_facts`）。
+    """
     parts = ["## 当前会话上下文"]
     parts.append(f"- 目的地/城市：{context.get('destination') or context.get('city') or '未提供'}")
     parts.append(f"- 出行日期：{context.get('date') or '未提供'}")
     place = _last_mentioned_place(history)
     if place:
         parts.append(f"- 最近提到的地点（「那/它/这里」优先指代它）：{place}")
+    if memories.strip():
+        parts.append("## 历史偏好（仅作参考，不作为行程事实；标「推断」的是猜的，别当用户明说）")
+        parts.append(memories.strip())
+    if prep_facts.strip():
+        parts.append(prep_facts.strip())
     if history:
         parts.append("## 最近对话（用于理解指代，如「那明天呢」「它那边怎么样」）")
         for h in history:
@@ -252,14 +449,18 @@ def build_react_agent(
         model = _build_chat_model(llm_complete)
 
     def _prompt(state: dict) -> list:
-        """动态系统提示：基础规则 + 当前上下文/历史 + 完整对话消息。
+        """动态系统提示：基础规则 + 当前上下文/历史偏好/历史对话 + 完整对话消息。
 
         注意：callable prompt 必须返回**送进模型的完整消息列表**（system + 用户/工具消息），
         只返回 system 会丢掉用户原话，模型端会以 400 拒绝（实测）。
         """
         context = state.get("context", {}) or {}
         history = state.get("history", []) or []
-        system = SystemMessage(content=_REACT_SYSTEM + "\n" + _build_context_block(context, history))
+        memories = state.get("memories", "") or ""
+        prep_facts = state.get("prep_facts", "") or ""
+        system = SystemMessage(
+            content=_REACT_SYSTEM + "\n"
+            + _build_context_block(context, history, memories, prep_facts))
         return [system] + list(state.get("messages", []) or [])
 
     return create_react_agent(
@@ -314,6 +515,8 @@ async def run_qa(
     history: list[dict] | None = None,
     conv_id: int | None = None,
     model: Any = None,
+    user_id: int | None = None,
+    memories: str | None = None,
 ) -> QaOutcome:
     """执行一次 ReAct 智能体问答，返回最终结果（由 fsm 转成 SSE）。
 
@@ -357,6 +560,27 @@ async def run_qa(
     if history is None:
         history = _history_from_db(db, conv_id) if conv_id else []
 
+    # 历史偏好：显式传入优先；否则按 user_id 从结构化记忆里召回。
+    # 问答轨（尤其「我该准备什么」）比槽位抽取需要更多偏好上下文，故放宽到 4 条；
+    # 约束/否决/目标已按类型优先召回，2 条上限容易把「带老人」这类关键约束挤掉。
+    # **仅作参考，不作为行程事实**——渲染时已带该标注，模型不得当权威。
+    if memories is None:
+        memories = ""
+        if user_id is not None and db is not None:
+            try:
+                from app.agent import memory_tools
+
+                memories = memory_tools.memory_facts_for_prompt(db, user_id, limit=4)
+            except Exception as exc:  # 记忆读取失败不影响问答
+                logger.warning("memory_recall_failed",
+                               extra={"extra_fields": {"err": str(exc)}})
+                memories = ""
+    # 任务6：把"这轮读到了哪几条记忆"记进 trace（只记条数与 kind，不记原文）
+    if memories:
+        collector.setdefault("memory_lines", len([x for x in memories.splitlines() if x.strip()]))
+        collector.setdefault("memory_kinds",
+                             [x.split("]")[0].lstrip("- [") for x in memories.splitlines() if "]" in x])
+
     # 模型：优先用注入的假模型（测试）；否则按配置构造 ChatOpenAI。
     if model is None:
         model = _build_chat_model(llm_complete)
@@ -373,11 +597,36 @@ async def run_qa(
                              plan=[rule_tool], trace=trace)
         return QaOutcome(answer_source="none", trace=trace)
 
+    # 准备类问题：**确定性预取台账事实**（不靠模型自觉调工具）。
+    # 实测：提示词写了"必须调工具、附出处"，模型仍会凭常识作答、零出处。
+    # 这里先查一遍台账，把结果注入提示词，模型只能基于事实组织语言。
+    prep_facts = ""
+    if is_preparation_question(text) and db is not None:
+        import anyio
+
+        try:
+            prep_facts, _pf_cites, _pf_sources = await anyio.to_thread.run_sync(
+                functools.partial(
+                    prefetch_prep_facts, text, db=db, locale=locale,
+                    city=str((context or {}).get("city") or ""),
+                )
+            )
+            if prep_facts:
+                collector.setdefault("citations", []).extend(_pf_cites)
+                collector.setdefault("sources", []).extend(_pf_sources)
+                collector.setdefault("tools", []).append("prefetch_prep")
+                collector["prep_prefetched"] = len(_pf_cites)
+        except Exception as exc:
+            logger.warning("prep_prefetch_error", extra={"extra_fields": {"err": str(exc)}})
+            prep_facts = ""
+
     graph = build_react_agent(db=db, locale=locale, collector=collector, model=model)
     state = {
         "messages": [{"role": "user", "content": text}],
         "context": context or {},
         "history": history,
+        "memories": memories,
+        "prep_facts": prep_facts,
     }
     try:
         final = await graph.ainvoke(state)
@@ -391,13 +640,48 @@ async def run_qa(
     if not answer_text:
         return QaOutcome(answer_source="none", trace=collector.get("tools", []))
 
+    # ---- 幻觉地名护栏（确定性，不靠提示词自觉）----
+    # 实测：问「西街门票多少钱」，台账无票务事实，模型答出「到达大理后…」。
+    # 本项目只覆盖广西，出现外省地名一定是编的——直接清掉并记 trace。
+    try:
+        from app.agent.prep_check import scrub_foreign_places
+
+        answer_text, _foreign = scrub_foreign_places(answer_text, locale=locale)
+        if _foreign:
+            collector.setdefault("foreign_place_scrubbed", []).append(_foreign)
+            logger.warning("foreign_place_scrubbed",
+                           extra={"extra_fields": {"place": _foreign}})
+    except Exception as exc:
+        logger.warning("foreign_place_check_failed",
+                       extra={"extra_fields": {"err": str(exc)}})
+
     citations = list(collector.get("citations") or [])
     sources = list(collector.get("sources") or [])
     answer_sources = list(collector.get("answer_sources") or [])
     primary = answer_sources[0] if answer_sources else (collector.get("tools", ["react"])[0] if collector.get("tools") else "react")
     trace = [{"kind": "stage", "stage": "react", "detail": "done",
               "ms": int((time.monotonic() - started) * 1000)}]
+    # 任务6：问答轨 trace 记录"读了哪条记忆、用了哪个工具"
+    if collector.get("memory_lines"):
+        trace.append({"kind": "memory", "recalled": int(collector["memory_lines"]),
+                      "kinds": collector.get("memory_kinds") or []})
     trace.extend({"kind": "tool", "tool": t, "ok": True} for t in collector.get("tools", []))
+
+    # 「准备什么」类问题做硬验收（任务2）：3 件以上可执行事项 + 用上记忆 + 有出处 +
+    # 无通用空话。检查结果进 trace，**不阻断回答**（回答已生成，拦下反而让用户空等）。
+    if is_preparation_question(text):
+        try:
+            from app.agent.prep_check import check_preparation
+
+            check = check_preparation(answer_text, memories=memories, citations=citations,
+                                      anonymous=user_id is None)
+            trace.append(check.as_trace())
+            if not check.passed:
+                logger.info("prep_check_failed",
+                            extra={"extra_fields": {"reasons": check.reasons}})
+        except Exception as exc:
+            logger.warning("prep_check_error", extra={"extra_fields": {"err": str(exc)}})
+
     return QaOutcome(
         text=answer_text,
         citations=citations[:5],

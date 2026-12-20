@@ -28,6 +28,28 @@ from app.agent.memory import MemoryService
 from app.agent.prompts import templates
 from app.agent.prompts.schema import ExtractOut
 from app.agent.runner import Runner, ToolResult
+
+# 槽位解析与规则抽取（2026-12-20 从本文件拆出，见各自模块 docstring）
+from app.agent.slot_extraction import (  # noqa: F401
+    _FASTPATH_FIRST_MAX_CHARS,
+    _FASTPATH_MAX_CHARS,
+    _find_supplement_pois,
+    _looks_like_slot_answer,
+    apply_bare_answer,
+    extract_slots_rules,
+)
+from app.agent.slot_parsing import (  # noqa: F401
+    _CN_HOUR,
+    _CN_MONEY,
+    _CN_NUM,
+    _EN_NUM,
+    _HOUR_RE,
+    _VI_NUM,
+    _cn_int,
+    _extract_hour,
+    _extract_start_date,
+    _today_iso,
+)
 from app.agent.tools import get_poi, render_explanation
 from app.agent.tools.scope_guard import ScopeGuard, TravelScope
 from app.agent.trip_object_decision import (
@@ -48,23 +70,7 @@ logger = logging.getLogger("zhiyou.agent.fsm")
 
 # ---------------- 规则抽取兜底 ----------------
 
-_CN_NUM = {"一": 1, "两": 2, "二": 2, "三": 3, "四": 4, "五": 5,
-           "六": 6, "七": 7, "八": 8, "九": 9, "十": 10}
-_CN_MONEY = {"一百": 100, "两百": 200, "三百": 300, "四百": 400, "五百": 500, "六百": 600,
-             "七百": 700, "八百": 800, "九百": 900, "一千": 1000, "两千": 2000}
-_EN_NUM = {"one": 1, "two": 2, "three": 3, "four": 4, "five": 5}
-_VI_NUM = {"một": 1, "hai": 2, "ba": 3, "bốn": 4, "năm": 5}
 
-#: 菜系/口味 → diet 排除码（与前端 slot.dietVals.* 的 i18n 键一一对应）。
-#: 触发词是「不喜欢/不吃/别推荐/避开… + 菜系词」（见 extract_slots_rules）；
-#: 「辣」不在此表——不吃辣有专门分支（no_spicy），避免两个正则抢同一句。
-_CUISINE_DIET: tuple[tuple[str, str], ...] = (
-    ("东北", "no_dongbei"), ("川菜", "no_sichuan"), ("湘菜", "no_hunan"),
-    ("粤菜", "no_cantonese"), ("西餐", "no_western"), ("日料", "no_japanese"),
-    ("火锅", "no_hotpot"), ("海鲜", "no_seafood"), ("内脏", "no_offal"),
-    ("羊肉", "no_lamb"), ("生冷", "no_cold"), ("油腻", "no_greasy"),
-    ("香菜", "no_cilantro"),
-)
 
 # FIX-20：locale 白名单，用于把 conv.slots 里的任意值收窄成 Locale。
 # 与 app.schemas.slots.Locale 的 Literal 取值保持一致（新增语种时两处同步）。
@@ -84,481 +90,26 @@ _VALIDATOR_ERROR_TEMPLATE: dict[str, str] = {
 }
 
 
-def _today_iso() -> str:
-    """行程"今天"按项目时区（Asia/Shanghai）：部署在 UTC 容器里不会差一天。"""
-    return clock.today_iso()
 
 
-def _cn_int(raw: str) -> int | None:
-    """中文数字 → int（支持 1–31：「十二」「二十一」「三十一」）。"""
-    if raw.isdigit():
-        return int(raw)
-    digits = {"一": 1, "二": 2, "两": 2, "三": 3, "四": 4, "五": 5,
-              "六": 6, "七": 7, "八": 8, "九": 9}
-    if raw == "十":
-        return 10
-    if raw.startswith("十"):
-        return 10 + digits.get(raw[1:], 0)
-    if "十" in raw:
-        left, _, right = raw.partition("十")
-        return digits.get(left, 0) * 10 + (digits.get(right, 0) if right else 0)
-    return digits.get(raw)
 
 
-def _extract_start_date(text: str) -> str | None:
-    import datetime as _dt
-
-    def fmt(d: _dt.date) -> str:
-        return d.strftime("%Y-%m-%d")
-
-    def add_days(n: int) -> str:
-        return (clock.today() + _dt.timedelta(days=n)).strftime("%Y-%m-%d")
-
-    def month_day(month: int, day: int, *, next_month: bool = False) -> str | None:
-        """「12月12号」→ ISO 日期。已过去的日期视为**明年**（用户不会订昨天的行程）。"""
-        today = clock.today()
-        year = today.year
-        if next_month:
-            month = today.month + 1
-            if month > 12:
-                month, year = 1, year + 1
-        try:
-            cand = _dt.date(year, month, day)
-        except ValueError:
-            return None
-        if cand < today:
-            try:
-                cand = _dt.date(year + 1, month, day)
-            except ValueError:
-                return None
-        return fmt(cand)
-
-    if re.search(r"大后天", text):
-        return add_days(3)
-    if re.search(r"后天|ngày mốt|มะรืนนี้", text):
-        return add_days(2)
-    if re.search(r"明天|明日|tomorrow|ngày mai|พรุ่งนี้", text):
-        return add_days(1)
-    m = re.search(r"([一两二三四五\d]+)\s*(?:天|ngày|days?)\s*(?:后|後|sau|later)", text) or re.search(r"in\s*([一两二三四五\d]+)\s*days?", text)
-    if m:
-        n = _CN_NUM.get(m.group(1)) or int(m.group(1)) if m.group(1).isdigit() else _CN_NUM.get(m.group(1))
-        if n and 1 <= n <= 30:
-            return add_days(n)
-    m = re.search(r"(\d{4})-(\d{1,2})-(\d{1,2})", text)
-    if m:
-        return fmt(_dt.date(int(m.group(1)), int(m.group(2)), int(m.group(3))))
-
-    # 「12月12号」「十二月十二日」「12月12」（中文口语最常见的说法）。
-    # 缺这一段时，用户说了日期却被当成没说 → 摘要里仍显示「今天（默认）」。
-    m = re.search(r"(\d{1,2}|[一二三四五六七八九十]{1,3})\s*月\s*"
-                  r"(\d{1,2}|[一二三四五六七八九十]{1,3})\s*[日号]?", text)
-    if m:
-        mo, day = _cn_int(m.group(1)), _cn_int(m.group(2))
-        if mo and day:
-            hit = month_day(mo, day)
-            if hit:
-                return hit
-
-    # 「下月5号」「下个月5号」
-    m = re.search(r"下(?:个)?月\s*(\d{1,2}|[一二三四五六七八九十]{1,3})\s*[日号]", text)
-    if m:
-        day = _cn_int(m.group(1))
-        if day:
-            hit = month_day(0, day, next_month=True)
-            if hit:
-                return hit
-    return None
 
 
-#: 中文数字小时（含 11~23 的组合形式）。「九点」「十点半」「下午三点」都是口语常态。
-_CN_HOUR = {
-    "零": 0, "一": 1, "两": 2, "二": 2, "三": 3, "四": 4, "五": 5, "六": 6,
-    "七": 7, "八": 8, "九": 9, "十": 10, "十一": 11, "十二": 12,
-    "二十": 20, "二十一": 21, "二十二": 22, "二十三": 23,
-}
-
-#: 时段前缀（决定下午/晚上要不要 +12）
-_HOUR_RE = re.compile(
-    r"(上午|早上|早晨|中午|下午|晚上|傍晚)?\s*"
-    r"(\d{1,2}|[一二两三四五六七八九十]{1,3})\s*[点點时時]"
-    r"(\s*半|\s*(\d{1,2})\s*分?)?"
-)
 
 
-def _extract_hour(text: str) -> tuple[int, int] | None:
-    """从文本里解析出发时刻 → (时, 分)；没提到具体时刻返回 None。
-
-    为什么不用 `\\d` 一个正则了事：中文用户说「九点出发」，数字是**汉字**。
-    旧实现只认阿拉伯数字，于是这句话被当成「没说时间」，继续追问「几点出发」。
-    """
-    m = _HOUR_RE.search(text or "")
-    if not m:
-        return None
-    raw = m.group(2)
-    h = int(raw) if raw.isdigit() else _CN_HOUR.get(raw)
-    if h is None:
-        return None
-    minute = 0
-    if m.group(3):
-        minute = 30 if "半" in m.group(3) else int(m.group(4) or 0)
-    part = m.group(1) or ""
-    if part in ("下午", "晚上", "傍晚") and h < 12:
-        h += 12
-    if not (0 <= h <= 23 and 0 <= minute <= 59):
-        return None
-    return h, minute
 
 
-#: 「还要补充」语境下切开用户句子的分隔符（意愿词也算切分点）
-_SUPPLEMENT_SPLIT = re.compile(
-    r"我还?想(?:去|加|看)|想(?:去|加|看)|再去|加个|顺便|再去|和|跟|还有|、|，|。|！|\s"
-)
-
-#: 地名里通用、不能当检索词的尾巴（「芦笛景区」→「芦笛」）——
-#: 不剥的话「景区」两个字会命中库里所有景点，全被锁成必去。
-_SUPPLEMENT_SUFFIXES = ("风景名胜区", "风景旅游区", "生态旅游区", "旅游度假区", "风景区", "旅游区", "景区")
 
 
-def _find_supplement_pois(db: Any, text: str, cities: list[str] | None) -> list[tuple[int, str]]:
-    """确认卡补充语境下，从用户句子里认出库内景点 → [(poi_id, 简名)]。
-
-    为什么不用 LLM：这是「补充想去的景点」，关键词命中即正确，LLM 反而
-    会把整句意译丢掉细节；也不需要坐标——锁 id 就够了。
-
-    匹配策略：目的地城市的 active 景点做**包含匹配**（台账全名如
-    「桂林市芦笛景区」，用户说「芦笛景区」/「芦笛」都该命中）。
-    检索词剥掉通用后缀防止「景区」全库命中。命中数截断 5，防整句
-    误匹配把半个城市的景点都锁进去。db 为 None（部分单测桩）返回空。
-    """
-    if db is None:
-        return []
-    tokens: list[str] = []
-    _stripped_tokens: list[str] = []
-    for tok in _SUPPLEMENT_SPLIT.split(text or ""):
-        tok = tok.strip()
-        if len(tok) < 2 or re.fullmatch(r"[了的话吧呢啊哦呦]+", tok):
-            continue
-        for suf in _SUPPLEMENT_SUFFIXES:
-            if tok.endswith(suf) and len(tok) - len(suf) >= 2:
-                if tok[: -len(suf)] not in _stripped_tokens:
-                    _stripped_tokens.append(tok[: -len(suf)])
-                break
-        if tok and tok not in tokens:
-            tokens.append(tok)
-    if not tokens:
-        return []
-    # 两级匹配：先按**带后缀的原词**精确匹配（「芦笛景区」不会误中「芦笛岩」），
-    # 一条都没中再降级用剥后缀的短词（「芦笛」）——避免「景区」通配全库。
-    from app.models import Poi
-
-    q = db.query(Poi).filter(Poi.category == "scenic", Poi.status == "active")
-    if cities:
-        q = q.filter(Poi.city.in_(cities))
-    pois = q.all()
-
-    def _scan(cands: list[str]) -> list[tuple[int, str]]:
-        out: list[tuple[int, str]] = []
-        for p in pois:
-            nm = p.name_zh or ""
-            if any(tok in nm for tok in cands):
-                out.append((int(p.id), nm))
-                if len(out) >= 5:
-                    break
-        return out
-
-    hits = _scan(tokens)
-    if hits:
-        return hits
-    stripped_tokens = [tok for tok in _stripped_tokens]
-    return _scan(stripped_tokens) if stripped_tokens else []
 
 
-def extract_slots_rules(text: str, base: SlotsIn, db: Session) -> tuple[SlotsIn, bool]:
-    """规则抽取（正则 + 词典），作为 LLM 结构化输出失败时的兜底（§5.7）。"""
-    s = base.model_copy(deep=True)
-    t = text.lower()
-    understood = False
-
-    m = re.search(r"([一两二三四五\d])\s*天(?!\s*[后後])", t) or re.search(r"(\d+|one|two|three|four|five)\s*day", t) \
-        or re.search(r"(\d+|một|hai|ba|bốn|năm)\s*ngày", t) or re.search(r"(\d+)\s*วัน", t)
-    if m:
-        raw = m.group(1)
-        n = _CN_NUM.get(raw) or _EN_NUM.get(raw) or _VI_NUM.get(raw)
-        if n is None and raw.isdigit():
-            n = int(raw)
-        if n and 1 <= n <= 5:
-            s.days = n
-            understood = True
-    if re.search(r"两天一晚|hai ngày một đêm|two days one night", t):
-        s.days = 2
-        understood = True
-
-    # 预算：允许「预算改成/调整到/降到/是 500」这类中间动词，
-    # 否则用户改口说「预算改成 500」时抽不到（实测漏抽）。
-    m = re.search(r"预算[^\d一两二三四五六七八九]{0,6}(\d+|[一两二三四五六七八九][百千])", t) \
-        or re.search(r"budget[^\d]{0,12}(\d+)", t) \
-        or re.search(r"ngân sách[^\d]{0,12}(\d+)", t) \
-        or re.search(r"งบประมาณ[^\d]{0,12}(\d+)", t) \
-        or re.search(r"(\d+)\s*(?:元|块|rmb|cny)", t)
-    if m:
-        raw = m.group(1)
-        n = _CN_MONEY.get(raw) or (int(raw) if raw.isdigit() else None)
-        if n is not None:
-            s.budget_cny = float(n)
-            understood = True
-
-    if re.search(r"父母|爸妈|爹妈|双亲|岳父|公婆", t):
-        # 「带父母」= 两位老人。此前只把父母算成 1 位，行程按 1 位老人算体力与餐位，
-        # 用户看到「老人 1 位」会认为没听懂。
-        s.party.elders = max(2, s.party.elders)
-        understood = True
-    elif re.search(r"带老人|老人|elder|senior|người già|ผู้สูงอายุ", t):
-        s.party.elders = max(1, s.party.elders)
-        understood = True
-    if re.search(r"小孩|孩子|child|kid|trẻ em|เด็ก", t):
-        s.party.children = max(1, s.party.children)
-        understood = True
-    if re.search(r"两个人|两人|2人|couple|two of us|hai người|สองคน", t):
-        s.party.adults = 2
-        understood = True
-    if re.search(r"一个人|独自|solo|alone|một mình|คนเดียว", t):
-        s.party.adults = 1
-        understood = True
-    if re.search(r"一家人|family|gia đình|ครอบครัว", t):
-        s.party.adults = 2
-        s.party.children = max(1, s.party.children)
-        understood = True
-
-    # 通用「N 个大人 / N 位成人 / N 个人」：此前只认「两个人」这类固定说法，
-    # 「2个大人」抽不出来 → 追问卡在 party 上反复问（实测）。
-    # 只解析成人数；老人/孩子由上方的关键词单独处理。
-    m_adults = (
-        re.search(r"([一两二三四五六七八九十\d])\s*(?:个|位|名)?\s*(?:成人|大人)", t)
-        or re.search(r"(\d+|one|two|three|four|five|six)\s*(?:adult|adults|people|person)", t)
-        or re.search(r"(\d+|một|hai|ba|bốn|năm)\s*(?:người lớn|người)", t)
-        or re.search(r"(\d+)\s*(?:ผู้ใหญ่|คน)", t)
-    )
-    if m_adults:
-        raw = m_adults.group(1)
-        n = _CN_NUM.get(raw) or _EN_NUM.get(raw) or _VI_NUM.get(raw)
-        if n is None and raw.isdigit():
-            n = int(raw)
-        if n and 1 <= n <= 20:
-            s.party.adults = n
-            understood = True
-
-    if re.search(r"不吃辣|不喜欢吃辣|不喜欢辣|怕辣|忌辣|不要辣|no spicy|không ăn cay|ไม่เผ็ด|ไม่กินเผ็ด", t):
-        if "no_spicy" not in s.diet:
-            s.diet.append("no_spicy")
-        understood = True
-    # 菜系/口味排除：「不喜欢东北口味」「不吃羊肉」。正面偏好（meal_pref）与
-    # 排除（diet）相互独立；**只有排除也算回答**——否则问用餐偏好时用户只说
-    # 排除词会被再问一遍，第 3 次静默跳过、答案直接丢（实测「不喜欢东北口味」）。
-    for word, code in _CUISINE_DIET:
-        # [^，。,]{0,2}：容忍「不喜欢**吃**羊肉」这类中间垫字
-        if re.search(rf"(?:不喜欢|不想吃|不吃|别推荐|不要|避开|避免|排除)[^，。,]{{0,2}}{word}", t):
-            if code not in s.diet:
-                s.diet.append(code)
-            understood = True
-    if re.search(r"清真|halal", t):
-        if "halal" not in s.diet:
-            s.diet.append("halal")
-        understood = True
-    if re.search(r"素食|vegetarian|ăn chay|มังสวิรัติ", t):
-        if "vegetarian" not in s.diet:
-            s.diet.append("vegetarian")
-        understood = True
-
-    if re.search(r"山水|自然|nature|thiên nhiên|ธรรมชาติ|phong cảnh", t):
-        if "nature" not in s.interests:
-            s.interests.append("nature")
-        understood = True
-    if re.search(r"美食|小吃|food|ẩm thực|อาหาร|ăn uống", t):
-        if "local_food" not in s.interests:
-            s.interests.append("local_food")
-        understood = True
-    if re.search(r"古镇|文化|culture|văn hóa|วัฒนธรรม|cổ trấn", t):
-        if "culture" not in s.interests:
-            s.interests.append("culture")
-        understood = True
-
-    if re.search(r"特种兵|intensive|dày đặc|อัดแน่น", t):
-        s.rhythm = "intensive"
-        understood = True
-    if re.search(r"休闲|慢慢|relaxed|thư giãn|từ từ|สบาย", t):
-        s.rhythm = "relaxed"
-        understood = True
-
-    # 出发地解析（两级，都不猜）
-    # ------------------------------------------------------------------
-    # 1) **城市中心**优先：用户说「桂林」「从桂林出发」→ 用该市地理中心作出发点。
-    #    这是主要路径：出发地不再弹候选卡（用户反馈"这么多景点让用户选择"），
-    #    改为直接问、用户打字答城市名。
-    # 2) 城市匹配不到时，才按 POI 名精确匹配（用户明确说了某个景区/站点，
-    #    如「从桂林北站出发」）。
-    #
-    # 绝不按常见名称兜底猜：origin 错会让首段耗时、末班值、预算全部错位，
-    # 而校验器会用同一个错误值校验通过（自洽但错误）——设计文档 §5.4 明令禁止默认值。
-    # 两级都识别不到就留空，由 slot_policy 判为缺失并继续追问。
-    if s.origin is None:
-        hit = slot_policy.city_origin(text)
-        if hit is not None:
-            city_cn, lat, lng, label = hit
-            s.origin = OriginIn(name=label, name_zh=label, lat=lat, lng=lng, poi_id=None)
-            understood = True
-            # 城市名同时作为目的地候选（用户说「去桂林」时二者一致）
-            if not s.destination:
-                s.destination = [city_cn]
-                s.max_cities = 1
-        else:
-            for m in re.finditer(r"从(.{2,12}?)(?:出发|走|启程)", text):
-                poi = get_poi(db, name=m.group(1))
-                if poi:
-                    s.origin = OriginIn(name=poi["name_zh"], name_zh=poi["name_zh"],
-                                        lat=poi["lat"], lng=poi["lng"], poi_id=poi["id"])
-                    understood = True
-                    break
-
-    if re.search(r"日出|sunrise|bình minh|พระอาทิตย์ขึ้น", t):
-        if "sunrise_special" not in s.opt_in:
-            s.opt_in.append("sunrise_special")
-        understood = True
-
-    # 时间：「9点」「九点」「九点半」「下午三点」都要认。
-    # 中文数字此前完全不支持——用户说「每天早上九点出发」被当成没说过，
-    # 于是继续追问「几点出发」（实测）。这是最典型的「它听不懂我说话」。
-    hour_min = _extract_hour(text)
-    if hour_min is not None:
-        h, minute = hour_min
-        s.start_time = f"{h:02d}:{minute:02d}"
-        understood = True
-    else:
-        m = re.search(r"(\d{1,2})\s*(am|pm)", t)
-        if m:
-            h = int(m.group(1))
-            if m.group(2) == "pm" and h < 12:
-                h += 12
-            if m.group(2) == "am" and h == 12:
-                h = 0
-            if 0 <= h <= 23:
-                s.start_time = f"{h:02d}:00"
-                understood = True
-
-    start_date = _extract_start_date(text)
-    if start_date:
-        s.start_date = start_date
-        understood = True
-
-    # 目的地（多城）：用户答「桂林」「南宁市」这类城市名时直接写入。
-    # 之前规则抽取完全没有 destination，导致快路径下用户答了城市也识别不到，
-    # 只能反复追问同一项（实测：答「桂林市」后仍在问目的地）。
-    if not s.destination:
-        found = [cn for _code, cn in slot_policy.CITY_CHOICES if cn in text or cn[:2] in text]
-        if found:
-            s.destination = found[:3]
-            s.max_cities = max(1, min(3, len(s.destination)))
-            understood = True
-
-    # 住宿区域：用户答「阳朔县」「桂林市区」「兴坪」等，直接写入。
-    # 不补这段的话，用户答了区域仍会被反复追问同一项（实测卡在 lodging_area）。
-    #
-    # 边界：**只在文本里出现"住宿/住/酒店"等信号、或整句就是区域名时才算**。
-    # 否则用户说「桂林」（出发地）会被误判成「桂林市区」（住宿区域），
-    # 导致住宿区域被静默填上、用户根本没被问过（实测发生过）。
-    if not s.lodging_area:
-        explicit_lodging = re.search(r"住|酒店|宾馆|民宿|落脚|过夜", text) is not None
-        stripped = text.strip()
-
-        def _area_hit(area: str) -> bool:
-            """文本是否指向这个住宿区域（支持「阳朔」↔「阳朔县」双向）。"""
-            base = area
-            for suf in ("县", "市", "区", "镇"):
-                if base.endswith(suf) and len(base) > len(suf):
-                    base = base[: -len(suf)]
-            # 区域全名或去掉行政后缀的核心名出现即算命中
-            return area in stripped or (len(base) >= 2 and base in stripped)
-
-        for area in slot_policy.LODGING_AREAS:
-            # 整句就是区域名（「阳朔县」「兴坪」）→ 视为答住宿
-            if _area_hit(area) and len(stripped) <= len(area) + 3:
-                s.lodging_area = area
-                understood = True
-                break
-            # 有住宿信号且文本里提到该区域（「住在阳朔」「阳朔的酒店」）→ 才写入
-            if explicit_lodging and _area_hit(area):
-                s.lodging_area = area
-                understood = True
-                break
-
-    # 用餐偏好：用户答「想吃本地菜」「清淡点」「带孩子」等，映射到合法枚举。
-    # 维护纪律（语义归一层 §④）：正反语义必须**成对登记**——
-    # 「不吃辣」登记了而「喜欢吃辣」没登记，就是下一个死循环（实测：爱吃辣连问两遍）。
-    if not s.meal_pref:
-        _MEAL_HINTS: tuple[tuple[str, str], ...] = (
-            ("本地|特色|当地|招牌", "local"),
-            # 偏好侧（辣）与忌口侧（不辣）语义相反，模式必须互不重叠：
-            # 「不吃辣」含「辣」字，spicy 模式不能裸写「辣」，要写完整偏好短语。
-            ("喜欢吃辣|爱吃辣|无辣不欢|能吃辣|嗜辣|辣一点|重口|偏辣", "spicy"),
-            # 「不吃辣」是问用餐偏好时最常见的回答，但它同时落在 diet（忌口）里——
-            # 不映射进 meal_pref 的话，用户答了照样再问一遍（实测死循环）。
-            ("不吃辣|不要辣|不辣|忌口|微辣|清汤", "light"),
-            ("清淡|少油|简单|素净", "light"),
-            ("孩子|小孩|儿童|亲子", "kids_friendly"),
-            ("快|不排队|不想排队|排队|随便吃|赶时间", "quick"),
-        )
-        picked = [code for pat, code in _MEAL_HINTS if re.search(pat, text)]
-        if picked:
-            s.meal_pref = picked[:2]
-            understood = True
-
-    return s, understood
 
 
-#: 各追问项允许的「裸数字」量词后缀（可以没有，例如只回「3」）。
-_BARE_ANSWER_UNITS: dict[str, str] = {
-    "days": r"(?:天|日|days?|ngày|วัน)",
-    "party": r"(?:个|位|名)?\s*(?:人|people|person)?",
-    "budget_cny": r"(?:元|块|rmb|cny)",
-    "start_time": r"(?:点|时)",
-}
 
 
-def apply_bare_answer(slots: SlotsIn, text: str, pending: str | None) -> bool:
-    """用户只回了一个裸数字时，按**当前追问项**写入槽位，返回是否命中。
 
-    为什么需要：`extract_slots_rules` 只认带量词的说法（「3 天」「2 个人」）。
-    用户看到「打算玩几天？」直接回「3」时一条规则都命中不了 → 判成
-    「理解可能不准」→ 原样再问一遍，形成死循环（实测截图）。
-    追问项是已知上下文，裸数字在这里没有歧义，可以安全归属。
-    """
-    if not pending or pending not in _BARE_ANSWER_UNITS:
-        return False
-    m = re.fullmatch(
-        rf"\s*([0-9]+|[一两二三四五六七八九十]+)\s*{_BARE_ANSWER_UNITS[pending]}?\s*",
-        text or "",
-        re.IGNORECASE,
-    )
-    if not m:
-        return False
-    raw = m.group(1)
-    n = _CN_NUM.get(raw)
-    if n is None and raw.isdigit():
-        n = int(raw)
-    if n is None:
-        return False
-    if pending == "days" and 1 <= n <= 30:
-        slots.days = n
-        return True
-    if pending == "party" and 1 <= n <= 20:
-        slots.party.adults = n
-        return True
-    if pending == "budget_cny" and n > 0:
-        slots.budget_cny = float(n)
-        return True
-    if pending == "start_time" and 0 <= n <= 23:
-        slots.start_time = f"{n:02d}:00"
-        return True
-    return False
+
 
 
 # 当前 FSM 实例上下文：让模块级 _extract_with_llm 保持三参数签名（测试可直接 monkeypatch），
@@ -584,41 +135,9 @@ class Extraction:
     confidence: dict[str, float]
 
 
-#: 快速通道允许的最大输入长度。用户答追问通常是「两天」「4 个人」「早上 9 点」这种短句；
-#: 超过这个长度说明是在描述需求（含多个字段、可能有歧义），必须走 LLM。
-_FASTPATH_MAX_CHARS = 24
-
-#: 首轮也走规则的最大长度。首句需求（「从桂林出发去阳朔玩两天，2个大人」）往往
-#: 在 40 字内且字段格式固定，规则抽取足够；超过则交给 LLM。
-_FASTPATH_FIRST_MAX_CHARS = 40
 
 
-def _looks_like_slot_answer(text: str, pending: str | None) -> bool:
-    """这句话能否用规则抽取代替 LLM。
 
-    为什么需要：LLM 抽取实测 **10-13 秒/次**（`glm-4-flash` + 7k 字符 prompt 的
-    固有延迟，最小请求基线仅 0.75s，说明慢在 prompt 处理），而规则抽取 **<1 毫秒**。
-
-    两种命中场景：
-    1. **答追问**（`pending` 非空）：用户答「两天」「2 个人」「早上 9 点」，格式固定；
-    2. **首轮短需求**（`pending` 为空）：如「从桂林出发去阳朔玩两天，2个大人」，
-       规则能覆盖天数/人数/预算/出发地，且不超过 `_FASTPATH_FIRST_MAX_CHARS`。
-
-    全部满足才走快路径，否则交给 LLM：
-    - 文本不为空且不超长；
-    - 不含「从…出发」时仍可走规则（origin 由规则里的 get_poi 解析）；
-    - 不含改需求信号（「还有」「另外」「改成」「重新」等），那需要理解上下文。
-    """
-    t = (text or "").strip()
-    if not t:
-        return False
-    limit = _FASTPATH_MAX_CHARS if pending else _FASTPATH_FIRST_MAX_CHARS
-    if len(t) > limit:
-        return False
-    # 改需求/追加信息的信号 → 需要 LLM 理解上下文
-    if re.search(r"还有|另外|改成|改到|重新|换个|不过|但是|顺便", t):
-        return False
-    return True
 
 
 async def _extract_with_llm(text: str, base: SlotsIn, locale: str) -> SlotsIn | None:
@@ -720,16 +239,6 @@ class _LightSnapshot:
     slots: dict
 
 
-def _city_options() -> list[dict]:
-    """**已废弃（保留仅为兼容旧测试/外部引用）**：城市追问不再给按钮。
-
-    为什么去掉按钮：14 个城市按钮把「自由说话」引导成「必须点一个」，
-    用户实测反馈正是「无法沟通，必须固定选项才懂」。城市名从自由文本识别
-    （`slot_policy.city_origin` + `place_aliases`）已经足够，问句保留即可。
-
-    新代码请直接写 `options: []`。
-    """
-    return []
 
 
 # ---------------- 状态机 ----------------
@@ -1141,8 +650,8 @@ class AgentFSM:
             return
         _cn, lat, lng, label = place
         raw = getattr(self.conv, "slots", None)
-        if not isinstance(raw, dict):
-            raw = {}
+        # 必须复制：直接引用 conv.slots 再原地改，SQLAlchemy 追踪不到（JSONB 非 MutableDict）
+        raw = dict(raw) if isinstance(raw, dict) else {}
         raw["origin"] = {"name": label, "name_zh": label,
                          "lat": lat, "lng": lng, "poi_id": None}
         confirmed = {str(x) for x in (raw.get("_confirmed") or [])}
@@ -1162,8 +671,8 @@ class AgentFSM:
         if target is None and not participants:
             return
         raw = getattr(self.conv, "slots", None)
-        if not isinstance(raw, dict):
-            raw = {}
+        # 必须复制：JSONB 列追踪不到原地修改（见 _patch_slots 说明）
+        raw = dict(raw) if isinstance(raw, dict) else {}
         confirmed = {str(x) for x in (raw.get("_confirmed") or [])}
         update: dict = {}
 
@@ -1307,6 +816,36 @@ class AgentFSM:
 
         if input.get("choice"):
             # 已用选择器作答，清掉「等待裸数字归属」的上下文，避免下一句自由输入被误判。
+            # ---- 写操作确认闸门（产品化改造 任务4）----
+            # 用户点的是 diff 卡上的「确认应用」/「取消」时，先走闸门：
+            # 确认才执行暂存的写操作，取消则丢弃；token 不匹配（点了旧卡）拒绝。
+            _gate_action, _gate_pending = "none", None
+            try:
+                from app.agent import confirm_gate
+
+                _gate_action, _gate_pending = confirm_gate.resolve_choice(
+                    input["choice"], self.conv)
+            except Exception as exc:
+                logger.warning("confirm_gate_resolve_failed",
+                               extra={"extra_fields": {"err": str(exc)}})
+            if _gate_action != "none":
+                async for ev in self._apply_confirmed_change(_gate_action, _gate_pending):
+                    yield ev
+                return
+            # ---- 偏好建议采纳/忽略（产品化改造 任务5）----
+            _sug_action, _sug_value = "none", ""
+            try:
+                from app.agent import memory_suggest
+
+                _sug_action, _sug_value = memory_suggest.parse_suggestion_from_choice(
+                    input["choice"])
+            except Exception as exc:
+                logger.warning("memory_suggest_parse_failed",
+                               extra={"extra_fields": {"err": str(exc)}})
+            if _sug_action != "none":
+                async for ev in self._apply_memory_suggestion(_sug_action, _sug_value):
+                    yield ev
+                return
             self._clear_awaiting_ask()
             async for ev in self._apply_choice_and_continue(input["choice"]):
                 yield ev
@@ -1332,9 +871,19 @@ class AgentFSM:
         self._last_ask_slot = self._pending_ask_slot()
         # 确认卡的**文本**回答：点按钮走 choice，打字「就按这个生成」走这里。
         # 旧实现只会把它当普通文本再抽一遍槽位 →「理解可能不准」+ 确认卡复读（实测）。
-        if self._pending_ask_slot() in ("confirm", "add_more"):
+        #
+        # **2026-12-20 扩展**：不只 confirm/add_more，**任何附加项追问**（meal_pref /
+        # lodging_area / start_time …）下用户说「就按这个生成」都应直接生成。
+        # 原先只在 confirm/add_more 生效，实测「meal_pref 追问时答『就按这个生成』」
+        # 被判成"没听懂"再问一遍，用户无法脱身——而附加项本来就是「可跳过」的，
+        # 用户明确要求生成时继续追问他就是骚扰。
+        _pending_now = self._pending_ask_slot()
+        if _pending_now in ("confirm", "add_more") or _pending_now in slot_policy.ASKABLE_EXTRA:
             if re.search(r"就按这个|按这个生成|直接生成|生成吧|开始生成|可以生成|就这么排|确定|确认|可以了|没问题", text):
                 self._clear_awaiting_ask()
+                # 附加项：先按默认值补齐，再进确认/生成（与「先用默认」同一条路）
+                if _pending_now in slot_policy.ASSUMED_EXTRA:
+                    self._mark_assumed(_pending_now)
                 async for ev in self._continue_after_slots(force=True):
                     yield ev
                 return
@@ -1424,6 +973,27 @@ class AgentFSM:
                     yield ev
                 return
 
+            # 「我该准备什么」类问题必须走**问答轨**（产品化改造 任务2）。
+            # 实测缺陷1：这类话 IntentRouter 判成 general_chat 且 kind 为空，
+            #   于是掉进规划流程 → 被依赖追问闸门拦去问"老人能走多远"。
+            # 实测缺陷2：「去桂林玩要准备什么」被判成 travel_chat，走的是
+            #   `_run_travel_chat`（不查台账、不预取），答案零出处。
+            # 两者都要拉到 `_run_qa`——只有它带 `prefetch_prep_facts`。
+            from app.agent.qa_graph import is_preparation_question
+
+            if is_preparation_question(text):
+                async for ev in self._run_qa(text, _early_intent):
+                    yield ev
+                return
+
+        # ---- 依赖追问（产品化改造 任务3）----
+        # 位置很关键：必须放在**行程对象决策之后**（下面 trip 分支会把地名写进
+        # destination），否则"带老人去桂林玩两天"会被闸门先拦下来问行动能力，
+        # 目的地反而没落库（实测回归）。这里只拦"确实缺到会改变结果"的情况。
+        # 纪律：能从槽位或记忆推断的不问；已在等同一项的不重复问。
+        #
+        # 注意：闸门自身只对**纯规划意图**生效——问答轨已在上面短路，不会走到这里。
+
         # 意图路由（落地设计 §5）：拒绝词结算优先，作废上轮待确认任务
         # ---- 行程对象决策（移植 DSA 子句级四态）----
         # 必须在 IntentRouter.declined **之前**判：整句拒绝会把
@@ -1481,6 +1051,15 @@ class AgentFSM:
             yield self._ev("done", {"message_id": 0, "latency_ms": 0,
                                     "awaiting_user": False, "settled": "declined"})
             return
+
+        # ---- 写操作发起：先出 diff 卡，确认后才改（产品化改造 任务4）----
+        # 用户说「改成两天」「加个芦笛景区」这类**会改变已有行程**的话时，
+        # 不直接重排落库，而是先算一遍预览 → 出 diff 卡 → 等用户点确认。
+        # 只在「已有行程 + 明确的调整意图」时触发，避免打断正常排程。
+        if intent.intent == "itinerary_adjust" or self._looks_like_replan(text):
+            async for ev in self._propose_replan(text):
+                yield ev
+                return
 
         # 话题边界（语义归一层 规范 B）：三类跑题短路返回。
         # 不走抽取、不走 _ask_or_wait 的轮次计数、不动 slots——否则问一句
@@ -1554,8 +1133,16 @@ class AgentFSM:
         # 「上一轮在等哪个槽位」必须在抽取**之前**读出来：`_clear_awaiting_ask()` 会清掉它。
         awaiting_slot = self._pending_ask_slot()
         slots, provided = await self._extract(text, base, declared)
-        # 抽取已完成，上一轮的"待答槽位"标记到此失效（无论成功与否）
-        self._clear_awaiting_ask()
+        # 抽取已完成。**不要无条件清 awaiting**（2026-12-20 修真实死循环）：
+        # 原先这里立刻 `_clear_awaiting_ask()`，导致下一轮 `_pending_ask_slot()`
+        # 返回 None → `apply_bare_answer` 不被调用 → `provided` 为空 →
+        # `start_time` 永远进不了 confirmed → 同一个「几点出发？」被无限重复。
+        # 实测连续 3 次回答「09:00」都在追问同一句。
+        #
+        # 现在的规则：**只有本轮真的落定了该槽位才清**；没落定就留着，
+        # 让下一轮仍能识别"用户还在回答这一项"。
+        if awaiting_slot and (provided & {awaiting_slot}):
+            self._clear_awaiting_ask()
         # 用户只是在应答（「是的 / 好的 / 先用默认」）时，抽取本来就抽不出字段——
         # 这不是"没听懂"，不该弹「理解可能不准」的警告（截图里那条黄条就是这么来的）。
         plain_agreement = slot_policy.is_agreement(text)
@@ -1630,6 +1217,23 @@ class AgentFSM:
         # assumed：本次结果用到了哪些默认值（前端据此标注「按默认假设生成」）
         assumed = slot_policy.assumed_slots(slots, confirmed, assumed=self._assumed())
 
+        # ---- 依赖追问闸门（产品化改造 任务3）----
+        # 位置：槽位抽取与合并**之后**、追问/确认之前。
+        # 为什么必须在这里：抽取前判断会漏掉本轮刚抽出的字段（实测：
+        # "带老人去阳朔两天，预算三百"被闸门先拦去问行动能力，days 没落库）。
+        # 现在槽位已完整，"带老人"这类缺行动能力的情况才被准确识别。
+        #
+        # **注意 `emitted` 的写法**：不能写成
+        #     async for ev in ...: yield ev; return
+        # ——那会在**第一个事件后就 return**，`ask` 后面的 `done` 永远发不出去，
+        # 前端会卡在流式状态（e2e 实测发现）。必须遍历完再决定是否短路。
+        _clarified = False
+        async for ev in self._clarify_before_plan(text, slots=slots):
+            _clarified = True
+            yield ev
+        if _clarified:
+            return
+
         if missing:
             # 信息不完整（含 start_time 这类附加追问项）：只追问，**不发 slots 需求卡**。
             # 需求卡是「确认」用的，每轮都弹会让用户觉得被反复打断（本次改造的核心）。
@@ -1644,6 +1248,244 @@ class AgentFSM:
         yield self._ev("slots", {"slots": slots.model_dump(), "missing": [], "assumed": assumed})
         async for ev in self._confirm_or_add(slots):
             yield ev
+
+    def _looks_like_replan(self, text: str) -> bool:
+        """是否是"要改已有行程"的说法（确定性判定，不调 LLM）。
+
+        只认明确的调整句式；拿不准一律 False（交给正常排程，不误拦）。
+        """
+        src = (text or "").strip()
+        if not src:
+            return False
+        patterns = (
+            r"改成?\s*[一二两三四五六七八九十\d]+\s*天",
+            r"[一二两三四五六七八九十\d]+\s*天\s*(改|换)",
+            r"加(个|一个|上)?\s*\S{2,10}",
+            r"去掉\s*\S{2,10}",
+            r"删(掉|除)?\s*\S{2,10}",
+            r"换(个|一个|成)\s*\S{2,10}",
+            r"不要\s*\S{2,10}(了)?",
+            r"多(加|排)\s*\S{0,10}",
+            r"少(排|去)\s*\S{0,10}",
+        )
+        return any(re.search(p, src) for p in patterns)
+
+    async def _propose_replan(self, text: str) -> AsyncIterator[dict]:
+        """发起一次写操作：算预览 → 出 diff 卡 → 等确认（任务4）。
+
+        **不写库**：只把变更暂存进会话保留键，并把 diff 作为 `ask` 事件下发。
+        用户点「确认应用」才真正执行（见 `_apply_confirmed_change`）。
+        """
+        from app.agent import confirm_gate
+        from app.models import Itinerary
+        from app.services import itinerary as svc
+
+        if self.db is None:
+            # 无 DB（测试/降级）：不发起重排，静默放行交给正常排程。
+            # 发 error 会打断正常流程，比"不处理"更糟。
+            return
+        it = (self.db.query(Itinerary)
+              .filter(Itinerary.conversation_id == self.conv.id)
+              .order_by(Itinerary.id.desc()).first())
+        if it is None:
+            # 还没有行程：这不是"调整"，按正常排程继续
+            return
+        change, day_index = self._parse_replan_change(text, it)
+        if change is None:
+            return
+        yield self._state_ev("SOLVE")
+        try:
+            result = await anyio.to_thread.run_sync(
+                functools.partial(svc.replan_structural, self.db, it, change, day_index))
+        except Exception as exc:
+            logger.warning("replan_preview_failed",
+                           extra={"extra_fields": {"err": str(exc)}})
+            yield self._ev("error", {"code": "INFEASIBLE", "message": "这次调整排不出可行方案"})
+            yield self._ev("done", {"message_id": 0, "latency_ms": 0, "awaiting_user": True})
+            return
+        if "error" in result:
+            yield self._ev("warning", {
+                "code": str(result.get("error")),
+                "message": templates.render("warn.solver_error", self.locale), "refs": []})
+            yield self._ev("done", {"message_id": 0, "latency_ms": 0, "awaiting_user": True})
+            return
+        # 预览成功：暂存变更 + 出 diff 卡（**此时数据库一行没改**）
+        pending = confirm_gate.PendingChange(
+            token=confirm_gate.new_token(),
+            change=change, day_index=day_index,
+            created_at=time.time(),
+            summary={"diff": confirm_gate.build_diff(it.plan_json or {}, result.get("plan") or {})},
+        )
+        confirm_gate.save_pending(self.conv, pending)
+        self._save_awaiting_ask(confirm_gate.CONFIRM_REPLAN_SLOT)
+        self.runner.trace.record_tool(ToolResult(
+            name="replan_preview", status="ok",
+            data={"change": change, "day_index": day_index,
+                  "token": pending.token}))
+        yield self._ev("ask", confirm_gate.build_confirm_payload(pending, locale=self.locale))
+        yield self._ev("done", {"message_id": 0, "latency_ms": 0, "awaiting_user": True})
+
+    def _parse_replan_change(self, text: str, itinerary) -> tuple[dict | None, int]:
+        """把用户原话解析成结构化 change（解析不出返回 (None, 1)）。
+
+        只处理**确定性可解析**的几类：改天数 / 加某个已识别景点 / 去掉某个景点。
+        解析不出就让调用方按正常排程继续（不猜）。
+        """
+        src = (text or "").strip()
+        # 改天数
+        m = re.search(r"(?:改成|改|变成|换成)\s*([一二两三四五六七八九十\d]+)\s*天", src)
+        if not m:
+            m = re.search(r"([一二两三四五六七八九十\d]+)\s*天\s*(?:吧|好了|就行)?$", src)
+        if m:
+            raw = m.group(1)
+            days = _cn_int(raw)
+            if days and 1 <= days <= 5:
+                return {"type": "change_days", "days": days}, 1
+        # 加/换某个景点：用台账里能精确解析的名字
+        from app.agent.tools import get_poi
+
+        for verb_pat, ctype in ((r"(?:加|增加|还想|顺便|再去)\s*(\S{2,12})", "add_poi"),
+                                (r"(?:去掉|删掉|不要)\s*(\S{2,12})", "remove_poi")):
+            m = re.search(verb_pat, src)
+            if not m:
+                continue
+            name = re.sub(r"(吧|了|呢|吗|。|，|,)$", "", m.group(1)).strip()
+            poi = get_poi(self.db, name=name) if name else None
+            if poi is None:
+                continue
+            return {"type": ctype, "poi_id": int(poi["id"])}, 1
+        return None, 1
+
+    async def _apply_memory_suggestion(self, action: str, value: str) -> AsyncIterator[dict]:
+        """处理用户对偏好建议的采纳/忽略（产品化改造 任务5 第 2、4 条）。
+
+        - `adopt`：写记忆（唯一写入口），并回一句确认；
+        - `ignore`：什么都不写，回一句"这次不记"；
+        - 伪造的 value（不在 SUGGESTIONS 里）一律拒绝——不采信前端传来的 kind/scope。
+        """
+        from app.agent import memory_suggest
+
+        suggestion = memory_suggest.suggestion_by_value(value)
+        if suggestion is None:
+            yield self._ev("error", {"code": "VALIDATION_ERROR", "message": "建议已失效"})
+            return
+        if action == "adopt":
+            if self.user_id is None:
+                # 匿名会话没有长期记忆：如实说明，不假装记住了
+                yield self._ev("explain_delta", {
+                    "text": templates.render("suggest.ignored", self.locale)})
+                yield self._ev("done", {"message_id": 0, "latency_ms": 0,
+                                        "awaiting_user": True})
+                return
+            try:
+                memory_suggest.adopt_suggestion(self.db, self.user_id, suggestion)
+                self.runner.trace.record_tool(ToolResult(
+                    name="memory_suggestion_adopted", status="ok",
+                    data={"value": suggestion.value, "scope": suggestion.scope}))
+                yield self._ev("explain_delta", {
+                    "text": templates.render("suggest.adopted", self.locale)})
+            except Exception as exc:
+                logger.warning("memory_suggestion_adopt_failed",
+                               extra={"extra_fields": {"err": str(exc)}})
+                yield self._ev("explain_delta", {
+                    "text": templates.render("suggest.ignored", self.locale)})
+        else:
+            self.runner.trace.record_tool(ToolResult(
+                name="memory_suggestion_ignored", status="ok",
+                data={"value": suggestion.value}))
+            yield self._ev("explain_delta", {
+                "text": templates.render("suggest.ignored", self.locale)})
+        yield self._ev("done", {"message_id": 0, "latency_ms": 0, "awaiting_user": True})
+
+    async def _maybe_suggest_preference(self) -> dict | None:
+        """累计证据够时返回一条建议的 ask payload（否则 None）。
+
+        只读判定，不写任何东西——写记忆必须用户点「记住这个偏好」。
+        """
+        if self.user_id is None or self.db is None:
+            return None
+        try:
+            from app.agent import memory_suggest
+
+            suggestion = memory_suggest.suggest_preference(self.db, self.user_id)
+            if suggestion is None:
+                return None
+            self.runner.trace.record_tool(ToolResult(
+                name="memory_suggestion", status="ok",
+                data={"value": suggestion.value, "evidence": suggestion.evidence_count}))
+            return suggestion.as_ask_payload()
+        except Exception as exc:
+            logger.warning("memory_suggest_failed", extra={"extra_fields": {"err": str(exc)}})
+            return None
+
+    async def _apply_confirmed_change(self, action: str, pending) -> AsyncIterator[dict]:
+        """执行/取消一个已确认的写操作（产品化改造 任务4）。
+
+        - `confirm`：取出暂存的变更真正执行（重排），成功后清掉暂存；
+        - `cancel`：丢弃暂存，不发任何写操作；
+        - `mismatch` / `expired`：如实告知，**不执行**（防止点了旧卡改错行程）。
+        """
+        from app.agent import confirm_gate
+
+        if action in ("mismatch", "expired"):
+            confirm_gate.clear_pending(self.conv)
+            key = ("confirm.replan.expired" if action == "expired"
+                   else "confirm.replan.stale")
+            yield self._ev("explain_delta", {"text": templates.render(key, self.locale)})
+            yield self._ev("done", {"message_id": 0, "latency_ms": 0, "awaiting_user": True})
+            return
+
+        if action == "cancel":
+            confirm_gate.clear_pending(self.conv)
+            yield self._ev("explain_delta", {
+                "text": templates.render("confirm.replan.cancelled", self.locale)})
+            yield self._ev("done", {"message_id": 0, "latency_ms": 0, "awaiting_user": True})
+            return
+
+        # action == "confirm"
+        if pending is None:
+            confirm_gate.clear_pending(self.conv)
+            yield self._ev("error", {"code": "VALIDATION_ERROR", "message": "变更已失效，请重新操作"})
+            return
+        confirm_gate.clear_pending(self.conv)
+        self.runner.trace.record_tool(ToolResult(
+            name="confirm_replan", status="ok",
+            data={"change": pending.change, "day_index": pending.day_index}))
+        async for ev in self._run_confirmed_replan(pending.change, pending.day_index):
+            yield ev
+
+    async def _run_confirmed_replan(self, change: dict, day_index: int) -> AsyncIterator[dict]:
+        """真正执行一次已确认的结构变更（复用既有重排链路，不重写算法）。"""
+        from app.models import Itinerary
+        from app.services import itinerary as svc
+
+        it = (self.db.query(Itinerary)
+              .filter(Itinerary.conversation_id == self.conv.id)
+              .order_by(Itinerary.id.desc()).first()) if self.db is not None else None
+        if it is None:
+            yield self._ev("error", {"code": "NOT_FOUND", "message": "还没有可调整的行程"})
+            return
+        yield self._state_ev("SOLVE")
+        try:
+            result = await anyio.to_thread.run_sync(
+                functools.partial(svc.replan_structural, self.db, it, change, day_index))
+        except Exception as exc:
+            logger.warning("confirmed_replan_failed",
+                           extra={"extra_fields": {"err": str(exc)}})
+            yield self._ev("error", {"code": "INFEASIBLE", "message": "这次调整排不出可行方案"})
+            yield self._ev("done", {"message_id": 0, "latency_ms": 0, "awaiting_user": True})
+            return
+        if "error" in result:
+            yield self._ev("warning", {
+                "code": str(result.get("error")),
+                "message": templates.render("warn.solver_error", self.locale), "refs": []})
+            yield self._ev("done", {"message_id": 0, "latency_ms": 0, "awaiting_user": True})
+            return
+        plan = result.get("plan") or {}
+        yield self._state_ev("PLAN_READY")
+        yield self._ev("plan", {"itinerary_id": it.id, "plan": plan})
+        yield self._state_ev("PERSIST")
+        yield self._ev("done", {"message_id": 0, "latency_ms": 0, "awaiting_user": False})
 
     async def _confirm_or_add(self, slots: SlotsIn) -> AsyncIterator[dict]:
         """信息齐备后的收尾：出确认卡 + 主动询问「还需要添加吗」。
@@ -1801,12 +1643,39 @@ class AgentFSM:
         lines.append(f"- rhythm（节奏）：{slots.rhythm}")
         return "\n".join(lines)
 
-    def _save_confirmed(self, confirmed: set[str]) -> None:
+    def _patch_slots(self, **updates: Any) -> None:
+        """安全地更新会话保留键（`_confirmed` / `_awaiting_ask` 等）。
+
+        **为什么必须有这个方法（2026-12-20 修真实死循环）**：
+        `Conversation.slots` 是 JSONB 列且**没有** `MutableDict` 包装，
+        SQLAlchemy 追踪不到字典的**原地修改**。原代码里到处是这种写法：
+
+            raw["_awaiting_ask"] = slot
+            self.conv.slots = raw        # ← 同一个对象引用，SQLAlchemy 认为没变
+
+        结果：这些保留键**永远不会落库**。实测后果是「几点出发？」被无限重复——
+        `_awaiting_ask` 没存进去 → 下一轮 `_pending_ask_slot()` 返回 None →
+        `apply_bare_answer` 不被调用 → `start_time` 永远进不了 confirmed。
+
+        对比 `_save_slots` 用的是 `self.conv.slots = merged`（**新字典**），
+        所以走它的 `_confirmed` 看起来正常，走原地修改的键全部丢失。
+
+        本方法统一走「构造新字典再赋值」，保证 SQLAlchemy 能检测到变化。
+        传 `None` 表示删除该键。
+        """
         raw = getattr(self.conv, "slots", None)
         if not isinstance(raw, dict):
             return
-        raw["_confirmed"] = sorted(confirmed)
-        self.conv.slots = raw
+        merged = dict(raw)
+        for key, value in updates.items():
+            if value is None:
+                merged.pop(key, None)
+            else:
+                merged[key] = value
+        self.conv.slots = merged
+
+    def _save_confirmed(self, confirmed: set[str]) -> None:
+        self._patch_slots(_confirmed=sorted(confirmed))
 
     def _save_awaiting_ask(self, slot: str) -> None:
         """把「正在等哪个槽位」写进会话槽位（跨请求持久化）。
@@ -1815,18 +1684,14 @@ class AgentFSM:
         与 `_confirmed` / `_assumed` 同一存放方式，不额外加表。
         """
         self._last_ask_slot = slot
-        raw = getattr(self.conv, "slots", None)
-        if not isinstance(raw, dict):
-            return
-        raw["_awaiting_ask"] = slot
-        self.conv.slots = raw
+        # 走 `_patch_slots`（构造新字典）：JSONB 列追踪不到原地修改，
+        # 原地写会让 `_awaiting_ask` 永远不落库 → 「几点出发？」无限重复。
+        self._patch_slots(_awaiting_ask=slot)
 
     def _clear_awaiting_ask(self) -> None:
         self._last_ask_slot = None
-        raw = getattr(self.conv, "slots", None)
-        if isinstance(raw, dict) and "_awaiting_ask" in raw:
-            raw.pop("_awaiting_ask", None)
-            self.conv.slots = raw
+        # 传 None = 删除该键；同样必须走新字典，否则清除也不落库。
+        self._patch_slots(_awaiting_ask=None)
 
     def _mark_assumed(self, slot: str) -> None:
         raw = getattr(self.conv, "slots", None)
@@ -1834,8 +1699,8 @@ class AgentFSM:
             return
         assumed = {str(x) for x in (raw.get("_assumed") or [])}
         assumed.add(slot)
-        raw["_assumed"] = sorted(assumed)
-        self.conv.slots = raw
+        # 走 _patch_slots：JSONB 列追踪不到原地修改（见该方法说明）
+        self._patch_slots(_assumed=sorted(assumed))
 
     #: 不参与 `SlotsIn` 校验、但必须跨轮保留的会话保留键。
     #: `slots.model_dump()` 只会输出 SlotsIn 的字段，直接赋值会把它们**整体冲掉**
@@ -1856,6 +1721,84 @@ class AgentFSM:
         merged = slots.model_dump()
         merged.update(reserved)
         self.conv.slots = merged
+
+    async def _clarify_before_plan(self, text: str,
+                                   slots: SlotsIn | None = None) -> AsyncIterator[dict]:
+        """依赖追问闸门（产品化改造 任务3）：该问就先问，不该问就静默放行。
+
+        **不改变既有追问机制**：判定命中后仍走 `_ask_or_wait` 发同一个 `ask` 事件，
+        轮次计数与"可跳过"语义全部复用。本方法只决定"要不要在这里拦一下"。
+
+        Args:
+            text: 用户原话。
+            slots: **本轮抽取合并后**的槽位（不是会话里的旧值）——用旧值会漏掉
+                刚抽出的字段，导致"已经说了带老人两天"还被问行动能力。
+
+        纪律：
+        - 能从槽位或记忆推断的不问（`infer_from_memory`）；
+        - 已在等同一项的不重复问；
+        - 判定失败/异常一律放行（追问是增强，不能把主链带崩）。
+        """
+        try:
+            from app.agent import clarify_policy, memory_tools
+
+            slots_dict = (slots or self._base_slots()).model_dump()
+            # 补上会话保留键：`needs_clarify` 需要知道哪些值**是系统默认填的**
+            # （`_assumed`）而不是用户给的。`model_dump()` 只输出 SlotsIn 字段，
+            # 不含 `_confirmed` / `_assumed`——缺了它们就无法区分
+            # "用户说了日期" 与 "系统默认填了今天"（实测缺陷）。
+            _raw = getattr(self.conv, "slots", None)
+            if isinstance(_raw, dict):
+                for _k in ("_confirmed", "_assumed"):
+                    if _k in _raw:
+                        slots_dict[_k] = _raw[_k]
+            memories = ""
+            if self.user_id is not None and self.db is not None:
+                memories = memory_tools.memory_facts_for_prompt(self.db, self.user_id)
+            decision = clarify_policy.needs_clarify(
+                text,
+                slots=slots_dict,
+                memories=memories,
+                has_context_place=bool(self._current_destination()),
+                pending_ask=self._pending_ask_slot(),
+                # 传入"本轮用了哪些默认值"：`start_date` 缺失会被默认填今天，
+                # 不传这个就无法区分"用户说了日期"与"系统填了今天"（实测缺陷）。
+                assumed_fields=slot_policy.assumed_slots(
+                    slots or self._base_slots(), self._confirmed(),
+                    assumed=self._assumed()),
+            )
+            if not decision.should_ask:
+                return
+            # 记忆已能推断的值：直接补进槽位，不问
+            inferred = clarify_policy.infer_from_memory(memories, decision.slot)
+            if inferred is not None:
+                base = self._base_slots()
+                update: dict = {}
+                if decision.slot == "rhythm":
+                    update["rhythm"] = inferred
+                elif decision.slot == "party":
+                    update["party"] = inferred
+                elif decision.slot == "diet":
+                    update["diet"] = inferred
+                elif decision.slot == "strength":
+                    update["strength"] = inferred
+                if update:
+                    self._save_slots(base.model_copy(update=update))
+                    self.runner.trace.record_tool(ToolResult(
+                        name="clarify_inferred", status="ok",
+                        data={"slot": decision.slot, "from": "memory"}))
+                    return
+            self.runner.trace.record_tool(ToolResult(
+                name="clarify_ask", status="ok",
+                data={"slot": decision.slot, "reason": decision.reason}))
+            async for ev in self._ask_or_wait([decision.slot], slots=self._base_slots()):
+                yield ev
+        except Exception as exc:  # 追问判定是增强，失败放行
+            logger.warning("clarify_gate_failed",
+                           extra={"extra_fields": {"err": str(exc),
+                                                   "type": type(exc).__name__,
+                                                   "text": (text or "")[:40]}})
+            return
 
     async def _ask_or_wait(self, missing: list[str], *,
                            slots: SlotsIn | None = None,
@@ -1979,11 +1922,10 @@ class AgentFSM:
         if not isinstance(raw, dict):
             return
         counter = raw.get("_ask_counts")
-        if not isinstance(counter, dict):
-            counter = {}
+        counter = dict(counter) if isinstance(counter, dict) else {}
         counter[slot] = self._ask_round_for(slot) + 1
-        raw["_ask_counts"] = counter
-        self.conv.slots = raw
+        # 走 _patch_slots：JSONB 列追踪不到原地修改
+        self._patch_slots(_ask_counts=counter)
 
     def _ask_payload(self, slot: str) -> dict:
         """构造单个槽位的追问载荷：**只给问句，不给选项**。
@@ -2436,6 +2378,14 @@ class AgentFSM:
         for chunk in _chunk(rendered["text"], 6):
             yield self._ev("explain_delta", {"text": chunk})
 
+        # ---- 偏好建议（产品化改造 任务5 第 2 条）----
+        # 行程刚生成完是最自然的时机：用户对"赶不赶/贵不贵"最有体感。
+        # 只读判定；写记忆要用户点「记住这个偏好」。
+        _suggestion = await self._maybe_suggest_preference()
+        if _suggestion is not None:
+            yield self._ev("ask", _suggestion)
+            self._save_awaiting_ask("confirm_memory")
+
         yield self._state_ev("PERSIST")
         self._reset_task_state()
         yield self._ev("done", {"message_id": 0, "latency_ms": 0, "awaiting_user": False})
@@ -2451,11 +2401,14 @@ class AgentFSM:
         """
         raw = getattr(self.conv, "slots", None)
         if isinstance(raw, dict):
-            raw["_last_task"] = {"confirmed": sorted(self._confirmed()),
-                                 "assumed": sorted(self._assumed())}
-            raw["_confirmed"] = []
-            raw["_assumed"] = []
-            self.conv.slots = raw
+            # 走 _patch_slots：JSONB 列追踪不到原地修改。
+            # 传 None 表示删除键（`_confirmed` / `_assumed` 清空为 []，不是删除）。
+            self._patch_slots(
+                _last_task={"confirmed": sorted(self._confirmed()),
+                            "assumed": sorted(self._assumed())},
+                _confirmed=[],
+                _assumed=[],
+            )
         self.conv.ask_round = 0
 
     async def _solve(self, slots: SlotsIn) -> tuple[Any, dict]:
@@ -2491,7 +2444,13 @@ class AgentFSM:
 
         # 旅行常识闲聊（穿衣 / 季节 / 带什么 / 支付 / 入境 / 安全）：走对话轨，
         # 不选工具、不查台账。上下文与实时天气在 chat_qa 内注入，模型只负责组织语言。
-        if str((intent.payload or {}).get("kind") or "") == "travel_chat":
+        #
+        # **例外：准备类问题不走这里**（2026-12-19 实测修复）。
+        # 「去桂林玩要准备什么」被判成 travel_chat，于是走对话轨——不查台账、
+        # 答案零出处。这类问题必须走下面的 ReAct 链路（带 `prefetch_prep_facts`）。
+        _is_prep = qa_graph.is_preparation_question(text)
+        if (str((intent.payload or {}).get("kind") or "") == "travel_chat"
+                and not _is_prep):
             async for ev in self._run_travel_chat(text, started):
                 yield ev
             return
@@ -2516,6 +2475,9 @@ class AgentFSM:
             fast_args=fast_args,
             budget_exhausted=lambda: self.runner.budget.budget_exhausted(),
             conv_id=getattr(self.conv, "id", None),
+            # 历史偏好（仅作参考）：问答轨据此给出"带老人改走步道"这类具体建议。
+            # 匿名会话不读记忆（user_id 为 None 时 run_qa 内部直接跳过）。
+            user_id=self.user_id,
         )
 
         latency_ms = int((time.monotonic() - started) * 1000)

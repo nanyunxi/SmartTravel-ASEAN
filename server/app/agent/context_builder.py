@@ -360,12 +360,32 @@ def _previous_section(db: Session | None, conv: Any, text: str,
 
 def _memory_section(db: Session | None, conv: Any, limit: int,
                     memory_service: MemoryService | None = None) -> str:
-    """P5：最多 `limit` 条偏好类记忆，每条截断到 120 字。"""
+    """P5：最多 `limit` 条偏好类记忆，每条截断到 120 字。
+
+    2026-12-19 改造：改走结构化记忆（`memory_tools`）——四类记忆各带标签与
+    「明说/推断」标记，比旧的裸字符串信息量大，且**推断项会显式标出来**，
+    让模型知道哪条是用户说的、哪条是猜的。
+    """
     if limit <= 0:
         return ""
     items = _recall_memory_items(db, conv, limit, memory_service)
     lines: list[str] = []
     for item in items:
+        # 新结构：memory_tools 的 MemoryItem.as_dict() 带 value/kind/stated_or_inferred
+        value = str(item.get("value") or "").strip()
+        if value:
+            label = {
+                "explicit_pref": "偏好",
+                "constraint": "约束",
+                "rejected": "否决过",
+                "goal": "目标",
+            }.get(str(item.get("kind") or ""), "偏好")
+            marker = "" if str(item.get("stated_or_inferred") or "stated") == "stated" else "（推断）"
+            lines.append(f"- [{label}{marker}] {_clip(value, _MEMORY_ITEM_MAX_CHARS)}")
+            if len(lines) >= limit:
+                break
+            continue
+        # 老结构兜底：content_md 纯文本
         content = _clip(str(item.get("content_md") or "").strip(), _MEMORY_ITEM_MAX_CHARS)
         if not content or not _is_preference(item, content):
             continue

@@ -116,6 +116,84 @@ def _resolve_poi_id(db: Session, hint: str, text: str) -> int | None:
     return None
 
 
+def _vector_fallback(
+    db: Session, query: str, locale: str, category: str,
+) -> list[tuple[Any, float]]:
+    """POI 名解析不到时，用向量召回补跨语言检索。
+
+    背景（实测）：越南语/泰语提问时 `_resolve_poi_id` 完全对不上中文 POI 名，
+    原先直接返回 None → 用户得到"查不到"。但台账里其实有答案，只是**词法跨不过语言**。
+
+    **2026-12-20 改为复用 `vector.hybrid_search`**（此前这里重复实现了一遍
+    召回+精排，而 `hybrid_search` 的 docstring 自称"主链路应该调用的入口"却无人调用）。
+    复用后：
+    - 硬过滤（查询提到的 POI / 明确类别）由 `hybrid_search` 统一负责；
+    - 本函数只做两件它不做的：**按工具的 category 再收窄**、**收敛护栏**。
+
+    纪律：
+    - 只保留**该 category** 的事实（问票价不该答出禁忌）；
+    - 向量不可用 / 无结果 → 返回空，调用方按"查不到"处理（不编造）。
+    """
+    try:
+        from app.facts import vector as vector_mod
+
+        hits = vector_mod.hybrid_search(
+            db, query, top_n=20, limit=20, locale=locale)
+    except Exception as exc:  # 向量是增强，失败不影响主链
+        logger.warning("vector_fallback_failed",
+                       extra={"extra_fields": {"err": str(exc)}})
+        return []
+    if not hits:
+        return []
+    ids = [int(h["id"]) for h in hits if h.get("id")]
+    if not ids:
+        return []
+    try:
+        rows = (
+            db.query(FactRecord)
+            .filter(FactRecord.id.in_(ids),
+                    FactRecord.category == category,
+                    FactRecord.status == "active",
+                    FactRecord.constraint_grade != "blocked")
+            .all()
+        )
+    except Exception as exc:
+        logger.warning("vector_fallback_query_failed",
+                       extra={"extra_fields": {"err": str(exc)}})
+        return []
+    if not rows:
+        return []
+    # 复用既有三态打分做精排；跨语言时可能全 0 分，此时退回 `hybrid_search`
+    # 给出的分数排序（那是"向量分 + 精排分"的合成结果，比纯 0 分有信息量）。
+    ranked = search_mod.rank_facts(rows, query, min_score=0.0)
+    if not ranked:
+        score_of = {int(h["id"]): float(h.get("score") or 0.0) for h in hits}
+        ranked = [(r, score_of.get(int(r.id), 0.0)) for r in rows]
+    if not ranked:
+        return []
+    # 向量召回的固有风险：语义相近 ≠ 同一个景点。
+    #
+    # 实测（2026-12-19）：越南语问「西街门票」，向量 Top5 全是**南宁/北海**的景区
+    # （分数 0.82–0.84，彼此差距 <0.02）——语义上都是"景区门票"，但不是用户问的那个。
+    # 这种"高分但分散"的情况直接作答，比查不到更糟（用户会以为西街门票 65 元）。
+    #
+    # 判据：**Top 结果必须收敛在同一 POI**。收敛不了就如实返回空，
+    # 由调用方说"查不到"——这是项目"宁可查不到也不答错"的一贯纪律。
+    poi_ids = [int(r.poi_id) for r, _ in ranked if getattr(r, "poi_id", None) is not None]
+    if poi_ids and len(set(poi_ids)) > 1:
+        top_poi = poi_ids[0]
+        # 只保留与 Top1 同 POI 的结果；若 Top1 只占少数，说明根本没收敛
+        same = [(r, s) for r, s in ranked
+                if getattr(r, "poi_id", None) == top_poi]
+        if len(same) >= 2:
+            return same
+        logger.info("vector_fallback_not_converged",
+                    extra={"extra_fields": {"pois": sorted(set(poi_ids)),
+                                            "query": query[:40]}})
+        return []
+    return ranked
+
+
 def _answer_by_fact(db: Session, tool: str, args: dict[str, Any], locale: str) -> Answer | None:
     """台账类工具：定位 POI → 取该点事实 → 打分/去重 → 答案缓存 → 出处。"""
     category = _FACT_CATEGORY[tool]
@@ -135,8 +213,14 @@ def _answer_by_fact(db: Session, tool: str, args: dict[str, Any], locale: str) -
             ).all()
             ranked = search_mod.rank_facts(rows, keyword or poi_hint, min_score=0.0)
         else:
-            # 定位不到具体点位：不做全库关键词兜底（会把别的景点答给用户）。
-            return None
+            # 定位不到具体点位（典型：跨语言提问，中文 POI 名对不上）→
+            # 走**向量召回**兜底（2026-12-19 接入）。
+            # 只在这一步用向量：已知 POI 时精确过滤永远优于语义相似；
+            # 向量只在"词法完全对不上"时补跨语言这块短板。
+            ranked = _vector_fallback(db, keyword or poi_hint, locale, category)
+            if not ranked:
+                # 向量也不可用 → 不做全库关键词兜底（会把别的景点答给用户）。
+                return None
         if not ranked:
             return None
         rec, _score = ranked[0]
@@ -159,8 +243,13 @@ def _answer_by_fact(db: Session, tool: str, args: dict[str, Any], locale: str) -
             "answer_source": "fact_records",
         }
 
+    # **缓存键必须带 category**（2026-12-19 修复的真实 bug）：
+    # 原键是 `f"{keyword}|{poi_hint}"`，问「遇龙河」的 taboo 与 hours 用同一个键——
+    # 先查的 taboo 结果被写进缓存，之后问开放时间/票价**全部命中这条 taboo**，
+    # 表现为「问门票答出限乘人群」（实测：fact_hours/fact_ticket 都返回 taboo 文本）。
+    # category 是区分"问的是哪类事实"的唯一维度，必须进键。
     payload, cache_hit = cached_facts.cached_answer(
-        db, locale=locale, question=f"{keyword}|{poi_hint}", producer=producer)
+        db, locale=locale, question=f"{category}|{keyword}|{poi_hint}", producer=producer)
     if not payload or not payload.get("text"):
         return None
     return Answer(

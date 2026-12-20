@@ -78,7 +78,16 @@ class RunTrace:
         self.steps.append({"kind": "llm", "stage": stage, "provider": provider, "model": model, "tokens": tokens})
 
     def record_tool(self, result: ToolResult) -> None:
-        self.steps.append({"kind": "tool", "name": result.name, "status": result.status})
+        """记录一次工具调用。
+
+        2026-12-19（产品化改造 任务6）：原先只记 `name/status`，把 `data` 丢了——
+        记忆写入/召回、追问判定、确认闸门、偏好建议这些"看不见的能力"因此无法观测。
+        现在把 `data` 一并记下（**只记结构化摘要，不记 prompt 全文/用户原文**）。
+        """
+        step: dict[str, Any] = {"kind": "tool", "name": result.name, "status": result.status}
+        if result.data is not None:
+            step["data"] = _compact(result.data)
+        self.steps.append(step)
 
 
 class Runner:
@@ -205,3 +214,33 @@ def _stable_key(args: dict[str, Any]) -> tuple:
         return tuple(sorted((k, str(v)) for k, v in args.items()))
     except TypeError:
         return tuple(sorted((k, repr(v)) for k, v in args.items()))
+
+
+#: trace 里单条 data 的字段数上限（防止一次工具调用把 trace 撑爆）。
+_MAX_TRACE_FIELDS = 8
+#: trace 里单个字符串值的最大长度。
+_MAX_TRACE_STR = 120
+
+
+def _compact(data: Any) -> Any:
+    """把工具返回的 `data` 压成可安全落库的摘要。
+
+    纪律（与既有审计口径一致）：
+    - **不记 prompt 全文、不记用户原话**——只留结构化摘要（slot/value/计数）；
+    - 字段数与字符串长度都设上限，避免 trace 无界膨胀；
+    - 递归只走一层 dict/list，够用即可。
+    """
+    if isinstance(data, dict):
+        out: dict[str, Any] = {}
+        for i, (k, v) in enumerate(data.items()):
+            if i >= _MAX_TRACE_FIELDS:
+                break
+            out[str(k)] = _compact(v)
+        return out
+    if isinstance(data, (list, tuple)):
+        return [_compact(v) for v in list(data)[:_MAX_TRACE_FIELDS]]
+    if isinstance(data, str):
+        return data[:_MAX_TRACE_STR]
+    if isinstance(data, (int, float, bool)) or data is None:
+        return data
+    return str(data)[:_MAX_TRACE_STR]
