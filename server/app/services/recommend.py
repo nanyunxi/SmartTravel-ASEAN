@@ -67,6 +67,90 @@ CITY_MIN_POIS = 5
 _LEVEL_WEIGHT = {"5A": 5, "4A": 4, "3A": 3, "2A": 2}
 
 
+# ---------------------------------------------------------------- 通用聚合
+#
+# 2026-12-22 重构：把「按城市推荐」抽象成「按任意维度分组聚合」。
+#
+# 为什么这么做：原先每加一个推荐维度（城市→国家→主题→等级）都要改三处
+# （SCOPE_* 表、专用 _xxx_items 函数、recommend 里的 if 分支）。
+# 实测「推荐去什么城市」出问题时，正是这个结构逼出了"补一个问法"的做法。
+#
+# 现在：维度登记在 AGG_DIMENSIONS 里，值从库中自动发现，
+# 排序/理由/代表项全部由通用逻辑产出。新增维度只加一行配置。
+
+#: 聚合维度注册表：scope 名 → 维度描述。
+#:
+#: 字段说明
+#: --------
+#: - `field`    : Poi 上的字段名（用于 group_by）
+#: - `min_group`: 该组最少 POI 数（少于它不足以支撑"推荐去这里"）
+#: - `label`    : 中文名（用于拼接推荐理由，如「3 个城市」）
+#: - `categories`: 只统计哪些 POI 类别（None = 全部）
+#: - `suffix`   : 分组值的中文单位后缀（如「市」→「桂林市」已是全名，故留空）
+AGG_DIMENSIONS: dict[str, dict[str, Any]] = {
+    "city": {
+        "field": "city",
+        "min_group": CITY_MIN_POIS,
+        "label": "城市",
+        "categories": ("scenic",),
+    },
+    "theme": {
+        # 主题维度：「推荐什么主题的景点」。min_group 取 8：
+        # 实测主题分布里「红色」只有 6 个点，太少不足以作为一个推荐方向。
+        "field": "theme",
+        "min_group": 8,
+        "label": "主题",
+        "categories": ("scenic",),
+        # 「其他」是兜底脏类别，不是可推荐的主题——
+        # 推荐「其他」等于告诉用户"我也不知道这些是什么"。
+        "exclude": ("其他",),
+    },
+    "level": {
+        # 等级维度：「推荐 5A 景区」。每组天然较大，min_group 取 3。
+        "field": "level",
+        "min_group": 3,
+        "label": "等级",
+        "categories": ("scenic",),
+    },
+}
+
+#: 等级维度的固定排序（高等级优先）；其它维度按指标排序。
+_LEVEL_ORDER = ("5A", "4A", "3A", "2A")
+
+
+def available_dimensions(db: Session) -> dict[str, list[str]]:
+    """查库发现每个聚合维度**实际有哪些值**（数据驱动，不硬编码）。
+
+    用途：让调用方/前端知道「现在能按哪些城市推荐」，
+    而不是在代码里写死 14 个城市名——数据变了不用改代码。
+
+    Returns:
+        `{"city": ["桂林市", ...], "theme": ["自然山水", ...], "level": ["5A", ...]}`
+    """
+    out: dict[str, list[str]] = {}
+    if db is None:
+        return out
+    for name, cfg in AGG_DIMENSIONS.items():
+        field = getattr(Poi, cfg["field"], None)
+        if field is None:
+            continue
+        q = db.query(field).filter(
+            Poi.status == "active",
+            field.isnot(None),
+            field != "",
+        )
+        cats = cfg.get("categories")
+        if cats:
+            q = q.filter(Poi.category.in_(cats))
+        excludes = tuple(cfg.get("exclude") or ())
+        if excludes:
+            q = q.filter(field.notin_(excludes))
+        vals = sorted({r[0] for r in q.all() if r[0]})
+        if vals:
+            out[name] = vals
+    return out
+
+
 def _as_float(value: object) -> float | None:
     """把可能是 Decimal/str/None 的评分安全转成 float；无法转换返回 None（不猜）。"""
     if value is None:
@@ -107,14 +191,14 @@ def _open_close(facts: list[FactRecord]) -> tuple[str | None, str | None]:
     return None, None
 
 
-def _city_reason(city: str, pois: list[Poi]) -> str:
+def _group_reason(name: str, label: str, pois: list[Poi]) -> str:
     """由聚合数据生成一句可解释的推荐理由（**不调模型**，纯统计）。
 
     为什么不用 LLM：这是「有多少个 5A/4A、以什么主题为主」的确定性统计，
     模型只会把它说得更花哨，还可能编出不存在的数字。项目铁律是
     「LLM 不产出数字」——这里每个数字都能在 pois 表里核对。
 
-    例：「桂林市：2 个 5A、25 个 4A，以自然山水为主」
+    例：「桂林市：2 个 5A，25 个 4A，以自然山水为主」
     """
     counts: dict[str, int] = {}
     themes: dict[str, int] = {}
@@ -130,70 +214,95 @@ def _city_reason(city: str, pois: list[Poi]) -> str:
     for lv in ("5A", "4A", "3A"):
         if counts.get(lv):
             parts.append(f"{counts[lv]} 个 {lv}")
-    if themes:
+    # 主题维度自身就是主题，不再重复说"以 X 为主"（否则「自然山水：以自然山水为主」）
+    if themes and label != "主题":
         top = sorted(themes.items(), key=lambda kv: (-kv[1], kv[0]))[:2]
         parts.append("以" + "、".join(t for t, _ in top) + "为主")
     if not parts:
         # 无等级无主题（早期数据）：只报数量，不编造特色
         parts.append(f"{len(pois)} 个景区")
-    return f"{city}：" + "，".join(parts)
+    return f"{name}：" + "，".join(parts)
 
 
-def _city_items(db: Session, *, limit: int, locale: str) -> list[dict[str, Any]]:
-    """按城市聚合，产出「推荐去哪个城市」的候选。
+def _agg_items(
+    db: Session, *, dim: str, limit: int, locale: str,
+) -> list[dict[str, Any]]:
+    """通用分组聚合：按 `AGG_DIMENSIONS[dim]` 指定的字段分组，产出推荐候选。
 
     聚合维度（全部来自 pois 表，可核对）：
-    - POI 数量、5A/4A 数量、公开评分均值、主题分布
-    - 代表景点（该城等级最高的 2 个，带门票/开放时间事实）
+    - 组内 POI 数量、5A/4A 数量、公开评分均值、主题分布
+    - 代表景点（组内等级最高的 2 个，带门票/开放时间事实与出处）
 
-    排序：5A 数 → 4A 数 → 均分 → POI 数。为什么 5A 优先于均分：
-    均分在小样本上抖动大（3 个点全是 4.8 分就能排第一），
-    而「有几个 5A」是用户判断城市分量的硬指标。
+    排序规则：
+    - `level` 维度：按等级固定顺序（5A→4A→3A→2A）；
+    - 其它维度：5A 数 → 4A 数 → 均分 → POI 数。
+      为什么 5A 优先于均分：均分在小样本上抖动大（3 个点全是 4.8 分就能排第一），
+      而「有几个 5A」是用户判断分量的硬指标。
     """
+    cfg = AGG_DIMENSIONS.get(dim)
+    if not cfg:
+        return []
+    field = getattr(Poi, cfg["field"], None)
+    if field is None:
+        return []
+    cats = cfg.get("categories") or ()
+    min_group = int(cfg.get("min_group") or 1)
+    label = str(cfg.get("label") or dim)
+
+    base_filters = [Poi.status == "active", field.isnot(None), field != ""]
+    if cats:
+        base_filters.append(Poi.category.in_(cats))
+    excludes = tuple(cfg.get("exclude") or ())
+    if excludes:
+        base_filters.append(field.notin_(excludes))
+
     rows = (
         db.query(
-            Poi.city,
+            field.label("grp"),
             func.count(Poi.id).label("n"),
             func.sum(case((Poi.level == "5A", 1), else_=0)).label("a5"),
             func.sum(case((Poi.level == "4A", 1), else_=0)).label("a4"),
             func.avg(Poi.rating).label("avg_rating"),
         )
-        .filter(
-            Poi.status == "active",
-            Poi.category == "scenic",
-            Poi.city.isnot(None),
-        )
-        .group_by(Poi.city)
-        .having(func.count(Poi.id) >= CITY_MIN_POIS)
+        .filter(*base_filters)
+        .group_by(field)
+        .having(func.count(Poi.id) >= min_group)
         .all()
     )
     if not rows:
         return []
 
-    # 排序（Python 侧做，避免 PG/SQLite 的 null 排序差异）
     def _key(r: Any) -> tuple:
+        if dim == "level":
+            # 等级维度按固定顺序，未知等级排最后
+            try:
+                return (_LEVEL_ORDER.index(r.grp), 0)
+            except ValueError:
+                return (len(_LEVEL_ORDER), 0)
         avg = _as_float(r.avg_rating)
-        return (-(r.a5 or 0), -(r.a4 or 0), -(avg if avg is not None else 0), -(r.n or 0), r.city)
+        return (-(r.a5 or 0), -(r.a4 or 0),
+                -(avg if avg is not None else 0), -(r.n or 0), str(r.grp))
 
     ranked = sorted(rows, key=_key)[:limit]
 
-    # 一次取出这些城市的全部景区（用于算主题分布 + 选代表景点）
-    cities = [r.city for r in ranked]
+    # 一次取出这些组的全部 POI（算主题分布 + 选代表景点）
+    groups = [r.grp for r in ranked]
     all_pois = (
         db.query(Poi)
-        .filter(Poi.status == "active", Poi.category == "scenic", Poi.city.in_(cities))
+        .filter(*base_filters, field.in_(groups))
         .all()
     )
-    by_city: dict[str, list[Poi]] = {}
+    by_group: dict[str, list[Poi]] = {}
     for p in all_pois:
-        by_city.setdefault(p.city, []).append(p)
+        key = getattr(p, cfg["field"], None)
+        if key:
+            by_group.setdefault(key, []).append(p)
 
     items: list[dict[str, Any]] = []
     for r in ranked:
-        pois = by_city.get(r.city, [])
+        pois = by_group.get(r.grp, [])
         if not pois:
             continue
-        # 代表景点：等级最高的 2 个（无等级排后面），同等级按 id 稳定
         reps = sorted(
             pois,
             key=lambda p: (-_LEVEL_WEIGHT.get(getattr(p, "level", None) or "", 0), p.id),
@@ -222,22 +331,29 @@ def _city_items(db: Session, *, limit: int, locale: str) -> list[dict[str, Any]]
 
         avg = _as_float(r.avg_rating)
         items.append({
-            # 复用 items 结构：前端按 poi_id 渲染卡片，城市卡用 city 作标识
+            # 复用 items 结构：前端按 poi_id 渲染卡片，聚合卡用 group 值作标识
             "poi_id": None,
-            "city": r.city,
-            "name": r.city,
-            "name_en": r.city,
-            "name_vi": r.city,
+            "city": r.grp if dim == "city" else None,
+            "name": str(r.grp),
+            "name_en": str(r.grp),
+            "name_vi": str(r.grp),
+            "group": str(r.grp),
+            "group_dim": dim,
             "poi_count": int(r.n or 0),
             "level_5a": int(r.a5 or 0),
             "level_4a": int(r.a4 or 0),
             "rating": round(avg, 2) if avg is not None else None,
-            "reason": _city_reason(r.city, pois),
+            "reason": _group_reason(str(r.grp), label, pois),
             "representative": rep_payload,
-            "category": "city",
+            "category": dim,
             "citations": ledger.citation_payload(db, cited, locale),
         })
     return items
+
+
+def _city_items(db: Session, *, limit: int, locale: str) -> list[dict[str, Any]]:
+    """按城市聚合（`_agg_items` 的薄封装，保留旧调用点）。"""
+    return _agg_items(db, dim="city", limit=limit, locale=locale)
 
 
 def recommend(
@@ -257,12 +373,12 @@ def recommend(
     if db is None:
         return {"scope": scope, "city": city, "items": [], "unavailable_reason": "NO_DB"}
 
-    # 城市维度：走聚合分支（用户问「推荐去什么城市」时 scope=city）
-    if scope == "city":
-        items = _city_items(db, limit=limit, locale=locale)
+    # 聚合维度（city / theme / level）：统一走 _agg_items，新增维度只加配置
+    if scope in AGG_DIMENSIONS:
+        items = _agg_items(db, dim=scope, limit=limit, locale=locale)
         if not items:
             return {"scope": scope, "city": city, "items": [],
-                    "unavailable_reason": "NO_CITY_DATA"}
+                    "unavailable_reason": f"NO_{scope.upper()}_DATA"}
         return {"scope": scope, "city": city, "items": items}
 
     cats = SCOPE_CATEGORIES.get(scope, ("scenic",))
@@ -275,8 +391,18 @@ def recommend(
     themes = SCOPE_THEMES.get(scope, ())
     q = db.query(Poi).filter(Poi.status == "active", Poi.category.in_(cats))
     if city:
-        # city 为空的旧数据（早期 8 条阳朔 POI）不过滤掉，避免单城推荐变成空列表
-        q = q.filter((Poi.city == city) | (Poi.city.is_(None)))
+        # city 为空的旧数据（早期 8 条阳朔 POI）不过滤掉，避免单城推荐变成空列表。
+        #
+        # **同时匹配 district**（2026-12-22 补）：用户说「阳朔有什么景点」时
+        # 抽出来的限定词是「阳朔」，而库里的存储是 city='桂林市' + district='阳朔县'。
+        # 只比 city 会命中整个桂林市（72 个点），不是用户要的阳朔（16 个点）。
+        # 用 LIKE 是因为 district 有「龙胜各族自治县」「融水苗族自治县」这类全称。
+        base = city.rstrip("市县区")
+        q = q.filter(
+            (Poi.city == city)
+            | (Poi.city.is_(None))
+            | (Poi.district.like(f"{base}%"))
+        )
     if themes:
         theme_col = getattr(Poi, "theme", None)
         if theme_col is not None:

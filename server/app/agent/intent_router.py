@@ -57,11 +57,51 @@ PLAN_SIGNALS = [
 # 判定优先级高于 FACT_SIGNALS（后者要求「有事实信号且无规划信号」），
 # 且明确**不含**规划信号：命中这里就不进 EXTRACT→SOLVE 链路。
 RECOMMEND_SIGNALS = [
-    r"推荐", r"介绍.{0,6}(景点|好玩|去处)", r"有哪些.{0,6}(景点|好玩|去处|美食|住宿|城市|地方)",
+    r"推荐", r"介绍.{0,6}(景点|好玩|去处)",
+    # 「有哪些/有什么 + 对象」是同一类问法的两种口语变体。
+    # 2026-12-22 补「有什么」：实测「桂林有什么景点」原先无信号 → 落 general_chat，
+    # 而这是最常见的问法之一，不该只在「有哪些」上生效。
+    r"有(?:哪些|什么|啥).{0,6}(景点|好玩|去处|美食|住宿|城市|地方|主题)",
     r"必去", r"值得去", r"值得玩", r"好玩吗", r"有什么.{0,4}好玩的",
-    # 城市维度（2026-12-22 加）：「哪些城市值得玩」此前无信号 → 走 warning 分支
+    # 聚合维度（2026-12-22 数据驱动重构）：城市 / 主题 / 等级
     r"哪些.{0,4}城市", r"哪个.{0,4}城市", r"去.{0,2}什么城市", r"什么城市",
+    r"哪些.{0,4}主题", r"什么.{0,4}主题", r"哪种.{0,4}(类型|主题)",
+    r"[0-9]A.{0,6}(景区|景点)", r"哪些.{0,4}[0-9]A",
 ]
+
+#: 广西地级市（用于从自由文本里抽城市限定词）。
+#:
+#: 为什么硬编码：这是**行政区划**，不是业务数据，变化极慢（最近一次是 2002 年）。
+#: 从 pois.city 动态读也行，但意图识别发生在 DB 查询之前，
+#: 且这里需要的是"用户可能提到的城市名"，比"库里有 POI 的城市"更宽。
+#: 加新城市只改这一行。
+CITY_NAMES: tuple[str, ...] = (
+    "南宁", "柳州", "桂林", "梧州", "北海", "防城港", "钦州",
+    "贵港", "玉林", "百色", "贺州", "河池", "来宾", "崇左",
+    "阳朔", "龙胜", "三江", "兴安", "荔浦", "恭城", "资源",
+)
+
+
+def extract_city(text: str) -> str | None:
+    """从自由文本里抽城市限定词（「桂林有什么景点」→「桂林市」）。
+
+    为什么需要：`_run_recommend` 原先只从结构化 `action` 取 city，
+    自由文本里的「桂林」被完全忽略——实测「桂林有什么景点」会推荐南宁的景点。
+
+    返回带「市」后缀的规范名（与 `pois.city` 一致）；抽不到返回 None（不猜）。
+    县级地名（阳朔/龙胜等）直接返回原名，由调用方按 `Poi.city` 或 `district` 匹配。
+    """
+    src = text or ""
+    for name in CITY_NAMES:
+        if name in src:
+            # 已带「市」的不重复加
+            if src.find(name + "市") >= 0:
+                return name + "市"
+            # 地级市补「市」；县级（阳朔等）保持原名
+            if name in ("阳朔", "龙胜", "三江", "兴安", "荔浦", "恭城", "资源"):
+                return name
+            return name + "市"
+    return None
 
 # 话题边界（语义归一层 规范 B）：三类跑题，三种口径，fsm 据此短路返回。
 # 纯正则细分，不新增依赖、不改事件契约。
@@ -148,7 +188,12 @@ class IntentRouter:
         #    事实信号也没有规划信号，原先会落到 general_chat（闲聊），点入口等于点「开始规划」。
         #    同时带规划信号时仍走排程：「推荐一条两天线路」是排程，不是清单。
         if self._any(RECOMMEND_SIGNALS, text) and not self._any(PLAN_SIGNALS, text):
-            return IntentResult("recommend", 0.85, payload={"scope": self._recommend_scope(text)})
+            return IntentResult("recommend", 0.85, payload={
+                "scope": self._recommend_scope(text),
+                # 自由文本里的城市限定词（「桂林有什么景点」→ 桂林市）。
+                # 抽不到就是 None，由 fsm 决定是否追问城市——不猜。
+                "city": extract_city(text),
+            })
 
         # 4. 事实查询（只需报事实点）
         if self._any(FACT_SIGNALS, text) and not self._any(PLAN_SIGNALS, text):
@@ -234,23 +279,41 @@ class IntentRouter:
     def _recommend_scope(text: str) -> str:
         """从文本判断推荐范围（结构化 action 优先，这里是自由文本的兜底）。
 
-        取值与前端 `entryActions[].scope` 一致：sights / culture / lodging / food / city。
-        判不出时回退 `sights`（景点是默认入口），不猜成别的范围。
+        取值与 `services/recommend` 的 scope 一致：
+        `sights` / `culture` / `lodging` / `food`，以及三个**聚合维度**
+        `city` / `theme` / `level`（由 `recommend.AGG_DIMENSIONS` 注册）。
 
-        **city 判定优先于其它 scope**（2026-12-22 加）：
-        「你推荐去什么城市」既含「推荐」又含「城市」，若先匹配到 sights
-        就会推荐景点、再反问城市——正是实测的卡死场景。
+        判定顺序按「越具体越优先」：
+        1. **level**（「推荐 5A 景区」）——最具体，有明确等级；
+        2. **theme**（「推荐什么主题的景点」）；
+        3. **city**（「推荐去什么城市」）；
+        4. food / lodging / culture / sights。
+
+        **为什么 city 优先于其它主题词**：实测「推荐去什么城市」若先匹配到
+        sights 就会推荐景点、再反问城市——正是原先卡死的场景。
         判据是「推荐对象是城市」而非「提到了城市」：
         - 「推荐去什么城市」「哪个城市值得玩」→ city
         - 「桂林有什么景点」→ sights（城市是限定词，不是推荐对象）
+        - 「推荐去哪个城市吃美食」→ food（主题词更具体）
         """
-        # 推荐对象是城市：问句里出现「城市/地方/去哪玩」且没有具体景点主题词
+        # 1. 等级维度：出现 5A/4A 等明确等级
+        m = re.search(r"([2-5])\s*A", text, re.IGNORECASE)
+        if m:
+            return "level"
+
+        # 2. 主题维度：问"什么主题/类型"
+        if re.search(r"什么.{0,4}主题|哪些.{0,4}主题|哪种.{0,4}(类型|主题)|"
+                     r"主题.{0,4}(推荐|有哪些)", text, re.IGNORECASE):
+            return "theme"
+
+        # 3. 城市维度：推荐对象是城市
         if re.search(r"城市|哪些地方|去哪儿|去哪里|去哪玩|哪个地方|"
                      r"city|cities|thành phố|เมือง", text, re.IGNORECASE):
-            # 有明确主题词时仍按主题走（「推荐去哪个城市吃美食」→ food 更具体）
+            # 有更具体的主题词时按主题走（「推荐去哪个城市吃美食」→ food）
             if not re.search(r"美食|小吃|吃什么|特色菜|food|ẩm thực|อาหาร", text, re.IGNORECASE):
                 if not re.search(r"住宿|酒店|民宿|宾馆|hotel|khách sạn|ที่พัก", text, re.IGNORECASE):
                     return "city"
+
         if re.search(r"住宿|酒店|民宿|宾馆|住哪|住哪里|stay|hotel|khách sạn|ที่พัก", text, re.IGNORECASE):
             return "lodging"
         if re.search(r"美食|小吃|吃什么|吃什么好|特色菜|food|ẩm thực|อาหาร", text, re.IGNORECASE):

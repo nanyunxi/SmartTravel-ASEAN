@@ -2599,7 +2599,12 @@ class AgentFSM:
             city = action.get("city")
             city = str(city) if isinstance(city, str) and city else None
         elif intent.intent == "recommend":
-            scope = str((intent.payload or {}).get("scope") or "sights")
+            payload = intent.payload or {}
+            scope = str(payload.get("scope") or "sights")
+            # 自由文本里的城市限定词（2026-12-22 补）：
+            # 原先 city 只从结构化 action 取，「桂林有什么景点」里的「桂林」
+            # 被完全忽略 → 推荐出南宁的景点。
+            city = payload.get("city") or None
 
         # 线路入口（scope=route）：直接进排程，但先问城市，不立刻追问天数/同行人
         if scope == "route":
@@ -2631,11 +2636,17 @@ class AgentFSM:
         # 用户问「你推荐去什么城市」→ 系统先推荐了 3 个景点（数据没问题），
         # 紧接着又反问「你想去哪个城市？」→ 用户觉得「我不是刚问了你吗」。
         #
-        # 现在只在「问的是景点、且还不知道城市、且有推荐结果」时才追问：
-        # - `scope == "city"`：用户问的就是城市，**已经答完**，不再追问；
-        # - 已有明确 city（结构化入口传入）：不需要再问；
+        # 现在只在「问的是景点类、且还不知道城市、且有推荐结果」时才追问：
+        # - `scope` 是聚合维度（city/theme/level）：用户问的是那个维度，**已答完**；
+        # - 已有明确 city（结构化入口或文本抽取）：不需要再问；
         # - 推荐结果为空：**不追问**——空结果是数据问题，换城市只会再得一个空列表。
-        need_ask_city = scope != "city" and city is None and bool(items)
+        from app.services.recommend import AGG_DIMENSIONS as _AGG
+
+        need_ask_city = (
+            scope not in _AGG
+            and city is None
+            and bool(items)
+        )
         if need_ask_city:
             # 追问城市：**不给按钮**（任务 2.5）。城市名能从自由文本识别，
             # 摆 14 个按钮等于告诉用户「必须按我们的格式说」，正是实测抱怨的来源。
