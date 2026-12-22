@@ -115,8 +115,11 @@ async def test_recommend_flow_does_not_solve(monkeypatch) -> None:
     assert rec["items"][0]["name"] == "西街"
     # 取不到的事实必须是 None，由前端显示「暂无公开数据」，不允许编造
     assert rec["items"][0]["ticket"] is None
-    # 之后必须追问城市
-    assert any(a["slot"] == "recommend_city" for a in asks)
+    # **已知城市时不再追问城市**（2026-12-22 修）：
+    # 本用例传了 city="guilin"，用户已经说了城市，再问一次是噪音。
+    # 原断言 `any(a["slot"] == "recommend_city")` 锁的是旧的无条件追问行为。
+    assert not any(a["slot"] == "recommend_city" for a in asks), \
+        "已知城市时不该再追问城市"
 
 
 @pytest.mark.asyncio

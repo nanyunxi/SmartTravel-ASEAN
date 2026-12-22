@@ -20,7 +20,7 @@ from __future__ import annotations
 
 from typing import Any
 
-from sqlalchemy import case
+from sqlalchemy import case, func
 from sqlalchemy.orm import Session
 
 from app.facts import ledger
@@ -42,6 +42,8 @@ SCOPE_THEMES: dict[str, tuple[str, ...]] = {
     "culture": ("历史人文", "红色"),
     "food": (),
     "lodging": (),
+    #: city：按城市聚合，主题不参与过滤（聚合成推荐理由，见 _city_items）
+    "city": (),
 }
 
 #: scope → POI 类别。food 已有专门 POI（`import_food_pois.py` 导入高德餐饮，
@@ -52,7 +54,17 @@ SCOPE_CATEGORIES: dict[str, tuple[str, ...]] = {
     "culture": ("scenic",),
     "food": ("food",),
     "lodging": (),
+    #: city：城市维度只统计景区（餐饮/住宿不构成"这个城市值不值得去"的主因）
+    "city": ("scenic",),
 }
+
+#: 城市聚合的最小 POI 数：少于这个数不足以支撑"推荐去这个城市"。
+#: 实测 595 个 active POI 分布在 14 个城市，最少的防城港 21 个；
+#: 取 5 是为了容忍后续数据裁剪，同时排除只有 1–2 个点的城市。
+CITY_MIN_POIS = 5
+
+#: 等级权重（用于城市排序）：5A 权重最高。
+_LEVEL_WEIGHT = {"5A": 5, "4A": 4, "3A": 3, "2A": 2}
 
 
 def _as_float(value: object) -> float | None:
@@ -95,6 +107,139 @@ def _open_close(facts: list[FactRecord]) -> tuple[str | None, str | None]:
     return None, None
 
 
+def _city_reason(city: str, pois: list[Poi]) -> str:
+    """由聚合数据生成一句可解释的推荐理由（**不调模型**，纯统计）。
+
+    为什么不用 LLM：这是「有多少个 5A/4A、以什么主题为主」的确定性统计，
+    模型只会把它说得更花哨，还可能编出不存在的数字。项目铁律是
+    「LLM 不产出数字」——这里每个数字都能在 pois 表里核对。
+
+    例：「桂林市：2 个 5A、25 个 4A，以自然山水为主」
+    """
+    counts: dict[str, int] = {}
+    themes: dict[str, int] = {}
+    for p in pois:
+        lv = getattr(p, "level", None)
+        if lv in _LEVEL_WEIGHT:
+            counts[lv] = counts.get(lv, 0) + 1
+        th = getattr(p, "theme", None)
+        if th and th != "其他":
+            themes[th] = themes.get(th, 0) + 1
+
+    parts: list[str] = []
+    for lv in ("5A", "4A", "3A"):
+        if counts.get(lv):
+            parts.append(f"{counts[lv]} 个 {lv}")
+    if themes:
+        top = sorted(themes.items(), key=lambda kv: (-kv[1], kv[0]))[:2]
+        parts.append("以" + "、".join(t for t, _ in top) + "为主")
+    if not parts:
+        # 无等级无主题（早期数据）：只报数量，不编造特色
+        parts.append(f"{len(pois)} 个景区")
+    return f"{city}：" + "，".join(parts)
+
+
+def _city_items(db: Session, *, limit: int, locale: str) -> list[dict[str, Any]]:
+    """按城市聚合，产出「推荐去哪个城市」的候选。
+
+    聚合维度（全部来自 pois 表，可核对）：
+    - POI 数量、5A/4A 数量、公开评分均值、主题分布
+    - 代表景点（该城等级最高的 2 个，带门票/开放时间事实）
+
+    排序：5A 数 → 4A 数 → 均分 → POI 数。为什么 5A 优先于均分：
+    均分在小样本上抖动大（3 个点全是 4.8 分就能排第一），
+    而「有几个 5A」是用户判断城市分量的硬指标。
+    """
+    rows = (
+        db.query(
+            Poi.city,
+            func.count(Poi.id).label("n"),
+            func.sum(case((Poi.level == "5A", 1), else_=0)).label("a5"),
+            func.sum(case((Poi.level == "4A", 1), else_=0)).label("a4"),
+            func.avg(Poi.rating).label("avg_rating"),
+        )
+        .filter(
+            Poi.status == "active",
+            Poi.category == "scenic",
+            Poi.city.isnot(None),
+        )
+        .group_by(Poi.city)
+        .having(func.count(Poi.id) >= CITY_MIN_POIS)
+        .all()
+    )
+    if not rows:
+        return []
+
+    # 排序（Python 侧做，避免 PG/SQLite 的 null 排序差异）
+    def _key(r: Any) -> tuple:
+        avg = _as_float(r.avg_rating)
+        return (-(r.a5 or 0), -(r.a4 or 0), -(avg if avg is not None else 0), -(r.n or 0), r.city)
+
+    ranked = sorted(rows, key=_key)[:limit]
+
+    # 一次取出这些城市的全部景区（用于算主题分布 + 选代表景点）
+    cities = [r.city for r in ranked]
+    all_pois = (
+        db.query(Poi)
+        .filter(Poi.status == "active", Poi.category == "scenic", Poi.city.in_(cities))
+        .all()
+    )
+    by_city: dict[str, list[Poi]] = {}
+    for p in all_pois:
+        by_city.setdefault(p.city, []).append(p)
+
+    items: list[dict[str, Any]] = []
+    for r in ranked:
+        pois = by_city.get(r.city, [])
+        if not pois:
+            continue
+        # 代表景点：等级最高的 2 个（无等级排后面），同等级按 id 稳定
+        reps = sorted(
+            pois,
+            key=lambda p: (-_LEVEL_WEIGHT.get(getattr(p, "level", None) or "", 0), p.id),
+        )[:2]
+        facts_map = ledger.load_facts(db, poi_ids={p.id for p in reps})
+        rep_payload = []
+        cited: list[FactRecord] = []
+        for p in reps:
+            facts = facts_map.get(p.id, [])
+            hours = _facts_by_category(facts, "hours")
+            tickets = _facts_by_category(facts, "ticket")
+            cited.extend(hours + tickets)
+            open_at, close_at = _open_close(hours)
+            rep_payload.append({
+                "poi_id": p.id,
+                "name": p.name_zh,
+                "name_en": p.name_en,
+                "name_vi": p.name_vi,
+                "level": getattr(p, "level", None),
+                "theme": getattr(p, "theme", None),
+                "open_hours": _answer_text(hours),
+                "open_at": open_at,
+                "close_at": close_at,
+                "ticket": _answer_text(tickets),
+            })
+
+        avg = _as_float(r.avg_rating)
+        items.append({
+            # 复用 items 结构：前端按 poi_id 渲染卡片，城市卡用 city 作标识
+            "poi_id": None,
+            "city": r.city,
+            "name": r.city,
+            "name_en": r.city,
+            "name_vi": r.city,
+            "poi_count": int(r.n or 0),
+            "level_5a": int(r.a5 or 0),
+            "level_4a": int(r.a4 or 0),
+            "rating": round(avg, 2) if avg is not None else None,
+            "reason": _city_reason(r.city, pois),
+            "representative": rep_payload,
+            "category": "city",
+            "citations": ledger.citation_payload(db, cited, locale),
+        })
+    return items
+
+
 def recommend(
     db: Session,
     *,
@@ -111,6 +256,14 @@ def recommend(
     """
     if db is None:
         return {"scope": scope, "city": city, "items": [], "unavailable_reason": "NO_DB"}
+
+    # 城市维度：走聚合分支（用户问「推荐去什么城市」时 scope=city）
+    if scope == "city":
+        items = _city_items(db, limit=limit, locale=locale)
+        if not items:
+            return {"scope": scope, "city": city, "items": [],
+                    "unavailable_reason": "NO_CITY_DATA"}
+        return {"scope": scope, "city": city, "items": items}
 
     cats = SCOPE_CATEGORIES.get(scope, ("scenic",))
     if not cats:

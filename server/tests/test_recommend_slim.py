@@ -55,20 +55,56 @@ def test_default_limit_bounded() -> None:
 
 
 @pytest.mark.asyncio
-async def test_recommend_city_ask_no_options() -> None:
+async def test_recommend_city_ask_no_options(monkeypatch) -> None:
     """首页景点入口后的城市追问**不给**任何按钮（任务 2.5）。
 
     曾经的 14 城按钮把「自由说话」引导成「必须点一个」——用户实测反馈
     就是「必须固定选项才懂」。现在只问不摆选项，城市名从自由文本识别。
+
+    **2026-12-22 补充**：追问只在「有推荐结果且未知城市」时发生。
+    原用例传 db=None（推荐为空），新逻辑下空结果不追问
+    （换城市只会再得一个空列表），所以这里桩一个非空推荐。
     """
+    from app.services import recommend as rec_svc
+
+    monkeypatch.setattr(rec_svc, "recommend", lambda *a, **k: {
+        "scope": "sights", "city": None,
+        "items": [{"poi_id": 1, "name": "西街", "open_hours": None,
+                   "ticket": None, "citations": []}],
+    })
+
     fsm = AgentFSM(None, _Conv(), anon=False, user_id=1)
     events = [ev async for ev in fsm._run_recommend(
         {"scope": "sights", "intent": "recommend"}, None, ""
     )]
     city_asks = [e for e in events
                  if e["event"] == "ask" and e["data"].get("slot") == "recommend_city"]
-    assert len(city_asks) == 1
+    assert len(city_asks) == 1, "有结果且未知城市时应追问一次"
     assert city_asks[0]["data"]["options"] == [], "城市追问不应再给按钮"
+
+
+@pytest.mark.asyncio
+async def test_city_scope_does_not_ask_city(monkeypatch) -> None:
+    """问的就是城市时，**不再反问城市**（2026-12-22 修）。
+
+    实测问题：用户问「你推荐去什么城市」→ 系统推荐完又反问「你想去哪个城市」，
+    用户觉得「我不是刚问了你吗」。
+    """
+    from app.services import recommend as rec_svc
+
+    monkeypatch.setattr(rec_svc, "recommend", lambda *a, **k: {
+        "scope": "city", "city": None,
+        "items": [{"poi_id": None, "city": "桂林市", "name": "桂林市",
+                   "reason": "桂林市：2 个 5A", "citations": []}],
+    })
+
+    fsm = AgentFSM(None, _Conv(), anon=False, user_id=1)
+    events = [ev async for ev in fsm._run_recommend(
+        {"scope": "city", "intent": "recommend"}, None, ""
+    )]
+    slots = [e["data"].get("slot") for e in events if e["event"] == "ask"]
+    assert "recommend" in slots, "应出城市推荐卡"
+    assert "recommend_city" not in slots, "问城市时不该再反问城市"
 
 
 @pytest.mark.asyncio

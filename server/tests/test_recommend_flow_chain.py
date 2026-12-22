@@ -39,11 +39,22 @@ class _Conv:
 
 
 @pytest.mark.asyncio
-async def test_recommend_city_ask_has_no_options() -> None:
+async def test_recommend_city_ask_has_no_options(monkeypatch) -> None:
     """首页景点入口后的城市追问**不给任何选项**（任务 2.5）。
 
     14 城按钮 = 暗示「必须按我们的格式说话」，用户实测抱怨的正是这一点。
+
+    **2026-12-22 补充**：追问只在「有推荐结果且未知城市」时发生；
+    原用例传 db=None（推荐为空）在新逻辑下不追问，故桩一个非空推荐。
     """
+    from app.services import recommend as rec_svc
+
+    monkeypatch.setattr(rec_svc, "recommend", lambda *a, **k: {
+        "scope": "sights", "city": None,
+        "items": [{"poi_id": 1, "name": "西街", "open_hours": None,
+                   "ticket": None, "citations": []}],
+    })
+
     fsm = AgentFSM(None, _Conv(), anon=False, user_id=1)
     events = [ev async for ev in fsm._run_recommend(
         {"scope": "sights", "intent": "recommend"}, None, ""
