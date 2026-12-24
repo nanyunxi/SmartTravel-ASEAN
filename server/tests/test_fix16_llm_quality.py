@@ -22,6 +22,13 @@ def _settings(**over):
         "deepseek_model": "deepseek-chat", "litellm_model": "", "llm1_base_url": "",
         "llm1_api_key": "", "llm_timeout": 12, "llm_temperature": 0.2,
         "llm_max_concurrency": 4,
+        # Task 1 新增配置面（complete/stream 读取；假 settings 必须齐全）
+        "llm_read_timeout_s": 20.0, "llm_connect_timeout_s": 5.0,
+        "llm_stream_idle_timeout_s": 8.0, "llm_stream_total_timeout_s": 30.0,
+        "llm_max_retries": 2, "llm_retry_base_s": 0.5, "llm_retry_jitter_s": 0.2,
+        "llm_circuit_fail_threshold": 5, "llm_circuit_window_s": 60.0,
+        "llm_circuit_open_s": 30.0, "eval_isolate_budget": False,
+        "eval_llm_model": "", "eval_llm_base_url": "", "eval_llm_key": "",
     }
     base.update(over)
     return type("_S", (), base)()
@@ -79,7 +86,10 @@ def test_max_tokens_omitted_when_none() -> None:
 
 def test_temperature_and_timeout_from_settings() -> None:
     s = llm_agent._settings_dict()
-    assert s["timeout"] == 12          # LLM_TIMEOUT
+    # Task 1：非流式读超时改为分级配置 LLM_READ_TIMEOUT_S（默认 20s），旧 LLM_TIMEOUT 不再使用。
+    from app.core.config import get_settings as _gs
+
+    assert s["timeout"] == float(_gs().llm_read_timeout_s)
     assert s["temperature"] == 0.2     # LLM_TEMPERATURE
 
 
@@ -96,11 +106,11 @@ def test_model_instance_is_cached(monkeypatch) -> None:
     monkeypatch.setattr(llm_agent, "get_settings", lambda: _settings())
     made = []
 
-    def _build():
+    def _build(channel, *, timeout_s, stream=False):
         made.append(1)
         return object()
 
-    monkeypatch.setattr(llm_agent, "build_deepseek_model", _build)
+    monkeypatch.setattr(llm_agent, "_channel_model", _build)
 
     a = llm_agent.get_deepseek_model()
     b = llm_agent.get_deepseek_model()
@@ -111,7 +121,8 @@ def test_model_instance_is_cached(monkeypatch) -> None:
 def test_model_cache_invalidated_on_config_change(monkeypatch) -> None:
     """配置变化（换 model）时应重建，不能复用旧连接。"""
     llm_agent.reset_models()
-    monkeypatch.setattr(llm_agent, "build_deepseek_model", lambda: object())
+    monkeypatch.setattr(llm_agent, "get_channel_model",
+                        lambda channel, timeout_s, stream=False: object())
 
     monkeypatch.setattr(llm_agent, "get_settings", lambda: _settings(deepseek_model="m1"))
     a = llm_agent.get_deepseek_model()
@@ -124,7 +135,9 @@ def test_model_cache_invalidated_on_config_change(monkeypatch) -> None:
 async def test_aclose_clears_cache(monkeypatch) -> None:
     llm_agent.reset_models()
     monkeypatch.setattr(llm_agent, "get_settings", lambda: _settings())
-    monkeypatch.setattr(llm_agent, "build_deepseek_model", lambda: object())
+    # 只替换底层构造器 _channel_model，让真实的 get_channel_model 正常填充缓存。
+    monkeypatch.setattr(llm_agent, "_channel_model",
+                        lambda channel, timeout_s, stream=False: object())
     llm_agent.get_deepseek_model()
     assert llm_agent._model_cache
     await llm_agent.aclose()

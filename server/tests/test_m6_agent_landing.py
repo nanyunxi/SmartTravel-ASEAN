@@ -58,7 +58,21 @@ async def test_complete_without_key_raises_llm_unavailable(monkeypatch) -> None:
                         lambda: type("_S", (), {"deepseek_api_key": "", "litellm_model": "",
                                                 "llm_timeout": 5, "llm_temperature": 0.2,
                                                 "llm_max_concurrency": 2, "deepseek_base_url": "",
-                                                "deepseek_model": "x", "llm1_base_url": "", "llm1_api_key": ""})())
+                                                "deepseek_model": "x", "llm1_base_url": "", "llm1_api_key": "",
+                                                # Task 1 新增配置面
+                                                "llm_read_timeout_s": 20.0,
+                                                "llm_connect_timeout_s": 5.0,
+                                                "llm_stream_idle_timeout_s": 8.0,
+                                                "llm_stream_total_timeout_s": 30.0,
+                                                "llm_max_retries": 2,
+                                                "llm_retry_base_s": 0.5,
+                                                "llm_retry_jitter_s": 0.2,
+                                                "llm_circuit_fail_threshold": 5,
+                                                "llm_circuit_window_s": 60.0,
+                                                "llm_circuit_open_s": 30.0,
+                                                "eval_isolate_budget": False,
+                                                "eval_llm_model": "", "eval_llm_base_url": "",
+                                                "eval_llm_key": ""})())
     with pytest.raises(RuntimeError, match="LLM_UNAVAILABLE"):
         await llm_agent.complete([{"role": "user", "content": "x"}])
 

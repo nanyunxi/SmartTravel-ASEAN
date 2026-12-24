@@ -52,8 +52,11 @@ async def test_run_extract_opens_breaker_on_5xx() -> None:
 
     llm_agent._extract_agent = _Boom()  # type: ignore[assignment]
     try:
-        with pytest.raises(_Err):
-            await llm_agent.run_extract("x")
+        # Task 1：熔断阈值为配置化 `LLM_CIRCUIT_FAIL_THRESHOLD`（默认 5，窗口 60s）。
+        # 需连续失败达到阈值才打开——这里连续触发 5 次。
+        for _ in range(5):
+            with pytest.raises(_Err):
+                await llm_agent.run_extract("x")
         assert llm_agent.get_gate().circuit_open() is True
     finally:
         llm_agent.reset_extract_agent()

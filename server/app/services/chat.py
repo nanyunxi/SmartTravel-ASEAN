@@ -296,6 +296,11 @@ async def run_stream(
             elif ev["event"] == "explain_delta":
                 assistant_content.setdefault("explain_text", "")
                 assistant_content["explain_text"] += data.get("text", "")
+                # 标题语义：记录本条 explain 的用途，供历史消息还原时区分
+                # 「行程解释（显示标题）」与「问答/闲聊回答（不显示标题）」。
+                purpose = data.get("purpose")
+                if purpose is not None:
+                    assistant_content["explain_purpose"] = purpose
             elif ev["event"] == "warning":
                 assistant_content.setdefault("warnings", []).append(data)
             elif ev["event"] == "error":

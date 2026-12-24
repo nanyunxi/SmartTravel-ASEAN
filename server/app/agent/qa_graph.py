@@ -19,13 +19,14 @@
 """
 from __future__ import annotations
 
+import asyncio
 import functools
 import logging
 import time
 from dataclasses import dataclass, field
 from typing import Any, Callable
 
-from langchain_core.messages import SystemMessage
+from langchain_core.messages import HumanMessage, SystemMessage
 from langchain_core.tools import StructuredTool
 from langchain_openai import ChatOpenAI
 from langgraph.prebuilt import create_react_agent
@@ -33,6 +34,7 @@ from pydantic import BaseModel
 
 from app.agent import qa_router, qa_tools
 from app.core.config import get_settings
+from app.validator.answer_guards import check_answer, downgrade_number_sentences
 
 logger = logging.getLogger("zhiyou.agent.qa_graph")
 
@@ -40,7 +42,7 @@ logger = logging.getLogger("zhiyou.agent.qa_graph")
 REACT_MAX_TOOL_CALLS = 6
 #: 注入提示的历史对话条数（用户/助手各取最近若干条）。
 HISTORY_TURNS = 4
-#: 单次问答的整体超时（秒），超时走兜底。
+#: 兼容旧引用名的回退值；真实超时一律读配置 `REACT_TOTAL_TIMEOUT_S`（Task 1 接线）。
 REACT_TIMEOUT_S = 30.0
 
 
@@ -74,6 +76,8 @@ class QaOutcome:
     fresh_at: str | None = None
     plan: list[str] = field(default_factory=list)
     trace: list[dict] = field(default_factory=list)
+    #: Task 2：回答守卫结果（规则码列表）。空列表=通过；不阻断回答。
+    guard_issues: list[str] = field(default_factory=list)
 
 
 # ---------------------------------------------------------------- 工具
@@ -104,12 +108,30 @@ _TOOL_ARGS: dict[str, tuple[str, ...]] = {
 _NO_RESULT = "未查到可靠信息"
 
 
-def _make_react_tools(db: Any, locale: str, collector: dict[str, Any]) -> list[StructuredTool]:
+def _make_react_tools(db: Any, locale: str, collector: dict[str, Any],
+                      on_progress: Callable[[str, dict], Any] | None = None) -> list[StructuredTool]:
     """把 qa_tools 的每个工具包装成 LangChain StructuredTool。
 
     每次调用都记录 (tool, citations, text) 到 collector，供最终回答附出处。
     超过最大调用次数后返回提示，逼 LLM 收尾，避免无限循环。
+
+    `on_progress(kind, payload)`：可选进度回调（Task 2）。工具被调用时发 `tool`
+    事件、首个工具前发 `state(RETRIEVE)`，让前端在 ReAct 工具循环期间看到过程进度
+    （复用既有 state/tool 事件，不新增事件名）。回调可为同步或异步；异常被吞掉，
+    绝不影响工具执行与回答。
     """
+    state_sent = {"done": False}
+
+    async def _notify(kind: str, payload: dict) -> None:
+        if on_progress is None:
+            return
+        try:
+            res = on_progress(kind, payload)
+            if hasattr(res, "__await__"):
+                await res
+        except Exception as exc:  # 进度是增强，失败不影响主链
+            logger.warning("react_progress_failed",
+                           extra={"extra_fields": {"kind": kind, "err": str(exc)}})
 
     def _build(name: str, description: str, fields: tuple[str, ...]):
         async def _run(**kwargs: Any) -> str:
@@ -118,6 +140,11 @@ def _make_react_tools(db: Any, locale: str, collector: dict[str, Any]) -> list[S
             collector.setdefault("tools", []).append(name)
             if count > REACT_MAX_TOOL_CALLS:
                 return "已达到本次最多调用次数，请基于已有信息直接回答，不要再调用工具。"
+            # 过程进度：首个工具前发一次 RETRIEVE 状态，之后每个工具发 tool 事件。
+            if not state_sent["done"]:
+                await _notify("state", {"state": "RETRIEVE"})
+                state_sent["done"] = True
+            await _notify("tool", {"name": name, "status": "ok"})
             # 只保留该工具支持的参数，其余丢弃（防止模型乱传）。
             args = {k: v for k, v in kwargs.items() if k in fields and v}
             try:
@@ -125,10 +152,13 @@ def _make_react_tools(db: Any, locale: str, collector: dict[str, Any]) -> list[S
             except Exception as exc:  # 工具异常吞掉，不让问答把主链带崩
                 logger.warning("react_tool_failed",
                                extra={"extra_fields": {"tool": name, "err": str(exc)}})
+                await _notify("tool", {"name": name, "status": "error"})
                 return _NO_RESULT
             if answer is None or not answer.text:
                 return _NO_RESULT
             collector.setdefault("citations", []).extend(answer.citations)
+            # 本轮工具返回的事实原文：守卫的数字可溯源证据之一（不另造数据）。
+            collector.setdefault("tool_texts", []).append(answer.text)
             if answer.source:
                 collector.setdefault("sources", []).append(answer.source)
             if answer.fresh_at:
@@ -437,13 +467,14 @@ def build_react_agent(
     collector: dict[str, Any],
     llm_complete: Callable | None = None,
     model: Any = None,
+    on_progress: Callable[[str, dict], Any] | None = None,
 ) -> Any:
     """构建并编译 ReAct 智能体图。
 
     返回编译后的 LangGraph（agent ↔ tool 循环）。依赖走闭包，不放进状态。
     ``model`` 可注入（测试用假模型）；为空时按现有配置构造 ChatOpenAI。
     """
-    tools = _make_react_tools(db, locale, collector)
+    tools = _make_react_tools(db, locale, collector, on_progress=on_progress)
 
     if model is None:
         model = _build_chat_model(llm_complete)
@@ -483,7 +514,9 @@ def _build_chat_model(llm_complete: Callable | None):
         api_key=s.deepseek_api_key,
         base_url=_normalize_base_url(s.deepseek_base_url),
         temperature=0,
-        timeout=REACT_TIMEOUT_S,
+        # Task 1：总超时接配置 `REACT_TOTAL_TIMEOUT_S`（默认 45s；超时走规则单跳/兜底，
+        # 不得挂死）；单步 LLM 读超时由底层 SDK 的 timeout 兜底。
+        timeout=float(s.react_total_timeout_s),
         max_tokens=700,
     )
 
@@ -497,6 +530,121 @@ def _normalize_base_url(url: str) -> str:
     if path:
         return u
     return u + "/v1"
+
+
+# ---------------------------------------------------------------- 回答守卫（Task 2）
+def _guard_evidence(collector: dict[str, Any]) -> str:
+    """守卫证据：本轮工具返回的事实原文 + 引用/出处，全部取自 collector，不另造数据。"""
+    parts: list[str] = []
+    for key in ("tool_texts", "citations", "sources"):
+        val = collector.get(key)
+        if isinstance(val, list):
+            parts.extend(str(v) for v in val if v)
+    return "\n".join(parts)
+
+
+def _rule_codes(issues: list[str]) -> list[str]:
+    """从守卫消息里抽出规则码（`number_not_traceable` 等），用于埋点与 trace。"""
+    codes: list[str] = []
+    for issue in issues:
+        code = issue.partition(":")[0].strip()
+        if code and code not in codes:
+            codes.append(code)
+    return codes
+
+
+async def _guard_final_answer(
+    answer_text: str,
+    collector: dict[str, Any],
+    *,
+    locale: str,
+    access_level: str = "public",
+    guard_complete: Callable | None = None,
+    model: Any = None,
+) -> tuple[str, list[str]]:
+    """对 ReAct 最终回答跑守卫，命中时允许**一次**带失败原因的重生成。
+
+    纪律（Task 2）：
+    - 守卫口径与单轮 RAG 共用 `app.validator.answer_guards`（数字/内部字段/权限）。
+    - 命中后重生成一次（消耗既有 LLM 预算）；仍失败时只把**无出处数字句**降级为
+      「暂无确切数字，建议向官方确认」，并**清除泄露词**——不得整段回答丢失。
+    - 守卫结果不阻断回答，只记入 `guard_issues`。
+    """
+    evidence = _guard_evidence(collector)
+    issues = check_answer(answer_text, evidence=evidence, access_level=access_level,
+                          user_lang=locale, require_language=False)
+    if issues:
+        # 记录触发干预的规则码：即使重生成/清除后已无残留，也如实记下来。
+        trigger_codes = _rule_codes(issues)
+        corrected = await _regenerate_once(
+            answer_text, issues, evidence,
+            guard_complete=guard_complete, model=model)
+        if corrected:
+            recheck = check_answer(corrected, evidence=evidence,
+                                   access_level=access_level, user_lang=locale,
+                                   require_language=False)
+            if not recheck:
+                return corrected, []
+            answer_text, issues = corrected, recheck
+    else:
+        trigger_codes = []
+
+    # 降级：无出处数字句 → 固定提示；泄露词直接清除。
+    number_codes = [c for c in _rule_codes(issues) if c == "number_not_traceable"]
+    if number_codes:
+        answer_text = downgrade_number_sentences(answer_text, evidence)
+    leak_words = [w for w in ("chunk_id", "access_level", "doc_title", "intent_type",
+                              "confidence", "score", "VIP", "会员", "内部价", "折扣")
+                  if w in answer_text]
+    if leak_words:
+        for w in leak_words:
+            answer_text = answer_text.replace(w, "")
+        issues = check_answer(answer_text, evidence=evidence,
+                              access_level=access_level, user_lang=locale,
+                              require_language=False)
+    remaining = _rule_codes(issues)
+    # 干预后仍有违规按实际记；干预后清零但确实触发过守卫的，记触发码（如实）。
+    return answer_text, remaining or trigger_codes
+
+
+async def _regenerate_once(
+    answer_text: str, issues: list[str], evidence: str,
+    *,
+    guard_complete: Callable | None = None,
+    model: Any = None,
+) -> str | None:
+    """带失败原因的一次重生成（失败返回 None，交由降级兜底）。"""
+    reasons = "\n".join(f"- {i}" for i in issues[:5])
+    prompt = (
+        "你是旅行助手，负责修正上一轮回答。规则：\n"
+        "1. 删掉或改为「暂无确切数字，建议向官方确认」所有没有出处依据的数字；\n"
+        "2. 删除任何内部字段名或会员/折扣等分级敏感词；\n"
+        "3. 其余内容保持，只输出修正后的完整回答，不要解释。\n\n"
+        f"已知出处依据：\n{evidence[:1500]}\n\n"
+        f"上一轮回答：\n{answer_text}\n\n"
+        f"未通过项：\n{reasons}"
+    )
+    try:
+        if guard_complete is not None:
+            res = await guard_complete([{"role": "user", "content": prompt}],
+                                       temperature=0)
+            text = res[0] if isinstance(res, (tuple, list)) else res
+        elif model is not None:
+            res = await model.ainvoke([
+                SystemMessage(content="只输出修正后的完整回答，不要解释。"),
+                HumanMessage(content=prompt),
+            ])
+            content = getattr(res, "content", None)
+            text = content if isinstance(content, str) else (
+                _last_ai_text(res) if isinstance(res, dict) else "")
+        else:
+            return None
+    except Exception as exc:  # 重生成失败不阻断，走降级
+        logger.warning("answer_guard_regenerate_failed",
+                       extra={"extra_fields": {"err": str(exc)[:160]}})
+        return None
+    text = (text or "").strip()
+    return text or None
 
 
 # ---------------------------------------------------------------- 执行
@@ -517,6 +665,9 @@ async def run_qa(
     model: Any = None,
     user_id: int | None = None,
     memories: str | None = None,
+    access_level: str = "public",
+    guard_complete: Callable | None = None,
+    on_progress: Callable[[str, dict], Any] | None = None,
 ) -> QaOutcome:
     """执行一次 ReAct 智能体问答，返回最终结果（由 fsm 转成 SSE）。
 
@@ -533,9 +684,12 @@ async def run_qa(
         history: 显式传入的多轮历史（优先）；为空时从 DB 读取。
         conv_id: 会话 id（历史从 DB 读取时用）。
         model: 可注入的 LangChain 聊天模型（测试用假模型）。
+        access_level: 用户权限等级，决定权限守卫口径（默认 public）。
+        guard_complete: 可注入的守卫重生成 LLM 出口（签名同 `app.llm.agent.complete`）。
 
     Returns:
-        QaOutcome：text / citations / source / answer_source / cache_hit / plan / trace。
+        QaOutcome：text / citations / source / answer_source / cache_hit / plan / trace，
+        另有 `guard_issues`（Task 2 守卫规则码）。
     """
     started = time.monotonic()
     collector: dict[str, Any] = {"calls": 0, "tools": [], "citations": [],
@@ -620,7 +774,8 @@ async def run_qa(
             logger.warning("prep_prefetch_error", extra={"extra_fields": {"err": str(exc)}})
             prep_facts = ""
 
-    graph = build_react_agent(db=db, locale=locale, collector=collector, model=model)
+    graph = build_react_agent(db=db, locale=locale, collector=collector, model=model,
+                              on_progress=on_progress)
     state = {
         "messages": [{"role": "user", "content": text}],
         "context": context or {},
@@ -629,7 +784,27 @@ async def run_qa(
         "prep_facts": prep_facts,
     }
     try:
-        final = await graph.ainvoke(state)
+        # Task 1：一次 run_qa 全轮上限 `REACT_TOTAL_TIMEOUT_S`（默认 45s）。
+        # 超时不挂死：走规则单跳/现有兜底（与预算耗尽同路径），trace 如实标注。
+        final = await asyncio.wait_for(
+            graph.ainvoke(state),
+            timeout=float(get_settings().react_total_timeout_s),
+        )
+    except asyncio.TimeoutError:
+        logger.warning("react_total_timeout",
+                       extra={"extra_fields": {"timeout_s": get_settings().react_total_timeout_s}})
+        rule_tool = fast_tool or qa_router._rule_route(text)
+        args = fast_args or qa_router._build_args(rule_tool or "", text, context or {})
+        answer = await _exec_sync(rule_tool, args, db, locale)
+        trace = [{"kind": "stage", "stage": "react", "detail": "total_timeout_fallback"}]
+        if answer is not None and answer.text:
+            trace.append({"kind": "tool", "tool": rule_tool, "ok": True})
+            return QaOutcome(text=answer.text, citations=answer.citations,
+                             source=answer.source, answer_source=answer.answer_source,
+                             cache_hit=answer.cache_hit,
+                             fresh_at=answer.fresh_at.isoformat() if answer.fresh_at else None,
+                             plan=[rule_tool], trace=trace)
+        return QaOutcome(answer_source="none", trace=trace)
     except Exception as exc:
         logger.warning("react_agent_failed", extra={"extra_fields": {"err": str(exc)}})
         return QaOutcome(answer_source="none",
@@ -682,6 +857,21 @@ async def run_qa(
         except Exception as exc:
             logger.warning("prep_check_error", extra={"extra_fields": {"err": str(exc)}})
 
+    # ---- Task 2：回答守卫（数字可溯源 / 内部字段 / 权限），与单轮 RAG 共用口径 ----
+    # 不阻断回答：命中时一次带原因的重生成，仍失败则降级数字句、清除泄露词。
+    guard_issues: list[str] = []
+    try:
+        answer_text, guard_issues = await _guard_final_answer(
+            answer_text, collector, locale=locale,
+            access_level=access_level, guard_complete=guard_complete, model=model,
+        )
+    except Exception as exc:
+        logger.warning("answer_guard_failed", extra={"extra_fields": {"err": str(exc)}})
+        guard_issues = []
+    if guard_issues:
+        trace.append({"kind": "guard", "issues": guard_issues})
+        logger.info("answer_guard_issues", extra={"extra_fields": {"issues": guard_issues}})
+
     return QaOutcome(
         text=answer_text,
         citations=citations[:5],
@@ -691,6 +881,7 @@ async def run_qa(
         fresh_at=collector.get("fresh_at"),
         plan=list(collector.get("tools", [])),
         trace=trace,
+        guard_issues=guard_issues,
     )
 
 

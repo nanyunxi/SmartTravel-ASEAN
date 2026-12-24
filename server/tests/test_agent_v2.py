@@ -448,9 +448,11 @@ async def test_v2_golden_sse_sequence_for_fact_query(monkeypatch) -> None:
     )
     events = await _collect(ctrl, {"text": "西街几点开门"})
     names = [e["event"] for e in events]
-    # golden 快照：state → tool → explain_delta(正文) → explain_delta(拉回语) → done
-    assert names == ["state", "tool", "explain_delta", "explain_delta", "done"]
+    # golden 快照（伪流式后）：state → tool → explain_delta(正文分片 + 拉回语) → done。
+    # 事件名仍只含 11 种契约；explain_delta 因分片可出现多次，用集合校验中间段。
+    assert names[0] == "state" and names[1] == "tool"
     assert names[-1] == "done"
+    assert set(names[2:-1]) == {"explain_delta"}
 
 
 @pytest.mark.asyncio

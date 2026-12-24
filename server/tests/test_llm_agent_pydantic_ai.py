@@ -77,13 +77,10 @@ async def test_complete_returns_text_and_usage(monkeypatch) -> None:
     llm_agent.reset_gate()
     fake_model = TestModel(custom_output_text="你好")
 
-    monkeypatch.setattr(llm_agent, "build_deepseek_model", lambda: fake_model)
-    monkeypatch.setattr(llm_agent, "get_settings", lambda: type("_S", (), {
-        "deepseek_api_key": "k", "litellm_model": "", "llm_timeout": 5,
-        "llm_temperature": 0.2, "llm_max_concurrency": 2,
-        "deepseek_base_url": "https://x", "deepseek_model": "m",
-        "llm1_base_url": "", "llm1_api_key": "",
-    })())
+    # Task 1 后 complete() 走 get_channel_model（按渠道+超时缓存），注入假模型避免真联网。
+    monkeypatch.setattr(llm_agent, "get_channel_model",
+                        lambda channel, timeout_s, stream=False: fake_model)
+    monkeypatch.setattr(llm_agent, "get_settings", lambda: _settings_stub())
 
     text, usage = await llm_agent.complete([{"role": "user", "content": "hi"}])
     assert text == "你好"
@@ -96,6 +93,13 @@ def _settings_stub(**over):
         "llm_temperature": 0.2, "llm_max_concurrency": 2,
         "deepseek_base_url": "https://x", "deepseek_model": "m",
         "llm1_base_url": "", "llm1_api_key": "",
+        # Task 1 新增配置面（假 settings 必须齐全，见 test_llm_timeout_retry._settings）
+        "llm_read_timeout_s": 20.0, "llm_connect_timeout_s": 5.0,
+        "llm_stream_idle_timeout_s": 8.0, "llm_stream_total_timeout_s": 30.0,
+        "llm_max_retries": 2, "llm_retry_base_s": 0.5, "llm_retry_jitter_s": 0.2,
+        "llm_circuit_fail_threshold": 5, "llm_circuit_window_s": 60.0,
+        "llm_circuit_open_s": 30.0, "eval_isolate_budget": False,
+        "eval_llm_model": "", "eval_llm_base_url": "", "eval_llm_key": "",
     }
     base.update(over)
     return type("_S", (), base)()
@@ -113,11 +117,14 @@ async def test_complete_opens_breaker_on_5xx(monkeypatch) -> None:
         raise _Err("server error")
 
     monkeypatch.setattr(llm_agent, "_complete_once", boom)
-    monkeypatch.setattr(llm_agent, "build_deepseek_model", lambda: object())
+    monkeypatch.setattr(llm_agent, "get_channel_model",
+                        lambda channel, timeout_s, stream=False: object())
     monkeypatch.setattr(llm_agent, "get_settings", lambda: _settings_stub())
 
-    with pytest.raises(RuntimeError):
-        await llm_agent.complete([{"role": "user", "content": "x"}])
+    # Task 1：熔断阈值为配置化 LLM_CIRCUIT_FAIL_THRESHOLD（默认 5）——连续失败 5 次才打开。
+    for _ in range(5):
+        with pytest.raises(RuntimeError):
+            await llm_agent.complete([{"role": "user", "content": "x"}])
     assert llm_agent.get_gate().circuit_open() is True
     # 熔断后直接短路（不再调用 _complete_once）
     with pytest.raises(RuntimeError, match="LLM_UNAVAILABLE"):
@@ -137,7 +144,8 @@ async def test_complete_401_does_not_open_breaker(monkeypatch) -> None:
         raise _Err("unauthorized")
 
     monkeypatch.setattr(llm_agent, "_complete_once", boom)
-    monkeypatch.setattr(llm_agent, "build_deepseek_model", lambda: object())
+    monkeypatch.setattr(llm_agent, "get_channel_model",
+                        lambda channel, timeout_s, stream=False: object())
     monkeypatch.setattr(llm_agent, "get_settings", lambda: _settings_stub(deepseek_api_key="bad"))
 
     with pytest.raises(RuntimeError):

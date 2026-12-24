@@ -407,10 +407,22 @@ def _web_search(db: Session, args: dict[str, Any], locale: str) -> Answer | None
 
     纪律：只返回检索到的标题/摘要/链接，**不编造**；搜索结果只作补充参考，
     事实类问题仍以台账 source_quote 为权威。无网络/无结果返回 None（走兜底）。
+
+    Task 7（P0-3）：签证/入境查询先做主体规范化；结果主体答反 → 降级为官方公告。
     """
-    query = str(args.get("query") or args.get("keyword") or args.get("poi") or "").strip()
-    if not query:
+    orig_query = str(args.get("query") or args.get("keyword") or args.get("poi") or "").strip()
+    if not orig_query:
         return None
+    query = orig_query
+    try:
+        from app.validator.visa_subject_guard import is_visa_question, normalize_visa_query
+
+        if is_visa_question(query):
+            norm = normalize_visa_query(query, locale)
+            if norm:
+                query = norm
+    except Exception:
+        pass
     results = search_mod_web.search(query, max_results=3)
     if not results:
         return None
@@ -420,7 +432,19 @@ def _web_search(db: Session, args: dict[str, Any], locale: str) -> Answer | None
         snippet = (r.get("snippet") or "").strip()
         lines.append(f"{i}. {r.get('title')}" + (f"：{snippet}" if snippet else ""))
         citations.append(f"{r.get('title')}（{r.get('url')}）" if snippet else str(r.get("url") or ""))
-    return Answer(text="\n".join(lines), citations=citations,
+    text = "\n".join(lines)
+    try:
+        from app.validator.visa_subject_guard import (
+            answer_subject_reversed,
+            fallback_visa_answer,
+            is_visa_question,
+        )
+
+        if is_visa_question(orig_query) and answer_subject_reversed(orig_query, text):
+            text = fallback_visa_answer(locale, citations)
+    except Exception:
+        pass
+    return Answer(text=text, citations=citations,
                   source="联网搜索", answer_source="web_search", cache_hit=False)
 
 

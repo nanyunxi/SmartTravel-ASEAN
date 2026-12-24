@@ -71,8 +71,9 @@ async def test_travel_chat_answers_without_touching_slots(monkeypatch) -> None:
     fsm = AgentFSM(None, conv, anon=False, user_id=1)
     events = [ev async for ev in fsm.run({"text": "需要带羽绒服吗"})]
 
-    texts = [e["data"]["text"] for e in events if e["event"] == "explain_delta"]
-    assert any("羽绒服" in t for t in texts), "必须真的回答问题"
+    # 伪流式分片：拼接后校验完整回答（Task 2 验收口径）。
+    joined = "".join(e["data"]["text"] for e in events if e["event"] == "explain_delta")
+    assert "羽绒服" in joined, "必须真的回答问题"
     assert not any(e["event"] == "ask" for e in events), "对话轨不该再发追问卡"
     assert not any(e["event"] == "warning" for e in events), "闲聊不该弹「理解可能不准」"
     done = next(e for e in events if e["event"] == "done")
@@ -90,8 +91,9 @@ async def test_travel_chat_falls_back_when_llm_fails(monkeypatch) -> None:
 
     fsm = AgentFSM(None, _Conv({"locale": "zh-CN"}), anon=False, user_id=1)
     events = [ev async for ev in fsm.run({"text": "那边要带伞吗"})]
-    texts = [e["data"]["text"] for e in events if e["event"] == "explain_delta"]
-    assert texts and "天气" in texts[0], "LLM 失败要有可用的兜底回答"
+    # 伪流式分片：拼接后校验完整兜底回答（Task 2 验收口径）。
+    joined = "".join(e["data"]["text"] for e in events if e["event"] == "explain_delta")
+    assert joined and "天气" in joined, "LLM 失败要有可用的兜底回答"
 
 
 @pytest.mark.asyncio

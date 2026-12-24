@@ -23,6 +23,7 @@ from sqlalchemy.orm import Session
 
 from app.agent import locale as locale_mod, slot_policy
 from app.agent.context_builder import build_extract_prompt, record_bundle, reset_bundle
+from app.agent.explain_stream import stream_explain
 from app.agent.intent_router import IntentRouter
 from app.agent.memory import MemoryService
 from app.agent.prompts import templates
@@ -600,7 +601,8 @@ class AgentFSM:
             from app.llm.agent import complete
 
             txt, _u = await complete([{"role": "user", "content": prompt}],
-                                     json_mode=True, temperature=0.0, max_tokens=300)
+                                     json_mode=True, temperature=0.0, max_tokens=300,
+                                     timeout_s=float(get_settings().llm_read_timeout_s))
             return txt
 
         try:
@@ -2375,8 +2377,8 @@ class AgentFSM:
             functools.partial(render_explanation, self.db, itinerary.plan_json, slots, slots.locale,
                               itinerary.status)
         )
-        for chunk in _chunk(rendered["text"], 6):
-            yield self._ev("explain_delta", {"text": chunk})
+        async for ev in stream_explain(rendered["text"], purpose="explain"):
+            yield ev
 
         # ---- 偏好建议（产品化改造 任务5 第 2 条）----
         # 行程刚生成完是最自然的时机：用户对"赶不赶/贵不贵"最有体感。
@@ -2442,6 +2444,18 @@ class AgentFSM:
         started = time.monotonic()
         from app.agent import qa_graph, qa_router
 
+        # 12-24 Task 2：RAG 重问检测（只埋点、不改回答/SSE、异常静默）。
+        try:
+            from app.agent import rag_reask as _reask_mod
+            from app.core.config import get_settings as _reask_settings
+
+            _reask_mod.check_and_log_reask(
+                getattr(getattr(self, "conv", None), "id", None), text,
+                db=getattr(self, "db", None),
+                window_s=float(getattr(_reask_settings(), "rag_reask_window_s", 120)))
+        except Exception:
+            pass
+
         # 旅行常识闲聊（穿衣 / 季节 / 带什么 / 支付 / 入境 / 安全）：走对话轨，
         # 不选工具、不查台账。上下文与实时天气在 chat_qa 内注入，模型只负责组织语言。
         #
@@ -2457,6 +2471,107 @@ class AgentFSM:
 
         # 只读上下文（目的地/城市/日期），供规划与指代消解。
         context = qa_router._context(self._snapshot())
+
+        # ---- Task 5：RAG 单点事实快路径（默认关闭；仅 RAG_FAST_PATH=true 启用）----
+        # 不替换 ReAct：只在「单点事实问法、非复合、无指代、无 pending_ask」时抢答。
+        # 任何 fallback/异常都静默落回下面的原 ReAct 链路，且此前不输出任何事件。
+        _rag_eligible = False
+        _rag_rollout: dict = {}
+        _rag_bucket_key = None
+        try:
+            from app.agent import rag_router
+
+            _rag_bucket_key, _bk_kind = rag_router.rollout_key_for(
+                text=text, user_id=self.user_id, guest_id=self.guest_id,
+                conv_id=getattr(self.conv, "id", None))
+            _rag_rollout = rag_router.rollout_state(
+                text=text, bucket_key=_rag_bucket_key, key_kind=_bk_kind)
+            _rag_eligible = rag_router.should_use_rag(
+                text=text, intent=intent, db=self.db,
+                pending_ask=self._pending_ask_slot(), context=context,
+                bucket_key=_rag_bucket_key)
+        except Exception as exc:
+            logger.warning("rag_router_failed", extra={"extra_fields": {"err": str(exc)}})
+        if _rag_eligible:
+            # 12-24 Task 4：等待期复用现有 state 事件（不新增事件名、不改契约），
+            # 让前端看到检索/生成中；RAG 生成要求完整 JSON 过守卫，不走 token 流式。
+            yield self._ev("state", {"state": "RETRIEVE"})
+            _rag_res = None
+            try:
+                from app.agent.rag_generation import generate_rag_answer
+
+                _rag_res = await generate_rag_answer(
+                    self.db, text, user_lang=self.locale, user_id=self.user_id,
+                    access_level="public", user_preferences="无",
+                    rollout_ratio=_rag_rollout.get("rollout_ratio"),
+                    rollout_bucket=_rag_rollout.get("bucket"))
+            except Exception as exc:
+                logger.warning("rag_fast_path_failed", extra={"extra_fields": {"err": str(exc)}})
+            if (_rag_res is not None and not _rag_res.fallback
+                    and _rag_res.intent_type in ("可回答", "部分可回答")):
+                label = templates.render("qa.citation.label", self.locale)
+                body_parts = [_rag_res.answer]
+                for c in _rag_res.citations:
+                    title = str(c.get("doc_title") or "").strip()
+                    used = str(c.get("used_fact") or "").strip()
+                    quote = f"{title}：{used}" if (title and used) else (title or used)
+                    if quote:
+                        body_parts.append(f"\n[{label}] {quote}")
+                if _rag_res.fresh_at:
+                    body_parts.append("\n" + templates.render(
+                        "qa.citation.updated", self.locale, date=str(_rag_res.fresh_at)[:10]))
+                body_parts.append("\n" + templates.render("qa.continue", self.locale))
+                async for ev in stream_explain("".join(body_parts), purpose="qa"):
+                    yield ev
+                latency_ms = int((time.monotonic() - started) * 1000)
+                self.runner.trace.record_tool(ToolResult(
+                    name="qa:rag", status="ok",
+                    data={"latency_ms": latency_ms, "plan": ["rag"], "source": "rag"},
+                ))
+                logger.info("rag_fast_path", extra={"extra_fields": {
+                    "route": "rag", "latency_ms": latency_ms, "locale": self.locale,
+                    "rollout_ratio": _rag_rollout.get("rollout_ratio"),
+                    "bucket": _rag_rollout.get("bucket"),
+                    "bucket_hit": True,
+                    "bucket_key_kind": _rag_rollout.get("bucket_key_kind"),
+                    "answer_source": _rag_res.answer_source}})
+                # 12-24 Task 2：记录本会话最近一次 RAG 回答，供下一条消息判重问（异常静默）
+                try:
+                    from app.agent import rag_reask as _reask_mod
+
+                    _poi_prev: list[str] = []
+                    try:
+                        from app.agent.rag_generation import mentioned_poi_zh_names as _mpoi
+
+                        _poi_prev = sorted(_mpoi(self.db, text) or ())
+                    except Exception:
+                        _poi_prev = []
+                    _reask_mod.record_rag_turn(
+                        getattr(self.conv, "id", None), query=text,
+                        answer_source=_rag_res.answer_source, route="rag",
+                        poi=_poi_prev, rule_route=qa_router._rule_route(text),
+                        lang=self.locale, latency_ms=latency_ms)
+                except Exception:
+                    pass
+                if _rag_res.missing_info or _rag_res.follow_up_suggestions:
+                    # 首版只写日志，不进前端
+                    logger.info("rag_followups", extra={"extra_fields": {
+                        "missing_info": _rag_res.missing_info[:3],
+                        "follow_up_suggestions": _rag_res.follow_up_suggestions[:3]}})
+                yield self._ev("done", {
+                    "message_id": 0, "latency_ms": latency_ms, "awaiting_user": True,
+                    "answer_source": "rag", "cache_hit": False,
+                })
+                return
+            logger.info("rag_fast_path", extra={"extra_fields": {
+                "route": "rag_fallback", "locale": self.locale,
+                "reason": ("fallback" if _rag_res is not None and _rag_res.fallback
+                           else "intent_or_exception"),
+                "rollout_ratio": _rag_rollout.get("rollout_ratio"),
+                "bucket": _rag_rollout.get("bucket"),
+                "bucket_hit": True,
+                "bucket_key_kind": _rag_rollout.get("bucket_key_kind")}})
+
         # 规则单跳快路径：能直接命中工具时跳过规划 LLM，兼顾延迟与成本。
         # 但**复合问法不设快路径**：推荐 + 其他工具信号时，单跳只能取一个工具、
         # 会丢掉另一半（如「天气怎么样，顺便推荐景点」只取天气），交给规划器多步处理。
@@ -2465,7 +2580,17 @@ class AgentFSM:
         fast_args = qa_router._build_args(fast_tool, text, context) if fast_tool else {}
 
         # ① ReAct 智能体（LangChain create_react_agent）：LLM 每轮自主决定调工具或直接回答。
-        outcome = await qa_graph.run_qa(
+        # 过程进度：run_qa 内部的工具循环通过 on_progress 回调把 state/tool 事件放进队列，
+        # 这里边跑边转发（复用既有 state/tool 事件，不新增事件名），让前端在工具阶段
+        # 就看到进度，而不是等整段答案一次性吐出。
+        import asyncio
+
+        progress_q: asyncio.Queue = asyncio.Queue()
+
+        async def _on_progress(kind: str, payload: dict) -> None:
+            await progress_q.put({"event": kind, "data": payload})
+
+        run_task = asyncio.create_task(qa_graph.run_qa(
             text=text,
             locale=self.locale,
             db=self.db,
@@ -2478,29 +2603,63 @@ class AgentFSM:
             # 历史偏好（仅作参考）：问答轨据此给出"带老人改走步道"这类具体建议。
             # 匿名会话不读记忆（user_id 为 None 时 run_qa 内部直接跳过）。
             user_id=self.user_id,
-        )
+            on_progress=_on_progress,
+        ))
+
+        outcome = None
+        try:
+            while not run_task.done() or not progress_q.empty():
+                try:
+                    ev = await asyncio.wait_for(progress_q.get(), timeout=0.05)
+                except asyncio.TimeoutError:
+                    continue
+                yield ev
+            outcome = await run_task
+        except Exception as exc:  # run_qa 内部已兜底，这里只防极端异常
+            logger.warning("qa_run_failed", extra={"extra_fields": {"err": str(exc)}})
+            outcome = None
+            if run_task.done() and not run_task.cancelled():
+                try:
+                    outcome = run_task.result()
+                except Exception:
+                    outcome = None
+        finally:
+            if not run_task.done():
+                run_task.cancel()
+
+        # Task 3 影子对比：默认 RAG_SHADOW_RATIO=0 → 不触发；抽样时 fire-and-forget（不阻塞、不进 SSE、异常静默）。
+        try:
+            if outcome is not None and outcome.text:
+                from app.core.config import get_settings as _get_settings
+
+                if _get_settings().rag_shadow_ratio > 0:
+                    from app.agent.rag_shadow import shadow_compare
+
+                    self._rag_shadow_task = asyncio.create_task(
+                        shadow_compare(self.db, text, self.locale, outcome.text,
+                                       react_citations=list(outcome.citations or []),
+                                       access_level="public"))
+        except Exception as _exc:
+            logger.warning("rag_shadow_schedule_failed", extra={"extra_fields": {"err": str(_exc)}})
 
         latency_ms = int((time.monotonic() - started) * 1000)
+        if outcome is None:
+            outcome = qa_graph.QaOutcome()
         if outcome.text:
-            # 正文（事实全部来自工具，LLM 只做理解/规划/综合，不生成事实）。
-            yield self._ev("explain_delta", {"text": outcome.text})
-            # 出处：只取工具返回的引用，经 i18n 常量渲染，不允许各语言自由发挥。
+            # 正文 + 出处 + 拉回语整体拼接后分段渐进输出（拼接结果与改造前完整答案一致）。
+            body_parts = [outcome.text]
             label = templates.render("qa.citation.label", self.locale)
             for quote in outcome.citations:
                 if quote:
-                    yield self._ev("explain_delta", {"text": f"\n[{label}] {quote}"})
+                    body_parts.append(f"\n[{label}] {quote}")
             if outcome.source:
-                yield self._ev("explain_delta", {
-                    "text": "\n" + templates.render("qa.citation.source", self.locale, source=outcome.source),
-                })
+                body_parts.append("\n" + templates.render("qa.citation.source", self.locale, source=outcome.source))
             if outcome.fresh_at:
-                yield self._ev("explain_delta", {
-                    "text": "\n" + templates.render("qa.citation.updated",
-                                                    self.locale, date=outcome.fresh_at[:10]),
-                })
-            yield self._ev("explain_delta", {
-                "text": "\n" + templates.render("qa.continue", self.locale),
-            })
+                body_parts.append("\n" + templates.render("qa.citation.updated", self.locale, date=outcome.fresh_at[:10]))
+            body_parts.append("\n" + templates.render("qa.continue", self.locale))
+            full_text = "".join(body_parts)
+            async for ev in stream_explain(full_text, purpose="qa"):
+                yield ev
             answer_source = outcome.answer_source
             cache_hit = outcome.cache_hit
         else:
@@ -2536,9 +2695,11 @@ class AgentFSM:
         import time
 
         from app.agent import chat_qa
+        from app.agent.explain_stream import stream_explain
 
         if self.runner.budget.budget_exhausted():
-            yield self._ev("explain_delta", {"text": templates.render("chat.travel.fallback", self.locale)})
+            async for ev in stream_explain(templates.render("chat.travel.fallback", self.locale), purpose="chat"):
+                yield ev
             yield self._ev("done", {"message_id": 0,
                                     "latency_ms": int((time.monotonic() - started) * 1000),
                                     "awaiting_user": True, "answer_source": "none"})
@@ -2552,6 +2713,73 @@ class AgentFSM:
         except Exception:
             over_budget = False
 
+        # Task 3：STREAM_TOKENS 开启时，**闲聊轨**（非事实类）优先走真 token 流式。
+        # 事实类问答（qa_graph）仍保持「完整生成 → 守卫 → 分段输出」，守卫不被绕过。
+        # 流式失败：已发出内容 → 用非流式完整答案 replace 纠正；未发出 → 回落 Task 2 路径。
+        # Task 7：签证/入境问题不走 token 流式（需完整回答做主体核对/重生成/降级）。
+        _visa_q = False
+        try:
+            from app.validator.visa_subject_guard import is_visa_question as _is_visa_question
+
+            _visa_q = bool(_is_visa_question(text))
+        except Exception:
+            _visa_q = False
+        if not over_budget and get_settings().stream_tokens and not _visa_q:
+            streamed_parts: list[str] = []
+            usage_box: dict = {}
+            try:
+                async for chunk in chat_qa.stream_travel_question(
+                    text, locale=self.locale, snapshot=self._snapshot(),
+                    pending_ask=self._pending_ask_slot(),
+                    on_usage=lambda u: usage_box.__setitem__("usage", u),
+                ):
+                    streamed_parts.append(chunk)
+                    yield self._ev("explain_delta", {"text": chunk, "purpose": "chat"})
+                full = "".join(streamed_parts)
+                cleaned = chat_qa.clean_text(full)
+                if not cleaned:
+                    raise RuntimeError("empty chat stream")
+                if cleaned != full:
+                    # markdown 残留 / 超长截断：用完整清洗结果 replace 纠正
+                    yield self._ev("explain_delta", {"text": cleaned, "purpose": "chat", "replace": True})
+                # Task 1：预算计数已下沉到 `stream_complete()`（每次真实 provider 调用计一次，
+                # 含失败重试），此处不再重复 record_llm_call，避免双重计数。
+                try:
+                    _u = usage_box.get("usage")
+                    total = int(getattr(_u, "total_tokens", 0) or 0) if _u is not None else 0
+                    self.runner.trace.record_llm("deepseek", "chat", total, "CHAT")
+                except Exception:
+                    pass
+                yield self._ev("done", {
+                    "message_id": 0, "latency_ms": int((time.monotonic() - started) * 1000),
+                    "awaiting_user": True, "answer_source": "llm_chat",
+                })
+                return
+            except Exception as exc:
+                logger.warning("chat_stream_failed_fallback",
+                               extra={"extra_fields": {"err": str(exc)}})
+                if streamed_parts:
+                    # 已发出部分流式内容：用非流式完整答案 replace 纠正（不重复、不留半截）
+                    fallback = None
+                    try:
+                        fallback = await chat_qa.answer_travel_question(
+                            text, locale=self.locale, snapshot=self._snapshot(),
+                            pending_ask=self._pending_ask_slot(),
+                        )
+                    except Exception:
+                        fallback = None
+                    ok = bool(fallback and fallback[0])
+                    yield self._ev("explain_delta", {
+                        "text": fallback[0] if ok else templates.render("chat.travel.fallback", self.locale),
+                        "purpose": "chat", "replace": True,
+                    })
+                    yield self._ev("done", {
+                        "message_id": 0, "latency_ms": int((time.monotonic() - started) * 1000),
+                        "awaiting_user": True, "answer_source": "llm_chat" if ok else "none",
+                    })
+                    return
+                # 尚未发出任何内容 → 继续走下面的非流式路径（与开关关闭时完全一致）
+
         result = None
         if not over_budget:
             result = await chat_qa.answer_travel_question(
@@ -2560,22 +2788,23 @@ class AgentFSM:
             )
         if result is not None and result[0]:
             answer, usage = result
+            # Task 1：预算计数已下沉到 `complete()`（每次真实 provider 调用计一次，
+            # 含失败重试），此处不再重复 record_llm_call，避免双重计数。
             try:
-                from app.llm.agent import record_llm_call
-
-                record_llm_call(anon=bool(self.anon), user_id=self.user_id)
                 total = int(getattr(usage, "total_tokens", 0) or 0)
                 self.runner.trace.record_llm("deepseek", "chat", total, "CHAT")
             except Exception:
                 pass
-            yield self._ev("explain_delta", {"text": answer})
+            async for ev in stream_explain(answer, purpose="chat"):
+                yield ev
             yield self._ev("done", {
                 "message_id": 0, "latency_ms": int((time.monotonic() - started) * 1000),
                 "awaiting_user": True, "answer_source": "llm_chat",
             })
             return
 
-        yield self._ev("explain_delta", {"text": templates.render("chat.travel.fallback", self.locale)})
+        async for ev in stream_explain(templates.render("chat.travel.fallback", self.locale), purpose="chat"):
+            yield ev
         yield self._ev("done", {
             "message_id": 0, "latency_ms": int((time.monotonic() - started) * 1000),
             "awaiting_user": True, "answer_source": "none",
@@ -2712,8 +2941,8 @@ class AgentFSM:
         rendered = await anyio.to_thread.run_sync(
             functools.partial(render_explanation, self.db, plan, slots, slots.locale, status)
         )
-        for chunk in _chunk(rendered["text"], 6):
-            yield self._ev("explain_delta", {"text": chunk})
+        async for ev in stream_explain(rendered["text"], purpose="explain"):
+            yield ev
         yield self._state_ev("PERSIST")
         yield self._ev("done", {"message_id": 0, "latency_ms": 0, "awaiting_user": False})
 

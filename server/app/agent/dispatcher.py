@@ -23,6 +23,7 @@ import anyio
 
 from app.agent import locale as locale_mod, slot_policy
 from app.agent.dialogue_graph import DialogueRuntime, run_dialogue
+from app.agent.explain_stream import stream_explain
 from app.agent.fsm import AgentFSM, _today_iso
 from app.agent.prompts import templates
 from app.agent.runner import Runner, ToolResult
@@ -214,20 +215,22 @@ class _V2Controller(_BaseController):
         confirmed = {k for k, v in runtime.brief.source_of.items() if v == "user"}
         self._save_slots(runtime.brief.slots, confirmed=confirmed)
 
-        # 最终回答：正文 + 出处 + 拉回语（与旧轨问答轨同呈现）。
+        # 最终回答：正文 + 出处 + 拉回语整体拼接后分段渐进输出（拼接结果与改造前一致）。
         if outcome.text:
-            yield explain_delta_ev(outcome.text)
+            body_parts = [outcome.text]
             label = templates.render("qa.citation.label", self.locale)
             for quote in outcome.citations:
                 if quote:
-                    yield explain_delta_ev(f"\n[{label}] {quote}")
+                    body_parts.append(f"\n[{label}] {quote}")
             if outcome.sources:
-                yield explain_delta_ev("\n" + templates.render(
+                body_parts.append("\n" + templates.render(
                     "qa.citation.source", self.locale, source=outcome.sources[0]))
             if outcome.fresh_at:
-                yield explain_delta_ev("\n" + templates.render(
+                body_parts.append("\n" + templates.render(
                     "qa.citation.updated", self.locale, date=outcome.fresh_at[:10]))
-            yield explain_delta_ev("\n" + templates.render("qa.continue", self.locale))
+            body_parts.append("\n" + templates.render("qa.continue", self.locale))
+            async for ev in stream_explain("".join(body_parts), purpose="qa"):
+                yield ev
 
         latency_ms = outcome.latency_ms or int((time.monotonic() - started) * 1000)
         self.runner.trace.record_tool(ToolResult(
@@ -447,8 +450,8 @@ class _V2Controller(_BaseController):
             functools.partial(render_explanation, self.db, outcome.plan.plan if outcome.plan else {},
                               slots, self.locale, outcome.plan.status if outcome.plan else None)
         )
-        for chunk in _chunk(rendered.get("text", ""), 6):
-            yield explain_delta_ev(chunk)
+        async for ev in stream_explain(rendered.get("text", ""), purpose="explain"):
+            yield ev
         yield state_ev("PERSIST")
         yield done_ev(awaiting_user=False)
 
@@ -502,8 +505,8 @@ class _V2Controller(_BaseController):
         rendered = await anyio.to_thread.run_sync(
             functools.partial(render_explanation, self.db, plan, slots, slots.locale, status)
         )
-        for chunk in _chunk(rendered.get("text", ""), 6):
-            yield explain_delta_ev(chunk)
+        async for ev in stream_explain(rendered.get("text", ""), purpose="explain"):
+            yield ev
         yield state_ev("PERSIST")
         yield done_ev(awaiting_user=False)
 
@@ -545,6 +548,3 @@ async def _iter_events(events: list[dict]) -> AsyncIterator[dict]:
     for ev in events:
         yield ev
 
-
-def _chunk(text: str, size: int) -> list[str]:
-    return [text[i:i + size] for i in range(0, len(text), size)] or [text]

@@ -85,6 +85,38 @@ class Settings:
         self.llm_timeout: int = int(os.environ.get("LLM_TIMEOUT", "12"))
         self.llm_max_concurrency: int = int(os.environ.get("LLM_MAX_CONCURRENCY", "4"))
 
+        # ---- LLM 超时分级（Task 1：单位秒；底层 httpx/OpenAI 客户端实际生效）----
+        # 建连：等待建立 TCP/TLS 连接的上限；建连超时不应把请求整体拖死。
+        self.llm_connect_timeout_s: float = float(os.environ.get("LLM_CONNECT_TIMEOUT_S", "5"))
+        # 非流式单次读：从发出请求到收到响应的上限。默认 20s：单次无工具生成已足够，
+        # 超长则调用方按 RAG/REACT/EVAL 各自上限更早放弃，见下。
+        self.llm_read_timeout_s: float = float(os.environ.get("LLM_READ_TIMEOUT_S", "20"))
+        # 流式空闲/总长：流式分片之间无产出的等待上限，与整条流的总上限。
+        self.llm_stream_idle_timeout_s: float = float(os.environ.get("LLM_STREAM_IDLE_TIMEOUT_S", "8"))
+        self.llm_stream_total_timeout_s: float = float(os.environ.get("LLM_STREAM_TOTAL_TIMEOUT_S", "30"))
+        # 单轮 RAG 生成：单轮无工具，不应等 20s+；超时走确定性拼装（Task 4c）。
+        self.rag_llm_timeout_s: float = float(os.environ.get("RAG_LLM_TIMEOUT_S", "15"))
+        # ReAct 单步 LLM 调用 / 一次 run_qa 全轮上限。
+        self.react_step_timeout_s: float = float(os.environ.get("REACT_STEP_TIMEOUT_S", "20"))
+        self.react_total_timeout_s: float = float(os.environ.get("REACT_TOTAL_TIMEOUT_S", "45"))
+        # 评测脚本单独覆盖（长文本、多轮，避免被默认 20s 误杀）。
+        self.eval_llm_timeout_s: float = float(os.environ.get("EVAL_LLM_TIMEOUT_S", "60"))
+        # 重试与退避（Task 1）：仅连接/超时/429/5xx 重试；次数与指数退避 + 抖动。
+        self.llm_max_retries: int = int(os.environ.get("LLM_MAX_RETRIES", "2"))
+        # 退避基数 0.5s、指数 1.5s，抖动 0–0.2s（避免同步重试打爆限流）。
+        self.llm_retry_base_s: float = float(os.environ.get("LLM_RETRY_BASE_S", "0.5"))
+        self.llm_retry_jitter_s: float = float(os.environ.get("LLM_RETRY_JITTER_S", "0.2"))
+        # 熔断：连续失败 ≥ 阈值（窗口内）→ 打开，半开探测恢复。
+        self.llm_circuit_fail_threshold: int = int(os.environ.get("LLM_CIRCUIT_FAIL_THRESHOLD", "5"))
+        self.llm_circuit_window_s: float = float(os.environ.get("LLM_CIRCUIT_WINDOW_S", "60"))
+        self.llm_circuit_open_s: float = float(os.environ.get("LLM_CIRCUIT_OPEN_S", "30"))
+        # 评测隔离（Task 2）：评测期间不累加共享 Redis 日预算，避免污染生产/本地预算。
+        self.eval_isolate_budget: bool = os.environ.get("EVAL_ISOLATE_BUDGET", "false") == "true"
+        # 评测模型覆盖（Task 3）：不写死 glm，可从环境覆盖主渠道的 model/base_url/key。
+        self.eval_llm_model: str = os.environ.get("EVAL_LLM_MODEL", "")
+        self.eval_llm_base_url: str = os.environ.get("EVAL_LLM_BASE_URL", "")
+        self.eval_llm_key: str = os.environ.get("EVAL_LLM_KEY", "")
+
         # 地图（预留：路径规划 HTTP 尚未接入，配置后不生效；当前所有腿走估算降级）
         self.amap_key: str = os.environ.get("AMAP_KEY", "")
         self.amap_daily_budget: int = int(os.environ.get("AMAP_DAILY_BUDGET", "800"))
@@ -163,6 +195,14 @@ class Settings:
         self.extract_context_max_chars: int = int(os.environ.get("TRAVEL_EXTRACT_CONTEXT_MAX_CHARS", "2500"))
         self.extract_memory_max_items: int = int(os.environ.get("TRAVEL_EXTRACT_MEMORY_MAX_ITEMS", "2"))
         self.extract_previous_turns: int = int(os.environ.get("TRAVEL_EXTRACT_PREVIOUS_TURNS", "1"))
+        # ---- 流式输出节奏（Task 2 伪流式 / Task 3 真 token 流式）----
+        # 伪流式分段：整段文本切片后片间延时，总时长在 [min, max] 毫秒区间按长度插值。
+        # 设为 0 即退化为瞬时整段（与改造前一致）。默认给渐进感但不过慢。
+        self.explain_stream_min_ms: int = int(os.environ.get("TRAVEL_EXPLAIN_STREAM_MIN_MS", "600"))
+        self.explain_stream_max_ms: int = int(os.environ.get("TRAVEL_EXPLAIN_STREAM_MAX_MS", "2500"))
+        # 真 token 流式灰度开关（Task 3）：默认关。关闭时行为与伪流式完全一致；
+        # 开启后问答/闲聊走 LLM token 流式，异常自动回落伪流式路径。
+        self.stream_tokens: bool = os.environ.get("STREAM_TOKENS", "false") == "true"
         # 语种重试置信度阈值
         self.locale_retry_confidence: float = float(os.environ.get("TRAVEL_LOCALE_RETRY_CONFIDENCE", "0.7"))
         # 槽位抽取置信度阈值（设计 §5.4：低于该值不静默采用，转追问）
@@ -175,6 +215,32 @@ class Settings:
         self.llm1_models: str = os.environ.get("LLM_1_MODELS", "")
         # 温度（多渠道共用）
         self.llm_temperature: float = float(os.environ.get("LLM_TEMPERATURE", "0.2"))
+
+        # ---- RAG 单点事实快路径（2026-12-22 Task 3/5）----
+        # 快路径灰度开关：false（默认）→ 问答轨不启用 RAG，行为与改造前完全一致。
+        self.rag_fast_path: bool = os.environ.get("RAG_FAST_PATH", "false") == "true"
+        # 灰度比例分流（12-24 Task 1）：0（默认）=不启用；flag=true 且 ratio>0 时按
+        # user/guest/conv 稳定标识 sha256 分桶，bucket < ratio 才进快路径判定。
+        self.rag_fast_path_ratio: float = max(
+            0.0, min(1.0, float(os.environ.get("RAG_FAST_PATH_RATIO", "0") or "0")))
+        # 重问检测窗口（秒）：RAG 回答后该窗口内用户再次发消息且命中重问词/同 POI 同
+        # 类别/高度相似，记 rag_reask 日志（只埋点，不改回答）。
+        self.rag_reask_window_s: float = float(os.environ.get("RAG_REASK_WINDOW_S", "120"))
+        # 影子对比抽样比例（0=关闭，默认）；异常静默、不阻塞用户请求。
+        self.rag_shadow_ratio: float = float(os.environ.get("RAG_SHADOW_RATIO", "0"))
+        # RAG 检索时效窗口（月）：只对 ticket/hours/transfer 类事实生效。
+        self.rag_max_age_months: int = int(os.environ.get("RAG_MAX_AGE_MONTHS", "24"))
+        # ---- RAG 缓存（2026-12-22 Task 2）----
+        # embedding 缓存默认开（按归一化 query+locale+模型名；Redis 优先，回退进程内）。
+        self.rag_embed_cache_enabled: bool = (
+            os.environ.get("RAG_EMBED_CACHE_ENABLED", "true") == "true")
+        self.rag_embed_cache_ttl_s: int = int(os.environ.get("RAG_EMBED_CACHE_TTL_S", "3600"))
+        # 高频检索结果缓存默认关（含全部过滤参数+top_n+limit，TTL 截到当天结束）。
+        self.rag_result_cache_enabled: bool = (
+            os.environ.get("RAG_RESULT_CACHE_ENABLED", "false") == "true")
+        # RAG 检索 top_n：2026-12-22 实测 50/30/20 在 52 单点题上 recall@5 均 100%，
+        # 20 的 p95 最低（73.9ms vs 50 的 81.8ms）→ 默认取 20（见 rag_topn_compare.json）。
+        self.rag_top_n: int = int(os.environ.get("RAG_TOP_N", "20"))
 
     @property
     def is_production(self) -> bool:

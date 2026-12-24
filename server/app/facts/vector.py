@@ -25,16 +25,90 @@
 """
 from __future__ import annotations
 
+import hashlib
 import logging
 import os
+import re
+import time
+from datetime import date
 from typing import Any
 
 from sqlalchemy import text
 from sqlalchemy.orm import Session
 
+from app.core import clock
+
 logger = logging.getLogger("zhiyou.facts.vector")
 
 DEFAULT_MODEL = "intfloat/multilingual-e5-large"
+
+#: 时效敏感类别：只有这些类别的 `fetched_at` 会按 `max_age_months` 截断。
+#: taboo（禁忌/安全提示）多为长期有效政策，不因时间窗口被剔除。
+TIME_SENSITIVE_CATEGORIES = frozenset({"ticket", "hours", "transfer"})
+
+
+# ------------------------------------------------------------------ 缓存 / 计时（Task 2）
+def _cache_flag(name: str) -> bool:
+    try:
+        from app.core.config import get_settings
+
+        return bool(getattr(get_settings(), name, False))
+    except Exception:
+        return False
+
+
+def _norm_query(query: str) -> str:
+    return re.sub(r"\s+", " ", (query or "").strip())
+
+
+def _embed_cache_key(model_name: str, query: str, locale: str | None) -> str:
+    """embedding 缓存键：hash(归一化 query + locale + 模型名)。"""
+    model = hashlib.sha1((model_name or "").encode("utf-8")).hexdigest()[:10]
+    h = hashlib.sha256(_norm_query(query).encode("utf-8")).hexdigest()
+    return f"rag:emb:v1:{model}:{(locale or '-')}:{h}"
+
+
+def _result_cache_key(
+    query: str, *, locale: str | None, country: str | None,
+    max_age_months: int | None, as_of: date | None, valid_only: bool,
+    top_n: int, limit: int,
+) -> str:
+    """检索结果缓存键：query + locale + 全部过滤参数 + top_n + limit。
+
+    `as_of` 为 None 时用今天（project clock），**跨日即换键**；TTL 也截到当天结束。
+    """
+    ref = (as_of or clock.today()).isoformat()
+    payload = "|".join([
+        _norm_query(query), str(locale or "-"), str(country or "-"),
+        str(max_age_months if max_age_months is not None else "-"),
+        ref, "1" if valid_only else "0", str(top_n), str(limit),
+    ])
+    return "rag:hits:v1:" + hashlib.sha256(payload.encode("utf-8")).hexdigest()
+
+
+def _kv_get(key: str) -> Any:
+    try:
+        from app.core import kv
+
+        return kv.get(key)
+    except Exception:
+        return None
+
+
+def _kv_set(key: str, value: Any, ttl_s: int) -> None:
+    if ttl_s <= 0:
+        return
+    try:
+        from app.core import kv
+
+        kv.set_ex(key, value, ttl_s)
+    except Exception:
+        pass
+
+
+def _add_ms(timing_out: dict[str, float] | None, key: str, ms: float) -> None:
+    if timing_out is not None:
+        timing_out[key] = round(float(timing_out.get(key, 0.0)) + float(ms), 3)
 
 #: 进程内缓存 embedder，避免每次请求重新加载 2GB 模型。
 _EMBEDDER: Any = None
@@ -96,10 +170,14 @@ def vector_recall(
     locale: str | None = None,
     source: str = "fact",
     model_name: str = DEFAULT_MODEL,
+    timing_out: dict[str, float] | None = None,
 ) -> list[dict[str, Any]]:
     """向量召回。返回 `[{fact_id, locale, score, text}]`，失败返回空列表。
 
     `fact_id` 对应 `fact_records.id`，可直接喂给 `rank_facts()`。
+
+    Task 2：`timing_out["embed_ms"]` 记录向量化耗时（含缓存命中≈0）；embedding 结果
+    按 `hash(归一化 query + locale + 模型名)` 缓存（Redis 优先，回退进程内 `kv`）。
     """
     q = (query or "").strip()
     if not q:
@@ -107,11 +185,29 @@ def vector_recall(
     emb = _get_embedder(model_name)
     if emb is None:
         return []
-    try:
-        vec = list(emb.embed([_as_query(model_name, q, locale)]))[0]
-    except Exception as ex:
-        logger.warning("向量化查询失败：%s", str(ex)[:200])
-        return []
+    t_embed = time.perf_counter()
+    use_cache = _cache_flag("rag_embed_cache_enabled")
+    cache_key = _embed_cache_key(model_name, q, locale) if use_cache else ""
+    vec: Any = None
+    if use_cache:
+        cached = _kv_get(cache_key)
+        if isinstance(cached, list) and cached:
+            vec = cached
+    if vec is None:
+        try:
+            vec = list(emb.embed([_as_query(model_name, q, locale)]))[0]
+        except Exception as ex:
+            logger.warning("向量化查询失败：%s", str(ex)[:200])
+            return []
+        if use_cache:
+            try:
+                from app.core.config import get_settings
+
+                ttl = int(getattr(get_settings(), "rag_embed_cache_ttl_s", 3600))
+            except Exception:
+                ttl = 3600
+            _kv_set(cache_key, [float(x) for x in vec], ttl)
+    _add_ms(timing_out, "embed_ms", (time.perf_counter() - t_embed) * 1000.0)
     lit = "[" + ",".join(f"{float(x):.7f}" for x in vec) + "]"
     sql = text("""
         SELECT ref_id, locale, category, text,
@@ -188,6 +284,54 @@ def _extract_category(query: str) -> str | None:
     return None
 
 
+def _months_before(d: date, months: int) -> date:
+    """返回 `d` 往前推 `months` 个月（超出月份边界时回落到月末）。"""
+    y, m = d.year, d.month - months
+    while m <= 0:
+        m += 12
+        y -= 1
+    # 目标月份的天数：取 min，避免 1/31 → 10/1 这类越界
+    dim = [31, 29 if (y % 4 == 0 and (y % 100 != 0 or y % 400 == 0)) else 28,
+           31, 30, 31, 30, 31, 31, 30, 31, 30, 31][m - 1]
+    return date(y, m, min(d.day, dim))
+
+
+def _apply_time_filters(
+    rows: list[Any],
+    *,
+    valid_only: bool = False,
+    max_age_months: int | None = None,
+    as_of: date | None = None,
+) -> list[Any]:
+    """对一批 `FactRecord` 应用时效过滤（Task 1 新增）。
+
+    纪律：
+    - **默认参数不改变任何行为**（valid_only=False、max_age_months=None）→ 原样返回；
+    - `valid_only=True`：剔除 `valid_until` 非空且 `< as_of` 的记录。
+      **valid_until 优先于 fetched_at 时效判断**：valid_until 有值时它已表达该事实的
+      有效期，不再用 fetched_at 的月龄去判；只有 valid_until 为空才看 fetched_at。
+    - `max_age_months`：只对时效敏感类别（ticket/hours/transfer）按 `fetched_at` 截断，
+      `fetched_at < as_of - months` 的剔除；其他类别一律保留。
+    - 本函数是**单一收口**：`hybrid_search` 的向量取数路径与 `search_facts`
+      词法回退路径都把结果过这里，两条取数路径不会被漏掉。
+    """
+    if not valid_only and max_age_months is None:
+        return rows
+    ref = as_of or clock.today()
+    out: list[Any] = []
+    for r in rows:
+        if valid_only:
+            vu = getattr(r, "valid_until", None)
+            if vu is not None and vu < ref:
+                continue
+        if max_age_months is not None and getattr(r, "category", "") in TIME_SENSITIVE_CATEGORIES:
+            fa = getattr(r, "fetched_at", None)
+            if fa is not None and fa.date() < _months_before(ref, max_age_months):
+                continue
+        out.append(r)
+    return out
+
+
 def hybrid_search(
     db: Session,
     query: str,
@@ -195,6 +339,11 @@ def hybrid_search(
     top_n: int = 20,
     limit: int = 5,
     locale: str | None = None,
+    country: str | None = None,
+    max_age_months: int | None = None,
+    as_of: date | None = None,
+    valid_only: bool = False,
+    timing_out: dict[str, float] | None = None,
 ) -> list[dict[str, Any]]:
     """两段式检索：向量召回 → 硬过滤 + 现有 rank_facts 精排 → 带出处返回。
 
@@ -205,12 +354,51 @@ def hybrid_search(
     查询里明确提到的景点 → 只保留该景点的事实；明确了类别（门票/开放时间）
     → 只保留该类别。两者都是**确定性信号**，不该交给向量相似度猜。
 
-    实测收益：中文检索 67% → 见 `eval_rag_retrieval.py` 复跑结果。
+    时效与国别过滤（2026-12-22 新增，默认关闭）
+    ------------------------------------------
+    - `valid_only=True`：剔除 `valid_until < as_of` 的过期记录（缺省 `clock.today()`）。
+    - `max_age_months=N`：对时效敏感类别（ticket/hours/transfer）按 `fetched_at`
+      截断到 `as_of - N` 个月；其他类别不受影响。
+    - `as_of`：判效基准日，缺省项目时区当天。
+    - `country`：**占位参数，尚未实现真实过滤**。当前 `FactRecord` 无国别字段，
+      全库语料都是中国广西数据，chunk 里的 `country` 恒为 `"CN"`。
+      - `country=None` 或 `country="CN"`：不做过滤（默认行为，与改前一致）；
+      - 传其他国家代码（如 `"VN"`）：**不会过滤**，只记一条 warning（避免假装过滤了），
+        多国数据落表后在此按 `FactRecord.country` 补过滤。
+
+    默认参数（全部缺省）下行为与改前完全一致。
     """
     from app.facts.search import search_facts
     from app.models import FactRecord
 
-    recalled = vector_recall(db, query, top_n=top_n, locale=locale)
+    if country is not None and country.strip().upper() != "CN":
+        logger.warning("hybrid_search_country_not_implemented",
+                       extra={"extra_fields": {"country": country}})
+
+    # ---- Task 2：高频检索结果缓存（默认关闭；key 含全部过滤参数 + top_n + limit + as_of） ----
+    use_result_cache = _cache_flag("rag_result_cache_enabled")
+    rkey = ""
+    if use_result_cache:
+        rkey = _result_cache_key(
+            query, locale=locale, country=country, max_age_months=max_age_months,
+            as_of=as_of, valid_only=valid_only, top_n=top_n, limit=limit)
+        cached = _kv_get(rkey)
+        if isinstance(cached, list):
+            if timing_out is not None:
+                timing_out.setdefault("embed_ms", 0.0)
+                timing_out.setdefault("vector_ms", 0.0)
+                timing_out.setdefault("lexical_ms", 0.0)
+                timing_out.setdefault("rerank_ms", 0.0)
+                timing_out["cache_hit"] = 1.0
+            return cached
+
+    t_recall = time.perf_counter()
+    _embed_before = timing_out.get("embed_ms", 0.0) if timing_out is not None else 0.0
+    recalled = vector_recall(db, query, top_n=top_n, locale=locale, timing_out=timing_out)
+    if timing_out is not None:
+        total_ms = (time.perf_counter() - t_recall) * 1000.0
+        em = timing_out.get("embed_ms", 0.0) - _embed_before
+        _add_ms(timing_out, "vector_ms", max(0.0, total_ms - em))
 
     # 按 fact_id 聚合：**同一个事实有 zh/en/vi/th 四行向量**，都会被召回。
     # 若直接 `{r["fact_id"]: r["score"]}` 建字典，后写入的低分记录会覆盖高分——
@@ -244,6 +432,13 @@ def hybrid_search(
         # 降级：纯词法
         rows = search_facts(db, keyword=query, limit=top_n)
 
+    # 时效过滤：向量取数路径与 search_facts 词法回退路径都在此处统一过一遍，
+    # 两条取数路径都不会漏（Task 1 要求覆盖全部取数路径）。
+    rows = _apply_time_filters(
+        rows, valid_only=valid_only,
+        max_age_months=max_age_months, as_of=as_of,
+    )
+
     if not rows:
         return []
 
@@ -274,6 +469,7 @@ def hybrid_search(
     # 两者都保留，不再有绝对阈值淘汰。
     from app.facts.search import _score_record, tokenize
 
+    t_lex = time.perf_counter()
     kw_tokens = tokenize(query)
     fused: list[tuple[FactRecord, float]] = []
     for r in rows:
@@ -281,22 +477,30 @@ def hybrid_search(
         lex_s = _score_record(r, query, kw_tokens)
         # 向量分占主导；词法分只在同语种命中时加分（上限 0.15）
         fused.append((r, vec_s + min(lex_s, 1.0) * 0.15))
+    _add_ms(timing_out, "lexical_ms", (time.perf_counter() - t_lex) * 1000.0)
+
+    t_rerank = time.perf_counter()
     fused.sort(key=lambda x: -x[1])
 
     # 置信地板：过滤**明显不相关**的结果，但不追求「反例必须返回空」。
-    #
     # 为什么只设 0.55 这种低地板：实测反例（「西街门票多少钱」，库里无 ticket 事实）
     # 的向量最高分是 0.865，而正例命中分是 0.832–0.848——**两者完全重叠**。
     # 语义上「西街门票」与「西街消费」确实接近，向量召回它并不算错；
     # 真正的把关是上游的 `category` 硬过滤（问票价只查 ticket 类）与
     # 「无 source_quote 不输出」铁律，不是在这里用分数硬卡。
-    #
     # 所以地板只用来挡掉 0.5 以下的噪声，把「该不该答」交给调用方。
     MIN_VEC_SCORE = 0.55
     fused = [(r, s) for r, s in fused if vec_scores.get(r.id, 0.0) >= MIN_VEC_SCORE]
-    if not fused:
-        return []
-    return [_out(r, s) for r, s in fused[:limit]]
+    out_hits = [_out(r, s) for r, s in fused[:limit]]
+    if timing_out is not None:
+        _add_ms(timing_out, "rerank_ms", (time.perf_counter() - t_rerank) * 1000.0)
+    if out_hits and use_result_cache and rkey:
+        try:
+            ttl = int(clock.seconds_to_next_day())
+        except Exception:
+            ttl = 3600
+        _kv_set(rkey, out_hits, max(1, ttl))
+    return out_hits
 
 
 def _out(rec: Any, score: float) -> dict[str, Any]:
@@ -309,4 +513,14 @@ def _out(rec: Any, score: float) -> dict[str, Any]:
         "source_quote": rec.source_quote,
         "score": round(float(score), 4),
         "verified_level": rec.verified_level,
+        # 溯源与生成所需元数据（rag-prompt-optimized.md 的 chunk 元数据来源）：
+        # doc_title=source_title，updated_at=fetched_at，access_level 全 public。
+        "source_title": getattr(rec, "source_title", None),
+        "source_url": getattr(rec, "source_url", None),
+        "locator": getattr(rec, "locator", None),
+        "fetched_at": rec.fetched_at.isoformat() if getattr(rec, "fetched_at", None) else None,
+        "valid_until": rec.valid_until.isoformat() if getattr(rec, "valid_until", None) else None,
+        "poi_id": rec.poi_id,
+        "poi_name_zh": getattr(rec, "poi_name_zh", None),
+        "locale": getattr(rec, "locale", None),
     }

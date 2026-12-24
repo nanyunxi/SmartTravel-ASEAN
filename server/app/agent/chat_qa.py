@@ -141,11 +141,14 @@ async def answer_travel_question(
 
         complete = _complete
     try:
+        from app.core.config import get_settings as _gs
+
         raw, usage = await asyncio.wait_for(
             complete(
                 [{"role": "user", "content": prompt}],
                 temperature=0.3,
                 max_tokens=320,
+                timeout_s=float(_gs().llm_read_timeout_s),
             ),
             timeout=_TIMEOUT_S,
         )
@@ -156,4 +159,94 @@ async def answer_travel_question(
     cleaned = _clean(str(raw or ""))
     if not cleaned:
         return None
+    # Task 7（P0-3）：签证/入境问题的主体核对守卫——答反 → 一次带纠正重生成 → 仍反降级。
+    try:
+        from app.validator.visa_subject_guard import (
+            answer_subject_reversed,
+            fallback_visa_answer,
+            is_visa_question,
+            regenerate_visa_answer,
+        )
+
+        if is_visa_question(text) and answer_subject_reversed(text, cleaned):
+            fixed = await regenerate_visa_answer(text, cleaned, locale, model=None,
+                                                 complete_fn=complete)
+            if fixed and not answer_subject_reversed(text, fixed):
+                return fixed, usage
+            sources: list[str] = []
+            try:
+                from app.agent import entry_guide
+
+                ans = await asyncio.to_thread(
+                    entry_guide.guide, "visa", locale=locale, question=text)
+                if ans is not None and ans.citations:
+                    sources = list(ans.citations)[:3]
+            except Exception:
+                sources = []
+            return fallback_visa_answer(locale, sources), usage
+    except Exception:
+        pass
     return cleaned, usage
+
+
+async def stream_travel_question(
+    text: str,
+    *,
+    locale: str,
+    snapshot: Any = None,
+    pending_ask: str | None = None,
+    llm_stream=None,
+    on_usage=None,
+):
+    """真 token 流式版本（Task 3，`STREAM_TOKENS=true` 时才被调用）。
+
+    异步生成器：逐片产出文本增量（str）。与 `answer_travel_question` 共用同一份
+    prompt 与上下文注入；失败**抛异常**（调用方回退非流式完整生成，再回退静态兜底）。
+    超时按整体 `_TIMEOUT_S` 计算（`asyncio.timeout` **同 task** 取消，不能用
+    `asyncio.wait_for`——那会把 `__anext__` 放进新 task 执行，pydantic-ai 内部的
+    anyio cancel scope 会报 “Attempted to exit cancel scope in a different task”；
+    2026-12-23 真实 LLM 流式实测踩到并修复）。
+    不在此处做 `_clean` 全文后处理——调用方累积完成后调用 `clean_text()` 校验，
+    如不一致用 `replace` 重发纠正后的完整文本。
+    """
+    src = (text or "").strip()
+    if not src:
+        raise RuntimeError("EMPTY_QUERY")
+    context = _context(snapshot)
+    weather = await asyncio.to_thread(_weather_line, context)
+    prompt = build_prompt(src, locale=locale, context=context,
+                          weather=weather, pending_ask=pending_ask)
+
+    stream = llm_stream
+    if stream is None:
+        from app.llm.agent import stream_complete as _stream
+
+        stream = _stream
+
+    it = stream(
+        [{"role": "user", "content": prompt}],
+        temperature=0.3,
+        max_tokens=320,
+        on_usage=on_usage,
+    ).__aiter__()
+    try:
+        async with asyncio.timeout(_TIMEOUT_S):
+            while True:
+                try:
+                    chunk = await it.__anext__()
+                except StopAsyncIteration:
+                    break
+                if chunk:
+                    yield chunk
+    except TimeoutError as exc:
+        logger.warning("chat_llm_stream_timeout", extra={"extra_fields": {"err": str(exc)}})
+        raise RuntimeError(f"LLM_TIMEOUT: {exc}") from exc
+    except Exception as exc:
+        logger.warning("chat_llm_stream_failed", extra={"extra_fields": {"err": str(exc)}},
+                       exc_info=True)
+        raise
+
+
+def clean_text(raw: str) -> str:
+    """对外暴露全文后处理（流式累积完成后校验用）。"""
+    return _clean(str(raw or ""))

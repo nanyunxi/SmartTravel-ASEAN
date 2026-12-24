@@ -68,10 +68,11 @@ async def test_qa_hit_yields_answer_and_keeps_state(monkeypatch) -> None:
     fsm = AgentFSM(None, conv, anon=False, user_id=1)
     events = [ev async for ev in fsm.run({"text": "西街几点开门"})]
 
-    texts = [e["data"]["text"] for e in events if e["event"] == "explain_delta"]
-    assert any("西街全天开放" in t for t in texts)
-    assert any("西街全天可自由出入" in t for t in texts), "出处只取工具引用"
-    assert any("直接回答" in t for t in texts), "拉回语"
+    # 伪流式分片后，整句被切成小片；拼接后校验完整答案（Task 2 验收口径）。
+    joined = "".join(e["data"]["text"] for e in events if e["event"] == "explain_delta")
+    assert "西街全天开放" in joined
+    assert "西街全天可自由出入" in joined, "出处只取工具引用"
+    assert "直接回答" in joined, "拉回语"
     assert not [e for e in events if e["event"] == "ask"], "问答轨不重发追问卡"
     assert not [e for e in events if e["event"] == "warning"]
     done = next(e for e in events if e["event"] == "done")

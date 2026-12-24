@@ -99,6 +99,8 @@ def test_llm_budget_exhausted_and_record(monkeypatch) -> None:
     monkeypatch.setattr(quota, "daily_incr", fake_incr)
     monkeypatch.setattr(llm_agent, "get_settings", lambda: type("_S", (), {
         "anon_llm_daily_budget": 2, "user_llm_daily_budget": 3,
+        # Task 2：评测隔离开关（默认 false，不隔离才计数）
+        "eval_isolate_budget": False,
     })())
 
     # 匿名：未超

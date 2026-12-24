@@ -29,12 +29,22 @@ def _now() -> datetime:
 
 
 def guide(topic: str, *, city: str | None = None, locale: str = "zh-CN",
-          max_results: int = 3) -> Answer | None:
-    """按主题做联网检索，返回带出处与查询时点的回答；无结果返回 None。"""
+          max_results: int = 3, question: str | None = None) -> Answer | None:
+    """按主题做联网检索，返回带出处与查询时点的回答；无结果返回 None。
+
+    Task 7（P0-3）：`visa` 主题若带 `question`：
+    - 检索查询按主体规范化（泰国游客免签 → 「泰国公民 入境中国 签证…」）；
+    - 结果文本若把问题主体说反，降级为官方公告提示 + 来源，不输出倒置结论。
+    """
     if topic not in TOPICS:
         return None
     hint = (city or "").strip()
-    query = glossary.build_query(topic, locale, hint)
+    if topic == "visa" and question:
+        from app.validator.visa_subject_guard import normalize_visa_query
+
+        query = normalize_visa_query(question, locale) or glossary.build_query(topic, locale, hint)
+    else:
+        query = glossary.build_query(topic, locale, hint)
     if not query:
         return None
     results = web_search_mod.search(query, max_results=max_results)
@@ -48,9 +58,15 @@ def guide(topic: str, *, city: str | None = None, locale: str = "zh-CN",
         url = (r.get("url") or "").strip()
         lines.append(f"{i}. {title}" + (f"：{snippet}" if snippet else ""))
         citations.append(f"{title}（{url}）" if snippet else str(url))
+    text = "\n".join(lines)
+    if topic == "visa" and question:
+        from app.validator.visa_subject_guard import answer_subject_reversed, fallback_visa_answer
+
+        if answer_subject_reversed(question, text):
+            text = fallback_visa_answer(locale, citations)
     now = _now()
     return Answer(
-        text="\n".join(lines),
+        text=text,
         citations=citations,
         source=f"联网检索（{glossary.TOPIC_LABELS.get(topic, topic)}）",
         fresh_at=now,
@@ -78,6 +94,7 @@ def execute(topic: str, args: dict[str, Any] | None, *, db: Any = None,
             str(topic or ""),
             city=(args or {}).get("city"),
             locale=locale,
+            question=(args or {}).get("question"),
         )
     except Exception as exc:
         logger.warning("entry_guide_failed", extra={"extra_fields": {"topic": topic, "err": str(exc)}})

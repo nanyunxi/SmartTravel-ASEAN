@@ -81,8 +81,15 @@ def conflict_ev(options: list[dict], reason_key: str) -> dict:
     return {"event": "conflict", "data": {"options": list(options), "reason_key": reason_key}}
 
 
-def explain_delta_ev(text: str) -> dict:
-    return {"event": "explain_delta", "data": {"text": text}}
+def explain_delta_ev(text: str, *, purpose: str | None = None) -> dict:
+    """explain_delta 事件。`purpose` 为可选扩展字段（不新增事件名）：
+    'explain'=行程解释（前端显示标题），'qa'/'chat'=问答/闲聊（不显示标题）。
+    缺省不下发该字段，前端按"无标题"处理，保证旧调用方兼容。
+    """
+    data: dict[str, Any] = {"text": text}
+    if purpose is not None:
+        data["purpose"] = purpose
+    return {"event": "explain_delta", "data": data}
 
 
 def warning_ev(code: str, message: str, refs: list[str] | None = None) -> dict:

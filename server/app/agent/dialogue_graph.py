@@ -148,6 +148,8 @@ class DialogueRuntime:
     conflict_pending: bool = False
     history: list[dict] = field(default_factory=list)
     budget_exhausted: Callable[[], bool] | None = None
+    #: 当前轮用户原话（签证主体核对/检索规范化用；Task 7）
+    user_text: str = ""
 
     def emit(self, ev: dict) -> None:
         self.events.append(ev)
@@ -279,7 +281,8 @@ def _make_dialogue_tools(runtime: DialogueRuntime) -> list[StructuredTool]:
         try:
             answer = await anyio.to_thread.run_sync(
                 functools.partial(entry_guide.execute, topic,
-                                  {"city": city}, db=runtime.db, locale=runtime.locale)
+                                  {"city": city, "question": runtime.user_text},
+                                  db=runtime.db, locale=runtime.locale)
             )
         except Exception as exc:
             logger.warning("entry_guide_tool_failed",
@@ -525,6 +528,7 @@ async def run_dialogue(
     降级：预算耗尽 / 无可用模型 → 规则单跳（事实问法）或追问出发地，保证不崩、不烧钱。
     """
     started = time.monotonic()
+    runtime.user_text = text or ""
     runtime.emit(state_ev("EXTRACT"))
 
     # 预算耗尽，或（未注入模型且真实 LLM 未配置）→ 规则兜底，不调 LLM、不烧钱。
@@ -546,6 +550,23 @@ async def run_dialogue(
         return DialogueOutcome(events=list(runtime.events), text="", answer_source="none")
 
     answer_text = _last_ai_text(final)
+    # Task 7（P0-3）：签证/入境问题的「主体核对」守卫——主体答反 → 一次重生成 → 仍反降级。
+    try:
+        from app.validator.visa_subject_guard import (
+            answer_subject_reversed,
+            fallback_visa_answer,
+            is_visa_question,
+            regenerate_visa_answer,
+        )
+
+        if is_visa_question(text) and answer_subject_reversed(text, answer_text):
+            fixed = await regenerate_visa_answer(text, answer_text, runtime.locale, model=model)
+            if fixed and not answer_subject_reversed(text, fixed):
+                answer_text = fixed
+            else:
+                answer_text = fallback_visa_answer(runtime.locale, list(runtime.citations))
+    except Exception:
+        pass
     latency_ms = int((time.monotonic() - started) * 1000)
     return DialogueOutcome(
         events=list(runtime.events),
