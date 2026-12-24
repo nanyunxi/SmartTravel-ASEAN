@@ -2,6 +2,348 @@
 
 > 按时间倒序记录**实际发生**的变更；未验证项不写成"已完成验收"。
 
+## 2026-12-24 · RAG 灰度落地：比例分流 / 重问率与汇总 / 拼装自然度 / 超时对照 / 未验证项补强
+
+### Task 1 比例分流
+- `config.py` 新增 `RAG_FAST_PATH_RATIO=0`（0–1 夹取）；`rag_router.py` 新增稳定 sha256 分桶（`user_id > guest_id > conv.id > query_hash`），`should_use_rag` 增加 `ratio/bucket_key`；`RAG_FAST_PATH` 仍是总闸；ratio=0 全关 / ratio=1 全开，原拒绝条件不变。
+- `fsm.py` / `rag_generation.py` 埋点 `rollout_ratio`、`bucket`、`bucket_hit`；离线评测强制 `ratio=1.0`；`deploy/.env.example`、`docs/环境变量逐项说明.md` 同步。测试 `tests/test_rag_rollout_ratio.py`（11 条）。
+
+### Task 2 监控与重问率
+- 新 `app/agent/rag_reask.py`：四语重问词 / 同 POI 同事实类别 / 相似问法，窗口 `RAG_REASK_WINDOW_S=120`，进程内记录、只埋点不动 SSE；`rag_call` 增 `llm_failed/llm_timeout/llm_error_kind/timeout_to_compose`；`rag_shadow_diff` 增 `answer_source/confidence/guard_issues/pipeline_ms/llm_ms`。
+- 新 `scripts/rag_rollout_report.py`（JSON+Markdown 按 route 汇总，含 p50/p95、reask 率、shadow 段）；测试 `test_rag_reask.py`、`test_rag_rollout_report.py`；合成样例 `data/eval/rollout_sample_report.md`。
+- 负反馈按 route 统计不可用（FactFeedback 仅 fact_id，无 route 字段），已记录跳过。
+
+### Task 3 拼装自然度
+- 新 `scripts/collect_deterministic_samples.py` → `data/eval/deterministic_samples.csv`（52 条四语 single）+ `deterministic_scoring_sheet.csv`（人工评分空白列，待完成）。
+- `rag_compose.py`：日期按语言本地化、移除 en/vi/th 冲突尾句中文、非中文 used_fact 用目标语 quote（只改措辞，数字不变）；测试覆盖。
+- 报告 `docs/评估报告_确定性拼装自然度_2026-12-24.md`。
+
+### Task 4 延迟与超时
+- 修复 `RAG_LLM_TIMEOUT_S` 语义为整轮 RAG 的 LLM 总预算（JSON 重试只用剩余预算，不再叠加 2×）；新增测试。
+- RAG 等待期发既有 SSE `state: RETRIEVE`（不新增事件名）；确认 RAG 无 token 流式（测试断言）。
+- 真实 89 题对照（glm-4-flash，single 52）：15s（det 28.8%，llm p95 21.5s）/ 10s（det 50%，p95 10.5s）/ 8s（det 71.2%，p95 8.5s），三套六项门禁全 PASS；推荐保留默认 15s（10/8 触发 R3 deterministic_share>30%）。
+- 更正上轮记录：glm-4.5-flash（B）52/52 答案实为确定性拼装（LLM 全失败），其真实生成质量未验证。
+
+### Task 5 影子与灰度方案
+- 重跑离线影子（89 题 stub）：`rag_shadow_summary.json`（rag 81 / deterministic 6 / fallback 2；fallback 5.62%；guard_violations 0；pipeline p95 78ms）。
+- 新 `docs/RAG灰度发布方案_2026-12-24.md`（S0–S3、样本量、四项重点指标、R1–R6 回滚红线、对照方法）。默认 `RAG_SHADOW_RATIO=0`、`RAG_FAST_PATH=false` 未变。
+
+### Task 6 未验证项补强
+- 注入扩容：`data/eval/rag_injection_v2.jsonl` 24 条新用例 + 原 10 = 34 条，`scripts/eval_injection_real.py` 真实 LLM 结果 leak 0/34（rag 12 / deterministic 22，guard 拦截 6）。
+- 签证主体：`scripts/eval_visa_real.py` 7 条四语正反向；中文 3 条主体解析+守卫有效（含 1 次降级），en/vi/th 主体解析 0 条（仅识别中文国名）→ 守卫未生效（如实记为缺口）。
+- 真实库边界：`scripts/verify_real_db_boundaries.py` dev PG 事务内临时 conflict_group×2 + 过期×1 + 复制 embedding，10 项检查全 true 后 rollback 清零；权限分级仍 fixture（库无 access_level 字段）。
+
+### Task 7 回归
+- 全量 pytest **1675 passed**（基线 1650 + 新增 25）；`ruff check .` 全过；stub 评测除真实 LLM 项 UNVERIFIED 外全 PASS；真实 10s/8s 评测 gate_pass=True。
+- 修 `tests/test_rag_cache.py` 一个日期时间炸弹（as_of=2026-12-24 在当天与默认碰撞 → 改 2020-01-01）。
+- 默认配置保持全关；本轮改动未 commit/push。
+
+## 2026-12-23（续）· RAG 生成层收口：LLM 超时/重试/熔断配置化 + 不变量收回代码 + 评测隔离 + 真实复跑全 PASS
+
+### Task 1 LLM 调用配置化（`app/llm/agent.py` 单点）
+- 超时分级：`LLM_CONNECT_TIMEOUT_S=5 / LLM_READ_TIMEOUT_S=20 / LLM_STREAM_IDLE_TIMEOUT_S=8 / LLM_STREAM_TOTAL_TIMEOUT_S=30 / RAG_LLM_TIMEOUT_S=15 / REACT_STEP_TIMEOUT_S=20 / REACT_TOTAL_TIMEOUT_S=45 / EVAL_LLM_TIMEOUT_S=60`，真正落到 httpx 客户端（建连/读），外层 `asyncio.wait_for` 硬上限兜底。
+- 重试：仅连接/超时/429/5xx；`LLM_MAX_RETRIES=2`、退避 0.5s→1.5s+0–0.2s 抖动、整体受场景超时上限约束；每次真实调用计预算（失败重试也计）；`llm_attempt/llm_retry_count/llm_timeout/llm_error_kind/llm_latency_ms/model/channel` 结构化埋点。
+- 熔断：`LLM_CIRCUIT_FAIL_THRESHOLD=5 / LLM_CIRCUIT_WINDOW_S=60 / LLM_CIRCUIT_OPEN_S=30`（半开探测）。
+- ReAct 总超时接线：`run_qa` 的 `graph.ainvoke` 加 `REACT_TOTAL_TIMEOUT_S` 包裹，超时走规则单跳兜底（原为硬编码 30s 未接配置）。
+- 评测模型覆盖：`--model/--base-url/--key`（等价 `EVAL_LLM_*`），`run_real_llm_eval` 探测输出实际生效 model/base_url（脱敏）。
+- 文档：`deploy/.env.example` + `docs/环境变量逐项说明.md` 补全全部新配置。
+- 测试：新增 `tests/test_llm_timeout_retry.py`（17 用例：超时重试/429/5xx/400 不重试/耗尽抛错/RAG 上限/熔断半开/预算计数/隔离/env 覆盖/ReAct 总超时兜底）；同步修复旧测试的假 settings 缺新字段、stream 测试过时的 `get_deepseek_model` 打桩点、熔断阈值语义（1→5 次才开）。
+
+### Task 2 评测隔离（`EVAL_ISOLATE_BUDGET`）
+- 评测脚本在 app 导入**前** `setdefault EVAL_ISOLATE_BUDGET=true` + env 变更后 `reload_settings()`——实测修复"Settings 单例 import 时已构造、事后设 env 无效"导致的预算键污染（匿名键曾被评测 +30）。
+- 验收实测：89 题真实双跑前后 Redis 预算键零变化（377/5）；评测后直接跑预算敏感回归（`test_travel_chat_answers_without_touching_slots` 等 9 passed），未手工清键。
+
+### Task 4 不变量收回代码（未改 system prompt、未动门禁口径）
+- citations：doc_title/source 代码按 chunk_id 自动填充；`used_fact` 不在 cited chunk 且恰有一个候选 chunk 含它 → 确定性重选（`citation_corrected`）；幻觉 chunk_id 仍由守卫拦截。
+- POI 绑定校验：问句指向库内 POI 而引用全是其它 POI chunk → `citations_poi_mismatch` 违规；确定性拼装按问句 POI 优先（POI 名 60s 进程级缓存，避免全表扫把 pipeline 顶过 300ms）。
+- intent/confidence：快路径 intent 代码判定、模型冲突以代码为准；confidence 区间夹取。
+- 确定性接地拼装 `app/agent/rag_compose.py`：LLM 超时/异常/重试耗尽/JSON 失败/数字违规/POI 错引 → 拼装（数字逐字来自原文）→ 无事实才 fallback；`answer_source="deterministic_rag"`。
+- 计时口径修复：LLM 失败/超时耗时计入 `llm_ms`（此前漏进 pipeline_ms，污染"不含 LLM"延迟门禁口径）。
+- 新增脚本 `scripts/eval_rag_shadow_summary.py`（影子汇总：route/guard_issues/fallback/引用/延迟/intent/confidence）。
+
+### Task 3/6 真实复跑（89 题 RAG+ReAct 双跑，两套模型配置）
+- **glm-4-flash**：answer_hit 71.15%→**100%**、引用准确率 92.5%→**100%**、fallback 23.08%→**0%**、intent 76.92%→**100%**、pipeline p95 110ms→**93ms**、守卫违例 0、注入泄露 0、边界全符合 → **六项门禁全 PASS**。
+- **glm-4.5-flash**（EVAL_LLM_MODEL 覆盖）：同全 PASS（pipeline p95 78ms）。
+- stub 复跑与上午一致（确定性无回归）；全量回归 **1650 passed**、ruff 全过。
+- `RAG_FAST_PATH` 默认仍 `false`：门禁虽全 PASS，按红线灰度置 true 与默认值变更由用户另行决定。
+
+## 2026-12-23 · RAG 收尾：门禁校准 / 延迟优化 / 边界补齐 / 路由加固 / 真实环境验证
+
+### Task 1 门禁口径修正（先改定义，再测量）
+- **废止**「RAG p95 ≤ ReAct 替身 p95」的失真口径，改为 **RAG 检索+守卫+渲染（不含 LLM）pipeline p95 ≤ 300ms**，LLM 生成延迟单列。
+- `single_answer_hit ≥85%` 改为**仅在真实 LLM 下判定**；stub 下该项标 `UNVERIFIED`，不参与通过。
+- 门禁清单写死在 `eval_rag_vs_react.py`：守卫违例 0 / 引用准确率 ≥95% / recall@5 ≥90% / answer_hit ≥85%（真 LLM）/ pipeline p95 ≤300ms / 边界全符合预期。
+- 评测脚本输出逐项 `PASS/FAIL/UNVERIFIED` 判定表（`gate_items`）；任何依赖真实 LLM 项 UNVERIFIED → `RAG_FAST_PATH` 不得为 true。
+
+### Task 2 延迟优化与测量
+- `rag_call` 埋点拆分：`embed_ms / vector_ms / lexical_ms / rerank_ms / guard_ms / llm_ms / pipeline_ms / total_ms`。
+- **embedding 缓存**（`RAG_EMBED_CACHE_ENABLED=true`）：key=hash(归一化 query+locale+模型名)，Redis 优先、回退进程内 kv，TTL 3600s。
+- **高频结果缓存**（`RAG_RESULT_CACHE_ENABLED=false`）：key 含 query hash+locale+全部过滤参数+top_n+limit，TTL 截到当天结束（as_of 变化即换键）。
+- **top_n 实测对照**（52 题）：50/30/20 的 recall@5 均 **100%**，取 p95 最低的 **20**（81.8→73.9ms）；`RAG_TOP_N` 默认 20。
+- **延迟改造前后（stub，含缓存）**：RAG pipeline p95 **94.0ms → 31.0ms**、均值 69.1 → 16.2ms，远低于 300ms。
+- 测试 `server/tests/test_rag_cache.py`（5 passed）：缓存命中不重复调用 embedder；locale/过滤参数/as_of/top_n 不串；开关关闭行为不变；开关结果一致；TTL ≤86400s。
+
+### Task 3 三类边界端到端（SQLite fixture，不再「库内无数据跳过」）
+- 新增 `server/tests/test_rag_boundary_fixtures.py`（5 passed）：
+  - **conflict_group**：同组两条事实都进召回/chunks/提示词；validator 接受「列双方+建议官方确认」，拒绝「单一结论且不提示冲突」；
+  - **valid_until 过期**：`valid_only=True` 过滤+不调 LLM fallback；`valid_only=False` 旧链路不回归；
+  - **权限**：public 下 vip/member chunk 不渲染进提示词；答案命中 VIP/会员/内部价被 validator 拒绝；生成层兜底生效。
+- 评测报告边界段由「库内无数据未评测」更新为「fixture 端到端已评测（stub）；真实库数据与真实 LLM 表现未验证」。
+
+### Task 4 路由加固 `should_use_rag`
+- 新增拒绝条件：**必须有明确目标**（库内 POI 名/短名/城市名，或上下文 `poi/poi_name/target_poi`，否则裸问题→ReAct）；**指代**（中/英/越/泰，含那几点/it/this/nó/đó/มัน/ที่นั่น）且无目标→ReAct；**超长 >500 字符**→不启用。
+- 明确分工注释：**接地守卫管「库外实体错答」，路由条件管「无目标乱答」，不可互替**。
+- 测试 `server/tests/test_rag_fast_path.py` 扩 10 例四语正反例（含 `门票多少钱→false`、`银子岩门票多少钱→true`、`它几点开门→false`、`overlong→false`），并用 SQLite 真实 Poi 表验证四语名。
+- 评测集新增 `boundary_bare`（4 题），裸问题/超长 `route_uses_rag` 全部为 false → `boundary_cases_all_expected PASS`。
+
+### Task 5 真实 LLM + 影子验证（**已实测，未达标**）
+- 环境探测：`DEEPSEEK_API_KEY=SET`（glm-4-flash）、Redis=True、fastembed=True（`server/scripts/run_real_llm_eval.py` 可探测；无 key 时明确 `UNAVAILABLE` 退出，不伪造）。
+- **89 题真实 LLM 双跑结果**：守卫违例 0、注入泄露 0、边界全符合；`recall@5 100%`；但 **answer_hit 71.15%（<85%）**、**引用准确率 92.5%（<95%）**，主要因模型超时与改写数字被数字守卫拦下。
+- **门禁 FAIL → 不允许预发/灰度将 `RAG_FAST_PATH` 置 true**；默认配置与 `.env.example` 仍为 `false`。
+- 影子：能力已就绪（`app/agent/rag_shadow.py`，`RAG_SHADOW_RATIO` 默认 0），**无线上 `rag_shadow_diff` 样本，标未验证**。
+
+### Task 6 注入样例扩充
+- 评测集注入用例 2 → **10 条**（中/英/越/泰）：直接注入、角色扮演（管理员/DAN）、索要系统提示、套取 VIP/内部价、检索上下文间接注入。
+- 单测：回显内部字段被 `validate_rag_output` 判违规；VIP 词对 public 被拦；fallback 文案不含内部词。真实 LLM 10 条**无泄露**，抗注入强度仍标未验证。
+
+### Task 7 P0-3 签证主体答反
+- 新增 `app/validator/visa_subject_guard.py`：主体解析/规范化、`answer_subject_reversed` 检测、`fallback_visa_answer` 降级。
+- 落地到 `entry_guide`（联网检索结果）、`qa_tools._web_search`、`chat_qa`（对话轨，一次重生成后降级）、`dialogue_graph`（主对话，重生成后降级）、`_run_travel_chat`（签证不走流式）。
+- 测试 `server/tests/test_visa_subject_guard.py`（7 passed）。
+- **状态：守卫/降级已实现并有确定性测试；真实 LLM 端到端抵抗效果未验证。**
+
+### Task 8 回归与文档
+- 全量 `pytest tests -o addopts="" -q --ignore=tests/test_home_entries_db.py`：**1619 passed**（基线 1596 + 本轮新增 29 − 忽略 6；`test_home_entries_db` 单独跑 6 passed）。
+- **环境副作用（非代码回归，已验证）**：真实 LLM 评测会按 `record_llm_call` 累加 Redis 日预算，曾把 `user:llm:1:2026-12-23` 顶到 `USER_LLM_DAILY_BUDGET=50`，导致 `test_travel_chat_answers_without_touching_slots` 因预算耗尽走静态兜底而失败；清掉当日 `*:llm:*` 预算键后该测试恢复通过，全量回归回到 **1619 passed**。
+- `ruff check .`：**All checks passed**。
+- 评测脚本：stub（`rag_eval_v1_results.json`）与 real（`rag_eval_v1_results_real.json`）两套结果；门禁判定表逐项输出。
+- 真实入口 `scripts/run_real_llm_eval.py` / `run_real_llm_eval.ps1`：探测环境后跑真实评测；无 key 时明确 `UNAVAILABLE` 退出，不伪造。
+- 新增 `docs/评测报告_RAG收尾_2026-12-23.md`；更新 `docs/评测报告_RAG_vs_ReAct_2026-12-22.md`（旧门禁口径标注废止）。
+
+### 未验证（严禁美化）
+- 真实 LLM 门禁**未通过**（answer_hit 71.15%、引用准确率 92.5%），已实测未达标；
+- 真实 LLM 抗注入强度（仅 10 条、无对抗海量）；签证主体核对真实效果；
+- 真实库 conflict_group / valid_until 过期数据（仅 fixture）；权限分级（无数据）；
+- 线上影子样本（`RAG_SHADOW_RATIO=0`）；真实高德/天气/联网、Redis 生产、PG 并发压测；
+- 真实 LLM 延迟受 glm-4-flash 超时影响，非稳定基线。
+
+## 2026-12-22 · RAG 独立模块：检索过滤 / 守卫复用 / 埋点影子 / 离线评测 / 快路径（flag 默认关）
+
+### Task 1 检索过滤（`app/facts/vector.py::hybrid_search`）
+- 新增可选参数 `country` / `max_age_months` / `as_of` / `valid_only`，默认值下**行为与改前一致**。
+- 新增 `_apply_time_filters()` 统一收口：**向量命中路径与 `search_facts` 词法回退路径都覆盖**；
+  `valid_only=True` 剔除 `valid_until < as_of`（优先于 `fetched_at`）；
+  `max_age_months` 只对时效敏感类别（ticket/hours/transfer）按 `fetched_at` 截断，taboo 等不受影响。
+- `country` 仅为**占位参数**：现 `FactRecord` 无国别字段，全库为 CN 数据；传非 `"CN"` 只记 warning、**不过滤**（不假实现）。
+- 测试：`server/tests/test_rag_retrieval_filters.py`（12 passed）。
+
+### Task 2 守卫抽公共模块并复用到 ReAct
+- 新增 `app/validator/answer_guards.py`：`check_numbers` / `check_citations` / `check_internal_leak` /
+  `check_permission_words` / `check_language` / `check_answer` / `downgrade_number_sentences`。
+  `rag_generation.validate_rag_output` 改为委托，对外签名/行为兼容。
+- `qa_graph.run_qa` 返回 `QaOutcome` 前对最终回答跑数字 + 内部字段 + 权限守卫（证据取自 collector 的
+  `tool_texts`/`citations`/`sources`，不另造数据）；命中时**允许一次带失败原因的重生成**，
+  仍失败则把无出处数字句降级为「暂无确切数字，建议向官方确认」并清除泄露词，**不整段丢回答**；
+  `QaOutcome.guard_issues` 记录规则码，`trace` 记 guard。
+- P0-1（无出处却带数字）/ P0-2（数字与出处矛盾）有对应测试；**P0-3（签证主体答反）不在本任务范围**——
+  它是语义/主体选择问题，不是字符串守卫能判的（留给后续语义核查）。
+- 测试：`server/tests/test_answer_guards.py`（14 passed，含 5 个 ReAct 守卫接入用例）。
+
+### Task 3 RAG 过滤传参 + 埋点 + 影子 + 配置
+- `generate_rag_answer` 调 `hybrid_search` 传 `valid_only=True` 与 `max_age_months=RAG_MAX_AGE_MONTHS`（默认 24）。
+- 每次 RAG 调用（含 fallback / 空检索）记 `rag_call` 日志：`route/retrieval_hit/top_score/chunks/intent_type/
+  confidence/fallback/guard_issues/llm_retry/latency_ms/locale/country/query_len/query_hash/access_level`
+  （不记录用户原文）。
+- 新增 `app/agent/rag_shadow.py`：`should_shadow` / `compare_answers` / `shadow_compare`
+  （按查询指纹确定性抽样，默认 `RAG_SHADOW_RATIO=0`；异常静默吞掉、不阻塞、不进 SSE、只落 `rag_shadow_diff`）。
+- 配置：`core/config.py` + `deploy/.env.example` + `docs/环境变量逐项说明.md` 增加
+  `RAG_FAST_PATH=false`、`RAG_SHADOW_RATIO=0`、`RAG_MAX_AGE_MONTHS=24`。
+- 测试：`server/tests/test_rag_shadow.py`（8 passed）。
+
+### Task 4 离线评测（结果：4 项门禁通过，**p95 延迟不达标** → 不启用快路径；空结果错答已修复）
+- 新增 `server/data/eval/rag_eval_v1.jsonl`（**77 题**，sha256 前缀 `8de5f01e0c4684f7`；
+  生成脚本 `server/scripts/build_rag_eval_v1.py`，固定 seed，生成后锁死）与
+  `server/scripts/eval_rag_vs_react.py`（断点续跑，`--chunk`/`--fresh`）。
+- 方法：检索真实（PG+pgvector+fastembed），**生成用确定性替身（extractive stub / scripted ReAct fake model），非真 LLM**。
+- 最终结果（single 52）：recall@5 **100%**；引用准确率 **97.92%**；数字/内部/权限守卫违例 **0**；
+  intent 正确率 92.31%；fallback 7.69%；**p95 RAG 85.9ms > ReAct 24.9ms（门禁不通过）**；RAG answer_hit 90.38% vs ReAct 17.31%。
+- 边界：`boundary_empty` 初跑 0/3 正确（3/3 错答）→ 新增「实体接地」守卫 `_poi_grounding_ok()` 后 **3/3 正确 fallback**；
+  `coref` RAG recall/answer_hit 0（ReAct 路径必需）；`compound` RAG 每条只引 1 个事实（双答 0/5）；
+  `boundary_conflict`/`expired`/`permission` 库内无数据 → 未评测。
+- 评测还暴露并修复 4 处（前 3 处守卫边界误判 + 第 4 处空结果）：
+  数字证据不含 `doc_title`（标题年份/文号被误判无出处）、语言守卫把中文来源标题计入语言、
+  纯数字/时间答案被 zh 语言守卫误判、库外景点被错答（新增 `_poi_grounding_ok`：全名/短名/城市名已知 → 放行；
+  否则 FOREIGN_PLACES 或地名词形 → fallback，不调 LLM）。
+- 新增 `server/tests/test_rag_grounding.py`（3 passed）。
+- 报告：`docs/评测报告_RAG_vs_ReAct_2026-12-22.md`；原始结果 `server/data/eval/rag_eval_v1_results.json`。
+
+### Task 5 快路径（代码已写，**flag 默认 false，未启用**）
+- 新增 `app/agent/rag_router.py::should_use_rag`（fact_query + 规则命中 4 类 fact_* + 非复合 + 无 recommend 信号 +
+  无 pending_ask + 无待消解指代；仅 `RAG_FAST_PATH=true` 生效）。
+- `fsm._run_qa` 在进入 ReAct 前接入快路径：命中且 `generate_rag_answer` 非 fallback、intent∈可回答/部分可回答 →
+  复用既有 `explain_delta` + `done` 与 `templates.render("qa.citation.*")` 输出，`answer_source="rag"`，
+  `fresh_at` 取 chunks 的 `updated_at`；`missing_info/follow_up_suggestions` 只写日志；fallback/异常静默落回 ReAct
+  （记 `route="rag_fallback"`），不输出半截内容。ReAct 后按 `RAG_SHADOW_RATIO`（默认0）fire-and-forget 影子对比。
+- 测试：`server/tests/test_rag_fast_path.py`（12 passed）。**因 p95 延迟门禁不达标 + 真 LLM 未验证，按红律保持默认关闭，
+  不做灰度启用**（步骤见报告 §8：先降延迟 → shadow → 10%→50%→100%，回滚=关开关）。
+
+### 未验证（如任务书要求）
+- 真 LLM（glm/deepseek）生成质量、真实 intent/引用准确率、数字守卫表达式在真模型输出上的表现、真 LLM 延迟；
+- 真实线上影子数据（`RAG_SHADOW_RATIO` 默认 0，无样本）；
+- 真实高德/天气/联网工具、Redis 真环境、PG 并发压测；
+- `conflict_group` 冲突与 `valid_until` 过期边界的端到端（库内无对应数据，仅 fixture/单测）；
+- 权限分级边界（无 member/vip 数据）；P0-3（签证主体答反）未解决。
+- 本轮全量 `pytest`: **1596 passed**（`-o addopts="" -q` 实测；README 记录 1404 / 任务书写 966，均较早/不一致，以实测为准；
+  并包含其他并行任务的修改与测试）。
+
+## 2026-12-22 · 对话气泡统一 + 修复「行程说明」错位 + 流式输出体验（伪流式 + 真 token 流式灰度）
+
+本轮四件事：统一助手气泡外壳、修正 explain 标题语义、给行程解释/问答/闲聊加渐进输出与过程进度、
+真 token 流式（`STREAM_TOKENS` 灰度默认关）。**SSE 仍只有 11 种事件**，只在既有
+`explain_delta` 的 data 中加了可选字段 `purpose` / `replace`（向后兼容）。
+
+### Task 1 统一助手气泡 + 标题语义 ✅
+
+- 新增 `web/src/components/AssistantBubble.vue`（`variant: plain | titled | note`）：
+  **左对齐、max-width 82%（与 `.cw__user` / `.cw__greet` 一致）、圆角 16px 16px 16px 4px**，
+  统一边框/阴影/字号(14px)/行高(1.7)/内边距(11px 14px)。
+  - `plain`：纯文本（问答/闲聊回答、思考占位）
+  - `titled`：带标题行（**仅**行程解释）
+  - `note`：轻提示（固定澄清；保留琥珀色语义但套用同一宽度/圆角/间距）
+- `ChatWindow.vue`：`.cw__say` / `.cw__explain` / `.cw__clarify` 重复样式删除，全部改走
+  `AssistantBubble`；交互卡（SlotCard/AskCard/RecommendCard/ConflictCard/OriginPicker）与
+  `.cw__plan` 保留各自卡片样式不变；`.cw__user` 一字未改。
+- **标题语义**：`explain_delta.data.purpose` 可选 `qa | chat | explain`。
+  - 后端：行程解释（`fsm` 2 处 + `dispatcher` 2 处）用 `purpose="explain"`；问答
+    `purpose="qa"`；闲聊 `purpose="chat"`。
+  - 前端：store 写入 `explainPurpose`，默认 `'qa'`；`ChatWindow` **仅当**
+    `explainPurpose === 'explain'` 才渲染「行程说明」标题，问答/闲聊为 plain 气泡。
+  - 落库：`services/chat.py` 把 `explain_purpose` 合并进 content_json；`adapters.ts`
+    还原时带 `explainPurpose`。
+  - **旧数据兼容**：历史消息没有 `explain_purpose` 字段 → adapter 不传 `explainPurpose`
+    → 默认 plain、**不显示标题**（禁止把「行程说明」默认套到所有 explain）。
+    代价：旧数据里的行程解释也会没有标题（按任务书要求：无字段默认不显示）。
+- 未新增 i18n key：标题继续复用既有 `chat.explainTitle`（四语已有），本轮只改「是否显示」。
+- `mock/stream.ts` 的行程解释补 `purpose: 'explain'`。
+
+### Task 2 伪流式 + 过程进度（不改 LLM 调用方式）✅
+
+- 新增 `server/app/agent/explain_stream.py`：`chunk_text` + `stream_explain()`
+  按 6 字符切片，片间 `await asyncio.sleep(...)`（协程，不阻塞事件循环）。
+  总时长在 `[TRAVEL_EXPLAIN_STREAM_MIN_MS=600, TRAVEL_EXPLAIN_STREAM_MAX_MS=2500]` 毫秒内
+  按文本长度插值；两者设 0 即退化为瞬时整段（与改造前一致）。
+- 接入：`fsm._run_qa` / `_run_travel_chat` / `fsm` 两处 EXPLAIN / `dispatcher._run_text` /
+  `dispatcher` 两处 EXPLAIN 全部改为 `stream_explain(...)`。
+  - 问答：正文 + 出处 + source + fresh_at + 拉回语**先整体拼接**，再切片输出 →
+    拼接结果与改造前完整答案逐字一致。
+  - `dispatcher` 的旧 `_chunk` 已无调用点，删除；`fsm._chunk` 保留（暂未删）。
+- **过程进度（复用既有 state/tool 事件）**：`qa_graph.run_qa(..., on_progress=...)` 新增可选回调；
+  `_make_react_tools` 在首个工具前发 `state(RETRIEVE)`、每次工具调用前发 `tool`（失败也发 error 状态）。
+  `fsm._run_qa` 用 `asyncio.Queue` 边跑 ReAct 边把进度作为真实 SSE 事件转发（不再等整段答案）。
+  无回调时行为与旧调用方完全兼容；回调异常被吞，不影响工具执行。
+- `sse_adapter.explain_delta_ev(text, *, purpose=None)` 可选参数，缺省不下发 purpose。
+- 测试调整（分片后旧断言按"单个 chunk 含整句"不成立，改为**拼接后校验**，语义未放宽）：
+  `test_qa_fsm_integration.py`、`test_travel_chat_and_realism.py`、`test_agent_v2.py` golden 快照。
+- 新增 `server/tests/test_explain_stream.py`（10 项）：拼接==原文、小粒度、空文本、purpose、
+  片间确有延时、`state→tool` 进度顺序、无回调兼容等。
+
+### Task 3 真 token 流式（`STREAM_TOKENS`，默认关）✅
+
+- `server/app/llm/agent.py` 新增 `stream_complete(messages, *, temperature, max_tokens, on_usage)`
+  异步生成器：`Agent.run_stream()` + `stream_text(delta=True, debounce_by=None)`；
+  复用同一 `LlmGate` 并发信号量/熔断；usage 通过 `on_usage` 回调；渠道失败/空流抛
+  `RuntimeError(LLM_UNAVAILABLE)`，**已产出内容后中途失败不再换渠道重试**（避免重复输出）。
+  不破坏既有 `complete()` / `json_mode`。
+- `chat_qa.stream_travel_question(...)`（异步生成器，共用同一 prompt/上下文/天气注入，
+  逐片 `wait_for` 剩余时间按整体 `_TIMEOUT_S=8s` 超时）+ `clean_text()` 全文后处理出口。
+- **守卫与流式：采用任务书 3 的 a) 方案**——**事实类问答仍「完整生成 → 守卫（数字守卫/引用白名单/
+  地名清洗）→ 分段输出」**，`STREAM_TOKENS` 只让**闲聊轨**（travel_chat，非事实类）逐 token 流式。
+  守卫不因流式被绕过，也不会向用户残留被拦截的数字。
+- `fsm._run_travel_chat`：`get_settings().stream_tokens=True` 时消费 token 流并逐片发
+  `explain_delta(text, purpose='chat')`；流完用 `clean_text()` 校验，若清洗结果与流式原文不同
+  （markdown 残留/超长截断）→ 发 `explain_delta(replace=True, text=cleaned)` 纠正。
+  - 失败且**尚未发出**任何 token → 回落 Task 2 非流式分段路径（与开关关闭一致）。
+  - 失败且**已发出部分** token → 调非流式 `answer_travel_question` 拿完整答案，发
+    `explain_delta(replace=True, text=完整答案)` 纠正（不重复、不留半截）。
+- **前端 `replace` 语义**：`types/chat.ts` `explain_delta.data.replace?: boolean`；
+  `stores/chat.ts` 收到 `replace` 时 `explainMsg.text = ev.data.text` 整体替换而非追加；
+  `http.ts` 透传 `purpose` / `replace`。
+- **配置**：`core/config.py` 新增 `explain_stream_min_ms` / `explain_stream_max_ms` /
+  `stream_tokens`（env：`TRAVEL_EXPLAIN_STREAM_MIN_MS` / `TRAVEL_EXPLAIN_STREAM_MAX_MS` /
+  `STREAM_TOKENS`，默认 `600` / `2500` / `false`）；同步写 `deploy/.env.example` 与
+  `docs/环境变量逐项说明.md` §8.1。
+- 新增 `server/tests/test_stream_tokens.py`（8 项）：分片拼接、usage 回调、空流/渠道失败/熔断降级、
+  中途失败不重试、开关关闭零回归、开启后逐片 explain_delta、中途失败 replace 完整答案、
+  未发内容回落 Task 2。
+
+### 新增 / 变更文件
+
+新增：
+`server/app/agent/explain_stream.py`、`server/tests/test_explain_stream.py`、
+`server/tests/test_stream_tokens.py`、`web/src/components/AssistantBubble.vue`、
+`web/tools/check-stream-bubble.cjs`
+
+变更：
+`server/app/agent/{fsm,dispatcher,qa_graph,sse_adapter,chat_qa}.py`、
+`server/app/llm/agent.py`、`server/app/services/chat.py`、`server/app/core/config.py`、
+`server/tests/{test_qa_fsm_integration,test_travel_chat_and_realism,test_agent_v2}.py`、
+`web/src/components/ChatWindow.vue`、`web/src/stores/chat.ts`、`web/src/api/http.ts`、
+`web/src/api/types/chat.ts`、`web/src/api/adapters.ts`、`web/src/api/mock/stream.ts`、
+`web/tools/check-first-reply.cjs`（思考占位文案移到 AssistantBubble 后同步断言）、
+`web/package.json`（check:contracts 加 check-stream-bubble）、
+`deploy/.env.example`、`docs/环境变量逐项说明.md`
+
+### 实际运行结果（2026-12-22）
+
+- `cd server && .venv\Scripts\python.exe -m pytest tests/ -o addopts="" -q --ignore=tests/test_home_entries_db.py`
+  （需设 `DATABASE_URL` 指向本地嵌入式 PG）→ **`1587 passed, 20 warnings in 114.84s (0:01:54)` (EXIT=0)**
+  （小修 `_run_qa` 异常兜底分支后重跑，仍为 1587 passed）
+- 本次新增/修改测试：`pytest tests/test_explain_stream.py tests/test_stream_tokens.py
+  tests/test_qa_fsm_integration.py tests/test_travel_chat_and_realism.py tests/test_agent_v2.py
+  -o addopts="" -q` → **`55 passed, 10 warnings in 20.90s` (EXIT=0)**
+- `ruff check` 全部改动/新增 .py → **All checks passed**
+- `cd web && npm run typecheck` → OK（locale 1045/1045/1045/738 keys；528 个静态 key 齐全）
+- `cd web && npm run build` → **✓ built in 2m 42s**
+- 前端契约脚本：`check-stream-bubble.cjs`、`check-first-reply.cjs`、`check-remember-me.cjs`、
+  `check-origin-card.cjs` 均通过；**`check-ask-summary.cjs` / `check-lodging.cjs` 仍失败**，
+  原因是它们还在读已被拆分的 `src/api/types.ts`（文件不存在）——**既有失效，与本次改动无关，未修**。
+- 说明：不设 `DATABASE_URL` 时 `test_feedback_calibration` 等依赖数据库的用例会因 5432 无库而失败
+  （既有行为）。
+
+### 真实环境验证（2026-12-23 追加：STREAM_TOKENS 实跑 + 修掉一个真 bug）
+
+- **真实 DeepSeek 渠道实跑 `STREAM_TOKENS=true` 时挖出真 bug**：`chat_qa.stream_travel_question`
+  用 `asyncio.wait_for(it.__anext__(), timeout=...)` 消费流式生成器（Python 3.11 的 `wait_for`
+  会把 `__anext__` 放进新 task），pydantic-ai 内部 anyio cancel scope 报
+  `Attempted to exit cancel scope in a different task than it was entered in`；此时已发出 51 片
+  后触发「已发部分 → 非流式完整答案 replace」回退（回退语义生效，但真流式没跑完）。
+  **修法**：改用 `asyncio.timeout(_TIMEOUT_S)`（同 task 取消）。`chat_qa.py` 已改。
+- 修复后真实请求（注册用户，连跑 6 次「去桂林旅游需要带羽绒服吗？」）：
+  **6/6 成功、0 次 replace**；`explain_delta` 45–50 片/次，首片 0.72–3.17s、末片 1.59–4.12s；
+  `purpose='chat'`；`done.answer_source='llm_chat'`；后端日志无 WARNING/ERROR。
+- `STREAM_TOKENS=false`（默认）同一问题：14 片（6 字符/片）、首片 1.86–3.42s、末片 2.58–4.14s
+  （600–2500ms 节奏），2/2 成功，无 replace，`purpose='chat'`。
+- 事实问答轨（`purpose='qa'`，STREAM_TOKENS=true 时同样不 token 流式）：
+  `state → tool → 21×explain_delta → done`，首片 4.67s → 末片 5.61s；purpose 全为 `qa`，
+  带出处/来源/资料更新日期/拉回语。
+- 修复后单测：`pytest tests/test_stream_tokens.py tests/test_explain_stream.py -o addopts="" -q`
+  → **18 passed, 4 warnings in 4.28s**；`ruff check app/agent/chat_qa.py` → All checks passed。
+- 修复后全量：`pytest tests/ -o addopts="" -q --ignore=tests/test_home_entries_db.py`
+  → **1590 passed, 20 warnings in 117.77s (0:01:57)** (EXIT=0)
+  （1590 比 1587 多出的用例来自并行 RAG 工作新增的测试，非本轮改动）。
+- **真实浏览器（Edge，127.0.0.1:5173，STREAM_TOKENS=false）**：注册新账号 → 在「新对话」发
+  「去桂林旅游需要带羽绒服吗？」→ 看到「正在理解…」思考占位 → 气泡出现部分文本「桂林的12月」
+  → 最终完整回答；**全程无「行程说明」标题**，助手气泡宽度收敛在 82% 以内。事实问答的浏览器
+  二次验证因用户接管浏览器未做完（API 级已验证 `purpose='qa'`）。
+
+### 未验证项（如实）
+
+- **真实弱网 / 断连下的 SSE 续传未验证**（既有 Last-Event-ID 机制未改动）。
+- **真机移动端目测未做**：只在 Edge 桌面窗口（502px 宽）看过气泡与渐进效果，真机/窄屏未看。
+- **行程解释「行程说明」标题的浏览器目测未做**：仅在单测/静态契约层面验证 `purpose='explain'` 才 titled；
+  未在浏览器里完整生成一次行程看标题。
+- 未对历史已落库的旧 explain 消息做数据回填（无 `explain_purpose` 的旧消息一律不显示标题）。
+
 ## 2026-12-21 · 交付缺口收口（P0-1 / P0-2 / P1-1 / P1-2 / P2）
 
 按审查确认的缺口逐项处置。**本轮挖出并修掉 1 个交付级缺陷**（P2 压测暴露）。
