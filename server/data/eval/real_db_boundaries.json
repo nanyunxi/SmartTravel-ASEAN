@@ -1,0 +1,53 @@
+{
+ "checks": {
+  "valid_only_filters_expired": true,
+  "expired_visible_without_filter": true,
+  "compose_used": true,
+  "conflict_intent_partial": true,
+  "answer_has_both_sides": true,
+  "answer_excludes_expired": true,
+  "citations_two": true,
+  "no_guard_violations": true,
+  "no_fallback": true,
+  "rolled_back_clean": true
+ },
+ "note": "",
+ "query": "临桂十二滩漂流景区的门票多少钱？",
+ "poi": "临桂十二滩漂流景区",
+ "temp_ids": {
+  "a": 871,
+  "b": 872,
+  "c": 873
+ },
+ "hits_valid_ids": [
+  105,
+  871,
+  872
+ ],
+ "hits_all_ids": [
+  105,
+  871,
+  872,
+  873
+ ],
+ "result": {
+  "answer_source": "deterministic_rag",
+  "intent_type": "部分可回答",
+  "fallback": false,
+  "answer": "关于该问题，资料中存在不同说法：\n临桂十二滩漂流景区门票 888 元/人 [来源: 临时校验来源（事务回滚）]\n临桂十二滩漂流景区门票 999 元/人 [来源: 临时校验来源（事务回滚）]\n两种说法不一致，建议出行前向景区官方确认。",
+  "citations": [
+   "fact_871_zh-CN",
+   "fact_872_zh-CN"
+  ],
+  "issues": [
+   "LLM 调用失败: SIMULATED_TIMEOUT for deterministic compose"
+  ],
+  "confidence": 0.6
+ },
+ "after_rollback": {
+  "fact": 0,
+  "source": 0,
+  "embedding": 0
+ },
+ "permission_note": "FactRecord 无 access_level 字段、chunks_from_hits 恒标 public → 真实权限分级未验证（保持 fixture 结论）"
+}

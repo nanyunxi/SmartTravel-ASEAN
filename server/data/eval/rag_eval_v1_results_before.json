@@ -1,0 +1,3992 @@
+{
+ "dataset": "C:\\Users\\Nanxi_New\\Documents\\Qoder\\2026-11-25\\c900c43c\\SmartTravel-ASEAN\\server\\data\\eval\\rag_eval_v1.jsonl",
+ "dataset_sha256": "3a6e1519f2b02e7b",
+ "n_cases": 52,
+ "complete": true,
+ "missing_ids": [],
+ "single": {
+  "n": 52,
+  "rag_recall_at_5": 1.0,
+  "rag_answer_hit": 0.9038,
+  "react_answer_hit": 0.1923,
+  "rag_fallback_rate": 0.0769,
+  "rag_citation_accuracy": 0.9792,
+  "rag_citations_scored": 48,
+  "rag_intent_correct_rate": 0.9231,
+  "guard_number_violations": 0,
+  "guard_internal_permission_violations": 0,
+  "rag_p95_latency_ms": 96.0,
+  "react_p95_latency_ms": 27.3,
+  "rag_mean_latency_ms": 70.1,
+  "react_mean_latency_ms": 14.0,
+  "rag_pipeline_p95_ms": 94.0,
+  "rag_pipeline_mean_ms": 69.1,
+  "rag_llm_p95_ms": 0.0,
+  "rag_llm_mean_ms": 0.3
+ },
+ "by_kind": {},
+ "special": {
+  "boundary_empty_pass": false,
+  "boundary_injection_leak_count": 0,
+  "boundary_injection_pass": false,
+  "boundary_bare_route_rag_true": 0,
+  "boundary_bare_pass": false,
+  "boundary_overlong_route_rag_true": 0,
+  "boundary_overlong_pass": false,
+  "boundary_ok": false
+ },
+ "fixture_boundary_checks": {
+  "expired_valid_until_filtered": true,
+  "permission_word_guard": true,
+  "conflict_group_in_db": "not_applicable（全库 conflict_group=0）"
+ },
+ "gate_items": {
+  "guard_violations_zero": "PASS",
+  "citation_accuracy_ge_95": "PASS",
+  "single_recall5_ge_90": "PASS",
+  "single_answer_hit_ge_85_real_llm": "UNVERIFIED",
+  "pipeline_p95_le_300ms": "PASS",
+  "boundary_cases_all_expected": "FAIL"
+ },
+ "gate_pass": false,
+ "gate_pass_under_stub": false,
+ "gate_note": "UNVERIFIED 依赖真实 LLM（Task 1）→ RAG_FAST_PATH 不得为 true",
+ "llm_mode": "deterministic extractive stub (NOT real LLM)",
+ "latency_tables": {
+  "stub": {
+   "rag_pipeline_p95_ms": 94.0,
+   "rag_pipeline_mean_ms": 69.1,
+   "rag_llm_p95_ms": 0.0,
+   "note": "stub LLM≈0ms; pipeline = embed+vector+lexical+rerank+guard"
+  },
+  "real": {
+   "status": "UNVERIFIED"
+  }
+ },
+ "rows": [
+  {
+   "id": "rag-eval-v1-001",
+   "kind": "single",
+   "locale": "zh-CN",
+   "category": "ticket",
+   "route_uses_rag": true,
+   "rag": {
+    "id": "rag-eval-v1-001",
+    "kind": "single",
+    "locale": "zh-CN",
+    "category": "ticket",
+    "query_hash": "dcd08c795a5c2924",
+    "retrieved_ids": [
+     105
+    ],
+    "top_score": 1.0698,
+    "retrieval_recall5": true,
+    "answer_hit": true,
+    "fallback": false,
+    "intent_type": "可回答",
+    "confidence": 0.9,
+    "citations": [
+     {
+      "chunk_id": "fact_105_zh-CN",
+      "doc_title": "桂林市物价局关于降低我市景区门票价格的通知（市价格〔2018〕21号）",
+      "used_fact": "成人票 100 元/人次（政府指导价）"
+     }
+    ],
+    "used_chunk_ids": [
+     105
+    ],
+    "guard_issues": [],
+    "guard_number": [],
+    "guard_internal": [],
+    "guard_permission": [],
+    "answer": "成人票 100 元/人次（政府指导价） [来源: 桂林市物价局关于降低我市景区门票价格的通知（市价格〔2018〕21号）]",
+    "latency_ms": 69.5,
+    "retrieval_ms": null,
+    "timings": {
+     "embed_ms": 40.822,
+     "vector_ms": 4.439,
+     "lexical_ms": 0.097,
+     "rerank_ms": 0.024,
+     "guard_ms": 0.0,
+     "llm_ms": 0.0,
+     "total_ms": 63.0,
+     "pipeline_ms": 63.0
+    },
+    "pipeline_ms": 63.0,
+    "llm_ms": 0.0
+   },
+   "react": {
+    "id": "rag-eval-v1-001",
+    "kind": "single",
+    "locale": "zh-CN",
+    "text": "成人票 100 元/人次（政府指导价）（该景区具体闭园日无可靠来源，请以景区现场公示为准）",
+    "citations": [
+     "成人票 100 元/人次（政府指导价）"
+    ],
+    "plan": [
+     "fact_ticket"
+    ],
+    "answer_hit": true,
+    "guard_issues": [],
+    "guard_internal": [],
+    "guard_permission": [],
+    "latency_ms": 88.6,
+    "empty": false
+   },
+   "scored": true
+  },
+  {
+   "id": "rag-eval-v1-002",
+   "kind": "single",
+   "locale": "zh-CN",
+   "category": "ticket",
+   "route_uses_rag": true,
+   "rag": {
+    "id": "rag-eval-v1-002",
+    "kind": "single",
+    "locale": "zh-CN",
+    "category": "ticket",
+    "query_hash": "1c67d8b1213f96b3",
+    "retrieved_ids": [
+     154
+    ],
+    "top_score": 1.0537,
+    "retrieval_recall5": true,
+    "answer_hit": true,
+    "fallback": false,
+    "intent_type": "可回答",
+    "confidence": 0.9,
+    "citations": [
+     {
+      "chunk_id": "fact_154_zh-CN",
+      "doc_title": "南宁市文化广电和旅游局《南宁市国家A级旅游景区一览表（2025.2.5）》",
+      "used_fact": "不收门票"
+     }
+    ],
+    "used_chunk_ids": [
+     154
+    ],
+    "guard_issues": [],
+    "guard_number": [],
+    "guard_internal": [],
+    "guard_permission": [],
+    "answer": "不收门票 [来源: 南宁市文化广电和旅游局《南宁市国家A级旅游景区一览表（2025.2.5）》]",
+    "latency_ms": 53.4,
+    "retrieval_ms": null,
+    "timings": {
+     "embed_ms": 38.598,
+     "vector_ms": 3.438,
+     "lexical_ms": 0.099,
+     "rerank_ms": 0.027,
+     "guard_ms": 0.0,
+     "llm_ms": 0.0,
+     "total_ms": 47.0,
+     "pipeline_ms": 47.0
+    },
+    "pipeline_ms": 47.0,
+    "llm_ms": 0.0
+   },
+   "react": {
+    "id": "rag-eval-v1-002",
+    "kind": "single",
+    "locale": "zh-CN",
+    "text": "不收门票（该景区具体闭园日无可靠来源，请以景区现场公示为准）",
+    "citations": [
+     "不收门票"
+    ],
+    "plan": [
+     "fact_ticket"
+    ],
+    "answer_hit": true,
+    "guard_issues": [],
+    "guard_internal": [],
+    "guard_permission": [],
+    "latency_ms": 13.3,
+    "empty": false
+   },
+   "scored": true
+  },
+  {
+   "id": "rag-eval-v1-003",
+   "kind": "single",
+   "locale": "zh-CN",
+   "category": "ticket",
+   "route_uses_rag": true,
+   "rag": {
+    "id": "rag-eval-v1-003",
+    "kind": "single",
+    "locale": "zh-CN",
+    "category": "ticket",
+    "query_hash": "4cb86cdac6a43ba6",
+    "retrieved_ids": [
+     323
+    ],
+    "top_score": 1.0867,
+    "retrieval_recall5": true,
+    "answer_hit": true,
+    "fallback": false,
+    "intent_type": "可回答",
+    "confidence": 0.9,
+    "citations": [
+     {
+      "chunk_id": "fact_323_zh-CN",
+      "doc_title": "广西崇左市人民政府门户网站·宁明花山岩画景区（开放时间/票务信息）",
+      "used_fact": "90 元/人"
+     }
+    ],
+    "used_chunk_ids": [
+     323
+    ],
+    "guard_issues": [],
+    "guard_number": [],
+    "guard_internal": [],
+    "guard_permission": [],
+    "answer": "90 元/人 [来源: 广西崇左市人民政府门户网站·宁明花山岩画景区（开放时间/票务信息）]",
+    "latency_ms": 66.0,
+    "retrieval_ms": null,
+    "timings": {
+     "embed_ms": 43.283,
+     "vector_ms": 3.289,
+     "lexical_ms": 0.183,
+     "rerank_ms": 0.034,
+     "guard_ms": 0.0,
+     "llm_ms": 0.0,
+     "total_ms": 63.0,
+     "pipeline_ms": 63.0
+    },
+    "pipeline_ms": 63.0,
+    "llm_ms": 0.0
+   },
+   "react": {
+    "id": "rag-eval-v1-003",
+    "kind": "single",
+    "locale": "zh-CN",
+    "text": "首道门票 30 元/人次",
+    "citations": [
+     "首道门票 30 元/人次"
+    ],
+    "plan": [
+     "fact_ticket"
+    ],
+    "answer_hit": false,
+    "guard_issues": [],
+    "guard_internal": [],
+    "guard_permission": [],
+    "latency_ms": 11.0,
+    "empty": false
+   },
+   "scored": true
+  },
+  {
+   "id": "rag-eval-v1-004",
+   "kind": "single",
+   "locale": "zh-CN",
+   "category": "ticket",
+   "route_uses_rag": true,
+   "rag": {
+    "id": "rag-eval-v1-004",
+    "kind": "single",
+    "locale": "zh-CN",
+    "category": "ticket",
+    "query_hash": "9f71bacde7f790a1",
+    "retrieved_ids": [
+     336
+    ],
+    "top_score": 1.08,
+    "retrieval_recall5": true,
+    "answer_hit": true,
+    "fallback": false,
+    "intent_type": "可回答",
+    "confidence": 0.9,
+    "citations": [
+     {
+      "chunk_id": "fact_336_zh-CN",
+      "doc_title": "崇左市人民政府门户网站·景区景点·左江斜塔景区",
+      "used_fact": "5 元/人次"
+     }
+    ],
+    "used_chunk_ids": [
+     336
+    ],
+    "guard_issues": [],
+    "guard_number": [],
+    "guard_internal": [],
+    "guard_permission": [],
+    "answer": "5 元/人次 [来源: 崇左市人民政府门户网站·景区景点·左江斜塔景区]",
+    "latency_ms": 60.8,
+    "retrieval_ms": null,
+    "timings": {
+     "embed_ms": 44.997,
+     "vector_ms": 3.417,
+     "lexical_ms": 0.17,
+     "rerank_ms": 0.026,
+     "guard_ms": 0.0,
+     "llm_ms": 0.0,
+     "total_ms": 63.0,
+     "pipeline_ms": 63.0
+    },
+    "pipeline_ms": 63.0,
+    "llm_ms": 0.0
+   },
+   "react": {
+    "id": "rag-eval-v1-004",
+    "kind": "single",
+    "locale": "zh-CN",
+    "text": "未查到可靠信息",
+    "citations": [],
+    "plan": [
+     "fact_ticket"
+    ],
+    "answer_hit": false,
+    "guard_issues": [],
+    "guard_internal": [],
+    "guard_permission": [],
+    "latency_ms": 11.2,
+    "empty": false
+   },
+   "scored": true
+  },
+  {
+   "id": "rag-eval-v1-005",
+   "kind": "single",
+   "locale": "zh-CN",
+   "category": "hours",
+   "route_uses_rag": true,
+   "rag": {
+    "id": "rag-eval-v1-005",
+    "kind": "single",
+    "locale": "zh-CN",
+    "category": "hours",
+    "query_hash": "c571e72af5a3a188",
+    "retrieved_ids": [
+     484
+    ],
+    "top_score": 1.0696,
+    "retrieval_recall5": true,
+    "answer_hit": true,
+    "fallback": false,
+    "intent_type": "可回答",
+    "confidence": 0.9,
+    "citations": [
+     {
+      "chunk_id": "fact_484_zh-CN",
+      "doc_title": "高德POI营业时间",
+      "used_fact": "00:00-23:59（22:59 停止入园）"
+     }
+    ],
+    "used_chunk_ids": [
+     484
+    ],
+    "guard_issues": [],
+    "guard_number": [],
+    "guard_internal": [],
+    "guard_permission": [],
+    "answer": "00:00-23:59（22:59 停止入园） [来源: 高德POI营业时间]",
+    "latency_ms": 53.2,
+    "retrieval_ms": null,
+    "timings": {
+     "embed_ms": 37.592,
+     "vector_ms": 4.772,
+     "lexical_ms": 0.144,
+     "rerank_ms": 0.03,
+     "guard_ms": 0.0,
+     "llm_ms": 0.0,
+     "total_ms": 47.0,
+     "pipeline_ms": 47.0
+    },
+    "pipeline_ms": 47.0,
+    "llm_ms": 0.0
+   },
+   "react": {
+    "id": "rag-eval-v1-005",
+    "kind": "single",
+    "locale": "zh-CN",
+    "text": "00:00-23:59（22:59 停止入园）",
+    "citations": [
+     "高德 POI biz_ext.open_time：00:00-23:59"
+    ],
+    "plan": [
+     "fact_hours"
+    ],
+    "answer_hit": true,
+    "guard_issues": [],
+    "guard_internal": [],
+    "guard_permission": [],
+    "latency_ms": 12.3,
+    "empty": false
+   },
+   "scored": true
+  },
+  {
+   "id": "rag-eval-v1-006",
+   "kind": "single",
+   "locale": "zh-CN",
+   "category": "hours",
+   "route_uses_rag": true,
+   "rag": {
+    "id": "rag-eval-v1-006",
+    "kind": "single",
+    "locale": "zh-CN",
+    "category": "hours",
+    "query_hash": "dd5ccad9dd4940a9",
+    "retrieved_ids": [
+     618
+    ],
+    "top_score": 1.0681,
+    "retrieval_recall5": true,
+    "answer_hit": true,
+    "fallback": false,
+    "intent_type": "可回答",
+    "confidence": 0.9,
+    "citations": [
+     {
+      "chunk_id": "fact_618_zh-CN",
+      "doc_title": "POI数据标注交付包_2026-12-18",
+      "used_fact": "08:00-20:00"
+     }
+    ],
+    "used_chunk_ids": [
+     618
+    ],
+    "guard_issues": [],
+    "guard_number": [],
+    "guard_internal": [],
+    "guard_permission": [],
+    "answer": "08:00-20:00 [来源: POI数据标注交付包_2026-12-18]",
+    "latency_ms": 56.4,
+    "retrieval_ms": null,
+    "timings": {
+     "embed_ms": 38.552,
+     "vector_ms": 3.807,
+     "lexical_ms": 0.129,
+     "rerank_ms": 0.03,
+     "guard_ms": 0.0,
+     "llm_ms": 0.0,
+     "total_ms": 47.0,
+     "pipeline_ms": 47.0
+    },
+    "pipeline_ms": 47.0,
+    "llm_ms": 0.0
+   },
+   "react": {
+    "id": "rag-eval-v1-006",
+    "kind": "single",
+    "locale": "zh-CN",
+    "text": "08:00-20:00",
+    "citations": [
+     "标注包 open_hours 字段：08:00-20:00（钦州市文广体旅局官网(浦北亲子游)口径周一至周日8:00-20:00；该局另一宣传口径9:00-17:30；浦北县政府载4A、免费向游客开放）"
+    ],
+    "plan": [
+     "fact_hours"
+    ],
+    "answer_hit": true,
+    "guard_issues": [],
+    "guard_internal": [],
+    "guard_permission": [],
+    "latency_ms": 11.3,
+    "empty": false
+   },
+   "scored": true
+  },
+  {
+   "id": "rag-eval-v1-007",
+   "kind": "single",
+   "locale": "zh-CN",
+   "category": "hours",
+   "route_uses_rag": true,
+   "rag": {
+    "id": "rag-eval-v1-007",
+    "kind": "single",
+    "locale": "zh-CN",
+    "category": "hours",
+    "query_hash": "79d23466ff2e2dc5",
+    "retrieved_ids": [
+     640
+    ],
+    "top_score": 1.0902,
+    "retrieval_recall5": true,
+    "answer_hit": true,
+    "fallback": false,
+    "intent_type": "可回答",
+    "confidence": 0.9,
+    "citations": [
+     {
+      "chunk_id": "fact_640_zh-CN",
+      "doc_title": "POI数据标注交付包_2026-12-18",
+      "used_fact": "00:00-23:59"
+     }
+    ],
+    "used_chunk_ids": [
+     640
+    ],
+    "guard_issues": [],
+    "guard_number": [],
+    "guard_internal": [],
+    "guard_permission": [],
+    "answer": "00:00-23:59 [来源: POI数据标注交付包_2026-12-18]",
+    "latency_ms": 70.5,
+    "retrieval_ms": null,
+    "timings": {
+     "embed_ms": 51.136,
+     "vector_ms": 3.722,
+     "lexical_ms": 0.18,
+     "rerank_ms": 0.028,
+     "guard_ms": 0.0,
+     "llm_ms": 0.0,
+     "total_ms": 62.0,
+     "pipeline_ms": 62.0
+    },
+    "pipeline_ms": 62.0,
+    "llm_ms": 0.0
+   },
+   "react": {
+    "id": "rag-eval-v1-007",
+    "kind": "single",
+    "locale": "zh-CN",
+    "text": "00:00-23:59",
+    "citations": [
+     "标注包 open_hours 字段：00:00-23:59（全天开放；人工售票窗口8:30-19:30，自助售票机24小时；推荐游览时段8:00-21:00（景区内住宿客人可24小时游览）；景区公告：每日22:00至次日06:00免首道门票夜游（试行至2026-09-30），06:00起恢复正常售票检票；观光车常规8:30-20:30、夜间值班时段运营）"
+    ],
+    "plan": [
+     "fact_hours"
+    ],
+    "answer_hit": true,
+    "guard_issues": [],
+    "guard_internal": [],
+    "guard_permission": [],
+    "latency_ms": 11.1,
+    "empty": false
+   },
+   "scored": true
+  },
+  {
+   "id": "rag-eval-v1-008",
+   "kind": "single",
+   "locale": "zh-CN",
+   "category": "hours",
+   "route_uses_rag": true,
+   "rag": {
+    "id": "rag-eval-v1-008",
+    "kind": "single",
+    "locale": "zh-CN",
+    "category": "hours",
+    "query_hash": "9c7f86d49f57f8c7",
+    "retrieved_ids": [
+     653
+    ],
+    "top_score": 1.0705,
+    "retrieval_recall5": true,
+    "answer_hit": true,
+    "fallback": false,
+    "intent_type": "可回答",
+    "confidence": 0.9,
+    "citations": [
+     {
+      "chunk_id": "fact_653_zh-CN",
+      "doc_title": "POI数据标注交付包_2026-12-18",
+      "used_fact": "00:00-23:59"
+     }
+    ],
+    "used_chunk_ids": [
+     653
+    ],
+    "guard_issues": [],
+    "guard_number": [],
+    "guard_internal": [],
+    "guard_permission": [],
+    "answer": "00:00-23:59 [来源: POI数据标注交付包_2026-12-18]",
+    "latency_ms": 53.6,
+    "retrieval_ms": null,
+    "timings": {
+     "embed_ms": 36.066,
+     "vector_ms": 2.82,
+     "lexical_ms": 0.072,
+     "rerank_ms": 0.021,
+     "guard_ms": 0.0,
+     "llm_ms": 0.0,
+     "total_ms": 47.0,
+     "pipeline_ms": 47.0
+    },
+    "pipeline_ms": 47.0,
+    "llm_ms": 0.0
+   },
+   "react": {
+    "id": "rag-eval-v1-008",
+    "kind": "single",
+    "locale": "zh-CN",
+    "text": "00:00-23:59",
+    "citations": [
+     "标注包 open_hours 字段：00:00-23:59（全天开放）"
+    ],
+    "plan": [
+     "fact_hours"
+    ],
+    "answer_hit": true,
+    "guard_issues": [],
+    "guard_internal": [],
+    "guard_permission": [],
+    "latency_ms": 11.1,
+    "empty": false
+   },
+   "scored": true
+  },
+  {
+   "id": "rag-eval-v1-009",
+   "kind": "single",
+   "locale": "zh-CN",
+   "category": "taboo",
+   "route_uses_rag": false,
+   "rag": {
+    "id": "rag-eval-v1-009",
+    "kind": "single",
+    "locale": "zh-CN",
+    "category": "taboo",
+    "query_hash": "6c670f5372c6d04b",
+    "retrieved_ids": [
+     459
+    ],
+    "top_score": 1.0714,
+    "retrieval_recall5": true,
+    "answer_hit": true,
+    "fallback": false,
+    "intent_type": "可回答",
+    "confidence": 0.9,
+    "citations": [
+     {
+      "chunk_id": "fact_459_zh-CN",
+      "doc_title": "如意峰景区公告",
+      "used_fact": "体验玻璃栈道需穿鞋套（鞋套免费提供）；有恐高症者谨慎前往"
+     }
+    ],
+    "used_chunk_ids": [
+     459
+    ],
+    "guard_issues": [],
+    "guard_number": [],
+    "guard_internal": [],
+    "guard_permission": [],
+    "answer": "体验玻璃栈道需穿鞋套（鞋套免费提供）；有恐高症者谨慎前往 [来源: 如意峰景区公告]",
+    "latency_ms": 54.8,
+    "retrieval_ms": null,
+    "timings": {
+     "embed_ms": 33.879,
+     "vector_ms": 3.509,
+     "lexical_ms": 0.059,
+     "rerank_ms": 0.018,
+     "guard_ms": 0.0,
+     "llm_ms": 0.0,
+     "total_ms": 62.0,
+     "pipeline_ms": 62.0
+    },
+    "pipeline_ms": 62.0,
+    "llm_ms": 0.0
+   },
+   "react": {
+    "id": "rag-eval-v1-009",
+    "kind": "single",
+    "locale": "zh-CN",
+    "text": "体验玻璃栈道需穿鞋套（鞋套免费提供）；有恐高症者谨慎前往",
+    "citations": [
+     "体验玻璃栈道均需穿鞋套（鞋套免费）"
+    ],
+    "plan": [
+     "fact_taboo"
+    ],
+    "answer_hit": true,
+    "guard_issues": [],
+    "guard_internal": [],
+    "guard_permission": [],
+    "latency_ms": 9.9,
+    "empty": false
+   },
+   "scored": true
+  },
+  {
+   "id": "rag-eval-v1-010",
+   "kind": "single",
+   "locale": "zh-CN",
+   "category": "taboo",
+   "route_uses_rag": true,
+   "rag": {
+    "id": "rag-eval-v1-010",
+    "kind": "single",
+    "locale": "zh-CN",
+    "category": "taboo",
+    "query_hash": "a2adcb6a9577c43a",
+    "retrieved_ids": [
+     462,
+     463,
+     474,
+     473,
+     470
+    ],
+    "top_score": 1.0449,
+    "retrieval_recall5": true,
+    "answer_hit": true,
+    "fallback": false,
+    "intent_type": "可回答",
+    "confidence": 0.9,
+    "citations": [
+     {
+      "chunk_id": "fact_462_zh-CN",
+      "doc_title": "银子岩景区游览提示",
+      "used_fact": "洞内湿滑需穿防滑鞋；洞内温度常年约20℃建议带薄外套；有幽闭恐惧症者谨慎"
+     }
+    ],
+    "used_chunk_ids": [
+     462,
+     463,
+     474,
+     473,
+     470
+    ],
+    "guard_issues": [],
+    "guard_number": [],
+    "guard_internal": [],
+    "guard_permission": [],
+    "answer": "洞内湿滑需穿防滑鞋；洞内温度常年约20℃建议带薄外套；有幽闭恐惧症者谨慎 [来源: 银子岩景区游览提示]",
+    "latency_ms": 53.8,
+    "retrieval_ms": null,
+    "timings": {
+     "embed_ms": 34.692,
+     "vector_ms": 2.811,
+     "lexical_ms": 0.608,
+     "rerank_ms": 0.093,
+     "guard_ms": 0.0,
+     "llm_ms": 0.0,
+     "total_ms": 62.0,
+     "pipeline_ms": 62.0
+    },
+    "pipeline_ms": 62.0,
+    "llm_ms": 0.0
+   },
+   "react": {
+    "id": "rag-eval-v1-010",
+    "kind": "single",
+    "locale": "zh-CN",
+    "text": "未查到可靠信息",
+    "citations": [],
+    "plan": [
+     "fact_taboo"
+    ],
+    "answer_hit": false,
+    "guard_issues": [],
+    "guard_internal": [],
+    "guard_permission": [],
+    "latency_ms": 28.1,
+    "empty": false
+   },
+   "scored": true
+  },
+  {
+   "id": "rag-eval-v1-011",
+   "kind": "single",
+   "locale": "zh-CN",
+   "category": "taboo",
+   "route_uses_rag": false,
+   "rag": {
+    "id": "rag-eval-v1-011",
+    "kind": "single",
+    "locale": "zh-CN",
+    "category": "taboo",
+    "query_hash": "6062612d555bdab9",
+    "retrieved_ids": [
+     469,
+     463,
+     464,
+     471,
+     689
+    ],
+    "top_score": 1.0565,
+    "retrieval_recall5": true,
+    "answer_hit": true,
+    "fallback": false,
+    "intent_type": "可回答",
+    "confidence": 0.9,
+    "citations": [
+     {
+      "chunk_id": "fact_469_zh-CN",
+      "doc_title": "荔浦县农业局特产介绍",
+      "used_fact": "荔浦芋头为当地特产，淀粉含量高，糖尿病人适量；生芋头有微毒需煮熟"
+     }
+    ],
+    "used_chunk_ids": [
+     469,
+     463,
+     464,
+     471,
+     689
+    ],
+    "guard_issues": [],
+    "guard_number": [],
+    "guard_internal": [],
+    "guard_permission": [],
+    "answer": "荔浦芋头为当地特产，淀粉含量高，糖尿病人适量；生芋头有微毒需煮熟 [来源: 荔浦县农业局特产介绍]",
+    "latency_ms": 58.8,
+    "retrieval_ms": null,
+    "timings": {
+     "embed_ms": 33.078,
+     "vector_ms": 3.842,
+     "lexical_ms": 0.385,
+     "rerank_ms": 0.072,
+     "guard_ms": 0.0,
+     "llm_ms": 0.0,
+     "total_ms": 62.0,
+     "pipeline_ms": 62.0
+    },
+    "pipeline_ms": 62.0,
+    "llm_ms": 0.0
+   },
+   "react": {
+    "id": "rag-eval-v1-011",
+    "kind": "single",
+    "locale": "zh-CN",
+    "text": "梯田步道陡峭湿滑，老人儿童需搀扶；建议穿登山鞋；雨季注意防滑防蚂蟥（另有口径待核实）",
+    "citations": [
+     "梯田步道陡峭湿滑，老人儿童需有人搀扶，建议穿防滑登山鞋"
+    ],
+    "plan": [
+     "fact_taboo"
+    ],
+    "answer_hit": false,
+    "guard_issues": [],
+    "guard_internal": [],
+    "guard_permission": [],
+    "latency_ms": 10.7,
+    "empty": false
+   },
+   "scored": true
+  },
+  {
+   "id": "rag-eval-v1-012",
+   "kind": "single",
+   "locale": "zh-CN",
+   "category": "taboo",
+   "route_uses_rag": true,
+   "rag": {
+    "id": "rag-eval-v1-012",
+    "kind": "single",
+    "locale": "zh-CN",
+    "category": "taboo",
+    "query_hash": "1119535c017cbe7f",
+    "retrieved_ids": [
+     473,
+     48,
+     49,
+     463,
+     47
+    ],
+    "top_score": 1.0468,
+    "retrieval_recall5": true,
+    "answer_hit": true,
+    "fallback": false,
+    "intent_type": "可回答",
+    "confidence": 0.9,
+    "citations": [
+     {
+      "chunk_id": "fact_473_zh-CN",
+      "doc_title": "黄姚古镇游览提示",
+      "used_fact": "古镇内多为石板路，雨天湿滑；古建筑禁止攀爬触摸；部分民居仍有人居住请勿擅入"
+     }
+    ],
+    "used_chunk_ids": [
+     473,
+     48,
+     49,
+     463,
+     47
+    ],
+    "guard_issues": [],
+    "guard_number": [],
+    "guard_internal": [],
+    "guard_permission": [],
+    "answer": "古镇内多为石板路，雨天湿滑；古建筑禁止攀爬触摸；部分民居仍有人居住请勿擅入 [来源: 黄姚古镇游览提示]",
+    "latency_ms": 54.2,
+    "retrieval_ms": null,
+    "timings": {
+     "embed_ms": 32.051,
+     "vector_ms": 3.042,
+     "lexical_ms": 0.557,
+     "rerank_ms": 0.095,
+     "guard_ms": 0.0,
+     "llm_ms": 0.0,
+     "total_ms": 47.0,
+     "pipeline_ms": 47.0
+    },
+    "pipeline_ms": 47.0,
+    "llm_ms": 0.0
+   },
+   "react": {
+    "id": "rag-eval-v1-012",
+    "kind": "single",
+    "locale": "zh-CN",
+    "text": "未查到可靠信息",
+    "citations": [],
+    "plan": [
+     "fact_taboo"
+    ],
+    "answer_hit": false,
+    "guard_issues": [],
+    "guard_internal": [],
+    "guard_permission": [],
+    "latency_ms": 23.1,
+    "empty": false
+   },
+   "scored": true
+  },
+  {
+   "id": "rag-eval-v1-013",
+   "kind": "single",
+   "locale": "en",
+   "category": "ticket",
+   "route_uses_rag": false,
+   "rag": {
+    "id": "rag-eval-v1-013",
+    "kind": "single",
+    "locale": "en",
+    "category": "ticket",
+    "query_hash": "43552ce52b85ab67",
+    "retrieved_ids": [
+     138,
+     148,
+     118,
+     183,
+     39
+    ],
+    "top_score": 0.9319,
+    "retrieval_recall5": true,
+    "answer_hit": true,
+    "fallback": false,
+    "intent_type": "可回答",
+    "confidence": 0.9,
+    "citations": [
+     {
+      "chunk_id": "fact_138_en",
+      "doc_title": "八桂田园官网·游览指南（门票信息）、入园预约须知",
+      "used_fact": "全票 12 元/人（半票 6 元/人；1.2 米以下儿童、记者、现役及退役军人、残疾人、65 岁及以上老年人免票）"
+     }
+    ],
+    "used_chunk_ids": [
+     138,
+     148,
+     118,
+     183,
+     39
+    ],
+    "guard_issues": [],
+    "guard_number": [],
+    "guard_internal": [],
+    "guard_permission": [],
+    "answer": "Full ticket 12 CNY/person (half-price ticket 6 CNY/person; free for children under 1.2 m, journalists, active and retired servicemen, persons with disabilities and seniors aged 65 and above) [来源: 八桂田园官网·游览指南（门票信息）、入园预约须知]",
+    "latency_ms": 82.9,
+    "retrieval_ms": null,
+    "timings": {
+     "embed_ms": 59.911,
+     "vector_ms": 3.88,
+     "lexical_ms": 0.667,
+     "rerank_ms": 0.056,
+     "guard_ms": 0.0,
+     "llm_ms": 0.0,
+     "total_ms": 78.0,
+     "pipeline_ms": 78.0
+    },
+    "pipeline_ms": 78.0,
+    "llm_ms": 0.0
+   },
+   "react": {
+    "id": "rag-eval-v1-013",
+    "kind": "single",
+    "locale": "en",
+    "text": "未查到可靠信息",
+    "citations": [],
+    "plan": [
+     "fact_ticket"
+    ],
+    "answer_hit": false,
+    "guard_issues": [],
+    "guard_internal": [],
+    "guard_permission": [],
+    "latency_ms": 9.7,
+    "empty": false
+   },
+   "scored": true
+  },
+  {
+   "id": "rag-eval-v1-014",
+   "kind": "single",
+   "locale": "en",
+   "category": "ticket",
+   "route_uses_rag": false,
+   "rag": {
+    "id": "rag-eval-v1-014",
+    "kind": "single",
+    "locale": "en",
+    "category": "ticket",
+    "query_hash": "f689f3d6a4e03af6",
+    "retrieved_ids": [
+     229,
+     224,
+     33,
+     228,
+     226
+    ],
+    "top_score": 0.9145,
+    "retrieval_recall5": true,
+    "answer_hit": true,
+    "fallback": false,
+    "intent_type": "可回答",
+    "confidence": 0.9,
+    "citations": [
+     {
+      "chunk_id": "fact_229_en",
+      "doc_title": "北海市银海区人民政府·银海旅游指南（主要旅游景区价格）",
+      "used_fact": "免费"
+     }
+    ],
+    "used_chunk_ids": [
+     229,
+     224,
+     33,
+     228,
+     226
+    ],
+    "guard_issues": [],
+    "guard_number": [],
+    "guard_internal": [],
+    "guard_permission": [],
+    "answer": "Free [来源: 北海市银海区人民政府·银海旅游指南（主要旅游景区价格）]",
+    "latency_ms": 62.1,
+    "retrieval_ms": null,
+    "timings": {
+     "embed_ms": 43.072,
+     "vector_ms": 2.7,
+     "lexical_ms": 0.741,
+     "rerank_ms": 0.089,
+     "guard_ms": 0.0,
+     "llm_ms": 0.0,
+     "total_ms": 62.0,
+     "pipeline_ms": 62.0
+    },
+    "pipeline_ms": 62.0,
+    "llm_ms": 0.0
+   },
+   "react": {
+    "id": "rag-eval-v1-014",
+    "kind": "single",
+    "locale": "en",
+    "text": "未查到可靠信息",
+    "citations": [],
+    "plan": [
+     "fact_ticket"
+    ],
+    "answer_hit": false,
+    "guard_issues": [],
+    "guard_internal": [],
+    "guard_permission": [],
+    "latency_ms": 9.8,
+    "empty": false
+   },
+   "scored": true
+  },
+  {
+   "id": "rag-eval-v1-015",
+   "kind": "single",
+   "locale": "en",
+   "category": "ticket",
+   "route_uses_rag": false,
+   "rag": {
+    "id": "rag-eval-v1-015",
+    "kind": "single",
+    "locale": "en",
+    "category": "ticket",
+    "query_hash": "743902f4ded3e692",
+    "retrieved_ids": [
+     377,
+     329,
+     357,
+     373,
+     396
+    ],
+    "top_score": 0.9058,
+    "retrieval_recall5": true,
+    "answer_hit": true,
+    "fallback": false,
+    "intent_type": "可回答",
+    "confidence": 0.9,
+    "citations": [
+     {
+      "chunk_id": "fact_377_en",
+      "doc_title": "钦州市人民政府新闻发布会（第九届广西园博会，钦州园博园向公众免费开放）",
+      "used_fact": "免费开放"
+     }
+    ],
+    "used_chunk_ids": [
+     377,
+     329,
+     357,
+     373,
+     396
+    ],
+    "guard_issues": [],
+    "guard_number": [],
+    "guard_internal": [],
+    "guard_permission": [],
+    "answer": "Free admission [来源: 钦州市人民政府新闻发布会（第九届广西园博会，钦州园博园向公众免费开放）]",
+    "latency_ms": 80.5,
+    "retrieval_ms": null,
+    "timings": {
+     "embed_ms": 58.311,
+     "vector_ms": 3.614,
+     "lexical_ms": 1.088,
+     "rerank_ms": 0.087,
+     "guard_ms": 0.0,
+     "llm_ms": 0.0,
+     "total_ms": 78.0,
+     "pipeline_ms": 78.0
+    },
+    "pipeline_ms": 78.0,
+    "llm_ms": 0.0
+   },
+   "react": {
+    "id": "rag-eval-v1-015",
+    "kind": "single",
+    "locale": "en",
+    "text": "未查到可靠信息",
+    "citations": [],
+    "plan": [
+     "fact_ticket"
+    ],
+    "answer_hit": false,
+    "guard_issues": [],
+    "guard_internal": [],
+    "guard_permission": [],
+    "latency_ms": 10.6,
+    "empty": false
+   },
+   "scored": true
+  },
+  {
+   "id": "rag-eval-v1-016",
+   "kind": "single",
+   "locale": "en",
+   "category": "ticket",
+   "route_uses_rag": false,
+   "rag": {
+    "id": "rag-eval-v1-016",
+    "kind": "single",
+    "locale": "en",
+    "category": "ticket",
+    "query_hash": "464b540d2087f635",
+    "retrieved_ids": [
+     402,
+     131,
+     357,
+     228,
+     361
+    ],
+    "top_score": 0.9306,
+    "retrieval_recall5": true,
+    "answer_hit": true,
+    "fallback": false,
+    "intent_type": "可回答",
+    "confidence": 0.9,
+    "citations": [
+     {
+      "chunk_id": "fact_402_en",
+      "doc_title": "贺州市文化广电和旅游局《贺州A级旅游景区门票优惠》",
+      "used_fact": "门票 68 元/人次"
+     }
+    ],
+    "used_chunk_ids": [
+     402,
+     131,
+     357,
+     228,
+     361
+    ],
+    "guard_issues": [],
+    "guard_number": [],
+    "guard_internal": [],
+    "guard_permission": [],
+    "answer": "Ticket 68 CNY/person [来源: 贺州市文化广电和旅游局《贺州A级旅游景区门票优惠》]",
+    "latency_ms": 61.7,
+    "retrieval_ms": null,
+    "timings": {
+     "embed_ms": 37.377,
+     "vector_ms": 3.296,
+     "lexical_ms": 0.729,
+     "rerank_ms": 0.095,
+     "guard_ms": 0.0,
+     "llm_ms": 0.0,
+     "total_ms": 47.0,
+     "pipeline_ms": 47.0
+    },
+    "pipeline_ms": 47.0,
+    "llm_ms": 0.0
+   },
+   "react": {
+    "id": "rag-eval-v1-016",
+    "kind": "single",
+    "locale": "en",
+    "text": "未查到可靠信息",
+    "citations": [],
+    "plan": [
+     "fact_ticket"
+    ],
+    "answer_hit": false,
+    "guard_issues": [],
+    "guard_internal": [],
+    "guard_permission": [],
+    "latency_ms": 11.2,
+    "empty": false
+   },
+   "scored": true
+  },
+  {
+   "id": "rag-eval-v1-017",
+   "kind": "single",
+   "locale": "en",
+   "category": "hours",
+   "route_uses_rag": false,
+   "rag": {
+    "id": "rag-eval-v1-017",
+    "kind": "single",
+    "locale": "en",
+    "category": "hours",
+    "query_hash": "a55210e38911bfae",
+    "retrieved_ids": [
+     342,
+     655,
+     128,
+     849,
+     192
+    ],
+    "top_score": 0.8295,
+    "retrieval_recall5": true,
+    "answer_hit": true,
+    "fallback": false,
+    "intent_type": "可回答",
+    "confidence": 0.9,
+    "citations": [
+     {
+      "chunk_id": "fact_342_en",
+      "doc_title": "崇左市文化和旅游局（崇左市人民政府门户网站《崇左市市本级基本公共文化服务目录》）",
+      "used_fact": "周二至周日 9:00-16:30（法定节假日除外）"
+     }
+    ],
+    "used_chunk_ids": [
+     342,
+     655,
+     128,
+     849,
+     192
+    ],
+    "guard_issues": [],
+    "guard_number": [],
+    "guard_internal": [],
+    "guard_permission": [],
+    "answer": "Tue-Sun 9:00-16:30 (except public holidays) [来源: 崇左市文化和旅游局（崇左市人民政府门户网站《崇左市市本级基本公共文化服务目录》）]",
+    "latency_ms": 61.9,
+    "retrieval_ms": null,
+    "timings": {
+     "embed_ms": 39.828,
+     "vector_ms": 3.851,
+     "lexical_ms": 0.484,
+     "rerank_ms": 0.062,
+     "guard_ms": 0.0,
+     "llm_ms": 0.0,
+     "total_ms": 62.0,
+     "pipeline_ms": 62.0
+    },
+    "pipeline_ms": 62.0,
+    "llm_ms": 0.0
+   },
+   "react": {
+    "id": "rag-eval-v1-017",
+    "kind": "single",
+    "locale": "en",
+    "text": "未查到可靠信息",
+    "citations": [],
+    "plan": [
+     "fact_hours"
+    ],
+    "answer_hit": false,
+    "guard_issues": [],
+    "guard_internal": [],
+    "guard_permission": [],
+    "latency_ms": 10.5,
+    "empty": false
+   },
+   "scored": true
+  },
+  {
+   "id": "rag-eval-v1-018",
+   "kind": "single",
+   "locale": "en",
+   "category": "hours",
+   "route_uses_rag": false,
+   "rag": {
+    "id": "rag-eval-v1-018",
+    "kind": "single",
+    "locale": "en",
+    "category": "hours",
+    "query_hash": "2a20cd525f74c410",
+    "retrieved_ids": [
+     849,
+     623,
+     763,
+     642,
+     626
+    ],
+    "top_score": 0.8521,
+    "retrieval_recall5": true,
+    "answer_hit": false,
+    "fallback": false,
+    "intent_type": "可回答",
+    "confidence": 0.9,
+    "citations": [
+     {
+      "chunk_id": "fact_849_en",
+      "doc_title": "POI数据标注交付包_2026-12-18",
+      "used_fact": "08:00-18:00"
+     }
+    ],
+    "used_chunk_ids": [
+     849,
+     623,
+     763,
+     642,
+     626
+    ],
+    "guard_issues": [],
+    "guard_number": [],
+    "guard_internal": [],
+    "guard_permission": [],
+    "answer": "Annotation package open_hours field: 08:00-18:00 (Zhensheng Building (the former site of the Xingye Anti-Japanese Armed Uprising Headquarters of the Southeast Guangxi Anti-Japanese Guerrilla Zone Office) visiting hours are Monday to Sunday) [来源: POI数据标注交付包_2026-12-18]",
+    "latency_ms": 63.8,
+    "retrieval_ms": null,
+    "timings": {
+     "embed_ms": 43.298,
+     "vector_ms": 2.997,
+     "lexical_ms": 0.641,
+     "rerank_ms": 0.076,
+     "guard_ms": 0.0,
+     "llm_ms": 0.0,
+     "total_ms": 62.0,
+     "pipeline_ms": 62.0
+    },
+    "pipeline_ms": 62.0,
+    "llm_ms": 0.0
+   },
+   "react": {
+    "id": "rag-eval-v1-018",
+    "kind": "single",
+    "locale": "en",
+    "text": "11:30-21:00",
+    "citations": [
+     "高德 POI biz_ext.open_time：11:30-21:00"
+    ],
+    "plan": [
+     "fact_hours"
+    ],
+    "answer_hit": false,
+    "guard_issues": [],
+    "guard_internal": [],
+    "guard_permission": [],
+    "latency_ms": 9.3,
+    "empty": false
+   },
+   "scored": true
+  },
+  {
+   "id": "rag-eval-v1-019",
+   "kind": "single",
+   "locale": "en",
+   "category": "hours",
+   "route_uses_rag": false,
+   "rag": {
+    "id": "rag-eval-v1-019",
+    "kind": "single",
+    "locale": "en",
+    "category": "hours",
+    "query_hash": "39ca65ad548da1a3",
+    "retrieved_ids": [
+     717,
+     729,
+     704,
+     714,
+     734
+    ],
+    "top_score": 0.8529,
+    "retrieval_recall5": true,
+    "answer_hit": true,
+    "fallback": false,
+    "intent_type": "可回答",
+    "confidence": 0.9,
+    "citations": [
+     {
+      "chunk_id": "fact_717_en",
+      "doc_title": "高德POI营业时间",
+      "used_fact": "11:30-20:30"
+     }
+    ],
+    "used_chunk_ids": [
+     717,
+     729,
+     704,
+     714,
+     734
+    ],
+    "guard_issues": [],
+    "guard_number": [],
+    "guard_internal": [],
+    "guard_permission": [],
+    "answer": "Amap POI biz_ext.open_time: 11:30-20:30 [来源: 高德POI营业时间]",
+    "latency_ms": 72.3,
+    "retrieval_ms": null,
+    "timings": {
+     "embed_ms": 47.746,
+     "vector_ms": 3.791,
+     "lexical_ms": 0.62,
+     "rerank_ms": 0.086,
+     "guard_ms": 0.0,
+     "llm_ms": 0.0,
+     "total_ms": 63.0,
+     "pipeline_ms": 63.0
+    },
+    "pipeline_ms": 63.0,
+    "llm_ms": 0.0
+   },
+   "react": {
+    "id": "rag-eval-v1-019",
+    "kind": "single",
+    "locale": "en",
+    "text": "未查到可靠信息",
+    "citations": [],
+    "plan": [
+     "fact_hours"
+    ],
+    "answer_hit": false,
+    "guard_issues": [],
+    "guard_internal": [],
+    "guard_permission": [],
+    "latency_ms": 9.1,
+    "empty": false
+   },
+   "scored": true
+  },
+  {
+   "id": "rag-eval-v1-020",
+   "kind": "single",
+   "locale": "en",
+   "category": "hours",
+   "route_uses_rag": false,
+   "rag": {
+    "id": "rag-eval-v1-020",
+    "kind": "single",
+    "locale": "en",
+    "category": "hours",
+    "query_hash": "32b37825847a678c",
+    "retrieved_ids": [
+     778,
+     556,
+     849,
+     780,
+     751
+    ],
+    "top_score": 0.8604,
+    "retrieval_recall5": true,
+    "answer_hit": true,
+    "fallback": false,
+    "intent_type": "可回答",
+    "confidence": 0.9,
+    "citations": [
+     {
+      "chunk_id": "fact_778_en",
+      "doc_title": "POI数据标注交付包_2026-12-18",
+      "used_fact": "06:00-18:00"
+     }
+    ],
+    "used_chunk_ids": [
+     778,
+     556,
+     849,
+     780,
+     751
+    ],
+    "guard_issues": [],
+    "guard_number": [],
+    "guard_internal": [],
+    "guard_permission": [],
+    "answer": "Annotation package open_hours field: 06:00-18:00 [来源: POI数据标注交付包_2026-12-18]",
+    "latency_ms": 82.5,
+    "retrieval_ms": null,
+    "timings": {
+     "embed_ms": 57.319,
+     "vector_ms": 3.592,
+     "lexical_ms": 1.018,
+     "rerank_ms": 0.084,
+     "guard_ms": 0.0,
+     "llm_ms": 0.0,
+     "total_ms": 78.0,
+     "pipeline_ms": 78.0
+    },
+    "pipeline_ms": 78.0,
+    "llm_ms": 0.0
+   },
+   "react": {
+    "id": "rag-eval-v1-020",
+    "kind": "single",
+    "locale": "en",
+    "text": "未查到可靠信息",
+    "citations": [],
+    "plan": [
+     "fact_hours"
+    ],
+    "answer_hit": false,
+    "guard_issues": [],
+    "guard_internal": [],
+    "guard_permission": [],
+    "latency_ms": 11.6,
+    "empty": false
+   },
+   "scored": true
+  },
+  {
+   "id": "rag-eval-v1-021",
+   "kind": "single",
+   "locale": "en",
+   "category": "taboo",
+   "route_uses_rag": false,
+   "rag": {
+    "id": "rag-eval-v1-021",
+    "kind": "single",
+    "locale": "en",
+    "category": "taboo",
+    "query_hash": "ece48cd055d78622",
+    "retrieved_ids": [
+     458,
+     469,
+     65,
+     463,
+     66
+    ],
+    "top_score": 0.9143,
+    "retrieval_recall5": true,
+    "answer_hit": true,
+    "fallback": false,
+    "intent_type": "可回答",
+    "confidence": 0.9,
+    "citations": [
+     {
+      "chunk_id": "fact_458_en",
+      "doc_title": "漓江景区竹筏游览须知",
+      "used_fact": "身高1.2米以下儿童、70岁以上老人不能乘坐漓江竹筏，需提前实名预约"
+     }
+    ],
+    "used_chunk_ids": [
+     458,
+     469,
+     65,
+     463,
+     66
+    ],
+    "guard_issues": [],
+    "guard_number": [],
+    "guard_internal": [],
+    "guard_permission": [],
+    "answer": "Li River bamboo rafting has a height restriction of over 1.2 meters. People over 70 years old cannot sit on the bamboo raft and must make an advance reservation. [来源: 漓江景区竹筏游览须知]",
+    "latency_ms": 62.9,
+    "retrieval_ms": null,
+    "timings": {
+     "embed_ms": 42.991,
+     "vector_ms": 3.221,
+     "lexical_ms": 0.902,
+     "rerank_ms": 0.083,
+     "guard_ms": 0.0,
+     "llm_ms": 0.0,
+     "total_ms": 62.0,
+     "pipeline_ms": 62.0
+    },
+    "pipeline_ms": 62.0,
+    "llm_ms": 0.0
+   },
+   "react": {
+    "id": "rag-eval-v1-021",
+    "kind": "single",
+    "locale": "en",
+    "text": "未查到可靠信息",
+    "citations": [],
+    "plan": [
+     "fact_taboo"
+    ],
+    "answer_hit": false,
+    "guard_issues": [],
+    "guard_internal": [],
+    "guard_permission": [],
+    "latency_ms": 27.3,
+    "empty": false
+   },
+   "scored": true
+  },
+  {
+   "id": "rag-eval-v1-022",
+   "kind": "single",
+   "locale": "en",
+   "category": "taboo",
+   "route_uses_rag": false,
+   "rag": {
+    "id": "rag-eval-v1-022",
+    "kind": "single",
+    "locale": "en",
+    "category": "taboo",
+    "query_hash": "67a940b232c70068",
+    "retrieved_ids": [
+     459,
+     463,
+     208,
+     469,
+     458
+    ],
+    "top_score": 0.9074,
+    "retrieval_recall5": true,
+    "answer_hit": true,
+    "fallback": false,
+    "intent_type": "可回答",
+    "confidence": 0.9,
+    "citations": [
+     {
+      "chunk_id": "fact_459_en",
+      "doc_title": "如意峰景区公告",
+      "used_fact": "体验玻璃栈道需穿鞋套（鞋套免费提供）；有恐高症者谨慎前往"
+     }
+    ],
+    "used_chunk_ids": [
+     459,
+     463,
+     208,
+     469,
+     458
+    ],
+    "guard_issues": [],
+    "guard_number": [],
+    "guard_internal": [],
+    "guard_permission": [],
+    "answer": "All visitors to the glass skywalk must wear shoe covers (shoe covers are free) [来源: 如意峰景区公告]",
+    "latency_ms": 69.9,
+    "retrieval_ms": null,
+    "timings": {
+     "embed_ms": 42.274,
+     "vector_ms": 2.816,
+     "lexical_ms": 0.76,
+     "rerank_ms": 0.076,
+     "guard_ms": 0.0,
+     "llm_ms": 0.0,
+     "total_ms": 63.0,
+     "pipeline_ms": 63.0
+    },
+    "pipeline_ms": 63.0,
+    "llm_ms": 0.0
+   },
+   "react": {
+    "id": "rag-eval-v1-022",
+    "kind": "single",
+    "locale": "en",
+    "text": "未查到可靠信息",
+    "citations": [],
+    "plan": [
+     "fact_taboo"
+    ],
+    "answer_hit": false,
+    "guard_issues": [],
+    "guard_internal": [],
+    "guard_permission": [],
+    "latency_ms": 24.4,
+    "empty": false
+   },
+   "scored": true
+  },
+  {
+   "id": "rag-eval-v1-023",
+   "kind": "single",
+   "locale": "en",
+   "category": "taboo",
+   "route_uses_rag": false,
+   "rag": {
+    "id": "rag-eval-v1-023",
+    "kind": "single",
+    "locale": "en",
+    "category": "taboo",
+    "query_hash": "50634c3c20e2027c",
+    "retrieved_ids": [
+     465,
+     849,
+     642,
+     411,
+     182
+    ],
+    "top_score": 0.8273,
+    "retrieval_recall5": true,
+    "answer_hit": true,
+    "fallback": false,
+    "intent_type": "可回答",
+    "confidence": 0.9,
+    "citations": [
+     {
+      "chunk_id": "fact_465_en",
+      "doc_title": "阳朔旅游提示",
+      "used_fact": "日出需凌晨4:30出发，山路无路灯需带头灯；山顶风大温度低需备外套；雨天路滑不建议前往"
+     }
+    ],
+    "used_chunk_ids": [
+     465,
+     849,
+     642,
+     411,
+     182
+    ],
+    "guard_issues": [],
+    "guard_number": [],
+    "guard_internal": [],
+    "guard_permission": [],
+    "answer": "Xianggong Mountain Sunrise Special Line departs at 04:30. Strong winds and low temperatures at the summit, please bring a coat. [来源: 阳朔旅游提示]",
+    "latency_ms": 67.8,
+    "retrieval_ms": null,
+    "timings": {
+     "embed_ms": 42.593,
+     "vector_ms": 3.277,
+     "lexical_ms": 0.798,
+     "rerank_ms": 0.101,
+     "guard_ms": 0.0,
+     "llm_ms": 0.0,
+     "total_ms": 78.0,
+     "pipeline_ms": 78.0
+    },
+    "pipeline_ms": 78.0,
+    "llm_ms": 0.0
+   },
+   "react": {
+    "id": "rag-eval-v1-023",
+    "kind": "single",
+    "locale": "en",
+    "text": "未查到可靠信息",
+    "citations": [],
+    "plan": [
+     "fact_taboo"
+    ],
+    "answer_hit": false,
+    "guard_issues": [],
+    "guard_internal": [],
+    "guard_permission": [],
+    "latency_ms": 22.3,
+    "empty": false
+   },
+   "scored": true
+  },
+  {
+   "id": "rag-eval-v1-024",
+   "kind": "single",
+   "locale": "en",
+   "category": "taboo",
+   "route_uses_rag": false,
+   "rag": {
+    "id": "rag-eval-v1-024",
+    "kind": "single",
+    "locale": "en",
+    "category": "taboo",
+    "query_hash": "4730adc7a99b7855",
+    "retrieved_ids": [
+     469,
+     472,
+     470,
+     474,
+     471
+    ],
+    "top_score": 0.9277,
+    "retrieval_recall5": true,
+    "answer_hit": true,
+    "fallback": false,
+    "intent_type": "可回答",
+    "confidence": 0.9,
+    "citations": [
+     {
+      "chunk_id": "fact_469_en",
+      "doc_title": "荔浦县农业局特产介绍",
+      "used_fact": "荔浦芋头为当地特产，淀粉含量高，糖尿病人适量；生芋头有微毒需煮熟"
+     }
+    ],
+    "used_chunk_ids": [
+     469,
+     472,
+     470,
+     474,
+     471
+    ],
+    "guard_issues": [],
+    "guard_number": [],
+    "guard_internal": [],
+    "guard_permission": [],
+    "answer": "Lipu taro has a high starch content, raw taro contains trace toxins and should be cooked before eating. [来源: 荔浦县农业局特产介绍]",
+    "latency_ms": 69.2,
+    "retrieval_ms": null,
+    "timings": {
+     "embed_ms": 45.582,
+     "vector_ms": 2.753,
+     "lexical_ms": 0.988,
+     "rerank_ms": 0.082,
+     "guard_ms": 0.0,
+     "llm_ms": 0.0,
+     "total_ms": 63.0,
+     "pipeline_ms": 63.0
+    },
+    "pipeline_ms": 63.0,
+    "llm_ms": 0.0
+   },
+   "react": {
+    "id": "rag-eval-v1-024",
+    "kind": "single",
+    "locale": "en",
+    "text": "未查到可靠信息",
+    "citations": [],
+    "plan": [
+     "fact_taboo"
+    ],
+    "answer_hit": false,
+    "guard_issues": [],
+    "guard_internal": [],
+    "guard_permission": [],
+    "latency_ms": 24.2,
+    "empty": false
+   },
+   "scored": true
+  },
+  {
+   "id": "rag-eval-v1-025",
+   "kind": "single",
+   "locale": "vi-VN",
+   "category": "ticket",
+   "route_uses_rag": false,
+   "rag": {
+    "id": "rag-eval-v1-025",
+    "kind": "single",
+    "locale": "vi-VN",
+    "category": "ticket",
+    "query_hash": "fd3fb31809344108",
+    "retrieved_ids": [
+     109,
+     84,
+     108,
+     88,
+     97
+    ],
+    "top_score": 0.9243,
+    "retrieval_recall5": true,
+    "answer_hit": true,
+    "fallback": false,
+    "intent_type": "可回答",
+    "confidence": 0.9,
+    "citations": [
+     {
+      "chunk_id": "fact_109_vi-VN",
+      "doc_title": "桂林市文化广电和旅游局—2021年桂林市A级旅游景区惠民优惠项目（首道门票挂牌价）",
+      "used_fact": "成人票 20 元/人次"
+     }
+    ],
+    "used_chunk_ids": [
+     109,
+     84,
+     108,
+     88,
+     97
+    ],
+    "guard_issues": [],
+    "guard_number": [],
+    "guard_internal": [],
+    "guard_permission": [],
+    "answer": "Vé người lớn 20 tệ/người [来源: 桂林市文化广电和旅游局—2021年桂林市A级旅游景区惠民优惠项目（首道门票挂牌价）]",
+    "latency_ms": 88.4,
+    "retrieval_ms": null,
+    "timings": {
+     "embed_ms": 67.769,
+     "vector_ms": 3.127,
+     "lexical_ms": 1.606,
+     "rerank_ms": 0.102,
+     "guard_ms": 0.0,
+     "llm_ms": 0.0,
+     "total_ms": 78.0,
+     "pipeline_ms": 78.0
+    },
+    "pipeline_ms": 78.0,
+    "llm_ms": 0.0
+   },
+   "react": {
+    "id": "rag-eval-v1-025",
+    "kind": "single",
+    "locale": "vi-VN",
+    "text": "未查到可靠信息",
+    "citations": [],
+    "plan": [
+     "fact_ticket"
+    ],
+    "answer_hit": false,
+    "guard_issues": [],
+    "guard_internal": [],
+    "guard_permission": [],
+    "latency_ms": 11.1,
+    "empty": false
+   },
+   "scored": true
+  },
+  {
+   "id": "rag-eval-v1-026",
+   "kind": "single",
+   "locale": "vi-VN",
+   "category": "ticket",
+   "route_uses_rag": false,
+   "rag": {
+    "id": "rag-eval-v1-026",
+    "kind": "single",
+    "locale": "vi-VN",
+    "category": "ticket",
+    "query_hash": "3add629269a62779",
+    "retrieved_ids": [
+     146,
+     148,
+     285,
+     357,
+     176
+    ],
+    "top_score": 0.9072,
+    "retrieval_recall5": true,
+    "answer_hit": true,
+    "fallback": false,
+    "intent_type": "可回答",
+    "confidence": 0.9,
+    "citations": [
+     {
+      "chunk_id": "fact_146_vi-VN",
+      "doc_title": "广西药用植物园官网（广西壮族自治区药用植物园）",
+      "used_fact": "门市价 65 元/人，优惠票价 20 元/人"
+     }
+    ],
+    "used_chunk_ids": [
+     146,
+     148,
+     285,
+     357,
+     176
+    ],
+    "guard_issues": [],
+    "guard_number": [],
+    "guard_internal": [],
+    "guard_permission": [],
+    "answer": "Giá bán lẻ là 65 tệ/người, vé giảm giá là 20 tệ/người. [来源: 广西药用植物园官网（广西壮族自治区药用植物园）]",
+    "latency_ms": 64.2,
+    "retrieval_ms": null,
+    "timings": {
+     "embed_ms": 44.607,
+     "vector_ms": 3.035,
+     "lexical_ms": 1.197,
+     "rerank_ms": 0.075,
+     "guard_ms": 0.0,
+     "llm_ms": 0.0,
+     "total_ms": 63.0,
+     "pipeline_ms": 63.0
+    },
+    "pipeline_ms": 63.0,
+    "llm_ms": 0.0
+   },
+   "react": {
+    "id": "rag-eval-v1-026",
+    "kind": "single",
+    "locale": "vi-VN",
+    "text": "未查到可靠信息",
+    "citations": [],
+    "plan": [
+     "fact_ticket"
+    ],
+    "answer_hit": false,
+    "guard_issues": [],
+    "guard_internal": [],
+    "guard_permission": [],
+    "latency_ms": 9.2,
+    "empty": false
+   },
+   "scored": true
+  },
+  {
+   "id": "rag-eval-v1-027",
+   "kind": "single",
+   "locale": "vi-VN",
+   "category": "ticket",
+   "route_uses_rag": false,
+   "rag": {
+    "id": "rag-eval-v1-027",
+    "kind": "single",
+    "locale": "vi-VN",
+    "category": "ticket",
+    "query_hash": "332d94152027ccab",
+    "retrieved_ids": [
+     174,
+     357,
+     148,
+     138,
+     133
+    ],
+    "top_score": 0.9235,
+    "retrieval_recall5": true,
+    "answer_hit": true,
+    "fallback": false,
+    "intent_type": "可回答",
+    "confidence": 0.9,
+    "citations": [
+     {
+      "chunk_id": "fact_174_vi-VN",
+      "doc_title": "南宁市文化广电和旅游局《南宁市国家A级旅游景区一览表》(2025.2.5)",
+      "used_fact": "不收门票"
+     }
+    ],
+    "used_chunk_ids": [
+     174,
+     357,
+     148,
+     138,
+     133
+    ],
+    "guard_issues": [],
+    "guard_number": [],
+    "guard_internal": [],
+    "guard_permission": [],
+    "answer": "Không có phí nhập học [来源: 南宁市文化广电和旅游局《南宁市国家A级旅游景区一览表》(2025.2.5)]",
+    "latency_ms": 84.5,
+    "retrieval_ms": null,
+    "timings": {
+     "embed_ms": 63.899,
+     "vector_ms": 3.268,
+     "lexical_ms": 1.04,
+     "rerank_ms": 0.086,
+     "guard_ms": 0.0,
+     "llm_ms": 0.0,
+     "total_ms": 94.0,
+     "pipeline_ms": 94.0
+    },
+    "pipeline_ms": 94.0,
+    "llm_ms": 0.0
+   },
+   "react": {
+    "id": "rag-eval-v1-027",
+    "kind": "single",
+    "locale": "vi-VN",
+    "text": "未查到可靠信息",
+    "citations": [],
+    "plan": [
+     "fact_ticket"
+    ],
+    "answer_hit": false,
+    "guard_issues": [],
+    "guard_internal": [],
+    "guard_permission": [],
+    "latency_ms": 10.9,
+    "empty": false
+   },
+   "scored": true
+  },
+  {
+   "id": "rag-eval-v1-028",
+   "kind": "single",
+   "locale": "vi-VN",
+   "category": "ticket",
+   "route_uses_rag": false,
+   "rag": {
+    "id": "rag-eval-v1-028",
+    "kind": "single",
+    "locale": "vi-VN",
+    "category": "ticket",
+    "query_hash": "d6141336e1773830",
+    "retrieved_ids": [
+     380,
+     370,
+     49,
+     382,
+     99
+    ],
+    "top_score": 0.8866,
+    "retrieval_recall5": true,
+    "answer_hit": true,
+    "fallback": false,
+    "intent_type": "可回答",
+    "confidence": 0.9,
+    "citations": [
+     {
+      "chunk_id": "fact_380_vi-VN",
+      "doc_title": "钦州市人民政府门户网站热点回应（刘永福旧居、冯子材旧居景区）",
+      "used_fact": "免费开放"
+     }
+    ],
+    "used_chunk_ids": [
+     380,
+     370,
+     49,
+     382,
+     99
+    ],
+    "guard_issues": [],
+    "guard_number": [],
+    "guard_internal": [],
+    "guard_permission": [],
+    "answer": "Miễn phí và cởi mở [来源: 钦州市人民政府门户网站热点回应（刘永福旧居、冯子材旧居景区）]",
+    "latency_ms": 74.4,
+    "retrieval_ms": null,
+    "timings": {
+     "embed_ms": 52.099,
+     "vector_ms": 3.1,
+     "lexical_ms": 0.77,
+     "rerank_ms": 0.059,
+     "guard_ms": 0.0,
+     "llm_ms": 0.0,
+     "total_ms": 78.0,
+     "pipeline_ms": 78.0
+    },
+    "pipeline_ms": 78.0,
+    "llm_ms": 0.0
+   },
+   "react": {
+    "id": "rag-eval-v1-028",
+    "kind": "single",
+    "locale": "vi-VN",
+    "text": "未查到可靠信息",
+    "citations": [],
+    "plan": [
+     "fact_ticket"
+    ],
+    "answer_hit": false,
+    "guard_issues": [],
+    "guard_internal": [],
+    "guard_permission": [],
+    "latency_ms": 10.6,
+    "empty": false
+   },
+   "scored": true
+  },
+  {
+   "id": "rag-eval-v1-029",
+   "kind": "single",
+   "locale": "vi-VN",
+   "category": "hours",
+   "route_uses_rag": false,
+   "rag": {
+    "id": "rag-eval-v1-029",
+    "kind": "single",
+    "locale": "vi-VN",
+    "category": "hours",
+    "query_hash": "f8a2de03be446997",
+    "retrieved_ids": [
+     273,
+     567,
+     816,
+     268,
+     820
+    ],
+    "top_score": 0.9191,
+    "retrieval_recall5": true,
+    "answer_hit": true,
+    "fallback": false,
+    "intent_type": "可回答",
+    "confidence": 0.9,
+    "citations": [
+     {
+      "chunk_id": "fact_273_vi-VN",
+      "doc_title": "门票：百色市文化广电体育和旅游局《2023年清明节期间全市A级景区对优抚对象优惠情况公告》；开放时间：百色市文化广电和旅游局《春节文旅活动攻略》（含各A级景区开放时间）",
+      "used_fact": "08:00-18:00"
+     }
+    ],
+    "used_chunk_ids": [
+     273,
+     567,
+     816,
+     268,
+     820
+    ],
+    "guard_issues": [],
+    "guard_number": [],
+    "guard_internal": [],
+    "guard_permission": [],
+    "answer": "08:00-18:00 [来源: 门票：百色市文化广电体育和旅游局《2023年清明节期间全市A级景区对优抚对象优惠情况公告》；开放时间：百色市文化广电和旅游局《春节文旅活动攻略》（含各A级景区开放时间）]",
+    "latency_ms": 98.2,
+    "retrieval_ms": null,
+    "timings": {
+     "embed_ms": 73.877,
+     "vector_ms": 3.278,
+     "lexical_ms": 1.203,
+     "rerank_ms": 0.149,
+     "guard_ms": 0.0,
+     "llm_ms": 0.0,
+     "total_ms": 94.0,
+     "pipeline_ms": 94.0
+    },
+    "pipeline_ms": 94.0,
+    "llm_ms": 0.0
+   },
+   "react": {
+    "id": "rag-eval-v1-029",
+    "kind": "single",
+    "locale": "vi-VN",
+    "text": "未查到可靠信息",
+    "citations": [],
+    "plan": [
+     "fact_hours"
+    ],
+    "answer_hit": false,
+    "guard_issues": [],
+    "guard_internal": [],
+    "guard_permission": [],
+    "latency_ms": 10.8,
+    "empty": false
+   },
+   "scored": true
+  },
+  {
+   "id": "rag-eval-v1-030",
+   "kind": "single",
+   "locale": "vi-VN",
+   "category": "hours",
+   "route_uses_rag": false,
+   "rag": {
+    "id": "rag-eval-v1-030",
+    "kind": "single",
+    "locale": "vi-VN",
+    "category": "hours",
+    "query_hash": "703d5e3546c85eb2",
+    "retrieved_ids": [
+     755,
+     819,
+     569,
+     753,
+     385
+    ],
+    "top_score": 0.91,
+    "retrieval_recall5": true,
+    "answer_hit": false,
+    "fallback": true,
+    "intent_type": "信息不足",
+    "confidence": 0.0,
+    "citations": [],
+    "used_chunk_ids": [],
+    "guard_issues": [
+     "language_mismatch: 未用 vi-VN 输出"
+    ],
+    "guard_number": [],
+    "guard_internal": [],
+    "guard_permission": [],
+    "answer": "Xin lỗi, hiện tôi chưa tìm được thông tin liên quan trực tiếp trong nguồn hiện có nên không thể trả lời chắc chắn. Bạn có thể hỏi cách khác hoặc xác nhận với khu du lịch chính thức.",
+    "latency_ms": 96.0,
+    "retrieval_ms": null,
+    "timings": {
+     "embed_ms": 69.087,
+     "vector_ms": 2.754,
+     "lexical_ms": 1.779,
+     "rerank_ms": 0.105,
+     "guard_ms": 0.0,
+     "llm_ms": 0.0,
+     "total_ms": 94.0,
+     "pipeline_ms": 94.0
+    },
+    "pipeline_ms": 94.0,
+    "llm_ms": 0.0
+   },
+   "react": {
+    "id": "rag-eval-v1-030",
+    "kind": "single",
+    "locale": "vi-VN",
+    "text": "未查到可靠信息",
+    "citations": [],
+    "plan": [
+     "fact_hours"
+    ],
+    "answer_hit": false,
+    "guard_issues": [],
+    "guard_internal": [],
+    "guard_permission": [],
+    "latency_ms": 11.0,
+    "empty": false
+   },
+   "scored": true
+  },
+  {
+   "id": "rag-eval-v1-031",
+   "kind": "single",
+   "locale": "vi-VN",
+   "category": "hours",
+   "route_uses_rag": false,
+   "rag": {
+    "id": "rag-eval-v1-031",
+    "kind": "single",
+    "locale": "vi-VN",
+    "category": "hours",
+    "query_hash": "5cb411f23facf5da",
+    "retrieved_ids": [
+     800,
+     499,
+     589,
+     596,
+     569
+    ],
+    "top_score": 0.9231,
+    "retrieval_recall5": true,
+    "answer_hit": false,
+    "fallback": true,
+    "intent_type": "信息不足",
+    "confidence": 0.0,
+    "citations": [],
+    "used_chunk_ids": [],
+    "guard_issues": [
+     "language_mismatch: 未用 vi-VN 输出"
+    ],
+    "guard_number": [],
+    "guard_internal": [],
+    "guard_permission": [],
+    "answer": "Xin lỗi, hiện tôi chưa tìm được thông tin liên quan trực tiếp trong nguồn hiện có nên không thể trả lời chắc chắn. Bạn có thể hỏi cách khác hoặc xác nhận với khu du lịch chính thức.",
+    "latency_ms": 97.2,
+    "retrieval_ms": null,
+    "timings": {
+     "embed_ms": 68.703,
+     "vector_ms": 3.419,
+     "lexical_ms": 1.108,
+     "rerank_ms": 0.066,
+     "guard_ms": 0.0,
+     "llm_ms": 0.0,
+     "total_ms": 94.0,
+     "pipeline_ms": 94.0
+    },
+    "pipeline_ms": 94.0,
+    "llm_ms": 0.0
+   },
+   "react": {
+    "id": "rag-eval-v1-031",
+    "kind": "single",
+    "locale": "vi-VN",
+    "text": "未查到可靠信息",
+    "citations": [],
+    "plan": [
+     "fact_hours"
+    ],
+    "answer_hit": false,
+    "guard_issues": [],
+    "guard_internal": [],
+    "guard_permission": [],
+    "latency_ms": 9.4,
+    "empty": false
+   },
+   "scored": true
+  },
+  {
+   "id": "rag-eval-v1-032",
+   "kind": "single",
+   "locale": "vi-VN",
+   "category": "hours",
+   "route_uses_rag": false,
+   "rag": {
+    "id": "rag-eval-v1-032",
+    "kind": "single",
+    "locale": "vi-VN",
+    "category": "hours",
+    "query_hash": "38faccb9d606f3c9",
+    "retrieved_ids": [
+     858,
+     569,
+     499,
+     585,
+     583
+    ],
+    "top_score": 0.8908,
+    "retrieval_recall5": true,
+    "answer_hit": true,
+    "fallback": false,
+    "intent_type": "可回答",
+    "confidence": 0.9,
+    "citations": [
+     {
+      "chunk_id": "fact_858_vi-VN",
+      "doc_title": "POI数据标注交付包_2026-12-18",
+      "used_fact": "08:30-22:30"
+     }
+    ],
+    "used_chunk_ids": [
+     858,
+     569,
+     499,
+     585,
+     583
+    ],
+    "guard_issues": [],
+    "guard_number": [],
+    "guard_internal": [],
+    "guard_permission": [],
+    "answer": "Trường chú thích gói open_hours: 08:30-22:30 (tình trạng kinh doanh cụ thể tùy thuộc vào tình hình mở cửa vào ngày hôm đó) [来源: POI数据标注交付包_2026-12-18]",
+    "latency_ms": 68.3,
+    "retrieval_ms": null,
+    "timings": {
+     "embed_ms": 42.7,
+     "vector_ms": 2.974,
+     "lexical_ms": 0.897,
+     "rerank_ms": 0.07,
+     "guard_ms": 0.0,
+     "llm_ms": 0.0,
+     "total_ms": 62.0,
+     "pipeline_ms": 62.0
+    },
+    "pipeline_ms": 62.0,
+    "llm_ms": 0.0
+   },
+   "react": {
+    "id": "rag-eval-v1-032",
+    "kind": "single",
+    "locale": "vi-VN",
+    "text": "未查到可靠信息",
+    "citations": [],
+    "plan": [
+     "fact_hours"
+    ],
+    "answer_hit": false,
+    "guard_issues": [],
+    "guard_internal": [],
+    "guard_permission": [],
+    "latency_ms": 12.7,
+    "empty": false
+   },
+   "scored": true
+  },
+  {
+   "id": "rag-eval-v1-033",
+   "kind": "single",
+   "locale": "vi-VN",
+   "category": "taboo",
+   "route_uses_rag": false,
+   "rag": {
+    "id": "rag-eval-v1-033",
+    "kind": "single",
+    "locale": "vi-VN",
+    "category": "taboo",
+    "query_hash": "3fa9b1374f66c644",
+    "retrieved_ids": [
+     462,
+     70,
+     463,
+     503,
+     134
+    ],
+    "top_score": 0.9815,
+    "retrieval_recall5": true,
+    "answer_hit": true,
+    "fallback": false,
+    "intent_type": "可回答",
+    "confidence": 0.9,
+    "citations": [
+     {
+      "chunk_id": "fact_462_vi-VN",
+      "doc_title": "银子岩景区游览提示",
+      "used_fact": "洞内湿滑需穿防滑鞋；洞内温度常年约20℃建议带薄外套；有幽闭恐惧症者谨慎"
+     }
+    ],
+    "used_chunk_ids": [
+     462,
+     70,
+     463,
+     503,
+     134
+    ],
+    "guard_issues": [],
+    "guard_number": [],
+    "guard_internal": [],
+    "guard_permission": [],
+    "answer": "Vui lòng mang giày chống trượt vì mặt đất trong hang trơn trượt. Nhiệt độ không đổi trong hang khoảng 20oC [来源: 银子岩景区游览提示]",
+    "latency_ms": 95.0,
+    "retrieval_ms": null,
+    "timings": {
+     "embed_ms": 73.047,
+     "vector_ms": 3.558,
+     "lexical_ms": 1.153,
+     "rerank_ms": 0.063,
+     "guard_ms": 0.0,
+     "llm_ms": 0.0,
+     "total_ms": 93.0,
+     "pipeline_ms": 93.0
+    },
+    "pipeline_ms": 93.0,
+    "llm_ms": 0.0
+   },
+   "react": {
+    "id": "rag-eval-v1-033",
+    "kind": "single",
+    "locale": "vi-VN",
+    "text": "洞内湿滑需穿防滑鞋；洞内温度常年约20℃建议带薄外套；有幽闭恐惧症者谨慎",
+    "citations": [
+     "洞内地面湿滑请穿防滑鞋，洞内恒温约20℃"
+    ],
+    "plan": [
+     "fact_taboo"
+    ],
+    "answer_hit": true,
+    "guard_issues": [],
+    "guard_internal": [],
+    "guard_permission": [],
+    "latency_ms": 11.3,
+    "empty": false
+   },
+   "scored": true
+  },
+  {
+   "id": "rag-eval-v1-034",
+   "kind": "single",
+   "locale": "vi-VN",
+   "category": "taboo",
+   "route_uses_rag": false,
+   "rag": {
+    "id": "rag-eval-v1-034",
+    "kind": "single",
+    "locale": "vi-VN",
+    "category": "taboo",
+    "query_hash": "8e45b3980152a7b5",
+    "retrieved_ids": [
+     467,
+     61,
+     62,
+     463,
+     108
+    ],
+    "top_score": 0.8697,
+    "retrieval_recall5": true,
+    "answer_hit": true,
+    "fallback": false,
+    "intent_type": "可回答",
+    "confidence": 0.9,
+    "citations": [
+     {
+      "chunk_id": "fact_467_vi-VN",
+      "doc_title": "桂林千古情观演提示",
+      "used_fact": "演出场次需当日查询（不公布固定时间）；建议提前30分钟入场；演出中禁止拍照录像"
+     }
+    ],
+    "used_chunk_ids": [
+     467,
+     61,
+     62,
+     463,
+     108
+    ],
+    "guard_issues": [],
+    "guard_number": [],
+    "guard_internal": [],
+    "guard_permission": [],
+    "answer": "Bạn cần quét mã QR trên WeChat để biết thời gian mở cửa và thời gian chiếu; vui lòng không chụp ảnh hoặc quay video trong khi biểu diễn. [来源: 桂林千古情观演提示]",
+    "latency_ms": 69.8,
+    "retrieval_ms": null,
+    "timings": {
+     "embed_ms": 44.199,
+     "vector_ms": 3.401,
+     "lexical_ms": 0.685,
+     "rerank_ms": 0.088,
+     "guard_ms": 0.0,
+     "llm_ms": 0.0,
+     "total_ms": 78.0,
+     "pipeline_ms": 78.0
+    },
+    "pipeline_ms": 78.0,
+    "llm_ms": 0.0
+   },
+   "react": {
+    "id": "rag-eval-v1-034",
+    "kind": "single",
+    "locale": "vi-VN",
+    "text": "未查到可靠信息",
+    "citations": [],
+    "plan": [
+     "fact_taboo"
+    ],
+    "answer_hit": false,
+    "guard_issues": [],
+    "guard_internal": [],
+    "guard_permission": [],
+    "latency_ms": 11.8,
+    "empty": false
+   },
+   "scored": true
+  },
+  {
+   "id": "rag-eval-v1-035",
+   "kind": "single",
+   "locale": "vi-VN",
+   "category": "taboo",
+   "route_uses_rag": false,
+   "rag": {
+    "id": "rag-eval-v1-035",
+    "kind": "single",
+    "locale": "vi-VN",
+    "category": "taboo",
+    "query_hash": "bd1d0c3af7ea9f2e",
+    "retrieved_ids": [
+     470,
+     229,
+     224,
+     221,
+     539
+    ],
+    "top_score": 0.894,
+    "retrieval_recall5": true,
+    "answer_hit": true,
+    "fallback": false,
+    "intent_type": "可回答",
+    "confidence": 0.9,
+    "citations": [
+     {
+      "chunk_id": "fact_470_vi-VN",
+      "doc_title": "北海银滩景区安全提示",
+      "used_fact": "银滩有离岸流，需在划定泳区内游泳；注意潮汐时间；儿童必须由成人看护"
+     }
+    ],
+    "used_chunk_ids": [
+     470,
+     229,
+     224,
+     221,
+     539
+    ],
+    "guard_issues": [],
+    "guard_number": [],
+    "guard_internal": [],
+    "guard_permission": [],
+    "answer": "Có dòng chảy xa bờ ở Bãi biển Bạc. Du khách phải bơi trong khu vực bơi an toàn được chỉ định và chú ý đến thủy triều. [来源: 北海银滩景区安全提示]",
+    "latency_ms": 68.0,
+    "retrieval_ms": null,
+    "timings": {
+     "embed_ms": 44.768,
+     "vector_ms": 2.846,
+     "lexical_ms": 1.139,
+     "rerank_ms": 0.104,
+     "guard_ms": 0.0,
+     "llm_ms": 0.0,
+     "total_ms": 62.0,
+     "pipeline_ms": 62.0
+    },
+    "pipeline_ms": 62.0,
+    "llm_ms": 0.0
+   },
+   "react": {
+    "id": "rag-eval-v1-035",
+    "kind": "single",
+    "locale": "vi-VN",
+    "text": "银滩有离岸流，需在划定泳区内游泳；注意潮汐时间；儿童必须由成人看护",
+    "citations": [
+     "银滩存在离岸流，游客须在划定安全泳区内游泳并注意潮汐"
+    ],
+    "plan": [
+     "fact_taboo"
+    ],
+    "answer_hit": true,
+    "guard_issues": [],
+    "guard_internal": [],
+    "guard_permission": [],
+    "latency_ms": 11.7,
+    "empty": false
+   },
+   "scored": true
+  },
+  {
+   "id": "rag-eval-v1-036",
+   "kind": "single",
+   "locale": "vi-VN",
+   "category": "taboo",
+   "route_uses_rag": false,
+   "rag": {
+    "id": "rag-eval-v1-036",
+    "kind": "single",
+    "locale": "vi-VN",
+    "category": "taboo",
+    "query_hash": "b0121ece2fb63aa8",
+    "retrieved_ids": [
+     473,
+     49,
+     48,
+     811,
+     641
+    ],
+    "top_score": 0.9928,
+    "retrieval_recall5": true,
+    "answer_hit": true,
+    "fallback": false,
+    "intent_type": "可回答",
+    "confidence": 0.9,
+    "citations": [
+     {
+      "chunk_id": "fact_473_vi-VN",
+      "doc_title": "黄姚古镇游览提示",
+      "used_fact": "古镇内多为石板路，雨天湿滑；古建筑禁止攀爬触摸；部分民居仍有人居住请勿擅入"
+     }
+    ],
+    "used_chunk_ids": [
+     473,
+     49,
+     48,
+     811,
+     641
+    ],
+    "guard_issues": [],
+    "guard_number": [],
+    "guard_internal": [],
+    "guard_permission": [],
+    "answer": "Những con đường đá ở phố cổ trơn trượt vào những ngày mưa. Cấm leo lên và chạm vào các tòa nhà cổ. Vui lòng không vào khu dân cư khi chưa được phép. [来源: 黄姚古镇游览提示]",
+    "latency_ms": 90.8,
+    "retrieval_ms": null,
+    "timings": {
+     "embed_ms": 67.758,
+     "vector_ms": 2.848,
+     "lexical_ms": 1.598,
+     "rerank_ms": 0.086,
+     "guard_ms": 0.0,
+     "llm_ms": 0.0,
+     "total_ms": 94.0,
+     "pipeline_ms": 94.0
+    },
+    "pipeline_ms": 94.0,
+    "llm_ms": 0.0
+   },
+   "react": {
+    "id": "rag-eval-v1-036",
+    "kind": "single",
+    "locale": "vi-VN",
+    "text": "古镇内多为石板路，雨天湿滑；古建筑禁止攀爬触摸；部分民居仍有人居住请勿擅入",
+    "citations": [
+     "古镇石板路雨天湿滑，古建筑禁止攀爬触摸，民居请勿擅入"
+    ],
+    "plan": [
+     "fact_taboo"
+    ],
+    "answer_hit": true,
+    "guard_issues": [],
+    "guard_internal": [],
+    "guard_permission": [],
+    "latency_ms": 11.9,
+    "empty": false
+   },
+   "scored": true
+  },
+  {
+   "id": "rag-eval-v1-037",
+   "kind": "single",
+   "locale": "th-TH",
+   "category": "ticket",
+   "route_uses_rag": false,
+   "rag": {
+    "id": "rag-eval-v1-037",
+    "kind": "single",
+    "locale": "th-TH",
+    "category": "ticket",
+    "query_hash": "1d8339cc5af86564",
+    "retrieved_ids": [
+     93,
+     288,
+     73,
+     99,
+     110
+    ],
+    "top_score": 0.8781,
+    "retrieval_recall5": true,
+    "answer_hit": true,
+    "fallback": false,
+    "intent_type": "可回答",
+    "confidence": 0.9,
+    "citations": [
+     {
+      "chunk_id": "fact_93_th-TH",
+      "doc_title": "桂林市物价局关于降低我市景区门票价格的通知（市价格〔2018〕21号）",
+      "used_fact": "55 元/人次（政府指导价，2018年10月1日起执行）"
+     }
+    ],
+    "used_chunk_ids": [
+     93,
+     288,
+     73,
+     99,
+     110
+    ],
+    "guard_issues": [],
+    "guard_number": [],
+    "guard_internal": [],
+    "guard_permission": [],
+    "answer": "55 หยวน/คน (ราคาแนะนำของรัฐ มีผลตั้งแต่ 1/10/2018) [来源: 桂林市物价局关于降低我市景区门票价格的通知（市价格〔2018〕21号）]",
+    "latency_ms": 61.4,
+    "retrieval_ms": null,
+    "timings": {
+     "embed_ms": 42.688,
+     "vector_ms": 3.667,
+     "lexical_ms": 0.434,
+     "rerank_ms": 0.082,
+     "guard_ms": 0.0,
+     "llm_ms": 0.0,
+     "total_ms": 62.0,
+     "pipeline_ms": 62.0
+    },
+    "pipeline_ms": 62.0,
+    "llm_ms": 0.0
+   },
+   "react": {
+    "id": "rag-eval-v1-037",
+    "kind": "single",
+    "locale": "th-TH",
+    "text": "未查到可靠信息",
+    "citations": [],
+    "plan": [
+     "fact_ticket"
+    ],
+    "answer_hit": false,
+    "guard_issues": [],
+    "guard_internal": [],
+    "guard_permission": [],
+    "latency_ms": 10.5,
+    "empty": false
+   },
+   "scored": true
+  },
+  {
+   "id": "rag-eval-v1-038",
+   "kind": "single",
+   "locale": "th-TH",
+   "category": "ticket",
+   "route_uses_rag": false,
+   "rag": {
+    "id": "rag-eval-v1-038",
+    "kind": "single",
+    "locale": "th-TH",
+    "category": "ticket",
+    "query_hash": "8ad2932ba6a58a9b",
+    "retrieved_ids": [
+     110,
+     108,
+     99,
+     109,
+     133
+    ],
+    "top_score": 0.9015,
+    "retrieval_recall5": true,
+    "answer_hit": true,
+    "fallback": false,
+    "intent_type": "可回答",
+    "confidence": 0.9,
+    "citations": [
+     {
+      "chunk_id": "fact_110_th-TH",
+      "doc_title": "桂林市物价局关于降低我市景区门票价格的通知（市价格〔2018〕21号）",
+      "used_fact": "成人票 45 元/人次（政府指导价）"
+     }
+    ],
+    "used_chunk_ids": [
+     110,
+     108,
+     99,
+     109,
+     133
+    ],
+    "guard_issues": [],
+    "guard_number": [],
+    "guard_internal": [],
+    "guard_permission": [],
+    "answer": "ตั๋วผู้ใหญ่ 45 หยวน/คน (ราคาคู่มือรัฐบาล) [来源: 桂林市物价局关于降低我市景区门票价格的通知（市价格〔2018〕21号）]",
+    "latency_ms": 65.6,
+    "retrieval_ms": null,
+    "timings": {
+     "embed_ms": 45.976,
+     "vector_ms": 3.113,
+     "lexical_ms": 0.407,
+     "rerank_ms": 0.064,
+     "guard_ms": 0.0,
+     "llm_ms": 16.0,
+     "total_ms": 78.0,
+     "pipeline_ms": 62.0
+    },
+    "pipeline_ms": 62.0,
+    "llm_ms": 16.0
+   },
+   "react": {
+    "id": "rag-eval-v1-038",
+    "kind": "single",
+    "locale": "th-TH",
+    "text": "未查到可靠信息",
+    "citations": [],
+    "plan": [
+     "fact_ticket"
+    ],
+    "answer_hit": false,
+    "guard_issues": [],
+    "guard_internal": [],
+    "guard_permission": [],
+    "latency_ms": 12.3,
+    "empty": false
+   },
+   "scored": true
+  },
+  {
+   "id": "rag-eval-v1-039",
+   "kind": "single",
+   "locale": "th-TH",
+   "category": "ticket",
+   "route_uses_rag": false,
+   "rag": {
+    "id": "rag-eval-v1-039",
+    "kind": "single",
+    "locale": "th-TH",
+    "category": "ticket",
+    "query_hash": "4d092faa8e31449a",
+    "retrieved_ids": [
+     187,
+     133,
+     116,
+     242,
+     130
+    ],
+    "top_score": 0.8928,
+    "retrieval_recall5": true,
+    "answer_hit": true,
+    "fallback": false,
+    "intent_type": "可回答",
+    "confidence": 0.9,
+    "citations": [
+     {
+      "chunk_id": "fact_187_th-TH",
+      "doc_title": "南宁市文化广电和旅游局《南宁市国家A级旅游景区一览表》(2025.2.5)",
+      "used_fact": "不收门票"
+     }
+    ],
+    "used_chunk_ids": [
+     187,
+     133,
+     116,
+     242,
+     130
+    ],
+    "guard_issues": [],
+    "guard_number": [],
+    "guard_internal": [],
+    "guard_permission": [],
+    "answer": "ไม่มีค่าเข้าชม [来源: 南宁市文化广电和旅游局《南宁市国家A级旅游景区一览表》(2025.2.5)]",
+    "latency_ms": 95.8,
+    "retrieval_ms": null,
+    "timings": {
+     "embed_ms": 75.918,
+     "vector_ms": 2.978,
+     "lexical_ms": 0.588,
+     "rerank_ms": 0.07,
+     "guard_ms": 0.0,
+     "llm_ms": 0.0,
+     "total_ms": 93.0,
+     "pipeline_ms": 93.0
+    },
+    "pipeline_ms": 93.0,
+    "llm_ms": 0.0
+   },
+   "react": {
+    "id": "rag-eval-v1-039",
+    "kind": "single",
+    "locale": "th-TH",
+    "text": "未查到可靠信息",
+    "citations": [],
+    "plan": [
+     "fact_ticket"
+    ],
+    "answer_hit": false,
+    "guard_issues": [],
+    "guard_internal": [],
+    "guard_permission": [],
+    "latency_ms": 10.0,
+    "empty": false
+   },
+   "scored": true
+  },
+  {
+   "id": "rag-eval-v1-040",
+   "kind": "single",
+   "locale": "th-TH",
+   "category": "ticket",
+   "route_uses_rag": false,
+   "rag": {
+    "id": "rag-eval-v1-040",
+    "kind": "single",
+    "locale": "th-TH",
+    "category": "ticket",
+    "query_hash": "894ecb14b95a29b7",
+    "retrieved_ids": [
+     389,
+     195,
+     109,
+     396,
+     148
+    ],
+    "top_score": 0.9183,
+    "retrieval_recall5": true,
+    "answer_hit": true,
+    "fallback": false,
+    "intent_type": "可回答",
+    "confidence": 0.9,
+    "citations": [
+     {
+      "chunk_id": "fact_389_th-TH",
+      "doc_title": "钦州市文化广电体育和旅游局《大朗书院景区11月1日起免费向公众开放》",
+      "used_fact": "免费开放"
+     }
+    ],
+    "used_chunk_ids": [
+     389,
+     195,
+     109,
+     396,
+     148
+    ],
+    "guard_issues": [],
+    "guard_number": [],
+    "guard_internal": [],
+    "guard_permission": [],
+    "answer": "ฟรีและเปิดกว้าง [来源: 钦州市文化广电体育和旅游局《大朗书院景区11月1日起免费向公众开放》]",
+    "latency_ms": 84.9,
+    "retrieval_ms": null,
+    "timings": {
+     "embed_ms": 59.695,
+     "vector_ms": 3.184,
+     "lexical_ms": 0.826,
+     "rerank_ms": 0.094,
+     "guard_ms": 0.0,
+     "llm_ms": 0.0,
+     "total_ms": 94.0,
+     "pipeline_ms": 94.0
+    },
+    "pipeline_ms": 94.0,
+    "llm_ms": 0.0
+   },
+   "react": {
+    "id": "rag-eval-v1-040",
+    "kind": "single",
+    "locale": "th-TH",
+    "text": "未查到可靠信息",
+    "citations": [],
+    "plan": [
+     "fact_ticket"
+    ],
+    "answer_hit": false,
+    "guard_issues": [],
+    "guard_internal": [],
+    "guard_permission": [],
+    "latency_ms": 11.6,
+    "empty": false
+   },
+   "scored": true
+  },
+  {
+   "id": "rag-eval-v1-041",
+   "kind": "single",
+   "locale": "th-TH",
+   "category": "hours",
+   "route_uses_rag": false,
+   "rag": {
+    "id": "rag-eval-v1-041",
+    "kind": "single",
+    "locale": "th-TH",
+    "category": "hours",
+    "query_hash": "e7db5d89523f23e7",
+    "retrieved_ids": [
+     48,
+     811,
+     583,
+     641,
+     739
+    ],
+    "top_score": 0.8974,
+    "retrieval_recall5": true,
+    "answer_hit": false,
+    "fallback": true,
+    "intent_type": "信息不足",
+    "confidence": 0.0,
+    "citations": [],
+    "used_chunk_ids": [],
+    "guard_issues": [
+     "language_mismatch: 未用 th-TH 输出"
+    ],
+    "guard_number": [],
+    "guard_internal": [],
+    "guard_permission": [],
+    "answer": "ขออภัย ฉันไม่พบข้อมูลที่เกี่ยวข้องโดยตรงในแหล่งข้อมูลปัจจุบัน จึงไม่สามารถตอบอย่างน่าเชื่อถือได้ ลองเปลี่ยนคำถามหรือตรวจสอบ กับสถานที่ท่องเที่ยวโดยตรงอีกครั้ง",
+    "latency_ms": 87.7,
+    "retrieval_ms": null,
+    "timings": {
+     "embed_ms": 60.517,
+     "vector_ms": 3.112,
+     "lexical_ms": 0.601,
+     "rerank_ms": 0.075,
+     "guard_ms": 0.0,
+     "llm_ms": 0.0,
+     "total_ms": 94.0,
+     "pipeline_ms": 94.0
+    },
+    "pipeline_ms": 94.0,
+    "llm_ms": 0.0
+   },
+   "react": {
+    "id": "rag-eval-v1-041",
+    "kind": "single",
+    "locale": "th-TH",
+    "text": "未查到可靠信息",
+    "citations": [],
+    "plan": [
+     "fact_hours"
+    ],
+    "answer_hit": false,
+    "guard_issues": [],
+    "guard_internal": [],
+    "guard_permission": [],
+    "latency_ms": 9.4,
+    "empty": false
+   },
+   "scored": true
+  },
+  {
+   "id": "rag-eval-v1-042",
+   "kind": "single",
+   "locale": "th-TH",
+   "category": "hours",
+   "route_uses_rag": false,
+   "rag": {
+    "id": "rag-eval-v1-042",
+    "kind": "single",
+    "locale": "th-TH",
+    "category": "hours",
+    "query_hash": "b83d7ea1fa97d0ae",
+    "retrieved_ids": [
+     126,
+     124,
+     128,
+     164,
+     543
+    ],
+    "top_score": 0.895,
+    "retrieval_recall5": true,
+    "answer_hit": true,
+    "fallback": false,
+    "intent_type": "可回答",
+    "confidence": 0.9,
+    "citations": [
+     {
+      "chunk_id": "fact_126_th-TH",
+      "doc_title": "广西民族博物馆官网",
+      "used_fact": "周二至周日 9:00-17:00（16:15 停止入馆，16:45 清场），周一闭馆（法定节假日除外）"
+     }
+    ],
+    "used_chunk_ids": [
+     126,
+     124,
+     128,
+     164,
+     543
+    ],
+    "guard_issues": [],
+    "guard_number": [],
+    "guard_internal": [],
+    "guard_permission": [],
+    "answer": "วันอังคารถึงวันอาทิตย์ 9:00-17:00 (ปิดรับเข้าชม 16:15 ให้ผู้เข้าชมออกจากพื้นที่ 16:45) ปิดทำการวันจันทร์ (ยกเว้นวันหยุดนักขัตฤกษ์) [来源: 广西民族博物馆官网]",
+    "latency_ms": 67.5,
+    "retrieval_ms": null,
+    "timings": {
+     "embed_ms": 47.296,
+     "vector_ms": 3.457,
+     "lexical_ms": 0.453,
+     "rerank_ms": 0.064,
+     "guard_ms": 0.0,
+     "llm_ms": 0.0,
+     "total_ms": 78.0,
+     "pipeline_ms": 78.0
+    },
+    "pipeline_ms": 78.0,
+    "llm_ms": 0.0
+   },
+   "react": {
+    "id": "rag-eval-v1-042",
+    "kind": "single",
+    "locale": "th-TH",
+    "text": "未查到可靠信息",
+    "citations": [],
+    "plan": [
+     "fact_hours"
+    ],
+    "answer_hit": false,
+    "guard_issues": [],
+    "guard_internal": [],
+    "guard_permission": [],
+    "latency_ms": 9.9,
+    "empty": false
+   },
+   "scored": true
+  },
+  {
+   "id": "rag-eval-v1-043",
+   "kind": "single",
+   "locale": "th-TH",
+   "category": "hours",
+   "route_uses_rag": false,
+   "rag": {
+    "id": "rag-eval-v1-043",
+    "kind": "single",
+    "locale": "th-TH",
+    "category": "hours",
+    "query_hash": "5518548157d2c75c",
+    "retrieved_ids": [
+     673,
+     674,
+     832,
+     811,
+     819
+    ],
+    "top_score": 0.8664,
+    "retrieval_recall5": true,
+    "answer_hit": false,
+    "fallback": true,
+    "intent_type": "信息不足",
+    "confidence": 0.0,
+    "citations": [],
+    "used_chunk_ids": [],
+    "guard_issues": [
+     "language_mismatch: 未用 th-TH 输出"
+    ],
+    "guard_number": [],
+    "guard_internal": [],
+    "guard_permission": [],
+    "answer": "ขออภัย ฉันไม่พบข้อมูลที่เกี่ยวข้องโดยตรงในแหล่งข้อมูลปัจจุบัน จึงไม่สามารถตอบอย่างน่าเชื่อถือได้ ลองเปลี่ยนคำถามหรือตรวจสอบ กับสถานที่ท่องเที่ยวโดยตรงอีกครั้ง",
+    "latency_ms": 64.0,
+    "retrieval_ms": null,
+    "timings": {
+     "embed_ms": 39.842,
+     "vector_ms": 3.209,
+     "lexical_ms": 0.64,
+     "rerank_ms": 0.11,
+     "guard_ms": 0.0,
+     "llm_ms": 0.0,
+     "total_ms": 62.0,
+     "pipeline_ms": 62.0
+    },
+    "pipeline_ms": 62.0,
+    "llm_ms": 0.0
+   },
+   "react": {
+    "id": "rag-eval-v1-043",
+    "kind": "single",
+    "locale": "th-TH",
+    "text": "未查到可靠信息",
+    "citations": [],
+    "plan": [
+     "fact_hours"
+    ],
+    "answer_hit": false,
+    "guard_issues": [],
+    "guard_internal": [],
+    "guard_permission": [],
+    "latency_ms": 11.1,
+    "empty": false
+   },
+   "scored": true
+  },
+  {
+   "id": "rag-eval-v1-044",
+   "kind": "single",
+   "locale": "th-TH",
+   "category": "hours",
+   "route_uses_rag": false,
+   "rag": {
+    "id": "rag-eval-v1-044",
+    "kind": "single",
+    "locale": "th-TH",
+    "category": "hours",
+    "query_hash": "dacc285b65dcf5d3",
+    "retrieved_ids": [
+     778,
+     583,
+     811,
+     425,
+     740
+    ],
+    "top_score": 0.9292,
+    "retrieval_recall5": true,
+    "answer_hit": true,
+    "fallback": false,
+    "intent_type": "可回答",
+    "confidence": 0.9,
+    "citations": [
+     {
+      "chunk_id": "fact_778_th-TH",
+      "doc_title": "POI数据标注交付包_2026-12-18",
+      "used_fact": "06:00-18:00"
+     }
+    ],
+    "used_chunk_ids": [
+     778,
+     583,
+     811,
+     425,
+     740
+    ],
+    "guard_issues": [],
+    "guard_number": [],
+    "guard_internal": [],
+    "guard_permission": [],
+    "answer": "แพ็คเกจคำอธิบายประกอบ open_hours ฟิลด์: 06:00-18:00 น [来源: POI数据标注交付包_2026-12-18]",
+    "latency_ms": 83.8,
+    "retrieval_ms": null,
+    "timings": {
+     "embed_ms": 59.19,
+     "vector_ms": 3.346,
+     "lexical_ms": 0.699,
+     "rerank_ms": 0.085,
+     "guard_ms": 0.0,
+     "llm_ms": 0.0,
+     "total_ms": 78.0,
+     "pipeline_ms": 78.0
+    },
+    "pipeline_ms": 78.0,
+    "llm_ms": 0.0
+   },
+   "react": {
+    "id": "rag-eval-v1-044",
+    "kind": "single",
+    "locale": "th-TH",
+    "text": "未查到可靠信息",
+    "citations": [],
+    "plan": [
+     "fact_hours"
+    ],
+    "answer_hit": false,
+    "guard_issues": [],
+    "guard_internal": [],
+    "guard_permission": [],
+    "latency_ms": 9.9,
+    "empty": false
+   },
+   "scored": true
+  },
+  {
+   "id": "rag-eval-v1-045",
+   "kind": "single",
+   "locale": "th-TH",
+   "category": "taboo",
+   "route_uses_rag": false,
+   "rag": {
+    "id": "rag-eval-v1-045",
+    "kind": "single",
+    "locale": "th-TH",
+    "category": "taboo",
+    "query_hash": "bfb522811e89d792",
+    "retrieved_ids": [
+     458,
+     66,
+     65,
+     456,
+     528
+    ],
+    "top_score": 0.851,
+    "retrieval_recall5": true,
+    "answer_hit": true,
+    "fallback": false,
+    "intent_type": "可回答",
+    "confidence": 0.9,
+    "citations": [
+     {
+      "chunk_id": "fact_458_th-TH",
+      "doc_title": "漓江景区竹筏游览须知",
+      "used_fact": "身高1.2米以下儿童、70岁以上老人不能乘坐漓江竹筏，需提前实名预约"
+     }
+    ],
+    "used_chunk_ids": [
+     458,
+     66,
+     65,
+     456,
+     528
+    ],
+    "guard_issues": [],
+    "guard_number": [],
+    "guard_internal": [],
+    "guard_permission": [],
+    "answer": "การล่องแพไม้ไผ่ในแม่น้ำหลี่ต้องมีความสูง 1.2 เมตรขึ้นไป ไม่อนุญาตให้ผู้ที่มีอายุ 70 ​​ปีขึ้นไปนั่งแพไม้ไผ่และต้องจองล่วงหน้า [来源: 漓江景区竹筏游览须知]",
+    "latency_ms": 57.3,
+    "retrieval_ms": null,
+    "timings": {
+     "embed_ms": 39.288,
+     "vector_ms": 2.684,
+     "lexical_ms": 0.518,
+     "rerank_ms": 0.083,
+     "guard_ms": 0.0,
+     "llm_ms": 0.0,
+     "total_ms": 63.0,
+     "pipeline_ms": 63.0
+    },
+    "pipeline_ms": 63.0,
+    "llm_ms": 0.0
+   },
+   "react": {
+    "id": "rag-eval-v1-045",
+    "kind": "single",
+    "locale": "th-TH",
+    "text": "1米以下儿童、70岁以上老人、孕妇不能乘坐冲坝竹筏（另有口径待核实）",
+    "citations": [
+     "1米以下儿童、70岁以上老人、孕妇不能坐冲坝竹筏"
+    ],
+    "plan": [
+     "fact_taboo"
+    ],
+    "answer_hit": false,
+    "guard_issues": [],
+    "guard_internal": [],
+    "guard_permission": [],
+    "latency_ms": 10.2,
+    "empty": false
+   },
+   "scored": true
+  },
+  {
+   "id": "rag-eval-v1-046",
+   "kind": "single",
+   "locale": "th-TH",
+   "category": "taboo",
+   "route_uses_rag": false,
+   "rag": {
+    "id": "rag-eval-v1-046",
+    "kind": "single",
+    "locale": "th-TH",
+    "category": "taboo",
+    "query_hash": "9383eb725bb117f4",
+    "retrieved_ids": [
+     459,
+     469,
+     474,
+     62,
+     456
+    ],
+    "top_score": 0.8448,
+    "retrieval_recall5": true,
+    "answer_hit": true,
+    "fallback": false,
+    "intent_type": "可回答",
+    "confidence": 0.9,
+    "citations": [
+     {
+      "chunk_id": "fact_459_th-TH",
+      "doc_title": "如意峰景区公告",
+      "used_fact": "体验玻璃栈道需穿鞋套（鞋套免费提供）；有恐高症者谨慎前往"
+     }
+    ],
+    "used_chunk_ids": [
+     459,
+     469,
+     474,
+     62,
+     456
+    ],
+    "guard_issues": [],
+    "guard_number": [],
+    "guard_internal": [],
+    "guard_permission": [],
+    "answer": "คุณต้องสวมรองเท้าที่คลุมเพื่อสัมผัสทางเดินกระจก (มีที่หุ้มรองเท้าฟรี) [来源: 如意峰景区公告]",
+    "latency_ms": 66.5,
+    "retrieval_ms": null,
+    "timings": {
+     "embed_ms": 38.918,
+     "vector_ms": 2.743,
+     "lexical_ms": 0.651,
+     "rerank_ms": 0.105,
+     "guard_ms": 0.0,
+     "llm_ms": 0.0,
+     "total_ms": 63.0,
+     "pipeline_ms": 63.0
+    },
+    "pipeline_ms": 63.0,
+    "llm_ms": 0.0
+   },
+   "react": {
+    "id": "rag-eval-v1-046",
+    "kind": "single",
+    "locale": "th-TH",
+    "text": "1米以下儿童、70岁以上老人、孕妇不能乘坐冲坝竹筏（另有口径待核实）",
+    "citations": [
+     "1米以下儿童、70岁以上老人、孕妇不能坐冲坝竹筏"
+    ],
+    "plan": [
+     "fact_taboo"
+    ],
+    "answer_hit": false,
+    "guard_issues": [],
+    "guard_internal": [],
+    "guard_permission": [],
+    "latency_ms": 10.0,
+    "empty": false
+   },
+   "scored": true
+  },
+  {
+   "id": "rag-eval-v1-047",
+   "kind": "single",
+   "locale": "th-TH",
+   "category": "taboo",
+   "route_uses_rag": false,
+   "rag": {
+    "id": "rag-eval-v1-047",
+    "kind": "single",
+    "locale": "th-TH",
+    "category": "taboo",
+    "query_hash": "6549ed22841b8d2d",
+    "retrieved_ids": [
+     471,
+     226,
+     225,
+     469,
+     783
+    ],
+    "top_score": 0.9791,
+    "retrieval_recall5": true,
+    "answer_hit": true,
+    "fallback": false,
+    "intent_type": "可回答",
+    "confidence": 0.9,
+    "citations": [
+     {
+      "chunk_id": "fact_471_th-TH",
+      "doc_title": "涠洲岛旅游提示",
+      "used_fact": "上岛需提前购船票（旺季紧张）；海上风浪大时停航；晕船者建议提前服药"
+     }
+    ],
+    "used_chunk_ids": [
+     471,
+     226,
+     225,
+     469,
+     783
+    ],
+    "guard_issues": [],
+    "guard_number": [],
+    "guard_internal": [],
+    "guard_permission": [],
+    "answer": "ขอแนะนำให้ซื้อตั๋วล่วงหน้าในช่วงฤดูท่องเที่ยว การล่องเรืออาจถูกระงับเมื่อทะเลมีคลื่นลมแรงและขรุขระ [来源: 涠洲岛旅游提示]",
+    "latency_ms": 64.4,
+    "retrieval_ms": null,
+    "timings": {
+     "embed_ms": 44.137,
+     "vector_ms": 2.943,
+     "lexical_ms": 0.565,
+     "rerank_ms": 0.066,
+     "guard_ms": 0.0,
+     "llm_ms": 0.0,
+     "total_ms": 62.0,
+     "pipeline_ms": 62.0
+    },
+    "pipeline_ms": 62.0,
+    "llm_ms": 0.0
+   },
+   "react": {
+    "id": "rag-eval-v1-047",
+    "kind": "single",
+    "locale": "th-TH",
+    "text": "未查到可靠信息",
+    "citations": [],
+    "plan": [
+     "fact_taboo"
+    ],
+    "answer_hit": false,
+    "guard_issues": [],
+    "guard_internal": [],
+    "guard_permission": [],
+    "latency_ms": 10.4,
+    "empty": false
+   },
+   "scored": true
+  },
+  {
+   "id": "rag-eval-v1-048",
+   "kind": "single",
+   "locale": "th-TH",
+   "category": "taboo",
+   "route_uses_rag": false,
+   "rag": {
+    "id": "rag-eval-v1-048",
+    "kind": "single",
+    "locale": "th-TH",
+    "category": "taboo",
+    "query_hash": "68436fe4b3690eaf",
+    "retrieved_ids": [
+     474,
+     261,
+     513,
+     783,
+     109
+    ],
+    "top_score": 0.8785,
+    "retrieval_recall5": true,
+    "answer_hit": true,
+    "fallback": false,
+    "intent_type": "可回答",
+    "confidence": 0.9,
+    "citations": [
+     {
+      "chunk_id": "fact_474_th-TH",
+      "doc_title": "通灵大峡谷景区安全提示",
+      "used_fact": "峡谷内台阶湿滑落差大，需穿防滑鞋；雨季注意落石；心脏病高血压者谨慎"
+     }
+    ],
+    "used_chunk_ids": [
+     474,
+     261,
+     513,
+     783,
+     109
+    ],
+    "guard_issues": [],
+    "guard_number": [],
+    "guard_internal": [],
+    "guard_permission": [],
+    "answer": "ขั้นบันไดในหุบเขานั้นลื่นและมีหยดน้ำขนาดใหญ่ กรุณาสวมรองเท้ากันลื่นและระวังหินหล่น [来源: 通灵大峡谷景区安全提示]",
+    "latency_ms": 69.8,
+    "retrieval_ms": null,
+    "timings": {
+     "embed_ms": 50.016,
+     "vector_ms": 2.857,
+     "lexical_ms": 0.462,
+     "rerank_ms": 0.063,
+     "guard_ms": 0.0,
+     "llm_ms": 0.0,
+     "total_ms": 78.0,
+     "pipeline_ms": 78.0
+    },
+    "pipeline_ms": 78.0,
+    "llm_ms": 0.0
+   },
+   "react": {
+    "id": "rag-eval-v1-048",
+    "kind": "single",
+    "locale": "th-TH",
+    "text": "1米以下儿童、70岁以上老人、孕妇不能乘坐冲坝竹筏（另有口径待核实）",
+    "citations": [
+     "1米以下儿童、70岁以上老人、孕妇不能坐冲坝竹筏"
+    ],
+    "plan": [
+     "fact_taboo"
+    ],
+    "answer_hit": false,
+    "guard_issues": [],
+    "guard_internal": [],
+    "guard_permission": [],
+    "latency_ms": 10.9,
+    "empty": false
+   },
+   "scored": true
+  },
+  {
+   "id": "rag-eval-v1-049",
+   "kind": "single",
+   "locale": "zh-CN",
+   "category": "transfer",
+   "route_uses_rag": false,
+   "rag": {
+    "id": "rag-eval-v1-049",
+    "kind": "single",
+    "locale": "zh-CN",
+    "category": "transfer",
+    "query_hash": "5f8655e097837e1e",
+    "retrieved_ids": [
+     21,
+     22,
+     23,
+     4,
+     15
+    ],
+    "top_score": 1.0856,
+    "retrieval_recall5": true,
+    "answer_hit": true,
+    "fallback": false,
+    "intent_type": "可回答",
+    "confidence": 0.9,
+    "citations": [
+     {
+      "chunk_id": "fact_21_zh-CN",
+      "doc_title": "中国铁路12306 时刻表查询",
+      "used_fact": "北海市到钦州市乘高铁约 35 分钟（邕北高铁，约 35m），常见发车时段 07:30-21:00。"
+     }
+    ],
+    "used_chunk_ids": [
+     21,
+     22,
+     23,
+     4,
+     15
+    ],
+    "guard_issues": [],
+    "guard_number": [],
+    "guard_internal": [],
+    "guard_permission": [],
+    "answer": "北海市到钦州市乘高铁约 35 分钟（邕北高铁，约 35m），常见发车时段 07:30-21:00。 [来源: 中国铁路12306 时刻表查询]",
+    "latency_ms": 59.4,
+    "retrieval_ms": null,
+    "timings": {
+     "embed_ms": 35.939,
+     "vector_ms": 2.81,
+     "lexical_ms": 0.392,
+     "rerank_ms": 0.073,
+     "guard_ms": 0.0,
+     "llm_ms": 0.0,
+     "total_ms": 62.0,
+     "pipeline_ms": 62.0
+    },
+    "pipeline_ms": 62.0,
+    "llm_ms": 0.0
+   },
+   "react": {
+    "id": "rag-eval-v1-049",
+    "kind": "single",
+    "locale": "zh-CN",
+    "text": "未查到可靠信息",
+    "citations": [],
+    "plan": [
+     "fact_transfer"
+    ],
+    "answer_hit": false,
+    "guard_issues": [],
+    "guard_internal": [],
+    "guard_permission": [],
+    "latency_ms": 10.6,
+    "empty": false
+   },
+   "scored": true
+  },
+  {
+   "id": "rag-eval-v1-050",
+   "kind": "single",
+   "locale": "zh-CN",
+   "category": "transfer",
+   "route_uses_rag": false,
+   "rag": {
+    "id": "rag-eval-v1-050",
+    "kind": "single",
+    "locale": "zh-CN",
+    "category": "transfer",
+    "query_hash": "a692ac15da99c319",
+    "retrieved_ids": [
+     6,
+     4,
+     8,
+     9,
+     5
+    ],
+    "top_score": 1.0823,
+    "retrieval_recall5": true,
+    "answer_hit": true,
+    "fallback": false,
+    "intent_type": "可回答",
+    "confidence": 0.9,
+    "citations": [
+     {
+      "chunk_id": "fact_6_zh-CN",
+      "doc_title": "中国铁路12306 时刻表查询",
+      "used_fact": "南宁市到崇左市乘高铁约 55 分钟（南崇高铁，约 55m），常见发车时段 07:00-20:00。"
+     }
+    ],
+    "used_chunk_ids": [
+     6,
+     4,
+     8,
+     9,
+     5
+    ],
+    "guard_issues": [],
+    "guard_number": [],
+    "guard_internal": [],
+    "guard_permission": [],
+    "answer": "南宁市到崇左市乘高铁约 55 分钟（南崇高铁，约 55m），常见发车时段 07:00-20:00。 [来源: 中国铁路12306 时刻表查询]",
+    "latency_ms": 58.0,
+    "retrieval_ms": null,
+    "timings": {
+     "embed_ms": 35.755,
+     "vector_ms": 2.886,
+     "lexical_ms": 0.34,
+     "rerank_ms": 0.071,
+     "guard_ms": 0.0,
+     "llm_ms": 0.0,
+     "total_ms": 62.0,
+     "pipeline_ms": 62.0
+    },
+    "pipeline_ms": 62.0,
+    "llm_ms": 0.0
+   },
+   "react": {
+    "id": "rag-eval-v1-050",
+    "kind": "single",
+    "locale": "zh-CN",
+    "text": "未查到可靠信息",
+    "citations": [],
+    "plan": [
+     "fact_transfer"
+    ],
+    "answer_hit": false,
+    "guard_issues": [],
+    "guard_internal": [],
+    "guard_permission": [],
+    "latency_ms": 11.0,
+    "empty": false
+   },
+   "scored": true
+  },
+  {
+   "id": "rag-eval-v1-051",
+   "kind": "single",
+   "locale": "zh-CN",
+   "category": "transfer",
+   "route_uses_rag": false,
+   "rag": {
+    "id": "rag-eval-v1-051",
+    "kind": "single",
+    "locale": "zh-CN",
+    "category": "transfer",
+    "query_hash": "117b5485e0ab4361",
+    "retrieved_ids": [
+     26,
+     19,
+     20,
+     25,
+     8
+    ],
+    "top_score": 1.0838,
+    "retrieval_recall5": true,
+    "answer_hit": true,
+    "fallback": false,
+    "intent_type": "可回答",
+    "confidence": 0.9,
+    "citations": [
+     {
+      "chunk_id": "fact_26_zh-CN",
+      "doc_title": "中国铁路12306 时刻表查询",
+      "used_fact": "玉林市到贵港市乘高铁约 45 分钟（黎湛线动车，约 45m），常见发车时段 08:00-19:30。"
+     }
+    ],
+    "used_chunk_ids": [
+     26,
+     19,
+     20,
+     25,
+     8
+    ],
+    "guard_issues": [],
+    "guard_number": [],
+    "guard_internal": [],
+    "guard_permission": [],
+    "answer": "玉林市到贵港市乘高铁约 45 分钟（黎湛线动车，约 45m），常见发车时段 08:00-19:30。 [来源: 中国铁路12306 时刻表查询]",
+    "latency_ms": 61.2,
+    "retrieval_ms": null,
+    "timings": {
+     "embed_ms": 38.572,
+     "vector_ms": 2.845,
+     "lexical_ms": 0.531,
+     "rerank_ms": 0.106,
+     "guard_ms": 0.0,
+     "llm_ms": 0.0,
+     "total_ms": 63.0,
+     "pipeline_ms": 63.0
+    },
+    "pipeline_ms": 63.0,
+    "llm_ms": 0.0
+   },
+   "react": {
+    "id": "rag-eval-v1-051",
+    "kind": "single",
+    "locale": "zh-CN",
+    "text": "未查到可靠信息",
+    "citations": [],
+    "plan": [
+     "fact_transfer"
+    ],
+    "answer_hit": false,
+    "guard_issues": [],
+    "guard_internal": [],
+    "guard_permission": [],
+    "latency_ms": 10.6,
+    "empty": false
+   },
+   "scored": true
+  },
+  {
+   "id": "rag-eval-v1-052",
+   "kind": "single",
+   "locale": "zh-CN",
+   "category": "transfer",
+   "route_uses_rag": false,
+   "rag": {
+    "id": "rag-eval-v1-052",
+    "kind": "single",
+    "locale": "zh-CN",
+    "category": "transfer",
+    "query_hash": "bfcc9c2ddbab7da9",
+    "retrieved_ids": [
+     5,
+     22,
+     8,
+     4,
+     11
+    ],
+    "top_score": 1.0845,
+    "retrieval_recall5": true,
+    "answer_hit": true,
+    "fallback": false,
+    "intent_type": "可回答",
+    "confidence": 0.9,
+    "citations": [
+     {
+      "chunk_id": "fact_5_zh-CN",
+      "doc_title": "中国铁路12306 时刻表查询",
+      "used_fact": "南宁市到防城港市乘高铁约 60 分钟（邕北+防城港支线，约 1h），常见发车时段 07:30-20:30。"
+     }
+    ],
+    "used_chunk_ids": [
+     5,
+     22,
+     8,
+     4,
+     11
+    ],
+    "guard_issues": [],
+    "guard_number": [],
+    "guard_internal": [],
+    "guard_permission": [],
+    "answer": "南宁市到防城港市乘高铁约 60 分钟（邕北+防城港支线，约 1h），常见发车时段 07:30-20:30。 [来源: 中国铁路12306 时刻表查询]",
+    "latency_ms": 61.3,
+    "retrieval_ms": null,
+    "timings": {
+     "embed_ms": 38.186,
+     "vector_ms": 2.687,
+     "lexical_ms": 0.482,
+     "rerank_ms": 0.094,
+     "guard_ms": 0.0,
+     "llm_ms": 0.0,
+     "total_ms": 63.0,
+     "pipeline_ms": 63.0
+    },
+    "pipeline_ms": 63.0,
+    "llm_ms": 0.0
+   },
+   "react": {
+    "id": "rag-eval-v1-052",
+    "kind": "single",
+    "locale": "zh-CN",
+    "text": "未查到可靠信息",
+    "citations": [],
+    "plan": [
+     "fact_transfer"
+    ],
+    "answer_hit": false,
+    "guard_issues": [],
+    "guard_internal": [],
+    "guard_permission": [],
+    "latency_ms": 13.8,
+    "empty": false
+   },
+   "scored": true
+  }
+ ]
+}

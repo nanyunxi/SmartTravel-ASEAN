@@ -1,0 +1,141 @@
+{
+  "generated_at": "2026-12-23T16:03:41.993283+00:00",
+  "total_events": 10,
+  "event_kinds": {
+    "rag_call": 3,
+    "rag_fast_path": 3,
+    "llm_attempt_failed": 1,
+    "llm_call": 1,
+    "rag_reask": 1,
+    "rag_shadow_diff": 1
+  },
+  "route_distribution": {
+    "rag": 2,
+    "rag_fallback": 1,
+    "react": null,
+    "note": "react 未直接打点（route 分布仅统计命中快路径判定的日志）；对照组可用灰度桶未命中的会话量或 ReAct 入口日志补充"
+  },
+  "routes": {
+    "rag": {
+      "calls": 3,
+      "answer_source": {
+        "deterministic_rag": 1,
+        "fallback": 1,
+        "rag": 1
+      },
+      "deterministic_share": 0.3333,
+      "fallback_rate": 0.3333,
+      "guard_issues": {
+        "LLM 调用失败": 1,
+        "out_of_scope_entity": 1
+      },
+      "guard_issues_total": 2,
+      "intent_distribution": {
+        "可回答": 2,
+        "信息不足": 1
+      },
+      "confidence": {
+        "n": 3,
+        "p50": 0.85,
+        "p95": 0.9,
+        "mean": 0.583,
+        "max": 0.9
+      },
+      "pipeline_ms": {
+        "n": 3,
+        "p50": 85.0,
+        "p95": 90.0,
+        "mean": 71.667,
+        "max": 90.0
+      },
+      "llm_ms": {
+        "n": 3,
+        "p50": 4200.0,
+        "p95": 10000.0,
+        "mean": 4733.333,
+        "max": 10000.0
+      },
+      "llm_failed_count": 1,
+      "llm_failed_rate": 0.3333,
+      "timeout_count": 1,
+      "timeout_rate": 0.3333,
+      "timeout_to_compose": 1,
+      "timeout_to_compose_share": 1.0,
+      "by_locale": {
+        "en": {
+          "calls": 1,
+          "deterministic_rag": 1
+        },
+        "zh-CN": {
+          "calls": 2,
+          "fallback": 1
+        }
+      }
+    },
+    "rag_fallback": {
+      "calls": 1,
+      "reasons": {
+        "fallback": 1
+      }
+    },
+    "shadow": {
+      "samples": 1,
+      "route": {
+        "shadow": 1
+      },
+      "answer_source": {
+        "rag": 1
+      },
+      "fallback_rate": 0.0,
+      "citation_hit_rate": 1.0,
+      "guard_issues": {},
+      "intent_distribution": {
+        "可回答": 1
+      },
+      "confidence": {
+        "n": 1,
+        "p50": 0.9,
+        "p95": 0.9,
+        "mean": 0.9,
+        "max": 0.9
+      },
+      "pipeline_ms": {
+        "n": 1,
+        "p50": 88.0,
+        "p95": 88.0,
+        "mean": 88.0,
+        "max": 88.0
+      },
+      "llm_ms": {
+        "n": 1,
+        "p50": 4100.0,
+        "p95": 4100.0,
+        "mean": 4100.0,
+        "max": 4100.0
+      },
+      "conclusion_match": 0.6,
+      "number_conflict_mean": 1.0
+    }
+  },
+  "reask": {
+    "count": 1,
+    "rate": 0.3333,
+    "reasons": {
+      "similar_query": 1
+    },
+    "by_prev_answer_source": {
+      "rag": 1
+    },
+    "by_prev_route": {
+      "rag": 1
+    }
+  },
+  "llm": {
+    "attempt_failed": 1,
+    "attempt_failed_timeout": 1,
+    "retry_count_sum": 0
+  },
+  "sources": [
+    "data\\eval\\rollout_sample_events.jsonl"
+  ]
+}

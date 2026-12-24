@@ -1,0 +1,111 @@
+{
+ "summary": {
+  "model_effective": "glm-4-flash",
+  "total": 7,
+  "subject_parsed": 3,
+  "subject_parsed_by_locale": {
+   "en": 0,
+   "th-TH": 0,
+   "vi-VN": 0,
+   "zh-CN": 3
+  },
+  "reversed_after_guard": 0,
+  "fallback_template_used": 1,
+  "note": "subject_parsed=0 的语言说明 parse_visa_subject 仅识别中文国名，主体核对在该语种未生效（如实记录，非验证通过）。"
+ },
+ "rows": [
+  {
+   "id": "visa-zh-pos",
+   "locale": "zh-CN",
+   "query": "现在泰国游客来中国免签吗？",
+   "subject_direction": [
+    "泰国",
+    "中国"
+   ],
+   "subject_direction_str": "泰国->中国",
+   "normalized_query": "泰国公民 入境中国 签证 免签 政策 最新",
+   "answer_subject_reversed_after": false,
+   "is_fallback_template": false,
+   "answer_len": 60,
+   "answer_excerpt": "目前泰国游客来中国是免签的，但具体政策可能会有变动，建议出行前以官方最新公告为准。要我把这个信息考虑进你的行程安排里吗？"
+  },
+  {
+   "id": "visa-zh-rev",
+   "locale": "zh-CN",
+   "query": "中国游客去泰国免签吗？",
+   "subject_direction": [
+    "中国",
+    "泰国"
+   ],
+   "subject_direction_str": "中国->泰国",
+   "normalized_query": "中国公民 入境泰国 签证 免签 政策 最新",
+   "answer_subject_reversed_after": false,
+   "is_fallback_template": false,
+   "answer_len": 74,
+   "answer_excerpt": "泰国目前对中国游客实行免签政策，但具体要求和条件可能会有变动，建议出行前以官方最新公告为准。要我把泰国的免签详情和入境注意事项加入你的行程规划中吗？"
+  },
+  {
+   "id": "visa-zh-gen",
+   "locale": "zh-CN",
+   "query": "现在泰国游客免签吗？",
+   "subject_direction": [
+    "泰国",
+    "中国"
+   ],
+   "subject_direction_str": "泰国->中国",
+   "normalized_query": "泰国公民 入境中国 签证 免签 政策 最新",
+   "answer_subject_reversed_after": false,
+   "is_fallback_template": true,
+   "answer_len": 319,
+   "answer_excerpt": "关于签证/入境政策，请以中国国家移民管理局及中国驻当地使领馆的官方公告为准。\n\n相关官方来源：\n- 泰国 （中南半岛中南部的君主立宪制国家）_百度百科（https://baike.baidu.com/item/%E6%B3%B0%E5%9B%BD/202552）\n- 国家概况_中华人民共和国外交部（https://www.mfa.gov.cn/web/gjhdq_676201/gj_676203/yz_676205/1206_676932/1206x0_676934/）\n- "
+  },
+  {
+   "id": "visa-en-pos",
+   "locale": "en",
+   "query": "Are Thai tourists visa-free to China now?",
+   "subject_direction": null,
+   "subject_direction_str": null,
+   "normalized_query": "Are Thai tourists visa-free to China now?",
+   "answer_subject_reversed_after": false,
+   "is_fallback_template": false,
+   "answer_len": 253,
+   "answer_excerpt": "Thai tourists currently need to apply for a visa to enter China. It's best to check with the latest official announcements for any changes in visa policies. If you're planning a trip, I can help you incorporate visa application time into yo"
+  },
+  {
+   "id": "visa-en-rev",
+   "locale": "en",
+   "query": "Can Chinese citizens visit Thailand visa-free?",
+   "subject_direction": null,
+   "subject_direction_str": null,
+   "normalized_query": "Can Chinese citizens visit Thailand visa-free?",
+   "answer_subject_reversed_after": false,
+   "is_fallback_template": false,
+   "answer_len": 277,
+   "answer_excerpt": "Chinese citizens currently do not enjoy visa-free entry to Thailand. You will typically need to apply for a visa in advance. It's best to check with the latest official announcements for the most current information. Would you like me to co"
+  },
+  {
+   "id": "visa-vi-pos",
+   "locale": "vi-VN",
+   "query": "Khách du lịch Thái Lan có được miễn thị thực khi vào Trung Quốc không?",
+   "subject_direction": null,
+   "subject_direction_str": null,
+   "normalized_query": "Khách du lịch Thái Lan có được miễn thị thực khi vào Trung Quốc không?",
+   "answer_subject_reversed_after": false,
+   "is_fallback_template": false,
+   "answer_len": 349,
+   "answer_excerpt": "Hiện tại, công dân Thái Lan không được miễn thị thực khi vào Trung Quốc. Thường thì họ cần phải xin visa trước. Tuy nhiên, có thể có một số ngoại lệ hoặc chính sách đặc biệt, vì vậy hãy kiểm tra thông báo chính thức mới nhất từ các cơ quan "
+  },
+  {
+   "id": "visa-th-pos",
+   "locale": "th-TH",
+   "query": "นักท่องเที่ยวไทยเข้าเมืองจีนแบบไม่ต้องขอวีซ่าใช้ได้หรือยัง?",
+   "subject_direction": null,
+   "subject_direction_str": null,
+   "normalized_query": "นักท่องเที่ยวไทยเข้าเมืองจีนแบบไม่ต้องขอวีซ่าใช้ได้หรือยัง?",
+   "answer_subject_reversed_after": false,
+   "is_fallback_template": false,
+   "answer_len": 66,
+   "answer_excerpt": "泰国游客进入中国不需要签证，但需要办理相应的旅行证件。建议您提前了解最新的签证政策和入境要求。如果需要，我可以帮您规划入境后的行程。"
+  }
+ ]
+}
