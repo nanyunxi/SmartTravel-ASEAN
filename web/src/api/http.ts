@@ -448,8 +448,17 @@ function eventOf(convId: number, event: string, data: Record<string, unknown>): 
       return { event, data: { code: String(data.code ?? ''), message: String(data.message ?? ''), refs: Array.isArray(data.refs) ? data.refs.map(String) : [] } }
     case 'error':
       return { event, data: { code: String(data.code ?? 'INTERNAL'), message: String(data.message ?? '') } }
-    case 'explain_delta':
-      return { event, data: { text: String(data.text ?? '') } }
+    case 'explain_delta': {
+      const purpose = data.purpose
+      return {
+        event,
+        data: {
+          text: String(data.text ?? ''),
+          ...(purpose === 'explain' || purpose === 'qa' || purpose === 'chat' ? { purpose } : {}),
+          ...(data.replace === true ? { replace: true } : {}),
+        },
+      }
+    }
     case 'state':
       return { event, data: { state: String(data.state ?? '') } }
     case 'locale':

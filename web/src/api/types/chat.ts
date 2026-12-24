@@ -26,7 +26,10 @@ export type SseEvent =
      不含价格与预订入口；unavailable_reason 非空时前端如实提示"暂无推荐"。 */
   | { event: 'plan'; data: { itinerary_id: number; plan: Plan; lodging?: LodgingAdvice | null } }
   | { event: 'conflict'; data: { options: ConflictOption[]; reason_key: string } }
-  | { event: 'explain_delta'; data: { text: string } }
+  /* purpose：问答轨（qa）/闲聊（chat）/行程解释（explain）。
+     只有行程解释显示「行程说明」标题，问答/闲聊回答不显示——修复标题错位。
+     replace：true 表示用该 text 整体替换本条说明已有内容（流式纠正/守卫重发），而不是追加。 */
+  | { event: 'explain_delta'; data: { text: string; purpose?: 'qa' | 'chat' | 'explain'; replace?: boolean } }
   | { event: 'warning'; data: { code: string; message: string; refs: string[] } }
   /* settled：后端意图路由「拒绝词结算」时带的扩展字段（无任何内容消息，直接结束本轮） */
   /* clarification：对象不明确时的固定澄清（零 LLM、零工具）。
@@ -131,6 +134,9 @@ export interface ChatMessage {
   clarificationParams?: Record<string, string>
   warnings?: { code: string; message: string; refs: string[] }[]
   streaming?: boolean
+  /* 该 explain 消息的用途：'explain'=行程解释（显示标题），'qa'/'chat'=问答/闲聊（不显示）。
+     历史消息无该字段时默认不显示标题（禁止把「行程说明」默认套到所有 explain）。 */
+  explainPurpose?: 'qa' | 'chat' | 'explain'
   /* 乐观上屏标记：本地先插入、服务端尚未落库（或落库有延迟）。
      会话重新加载（chat.open）时这类消息必须保留，否则用户刚发的气泡会被
      服务端快照覆盖掉，表现为「发了消息没反应，刷新后才出现」（实测问题 1）。 */

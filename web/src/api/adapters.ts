@@ -413,7 +413,13 @@ export function messagesFromWire(raw: WireMessage[], conversationId: number): Ch
       if (isObj(c.ask)) push({ role: 'assistant', kind: 'ask', ask: normalizeAsk(c.ask) })
       if (isObj(c.conflict)) push({ role: 'assistant', kind: 'conflict', conflict: normalizeConflict(c.conflict) })
       if (isObj(c.plan) || c.itinerary_id != null) push({ role: 'assistant', kind: 'plan', itinerary_id: Number(c.itinerary_id ?? 0), plan: normalizePlan(c.plan) })
-      if (typeof c.explain_text === 'string' && c.explain_text) push({ role: 'assistant', kind: 'explain', text: c.explain_text, warnings: normalizeWarnings(c.warnings) })
+      if (typeof c.explain_text === 'string' && c.explain_text) push({
+        role: 'assistant', kind: 'explain', text: c.explain_text, warnings: normalizeWarnings(c.warnings),
+        /* 历史消息无 explain_purpose 字段 → 不传 explainPurpose → 前端默认不显示标题
+           （禁止把「行程说明」默认套到所有 explain，避免问答回答标题错位）。 */
+        ...(c.explain_purpose === 'explain' || c.explain_purpose === 'qa' || c.explain_purpose === 'chat'
+          ? { explainPurpose: c.explain_purpose as 'explain' | 'qa' | 'chat' } : {}),
+      })
       if (isObj(c.error)) push({ role: 'assistant', kind: 'error', text: String(c.error.code ?? 'INTERNAL') })
       // 追问轮（ask / origin）没有解释文本：警告挂在最后一条上，刷新后不丢
       if (arr(c.warnings).length && ids.length && !out[out.length - 1].warnings) out[out.length - 1].warnings = normalizeWarnings(c.warnings)

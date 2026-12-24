@@ -298,10 +298,14 @@ export const useChatStore = defineStore('chat', () => {
         }
         case 'explain_delta': {
           if (!explainMsg) {
-            explainMsg = { ...base, id: api.newMessageId(), kind: 'explain', text: '', streaming: true }
+            explainMsg = {
+              ...base, id: api.newMessageId(), kind: 'explain', text: '', streaming: true,
+              explainPurpose: ev.data.purpose ?? 'qa',
+            }
             messages.value.push(explainMsg); turnMessages.push(explainMsg)
           }
-          explainMsg.text = (explainMsg.text ?? '') + ev.data.text
+          /* replace：用该片段整体替换已有内容（流式纠正/守卫重发），而非追加。 */
+          explainMsg.text = ev.data.replace ? ev.data.text : (explainMsg.text ?? '') + ev.data.text
           break
         }
         case 'warning':

@@ -89,9 +89,12 @@ check(
   '占位没有回收路径'
 )
 const cw = read('src/components/ChatWindow.vue')
+/* 2026-12-22：助手文本气泡统一到 AssistantBubble.vue 外壳，占位文案在组件内。
+   占位分支与「正在理解」文案需一起在位（一个在 ChatWindow 条件里，一个在组件里）。 */
+const ab = read('src/components/AssistantBubble.vue')
 check(
   'ChatWindow 渲染「正在理解」占位',
-  /m\.kind === 'text' && m\.streaming && !m\.text/.test(cw) && /\$t\('chat\.thinking'\)/.test(cw),
+  /m\.kind === 'text' && m\.streaming && !m\.text/.test(cw) && /thinking/.test(cw) && /\$t\('chat\.thinking'\)/.test(ab),
   '占位没有渲染分支'
 )
 

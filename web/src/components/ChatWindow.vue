@@ -16,6 +16,7 @@ import OriginPicker from './OriginPicker.vue'
 import ConflictCard from './ConflictCard.vue'
 import ContentLocaleNotice from './ContentLocaleNotice.vue'
 import TrustBadge from './TrustBadge.vue'
+import AssistantBubble from './AssistantBubble.vue'
 
 const props = withDefaults(defineProps<{ mode?: 'fullscreen' | 'sheet'; guestGate?: boolean; greeting?: string; quickAsks?: string[] }>(), { mode: 'fullscreen', guestGate: false, greeting: '', quickAsks: () => [] })
 const emit = defineEmits<{ expand: []; needLogin: []; scrollmsg: [messageId: number] }>()
@@ -127,6 +128,11 @@ function itinStatus(m: ChatMessage) {
   const it = m.itinerary_id ? api.listMyItineraries().find(i => i.id === m.itinerary_id) : null
   return it?.status ?? 'reference_based'
 }
+/* 警告码 → 文案：解释气泡与追问轮共用同一映射，避免两套渲染不一致 */
+function warnLabel(code: string, message: string) {
+  return WARN_KEYS[code] ? t(WARN_KEYS[code])
+    : (code === 'POI_DROPPED' ? t('chat.poiDropped') + ' · ' + message : message)
+}
 const WARN_KEYS: Record<string, string> = {
   UNDERSTANDING_UNCERTAIN: 'chat.understandingUncertain',
   LOCALE_MISMATCH: 'chat.localeMismatch',
@@ -194,17 +200,13 @@ defineExpose({ jumpTo, scrollBottom })
 
           <!-- 助手卡片 -->
           <!-- 固定澄清：对象不明确时后端给 key（零 LLM），这里渲染成一句提示 -->
-          <div v-else-if="m.clarificationKey" class="cw__clarify">
-            <Icon name="chat" :size="14" />
-            <span>{{ $t(m.clarificationKey, m.clarificationParams ?? {}) }}</span>
-          </div>
+          <AssistantBubble v-else-if="m.clarificationKey" variant="note" icon="chat"
+                           :text="$t(m.clarificationKey, m.clarificationParams ?? {})" />
           <!-- 流式首字节反馈：后端还没发出第一个实质事件时的占位气泡（流结束后自动移除） -->
-          <div v-else-if="m.role === 'assistant' && m.kind === 'text' && m.streaming && !m.text" class="cw__say cw__say--thinking">
-            <span class="cw__typing"><i /><i /><i /></span>
-            {{ $t('chat.thinking') }}
-          </div>
+          <AssistantBubble v-else-if="m.role === 'assistant' && m.kind === 'text' && m.streaming && !m.text"
+                           variant="plain" thinking />
           <!-- 助手的纯文本气泡 -->
-          <div v-else-if="m.role === 'assistant' && m.kind === 'text'" class="cw__say">{{ m.text }}</div>
+          <AssistantBubble v-else-if="m.role === 'assistant' && m.kind === 'text'" variant="plain" :text="m.text" />
           <!-- 需求卡只在信息齐备、需要用户确认时出现；追问阶段只显示对话式选项卡，
                避免每轮对话都弹一张卡打断用户（本次改造核心）。 -->
           <SlotCard v-else-if="m.kind === 'slots' && m.slots && (m.missing ?? []).length === 0" :slots="m.slots" :missing="m.missing ?? []" :assumed="m.assumed ?? []" />
@@ -249,15 +251,13 @@ defineExpose({ jumpTo, scrollBottom })
           </div>
 
           <!-- 解释文本（逐块淡入） -->
-          <div v-else-if="m.kind === 'explain'" class="cw__explain">
-            <div class="cw__explainhead"><Icon name="spark" :size="13" /> {{ $t('chat.explainTitle') }}</div>
-            <p :class="{ 'stream-caret': m.streaming }">{{ m.text }}</p>
-            <div v-if="m.warnings?.length" class="cw__warns">
-              <span v-for="w in m.warnings" :key="w.code" class="tag tag--warn">
-                {{ WARN_KEYS[w.code] ? $t(WARN_KEYS[w.code]) : (w.code === 'POI_DROPPED' ? $t('chat.poiDropped') + ' · ' + w.message : w.message) }}
-              </span>
-            </div>
-          </div>
+          <!-- 标题语义：只有行程解释（explainPurpose='explain'）显示「行程说明」；
+               问答/闲聊回答（qa/chat 或历史无字段）一律 plain 气泡，不出现该标题。 -->
+          <AssistantBubble v-else-if="m.kind === 'explain'"
+                           :variant="m.explainPurpose === 'explain' ? 'titled' : 'plain'"
+                           title-key="chat.explainTitle" icon="spark"
+                           :text="m.text" :stream-caret="m.streaming"
+                           :warnings="m.warnings?.map(w => ({ code: w.code, message: warnLabel(w.code, w.message), refs: w.refs }))" />
 
           <!-- 错误 -->
           <div v-else-if="m.kind === 'error'" class="cw__error">
@@ -355,40 +355,6 @@ defineExpose({ jumpTo, scrollBottom })
 .cw__planmeta { font-size: 12px; color: var(--text-2); font-weight: 700; }
 .cw__planpath { font-size: 12.5px; color: var(--text-3); margin: 4px 0 10px; }
 .cw__planbtn { width: 100%; }
-/* 固定澄清提示：轻量气泡，不用卡片（它不是可交互控件，只是把问题说清楚） */
-.cw__clarify {
-  display: flex; align-items: flex-start; gap: 7px;
-  padding: 10px 13px; font-size: 13.5px; line-height: 1.6;
-  color: var(--ink-800); background: var(--amber-050);
-  border: 1px solid var(--amber); border-radius: 14px 14px 14px 4px;
-}
-/* 助手纯文本气泡（含流式占位）：与解释块同族，但不带标题行 */
-.cw__say {
-  background: var(--surface); border: 1px solid var(--line-soft);
-  border-radius: 16px 16px 16px 4px;
-  padding: 11px 14px; font-size: 14px; line-height: 1.7; color: var(--text);
-  box-shadow: var(--shadow-1);
-}
-.cw__say--thinking {
-  display: flex; align-items: center; gap: 8px;
-  font-size: 13px; color: var(--text-3); box-shadow: none;
-}
-/* 三点跳动：不依赖 JS，纯 CSS 动画，prefers-reduced-motion 下自动停 */
-.cw__typing { display: inline-flex; align-items: center; gap: 3px; }
-.cw__typing i {
-  width: 5px; height: 5px; border-radius: 50%;
-  background: var(--jade-400); opacity: 0.5;
-  animation: cwTyping 1.2s ease-in-out infinite;
-}
-.cw__typing i:nth-child(2) { animation-delay: 0.15s; }
-.cw__typing i:nth-child(3) { animation-delay: 0.3s; }
-@keyframes cwTyping {
-  0%, 60%, 100% { opacity: 0.35; transform: translateY(0); }
-  30% { opacity: 1; transform: translateY(-3px); }
-}
-@media (prefers-reduced-motion: reduce) {
-  .cw__typing i { animation: none; opacity: 0.7; }
-}
 /* 住宿推荐：只推荐、不下单（无价格、无预订入口） */
 .cw__lodging { margin-top: 10px; padding-top: 10px; border-top: 1px dashed var(--line-soft); }
 .cw__lodginghead { display: flex; align-items: center; gap: 6px; font-size: 12px; color: var(--text-2); margin-bottom: 6px; }
@@ -397,14 +363,6 @@ defineExpose({ jumpTo, scrollBottom })
 .cw__lodgingname { flex: 1; color: var(--ink-900); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .cw__lodgingarea { color: var(--text-3); font-size: 11px; }
 .cw__lodgingempty { font-size: 12px; color: var(--text-3); margin: 0; }
-.cw__explain {
-  background: var(--surface); border: 1px solid var(--line-soft);
-  border-radius: 16px 16px 16px 4px;
-  padding: 12px 14px;
-  box-shadow: var(--shadow-1);
-}
-.cw__explainhead { display: flex; align-items: center; gap: 6px; font-size: 12px; font-weight: 800; color: var(--jade-700); letter-spacing: 0.03em; margin-bottom: 6px; }
-.cw__explain p { font-size: 14px; line-height: 1.75; color: var(--text); }
 .cw__warns { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 9px; }
 .cw__error { display: flex; align-items: center; gap: 8px; background: var(--cinnabar-soft); color: var(--cinnabar-deep); border-radius: 12px; padding: 10px 12px; font-size: 13px; font-weight: 600; }
 .cw__prog { position: sticky; bottom: 0; }

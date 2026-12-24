@@ -682,7 +682,7 @@ async function* explainStream(itin: ReturnType<typeof makeItinerary>, conv: Conv
   const text = explainText(itin.plan_json, conv.slots, itin.status, conv.slots.locale)
   const chunks = text.match(/.{1,6}/g) ?? [text]
   for (const c of chunks) {
-    yield { event: 'explain_delta', data: { text: c } }
+    yield { event: 'explain_delta', data: { text: c, purpose: 'explain' } }
     await sleep(24)
   }
   if (itin.status === 'unverified') {
